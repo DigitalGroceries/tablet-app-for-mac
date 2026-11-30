@@ -39,7 +39,11 @@ public sealed class RadialMenuOverlay : IDisposable
 
     private readonly bool _isPalette;
     /// <summary>The overlay for the radial menu (false) or for the colour palette (true).</summary>
-    public RadialMenuOverlay(bool palette = false) => _isPalette = palette;
+    public RadialMenuOverlay(bool palette = false)
+    {
+        _isPalette = palette;
+        lock (Overlays) Overlays.Add(this);
+    }
     private string MyStateFile => _isPalette ? PaletteStateFilePath : StateFilePath;
     public static string OffFlagPath { get; } = Path.Combine(Path.GetTempPath(), "OpenTabletArtist", "radial-menu-off");
 
@@ -107,6 +111,22 @@ public sealed class RadialMenuOverlay : IDisposable
     private ColourPaletteWheel? _paletteWheel;   // V29 #142
     private DispatcherTimer? _pointerTimer;
     private long _lastSeq = -1;
+    private static readonly System.Collections.Generic.List<RadialMenuOverlay> Overlays = new();
+
+    /// <summary>Version 31 test build 2: is this desktop point on the radial menu or the colour palette while it is
+    /// open? Scribble asks, so the pen tap that picks a slice is not also drawn on its canvas (MenuTapGuard).</summary>
+    public static bool IsOnOpenMenu(double x, double y)
+    {
+        lock (Overlays)
+            foreach (var o in Overlays)
+            {
+                if (o._shown is not { State: "open" } || o._window?.IsVisible != true) continue;
+                double r = RadialMenuGeometry.OuterRadius(o._size) + 2, dx = x - o._cx, dy = y - o._cy;
+                if (dx * dx + dy * dy <= r * r) return true;
+            }
+        return false;
+    }
+
     private double _cx, _cy;
     private int _size = RadialMenuDef.DefaultSize;
     private RadialMenuPress? _press;

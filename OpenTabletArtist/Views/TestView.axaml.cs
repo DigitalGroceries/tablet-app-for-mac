@@ -14,6 +14,8 @@ namespace OpenTabletArtist.Views;
 public partial class TestView : UserControl
 {
     private TestViewModel? _vm;
+    private readonly OpenTabletArtist.Domain.MenuTapGuard _menuTap = new();
+    private bool _menuTapLogged;
     private TopLevel? _top;
 
     public TestView()
@@ -88,6 +90,18 @@ public partial class TestView : UserControl
             _vm.NoteOutcome(TestViewModel.SampleOutcome.OffCanvas);
             return;
         }
+
+        // Version 31 test build 2 (the owner's report, 30 Nov 2026): a pen tap on the open radial menu or colour palette
+        // picks a slice; it is not a stroke. Drawn here, it left a dot under the menu and an undo step, so the slice's
+        // Undo only took back that dot and Redo had nothing left.
+        if (_menuTap.Skip(pressure > 0, () => OpenTabletArtist.Services.RadialMenuOverlay.IsOnOpenMenu(desktop.X, desktop.Y)))
+        {
+            if (!_menuTapLogged) { _menuTapLogged = true; OpenTabletArtist.Services.AppLog.Info($"Scribble: a pen tap on the open menu at {desktop.X:0},{desktop.Y:0} was not drawn."); }
+            PaintCanvas.EndStroke();
+            _vm.NoteOutcome(TestViewModel.SampleOutcome.Hover);
+            return;
+        }
+        if (pressure <= 0) _menuTapLogged = false;
 
         // The canvas draws the processed pressure, like the Pen page's processed canvas; the readouts above
         // keep showing what the tablet reported. Pressure 0 is not a stroke, so no ink.
