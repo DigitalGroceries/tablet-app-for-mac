@@ -108,13 +108,15 @@ public static class RadialMenuBinding
         return changed;
     }
 
-    /// <summary>A short summary for the binding card: "Radial menu: Undo, Redo, Copy…".</summary>
+    /// <summary>A short summary for the binding card: "Radial menu: Undo, Redo, Copy" - the first three slices.
+    /// #251 S1: no "…" after them any more. In the pen's BUTTON 2 box it read as text cut off ("Copy…"), and the
+    /// mockup shows "Undo, Redo / Copy" with none. The whole menu is one click away (Change…).</summary>
     public static string Describe(RadialMenuDef menu, Func<string, string, string> te)
     {
         var names = menu.Slices.Where(s => s.IsSet && !string.IsNullOrWhiteSpace(s.Label)).Select(s => s.Label).ToList();
         var title = te("radial.title", "Radial menu");
         if (names.Count == 0) return title;
         var shown = string.Join(", ", names.Take(3));
-        return $"{title}: {shown}{(names.Count > 3 ? "…" : "")}";
+        return $"{title}: {shown}";
     }
 }
