@@ -98,6 +98,10 @@ public partial class AboutViewModel : ObservableObject
     public bool HasRepoUrl => RepoUrl != null;
     public bool HasReleasesUrl => ReleasesUrl != null;
     public string? FeedbackUrl => AppLinks.Feedback;
+    /// <summary>Version 31 (Digital Groceries, 30 Nov 2026, after a user asked by email where to give): Home's Donation
+    /// button opens the website's Support page.</summary>
+    public string? SupportUrl => AppLinks.Support;
+    public string DonationLabel => Services.Localizer.Te("home.donation", "Donation");
     public bool HasFeedbackUrl => FeedbackUrl != null;
     public bool HasCreditsUrl => CreditsUrl != null;
     public string HelpTip => "Report a bug, ask a question or send feedback";

@@ -18,4 +18,6 @@ public static class AppLinks
     /// <summary>Report a problem or suggest a feature. Next version (Digital Groceries, 27 Oct 2026): the website's Feedback
     /// section, which offers GitHub and, for people without a GitHub account, email with screenshots.</summary>
     public const string? Feedback = Site + "#feedback";
+    /// <summary>The website's Support page: the ways to give a tip (Home's Donation button; Digital Groceries, 30 Nov 2026).</summary>
+    public const string? Support = Site + "support/";
 }

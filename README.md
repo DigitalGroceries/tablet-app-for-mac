@@ -24,6 +24,10 @@ We read everything, and your reports decide what we fix next.
 - **Report a problem or ask for a feature:** [open an issue](https://github.com/DigitalGroceries/tablet-app-for-mac/issues/new/choose)
 - **No GitHub account?** Use **Feedback** on the app's Home page, or [send feedback and screenshots here](https://www.dropbox.com/request/r2fqvmi7n4vozy26zrbf) (no account needed; the page asks for a name and an email, any name is fine)
 
+### Donate
+
+Tablet App for Mac is free. If it helps you and you would like to donate, the ways to give (PayPal, Ko-fi, Bitcoin, Monero) are on the [Support page](https://digitalgroceries.github.io/tablet-app-for-mac/support/). Thank you.
+
 Quit the Wacom driver first.
 
 ## Tablets users have tested
