@@ -576,7 +576,7 @@
   "binding.scroll.speed_fast": "Schnell",
   "binding.scroll.speed_tip": "1–100. Höher ist schneller. 50 ist die Mitte, wie beim Stift-Scrollen.",
   "binding.scroll.reverse": "Richtung umkehren",
-  "binding.scroll.reverse_tip": "Normalerweise folgt die Seite dem Stift, als würden Sie sie festhalten. Umgekehrt bewegt sie sich in die andere Richtung, wie bei einem Mausrad.",
+  "binding.scroll.reverse_tip": "Normalerweise folgt die Seite dem Stift, als würdest du sie festhalten. Ist die Richtung umgekehrt, bewegt sie sich andersherum, wie mit dem Mausrad.",
   "settings.tab.troubleshoot": "PROBLEMBEHEBUNG",
   "settings.troubleshoot.title": "Problembehebung",
   "settings.troubleshoot.intro": "Schnelle Hilfe, wenn das Tablet nicht reagiert, eine Einstellung nicht bleibt oder du einen Bericht brauchst.",

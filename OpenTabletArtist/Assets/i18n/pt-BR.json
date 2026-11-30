@@ -585,7 +585,7 @@
   "binding.scroll.speed_fast": "Rápido",
   "binding.scroll.speed_tip": "1–100. Maior é mais rápido. 50 é o meio, igual à rolagem com a caneta.",
   "binding.scroll.reverse": "Inverter a direção",
-  "binding.scroll.reverse_tip": "Normalmente a página segue a caneta, como se você a segurasse. Invertida, ela se move no sentido contrário, como com a roda do mouse.",
+  "binding.scroll.reverse_tip": "Normalmente a página segue a caneta, como se você a segurasse. Com a direção invertida, ela se move no sentido contrário, como com a roda do mouse.",
   "settings.tab.troubleshoot": "SOLUÇÃO DE PROBLEMAS",
   "settings.troubleshoot.title": "Solução de problemas",
   "settings.troubleshoot.intro": "Correções rápidas quando a mesa digitalizadora para de responder, um ajuste não fica salvo ou você precisa enviar um relatório.",

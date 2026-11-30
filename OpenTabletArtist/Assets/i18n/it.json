@@ -585,7 +585,7 @@
   "binding.scroll.speed_fast": "Veloce",
   "binding.scroll.speed_tip": "1–100. Più alto è più veloce. 50 è il centro, come lo scorrimento con la penna.",
   "binding.scroll.reverse": "Inverti la direzione",
-  "binding.scroll.reverse_tip": "Normalmente la pagina segue la penna, come se la tenessi. Con la direzione invertita si muove nel verso opposto, come con la rotellina del mouse.",
+  "binding.scroll.reverse_tip": "Normalmente la pagina segue la penna, come se la tenessi. Con la direzione invertita si muove nel verso opposto, come con la rotella del mouse.",
   "settings.tab.troubleshoot": "RISOLUZIONE DEI PROBLEMI",
   "settings.troubleshoot.title": "Risoluzione problemi",
   "settings.troubleshoot.intro": "Soluzioni rapide quando la tavoletta non risponde più, un'impostazione non resta o devi inviare una segnalazione.",
