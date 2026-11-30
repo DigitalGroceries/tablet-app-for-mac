@@ -584,6 +584,8 @@
   "binding.scroll.speed_slow": "Slow",
   "binding.scroll.speed_fast": "Fast",
   "binding.scroll.speed_tip": "1–100. Higher is faster. 50 is the middle, same as Pen scroll.",
+  "binding.scroll.reverse": "Reverse the direction",
+  "binding.scroll.reverse_tip": "Normally the page follows the pen, as if you were holding it. Reversed, it moves the other way, like a mouse wheel.",
   "settings.tab.troubleshoot": "TROUBLESHOOTING",
   "settings.troubleshoot.title": "Troubleshooting",
   "settings.troubleshoot.intro": "Quick fixes when the tablet stops responding, a setting will not stick, or you need to send a report.",

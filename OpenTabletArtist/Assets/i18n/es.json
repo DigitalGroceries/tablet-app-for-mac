@@ -584,6 +584,8 @@
   "binding.scroll.speed_slow": "Lento",
   "binding.scroll.speed_fast": "Rápido",
   "binding.scroll.speed_tip": "1–100. Más alto es más rápido. 50 es el punto medio, igual que al desplazarte con el lápiz.",
+  "binding.scroll.reverse": "Invertir la dirección",
+  "binding.scroll.reverse_tip": "Normalmente la página sigue al lápiz, como si la sujetaras. Con la dirección invertida se mueve al revés, como con la rueda del ratón.",
   "settings.tab.troubleshoot": "SOLUCIÓN DE PROBLEMAS",
   "settings.troubleshoot.title": "Solución de problemas",
   "settings.troubleshoot.intro": "Arreglos rápidos cuando la tableta deja de responder, un ajuste no se guarda o necesitas enviar un informe.",

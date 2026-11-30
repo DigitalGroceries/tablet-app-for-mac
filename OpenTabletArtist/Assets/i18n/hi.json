@@ -584,6 +584,8 @@
   "binding.scroll.speed_slow": "धीमी",
   "binding.scroll.speed_fast": "तेज़",
   "binding.scroll.speed_tip": "1–100। जितना ज़्यादा, उतना तेज़। 50 बीच का मान है, पेन स्क्रॉल जितना ही।",
+  "binding.scroll.reverse": "दिशा उलटें",
+  "binding.scroll.reverse_tip": "आम तौर पर पेज पेन के साथ चलता है, जैसे आपने उसे पकड़ रखा हो। दिशा उलटने पर वह दूसरी ओर चलता है, माउस व्हील की तरह।",
   "settings.tab.troubleshoot": "समस्या निवारण",
   "settings.troubleshoot.title": "समस्या निवारण",
   "settings.troubleshoot.intro": "जल्दी ठीक करने के उपाय: जब टैबलेट जवाब देना बंद कर दे, कोई सेटिंग बनी न रहे, या आपको रिपोर्ट भेजनी हो।",

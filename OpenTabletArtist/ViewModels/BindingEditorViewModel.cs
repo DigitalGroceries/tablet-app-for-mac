@@ -71,6 +71,16 @@ public partial class BindingEditorViewModel : ObservableObject
     [ObservableProperty] private string? _selectedMediaKey;
     /// <summary>Slow–Fast (1–100) for Move pen to scroll / zoom / pan+zoom. Same scale as Pen scroll.</summary>
     [ObservableProperty] private int _gestureSpeed = PenScrollMath.DefaultSpeed;
+    /// <summary>Version 31 (GitHub issue #126, a user used to the other direction): "Reverse the direction" for
+    /// Move pen to scroll. Off, the page follows the pen; on, it moves the other way, like a mouse wheel.</summary>
+    [ObservableProperty] private bool _gestureInvert;
+    public string ReverseLabel => Localizer.Te("binding.scroll.reverse", "Reverse the direction");
+    public string ReverseTip => Localizer.Te("binding.scroll.reverse_tip",
+        "Normally the page follows the pen, as if you were holding it. Reversed, it moves the other way, like a mouse wheel.");
+    public string SwitchOffLabel => Localizer.Te("tablet.switch.off", "Off");
+    public string SwitchOnLabel => Localizer.Te("tablet.switch.on", "On");
+    /// <summary>The switch shows for Move pen to scroll only (zooming has no page to follow).</summary>
+    public bool ShowGestureInvert => SelectedScroll == PenScrollBinding.ScrollValue;
 
     // ── Radial menu (TASKS #42) ─────────────────────────────────────────────────
     /// <summary>The Radial menu tab is offered for pen buttons and ExpressKeys, not where only keys can be kept
@@ -154,6 +164,7 @@ public partial class BindingEditorViewModel : ObservableObject
                 SelectedTabIndex = ScrollTab;
                 SelectedScroll = initial.Scroll == AuxKeyBinding.None ? null : initial.Scroll;
                 GestureSpeed = initial.GestureSpeed ?? PenScrollMath.DefaultSpeed;
+                GestureInvert = initial.GestureInvert;
                 break;
             default:
                 SelectedTabIndex = KeyboardTab;   // an unbound button opens on Keyboard
@@ -217,6 +228,7 @@ public partial class BindingEditorViewModel : ObservableObject
     {
         SaveCommand.NotifyCanExecuteChanged();
         OnPropertyChanged(nameof(ShowGestureSpeed));
+        OnPropertyChanged(nameof(ShowGestureInvert));
     }
 
     /// <summary>Speed slider visible for pen scroll / zoom / pan+zoom.</summary>
@@ -246,7 +258,8 @@ public partial class BindingEditorViewModel : ObservableObject
                                           AuxKeyBinding.None, AuxKeyBinding.None),
             MouseTab => new AuxBinding(AuxKind.Mouse, AuxCombo.Unbound, SelectedMouseButton!, AuxKeyBinding.None),
             ScrollTab => new AuxBinding(AuxKind.Scroll, AuxCombo.Unbound, AuxKeyBinding.None, SelectedScroll!,
-                AuxKeyBinding.IsPenGestureScroll(SelectedScroll) ? GestureSpeed : null),
+                AuxKeyBinding.IsPenGestureScroll(SelectedScroll) ? GestureSpeed : null,
+                GestureInvert: SelectedScroll == PenScrollBinding.ScrollValue && GestureInvert),
             // A media key is a keyboard binding with no modifiers.
             MediaTab => new AuxBinding(AuxKind.Keyboard, new AuxCombo(false, false, false, SelectedMediaKey!),
                                        AuxKeyBinding.None, AuxKeyBinding.None),

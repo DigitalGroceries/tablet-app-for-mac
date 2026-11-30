@@ -39,6 +39,11 @@ public static class PenScrollBinding
             ? Math.Clamp(s.GetValue<int>(), PenScrollMath.MinSpeed, PenScrollMath.MaxSpeed)
             : PenScrollMath.DefaultSpeed;
 
+    /// <summary>Version 31 (GitHub issue #126): true when the page moves against the pen, like a mouse wheel
+    /// (the Change window's "Reverse the direction"); false, the default, when the page follows the pen.</summary>
+    public static bool ReadInvert(PluginSettingStore? store) =>
+        store?.Settings?.FirstOrDefault(s => s.Property == "Invert") is { HasValue: true } s && s.GetValue<bool>();
+
     private static readonly IEnumerable<PluginSettingStore?> None = Array.Empty<PluginSettingStore?>();
 
     /// <summary>Every binding store of a profile, wherever it sits.</summary>

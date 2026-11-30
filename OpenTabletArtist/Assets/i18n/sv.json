@@ -584,6 +584,8 @@
   "binding.scroll.speed_slow": "Långsam",
   "binding.scroll.speed_fast": "Snabb",
   "binding.scroll.speed_tip": "1–100. Högre är snabbare. 50 är mitten, samma som pennrullning.",
+  "binding.scroll.reverse": "Vänd riktningen",
+  "binding.scroll.reverse_tip": "Normalt följer sidan pennan, som om du höll i den. Omvänt rör den sig åt andra hållet, som med ett mushjul.",
   "settings.tab.troubleshoot": "FELSÖKNING",
   "settings.troubleshoot.title": "Felsökning",
   "settings.troubleshoot.intro": "Snabba åtgärder när ritplattan slutar svara, en inställning inte behålls eller du behöver skicka en rapport.",

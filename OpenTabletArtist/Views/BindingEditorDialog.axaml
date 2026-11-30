@@ -219,6 +219,14 @@
                                  AutomationProperties.Name="Speed value" />
                     </Grid>
                 </StackPanel>
+                <!-- Version 31 (GitHub issue #126): Move pen to scroll the other way round. Off on the left, On on the right. -->
+                <Grid x:Name="ReverseRow" ColumnDefinitions="Auto,Auto" ColumnSpacing="12" Margin="0,8,0,0" IsVisible="{Binding ShowGestureInvert}"
+                      ToolTip.Tip="{Binding ReverseTip}">
+                    <TextBlock Text="{Binding ReverseLabel}" VerticalAlignment="Center" />
+                    <ToggleSwitch x:Name="ReverseSwitch" Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding GestureInvert}"
+                                  OffContent="{Binding SwitchOffLabel}" OnContent="{Binding SwitchOnLabel}"
+                                  AutomationProperties.Name="{Binding ReverseLabel}" />
+                </Grid>
             </StackPanel>
 
             <!-- Media (consumer keys — stored as keyboard bindings, no modifiers). -->

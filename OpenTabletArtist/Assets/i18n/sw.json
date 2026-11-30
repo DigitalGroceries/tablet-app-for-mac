@@ -584,6 +584,8 @@
   "binding.scroll.speed_slow": "Polepole",
   "binding.scroll.speed_fast": "Haraka",
   "binding.scroll.speed_tip": "1–100. Thamani kubwa ni kasi zaidi. 50 ni katikati, sawa na Sogeza kwa kalamu.",
+  "binding.scroll.reverse": "Geuza mwelekeo",
+  "binding.scroll.reverse_tip": "Kwa kawaida ukurasa hufuata kalamu, kana kwamba umeushika. Ukigeuzwa, husogea upande mwingine, kama gurudumu la kipanya.",
   "settings.tab.troubleshoot": "UTATUZI WA MATATIZO",
   "settings.troubleshoot.title": "Utatuzi wa matatizo",
   "settings.troubleshoot.intro": "Suluhisho za haraka kibao kinapoacha kuitikia, mpangilio unapokataa kubaki, au unapohitaji kutuma ripoti.",

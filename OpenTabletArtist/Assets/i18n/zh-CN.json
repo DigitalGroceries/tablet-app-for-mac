@@ -575,6 +575,8 @@
   "binding.scroll.speed_slow": "慢",
   "binding.scroll.speed_fast": "快",
   "binding.scroll.speed_tip": "1–100。数值越大越快。50 为中间值，与笔尖滚动相同。",
+  "binding.scroll.reverse": "反转方向",
+  "binding.scroll.reverse_tip": "通常页面会跟随笔移动，就像抓住页面一样。反转后，页面朝相反方向移动，就像鼠标滚轮一样。",
   "settings.tab.troubleshoot": "故障排除",
   "settings.troubleshoot.title": "故障排除",
   "settings.troubleshoot.intro": "当数位板无响应、设置无法保存，或需要发送报告时，可在这里快速处理。",

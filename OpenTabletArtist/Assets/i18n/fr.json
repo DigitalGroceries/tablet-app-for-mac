@@ -575,6 +575,8 @@
   "binding.scroll.speed_slow": "Lent",
   "binding.scroll.speed_fast": "Rapide",
   "binding.scroll.speed_tip": "1–100. Plus élevé = plus rapide. 50 est le milieu, comme pour le défilement au stylet.",
+  "binding.scroll.reverse": "Inverser le sens",
+  "binding.scroll.reverse_tip": "Normalement, la page suit le stylet, comme si vous la teniez. Inversée, elle se déplace dans l'autre sens, comme avec une molette de souris.",
   "settings.tab.troubleshoot": "DÉPANNAGE",
   "settings.troubleshoot.title": "Dépannage",
   "settings.troubleshoot.intro": "Correctifs rapides quand la tablette ne répond plus, qu’un réglage ne tient pas ou qu’il faut envoyer un rapport.",

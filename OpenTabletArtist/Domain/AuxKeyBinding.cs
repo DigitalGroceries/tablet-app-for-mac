@@ -31,7 +31,7 @@ public enum AuxKind { None, Keyboard, Mouse, Scroll, RadialMenu, TouchToggle }
 /// a mouse button, or a scroll direction. Carries each value so the UI keeps every editor's state
 /// while switching type.</summary>
 public sealed record AuxBinding(AuxKind Kind, AuxCombo Combo, string MouseButton, string Scroll, int? GestureSpeed = null,
-    string? Menu = null)
+    string? Menu = null, bool GestureInvert = false)
 {
     public static readonly AuxBinding Unbound =
         new(AuxKind.None, AuxCombo.Unbound, AuxKeyBinding.None, AuxKeyBinding.None);
@@ -215,11 +215,11 @@ public static class AuxKeyBinding
     }
 
     /// <summary>A Mouse Scroll Binding store for a direction, or null (unbound) for "None".</summary>
-    public static PluginSettingStore? MakeScrollBinding(string? scroll, int? gestureSpeed = null)
+    public static PluginSettingStore? MakeScrollBinding(string? scroll, int? gestureSpeed = null, bool gestureInvert = false)
     {
         if (string.IsNullOrEmpty(scroll) || scroll == None) return null;
         var speed = gestureSpeed ?? PenScrollMath.DefaultSpeed;
-        if (scroll == PenScrollBinding.ScrollValue) return PenScrollBinding.Make(speed);
+        if (scroll == PenScrollBinding.ScrollValue) return PenScrollBinding.Make(speed, invert: gestureInvert);
         if (scroll == PenZoomBinding.ZoomValue) return PenZoomBinding.MakeZoom(speed);
         if (scroll == PenZoomBinding.PanZoomValue) return PenZoomBinding.MakePanZoom(speed);
         var horizontal = scroll is Left or Right;
@@ -249,7 +249,8 @@ public static class AuxKeyBinding
         {
             int? speed = PenScrollBinding.Is(store) ? PenScrollBinding.ReadSpeed(store)
                 : PenZoomBinding.Is(store) ? PenZoomBinding.ReadSpeed(store) : null;
-            return new AuxBinding(AuxKind.Scroll, AuxCombo.Unbound, None, ReadScroll(store), speed);
+            return new AuxBinding(AuxKind.Scroll, AuxCombo.Unbound, None, ReadScroll(store), speed,
+                GestureInvert: PenScrollBinding.Is(store) && PenScrollBinding.ReadInvert(store));
         }
         var combo = ReadCombo(store);
         if (combo == null) return null;                       // a binding the editor can't model
@@ -262,7 +263,7 @@ public static class AuxKeyBinding
     {
         AuxKind.Keyboard => MakeBinding(binding.Combo),
         AuxKind.Mouse => MakeMouseBinding(binding.MouseButton),
-        AuxKind.Scroll => MakeScrollBinding(binding.Scroll, binding.GestureSpeed),
+        AuxKind.Scroll => MakeScrollBinding(binding.Scroll, binding.GestureSpeed, binding.GestureInvert),
         AuxKind.RadialMenu => RadialMenuBinding.Make(binding.Menu),
         AuxKind.TouchToggle => TouchToggleBinding.Make(),
         _ => null,

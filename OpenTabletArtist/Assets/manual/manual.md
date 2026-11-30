@@ -100,6 +100,7 @@ Tablet App for Mac sets up a pen tablet on macOS: pen feel, buttons, mapping, Ex
 - If a remembered tablet is not plugged in, the card tooltip says **Not detected**, and a hint reads **Not found. Double-click to see what to try.** On the tablet page a line says **Not detected. Showing this tablet's saved settings.** The help under it is: if it is plugged in, check it has power and that its USB cable goes straight into the Mac, not through a hub. Then click **Restart driver**. Still not found? **Send a report…**
 - Health rows: problems found, each with **Fix** or a specific action where one exists. **Fix** works with the pen even while the pen tip or eraser is disabled.
 - **Open driver page**: shown when the driver is not reachable.
+- **Donation** (Version 31, just above Check for updates now) opens the website's Support page, with the ways to give a tip. The app is free.
 - **Check for updates now** and **Earlier versions…**: see Updating.
 
 ## Tablet page layout
@@ -192,7 +193,7 @@ Function editor: **Keyboard** (a shortcut; Cmd, Ctrl, Shift and Option are held 
 
 Pen gestures under **Scroll**, each with a **Speed** slider (Slow to Fast, 1–100, default 50):
 
-- **Move pen to scroll**: hold the button and move the pen to scroll like a mouse wheel; the cursor stays still and the tip does not click.
+- **Move pen to scroll**: hold the button and move the pen to scroll like a mouse wheel; the cursor stays still and the tip does not click. **Reverse the direction** (Version 31) turns it round: off, the page follows the pen, as if you were holding it; on, the page moves the other way, like a mouse wheel.
 - **Move pen to zoom**: hold the button and move the pen up or down to zoom. Uses Option+scroll, like the Touch Ring Zoom mode. Works in Photoshop and Affinity.
 - **Move pen to pan and zoom**: hold the button and move the pen: sideways to pan, up or down to zoom. Works in Photoshop and Affinity.
 

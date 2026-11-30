@@ -575,6 +575,8 @@
   "binding.scroll.speed_slow": "遅い",
   "binding.scroll.speed_fast": "速い",
   "binding.scroll.speed_tip": "1～100。大きいほど速い。50は中央で、ペンスクロールと同じです。",
+  "binding.scroll.reverse": "方向を逆にする",
+  "binding.scroll.reverse_tip": "通常は、ページをつかんでいるようにペンの動きに合わせてページが動きます。逆にすると、マウスホイールのようにページが反対方向に動きます。",
   "settings.tab.troubleshoot": "トラブルシューティング",
   "settings.troubleshoot.title": "トラブルシューティング",
   "settings.troubleshoot.intro": "タブレットが反応しないとき、設定が保存されないとき、報告を送るときに使う短い手順です。",
