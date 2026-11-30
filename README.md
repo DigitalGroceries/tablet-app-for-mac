@@ -16,6 +16,10 @@ When the app asks, allow **Input Monitoring** and **Device Control and Data Acce
 
 Help and the user manual: https://digitalgroceries.github.io/tablet-app-for-mac/
 
+### Donate
+
+Tablet App for Mac is free. If it helps you and you would like to donate, the ways to give (PayPal, Ko-fi, Bitcoin, Monero) are on the [Support page](https://digitalgroceries.github.io/tablet-app-for-mac/support/). Thank you.
+
 Quit the Wacom driver first.
 
 ## Tablets users have tested
