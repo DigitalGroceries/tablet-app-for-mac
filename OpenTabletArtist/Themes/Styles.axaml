@@ -1321,6 +1321,12 @@
         <Setter Property="BorderThickness" Value="{DynamicResource ButtonRaisedBorderThickness}" />
         <Setter Property="BoxShadow" Value="{DynamicResource ButtonRaisedShadow}" />
     </Style>
+    <!-- test build 2: a page part (UserControl) cuts off whatever is drawn just outside it, which took the right and lower
+         part of the shadow from every button at its edge (seen on the pen button cards and Home's panel). No page part
+         cuts its content any more; scrolling areas still cut at their own edge. -->
+    <Style Selector=":is(UserControl)">
+        <Setter Property="ClipToBounds" Value="False" />
+    </Style>
     <!-- test build 2: the plain button's shadow lies on the Border round its presenter (see the Button theme above), and the
          button no longer cuts off what is drawn just outside it. Pushed in, it throws no shadow. -->
     <Style Selector="Button:not(.flat):not(.pathLink):not(.ringCentre):not(:disabled)">
