@@ -322,7 +322,8 @@ public static class AuxKeyBinding
     /// <summary>The friendly display name for a stored key value (e.g. "D0" → "0"), from the picker list; a media key
     /// by its name in the app's language (V29 #150: the Touch Ring rows showed "BrightnessUp").</summary>
     private static string KeyDisplay(string value) =>
-        MediaKeyName(value) ?? ModifierKeyName(value) ?? Options.FirstOrDefault(o => o.Value == value)?.Display ?? value;
+        MediaKeyName(value) ?? ModifierKeyName(value) ?? Options.FirstOrDefault(o => o.Value == value)?.Display
+        ?? KeyDisplayName(value);
 
     /// <summary>TASKS #212 part 5: a modifier held on its own (Wacom's factory Shift / Ctrl/Cmd / Alt/Opt keys) by the
     /// name on this platform's keyboard, or null for any other key. OTD's "Application" key is Command on a Mac.</summary>
@@ -423,9 +424,24 @@ public static class AuxKeyBinding
         return CuratedOptions();
     }
 
-    /// <summary>Friendly label for a stored key name: bare digit for "D0".."D9", else OTD's own name.</summary>
-    private static string KeyDisplayName(string value) =>
-        value.Length == 2 && value[0] == 'D' && char.IsDigit(value[1]) ? value[1].ToString() : value;
+    /// <summary>Friendly label for a stored key name: bare digit for "D0".."D9", the printed sign for a punctuation key
+    /// (#251 S6: the build 1 test showed "⌘Equal", "RightBracket", "Section", "Plus" and "ForwardSlash"), else OTD's own name.
+    /// Only what people read changes; the stored value stays OTD's name.</summary>
+    internal static string KeyDisplayName(string value) =>
+        value.Length == 2 && value[0] == 'D' && char.IsDigit(value[1]) ? value[1].ToString()
+        : PunctuationSign(value) ?? value;
+
+    /// <summary>#251 S6: the sign printed on a punctuation key, by OTD's name for it, or null for any other key.
+    /// A switch, not a table: <see cref="Options"/> is built while the class starts, before later fields are set.</summary>
+    internal static string? PunctuationSign(string value) => value switch
+    {
+        "Equal" => "=", "Minus" => "-", "Plus" => "+",
+        "LeftBracket" => "[", "RightBracket" => "]",
+        "Section" => "§", "Grave" => "`",
+        "ForwardSlash" or "Slash" => "/", "Backslash" => "\\",
+        "Semicolon" => ";", "Quote" => "'", "Comma" => ",", "Period" => ".",
+        _ => null,
+    };
 
     private static IReadOnlyList<KeyOption> CuratedOptions()
     {
