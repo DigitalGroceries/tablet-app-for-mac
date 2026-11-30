@@ -818,7 +818,7 @@
   "keymap.already": "Вы нажали кнопку, которая уже записана. Нажмите подсвеченную.",
   "keymap.control_nothing": "От «{name}» ничего не пришло.",
   "keymap.control_works": "{name}: работает.",
-  "keymap.done_all": "Все {count} кнопок настроены.",
+  "keymap.done_all": "Все кнопки настроены: {count}.",
   "keymap.done_some": "Настроено кнопок: {number} из {count}. Остальные идут в конце списка.",
   "keymap.dont_save": "Не сохранять",
   "keymap.fn.ask": "Назначить кнопкам функции Wacom?",

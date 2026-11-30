@@ -815,7 +815,7 @@
   "tablet.ring.no_mode": "Aucun mode ne fait quoi que ce soit, l'anneau ne fait donc rien.",
   "tablet.ring.one_mode": "1 mode. Le bouton central n'a rien à changer.",
   "tablet.ring.plain_kept": "Cet anneau a été réglé dans OpenTabletDriver d'une façon que les modes ne peuvent pas afficher, il garde donc ces lignes.",
-  "keymap.already": "Vous avez appuyé sur un bouton déjà fait. Appuyez sur celui qui est allumé.",
+  "keymap.already": "Vous avez appuyé sur un bouton déjà enregistré. Appuyez sur celui qui est allumé.",
   "keymap.control_nothing": "Rien n'est arrivé de {name}.",
   "keymap.control_works": "{name} fonctionne.",
   "keymap.done_all": "Les {count} boutons sont configurés.",

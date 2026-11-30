@@ -815,7 +815,7 @@
   "tablet.ring.no_mode": "Ningún modo hace nada, así que el anillo no hace nada.",
   "tablet.ring.one_mode": "1 modo. El botón central no tiene nada que cambiar.",
   "tablet.ring.plain_kept": "Este anillo se configuró en OpenTabletDriver de una forma que los modos no pueden mostrar, así que conserva estas filas.",
-  "keymap.already": "Has pulsado un botón que ya habías hecho. Pulsa el iluminado.",
+  "keymap.already": "Has pulsado un botón que ya estaba registrado. Pulsa el iluminado.",
   "keymap.control_nothing": "No ha llegado nada de {name}.",
   "keymap.control_works": "{name} funciona.",
   "keymap.done_all": "Los {count} botones están configurados.",

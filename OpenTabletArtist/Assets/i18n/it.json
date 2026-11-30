@@ -815,7 +815,7 @@
   "tablet.ring.no_mode": "Nessuna modalità fa qualcosa, quindi l'anello non fa nulla.",
   "tablet.ring.one_mode": "1 modalità. Il pulsante centrale non ha niente da cambiare.",
   "tablet.ring.plain_kept": "Questo anello è stato impostato in OpenTabletDriver in un modo che le modalità non possono mostrare, quindi mantiene queste righe.",
-  "keymap.already": "Hai premuto un pulsante già fatto. Premi quello acceso.",
+  "keymap.already": "Hai premuto un pulsante già registrato. Premi quello acceso.",
   "keymap.control_nothing": "Non è arrivato nulla da {name}.",
   "keymap.control_works": "{name} funziona.",
   "keymap.done_all": "Tutti i {count} pulsanti sono impostati.",

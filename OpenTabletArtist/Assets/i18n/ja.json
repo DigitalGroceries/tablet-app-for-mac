@@ -815,7 +815,7 @@
   "tablet.ring.no_mode": "どのモードにも動作がないため、リングは何もしません。",
   "tablet.ring.one_mode": "モードは 1 つです。中央ボタンで切り替えるものはありません。",
   "tablet.ring.plain_kept": "このリングは、モードでは表示できない方法で OpenTabletDriver に設定されているため、これらの行をそのまま使います。",
-  "keymap.already": "すでに記録したボタンを押しました。光っているボタンを押してください。",
+  "keymap.already": "記録済みのボタンです。光っているボタンを押してください。",
   "keymap.control_nothing": "{name} から何も届きませんでした。",
   "keymap.control_works": "{name} は動作しています。",
   "keymap.done_all": "{count} 個のボタンをすべて設定しました。",

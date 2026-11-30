@@ -815,7 +815,7 @@
   "tablet.ring.no_mode": "Inget läge gör något, så ringen gör ingenting.",
   "tablet.ring.one_mode": "1 läge. Mittknappen har inget att byta.",
   "tablet.ring.plain_kept": "Den här ringen ställdes in i OpenTabletDriver på ett sätt som lägena inte kan visa, så den behåller de här raderna.",
-  "keymap.already": "Du tryckte på en knapp som redan är gjord. Tryck på den som lyser.",
+  "keymap.already": "Du tryckte på en knapp som redan är registrerad. Tryck på den som lyser.",
   "keymap.control_nothing": "Inget kom från {name}.",
   "keymap.control_works": "{name} fungerar.",
   "keymap.done_all": "Alla {count} knappar är inställda.",
