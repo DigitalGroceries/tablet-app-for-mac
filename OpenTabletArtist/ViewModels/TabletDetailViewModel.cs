@@ -2895,7 +2895,8 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     [ObservableProperty] private bool _smoothAfterCurve = true;
 
     public string PressureSmoothingText => PressureSmoothing.ToString("0.00");
-    public string PositionSmoothingText => PositionSmoothingScale.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+    // #251 S3: the user's own decimal sign, like the Mapping tab's numbers (TypedValue.TryParse takes a point or a comma).
+    public string PositionSmoothingText => PositionSmoothingScale.ToString("0.0", System.Globalization.CultureInfo.CurrentCulture);
 
     /// <summary>TASKS #55: Position smoothing as the Pen page shows it, 0 to 10 (one decimal): the driver value
     /// 0 to 0.25 scaled, so 10 is the old 0.25 and a saved 0.25 shows as 10.</summary>

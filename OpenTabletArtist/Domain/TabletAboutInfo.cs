@@ -50,11 +50,17 @@ public sealed record TabletAboutInfo
     /// tab wrote both units inline, the mapping tab wrote one and switched.
     /// </para>
     /// </remarks>
-    public static string FormatLength(double mm) => $"{mm:0.#} mm  ({mm / MmPerInch:0.0} in)";
+    /// <remarks>#251 S4: the spaces inside each half are no-break spaces, so a narrow column wraps only between the mm
+    /// figure and the bracketed inches; "in)" can no longer end up alone on the next line. The decimal sign is the
+    /// user's own (current culture), the same as every other number on the Mapping tab (#251 S3).</remarks>
+    public static string FormatLength(double mm) => $"{mm:0.#}{Nb}mm  ({mm / MmPerInch:0.0}{Nb}in)";
+
+    /// <summary>#251 S4: a no-break space.</summary>
+    public const string Nb = "\u00A0";
 
     /// <summary>A width × height pair in both units, as <see cref="FormatLength"/> does for one.</summary>
     public static string FormatSize(double widthMm, double heightMm) =>
-        $"{widthMm:0.#} × {heightMm:0.#} mm  ({widthMm / MmPerInch:0.0} × {heightMm / MmPerInch:0.0} in)";
+        $"{widthMm:0.#}{Nb}×{Nb}{heightMm:0.#}{Nb}mm  ({widthMm / MmPerInch:0.0}{Nb}×{Nb}{heightMm / MmPerInch:0.0}{Nb}in)";
 
     /// <summary>
     /// Format the active-area aspect ratio normalized to 16 in the numerator (e.g. "16:10"; a square →

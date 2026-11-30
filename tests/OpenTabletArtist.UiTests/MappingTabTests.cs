@@ -96,7 +96,7 @@ public class MappingTabTests
         // The dual-unit cells, found by the unit they end with rather than by position in the grid:
         // tablet and active-area dimensions, and the two diagonals.
         var cells = view.GetVisualDescendants().OfType<TextBlock>()
-            .Where(t => (t.Text ?? "").Contains(" in)"))
+            .Where(t => (t.Text ?? "").Contains("\u00A0in)"))   // #251 S4: a no-break space before "in)"
             .ToList();
 
         // Named so that a table that stops producing them fails here rather than passing vacuously.
@@ -124,6 +124,15 @@ public class MappingTabTests
             // And the narrow case is really the narrow case: at least one of them has to wrap, or this
             // test would pass just as well against a table that never needed to.
             Assert.Contains(cells, c => c.TextLayout.TextLines.Count > 1);
+        }
+
+        // #251 S4 (the test of V31 build 1): "157,5 × 98,4 mm (6,2 × 3,9 in)" wrapped with "in)" alone on the
+        // next line. A wrapped cell now breaks only before the bracket, so its last line holds all the inches.
+        foreach (var cell in cells.Where(c => c.TextLayout.TextLines.Count > 1))
+        {
+            var last = cell.TextLayout.TextLines[^1];
+            var lastText = cell.Text!.Substring(last.FirstTextSourceIndex).Trim();
+            Assert.StartsWith("(", lastText);
         }
     }
 
