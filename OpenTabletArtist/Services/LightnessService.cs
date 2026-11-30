@@ -299,14 +299,20 @@ public static class LightnessService
     {
         var p = For(step); var c = p.Control;
         string A(string dark, string light) => p.Dark ? dark : light;
+        // Test build 2 (Digital Groceries, 27 Nov 2026: every button has "shadow on one side and highlight on the other
+        // side", like a photograph of real hardware). The light comes from the top left, so a raised button is lit along
+        // its top and left edges, in shadow along its bottom and right edges, and throws its shadow down and to the right.
+        // The two edge lines are sharp shadows just outside the button, one pushed up and left (light), one down and
+        // right (dark): a shadow INSIDE a button's edge is not drawn by the renderer (tried again on 30 Nov, with bright
+        // test colours), and one outline brush cannot be light on two sides and dark on the other two for every shape.
         return variant switch
         {
             1 => (Shift(c, 0x10), Shift(c, -0x06), p.Dark ? Shift(c, 0x30) : Shift(c, -0x58), new Thickness(1),
-                  $"0 1 1 0 #{A("50", "30")}000000", "inset 0 1 3 0 #73000000"),
+                  $"-0.8 -0.8 0 0 #{A("30", "A0")}E4E4E4, 0.8 0.8 0 0 #{A("70", "38")}000000, 1 1.5 1.5 0 #{A("60", "30")}000000", "inset 0 1 3 0 #73000000"),
             3 => (Shift(c, 0x30), Shift(c, -0x14), p.Dark ? Shift(c, -0x22) : Shift(c, -0x6A), new Thickness(1, 1, 1, 3),
-                  $"inset 0 1 0 0 #{A("59", "C0")}E4E4E4, 0 3 6 0 #{A("C0", "66")}000000", "inset 0 2 4 0 #8C000000"),
+                  $"-1.2 -1.2 0 0 #{A("5C", "D0")}E4E4E4, 1.2 1.2 0 0 #{A("C0", "50")}000000, 3 4 6 0 #{A("C8", "66")}000000", "inset 0 2 4 0 #8C000000"),
             _ => (Shift(c, 0x22), Shift(c, -0x0C), p.Dark ? Shift(c, 0x2C) : Shift(c, -0x60), new Thickness(1),
-                  $"inset 0 1 0 0 #{A("40", "99")}E4E4E4, 0 2 4 0 #{A("A0", "55")}000000", "inset 0 1 3 0 #80000000"),
+                  $"-1 -1 0 0 #{A("48", "B8")}E4E4E4, 1 1 0 0 #{A("A0", "44")}000000, 2.5 3 4 0 #{A("A8", "58")}000000", "inset 0 1 3 0 #80000000"),
         };
     }
 

@@ -724,6 +724,30 @@
         </ControlTheme>
 
         <!-- Accent Button -->
+        <!-- Version 31 test build 2 (Digital Groceries, 27 Nov 2026: every button has "shadow on one side and highlight on
+             the other side"). A plain button's own template is one ContentPresenter, and a ContentPresenter draws no shadow
+             at all, inside or outside (probed on 30 Nov with a bright test colour: nothing, while a Border drew it). So the
+             251 plain buttons never had the shadow the raised look gives them. This puts a Border round the presenter, only
+             to carry the shadow; everything else (fill, edge, words, hover, pressed) stays on the presenter as before. -->
+        <ControlTheme x:Key="{x:Type Button}" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border x:Name="PlainRaisedBd" CornerRadius="{TemplateBinding CornerRadius}">
+                        <ContentPresenter x:Name="PART_ContentPresenter"
+                                          Background="{TemplateBinding Background}"
+                                          BorderBrush="{TemplateBinding BorderBrush}"
+                                          BorderThickness="{TemplateBinding BorderThickness}"
+                                          CornerRadius="{TemplateBinding CornerRadius}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          Padding="{TemplateBinding Padding}"
+                                          RecognizesAccessKey="True"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
         <ControlTheme x:Key="AccentButton" TargetType="Button">
             <Setter Property="Background" Value="{DynamicResource AccentButtonFillBrush}" />
             <Setter Property="Foreground" Value="{DynamicResource AccentButtonForegroundBrush}" />
@@ -1295,6 +1319,14 @@
     <Style Selector="Button:not(.flat):not(.pathLink):not(.ringCentre):not(:disabled) /template/ ContentPresenter#PART_ContentPresenter, RepeatButton.wacomArrow:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="BorderBrush" Value="{DynamicResource ButtonRaisedBorderBrush}" />
         <Setter Property="BorderThickness" Value="{DynamicResource ButtonRaisedBorderThickness}" />
+        <Setter Property="BoxShadow" Value="{DynamicResource ButtonRaisedShadow}" />
+    </Style>
+    <!-- test build 2: the plain button's shadow lies on the Border round its presenter (see the Button theme above), and the
+         button no longer cuts off what is drawn just outside it. Pushed in, it throws no shadow. -->
+    <Style Selector="Button:not(.flat):not(.pathLink):not(.ringCentre):not(:disabled)">
+        <Setter Property="ClipToBounds" Value="False" />
+    </Style>
+    <Style Selector="Button:not(.flat):not(.pathLink):not(.ringCentre):not(:disabled):not(:pressed) /template/ Border#PlainRaisedBd">
         <Setter Property="BoxShadow" Value="{DynamicResource ButtonRaisedShadow}" />
     </Style>
     <Style Selector="Button:not(.flat):not(.pathLink):not(.ringCentre):not(.ownFill):not(:disabled) /template/ ContentPresenter#PART_ContentPresenter, RepeatButton.wacomArrow:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
