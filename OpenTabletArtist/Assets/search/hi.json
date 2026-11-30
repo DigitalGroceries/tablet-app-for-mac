@@ -50,6 +50,11 @@
     "route": "home"
   },
   {
+    "text": "दान",
+    "path": "होम",
+    "route": "home"
+  },
+  {
     "text": "अभी अपडेट की जाँच करें",
     "path": "होम",
     "route": "home"

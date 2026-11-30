@@ -50,6 +50,11 @@
     "route": "home"
   },
   {
+    "text": "Spende",
+    "path": "Start",
+    "route": "home"
+  },
+  {
     "text": "Jetzt nach Updates suchen",
     "path": "Start",
     "route": "home"

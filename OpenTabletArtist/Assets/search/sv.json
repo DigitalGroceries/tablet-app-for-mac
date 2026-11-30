@@ -50,6 +50,11 @@
     "route": "home"
   },
   {
+    "text": "Donation",
+    "path": "Hem",
+    "route": "home"
+  },
+  {
     "text": "Sök efter uppdateringar nu",
     "path": "Hem",
     "route": "home"

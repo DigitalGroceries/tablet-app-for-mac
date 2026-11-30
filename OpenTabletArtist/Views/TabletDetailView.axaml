@@ -1942,14 +1942,16 @@
                                               AutomationProperties.Name="{Binding RadialSwitchLabel}" />
                                 <TextBlock Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                             </StackPanel>
-                            <Viewbox x:Name="RadialSpotFit" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Center">
+                            <Viewbox x:Name="RadialSpotFit" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Center" ClipToBounds="False">
                             <!-- V30 build 4 (Digital Groceries 24 Nov ~15:44-15:50): "a swithch with On on one side and Off on the other" beside a label, "in the
                                  top right corner of the radial and palette menu ... Or outside next to that corner": just above the square's top
                                  right corner, so it never covers the circle. Turning it on asks which pen button opens the menu. Build 5 (Digital Groceries'
                                  screenshot, a narrower window): outside the Viewbox, so it keeps its size and is never cut off when the picture shrinks. -->
-                            <!-- test build 2: 344, the largest menu (324) and its bevel (10 each side); the Viewbox fits it in the column -->
-                            <StackPanel Width="344" Spacing="2">
-                            <Grid x:Name="RadialSpotArea" Width="344" Height="344">
+                            <!-- test build 2: the menu keeps its real size in the fixed 324 square (the v27 rule). Its bevel (EmbossRing,
+                                 10 on every side) is drawn just outside the square: 10 of room above and below, and the Viewbox does
+                                 not cut it off at the sides. -->
+                            <StackPanel Width="324" Spacing="2">
+                            <Grid x:Name="RadialSpotArea" Width="324" Height="324" Margin="0,10">
                                 <!-- V31 (task list L7.21, Digital Groceries' mockup of 25 Nov 2026): the bevel all the way round the menu (EmbossRing; test build 2: by
                                      the logic of the light, a full circle). It lies outside the button, which would cut it off. -->
                                 <Panel x:Name="RadialSpotRimHolder" Width="{Binding RadialPictureSize}" Height="{Binding RadialPictureSize}"
@@ -2022,12 +2024,12 @@
                                               AutomationProperties.Name="{Binding PaletteSwitchLabel}" />
                                 <TextBlock Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                             </StackPanel>
-                            <Viewbox x:Name="PaletteSpotFit" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Center" MaxWidth="324">
-                                <StackPanel Width="344" Spacing="2">
+                            <Viewbox x:Name="PaletteSpotFit" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Center" MaxWidth="324" ClipToBounds="False">
+                                <StackPanel Width="324" Spacing="2">
                                     <!-- V30 build 5 (Digital Groceries 24 Nov ~17:43): click the palette, as the radial menu, to open its own window and pick your
                                          own colours (PaletteEditorDialog). -->
                                     <!-- V31 (L7.22): the embossed ring lies outside the button, which would cut it off -->
-                                    <Panel x:Name="PaletteSpotArea" Width="344" Height="344" HorizontalAlignment="Center">
+                                    <Panel x:Name="PaletteSpotArea" Width="324" Height="324" Margin="0,10" HorizontalAlignment="Center">
                                     <ctrl:EmbossRing x:Name="PaletteSpotRim" Margin="-10" Brush="{DynamicResource EmbossRingBrush}" EdgeBrush="{DynamicResource EmbossRingEdgeBrush}" MenuSize="{Binding RadialPreview.PaletteSize}" />
                                     <Button x:Name="PaletteSpotButton" Classes="flat" Padding="0" Background="Transparent" BorderThickness="0" Cursor="Hand"
                                             HorizontalAlignment="Center" IsEnabled="{Binding CanEditRadialSliders}" Click="OnPaletteSpotClick"

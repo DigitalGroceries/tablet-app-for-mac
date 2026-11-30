@@ -50,6 +50,11 @@
     "route": "home"
   },
   {
+    "text": "Donación",
+    "path": "Inicio",
+    "route": "home"
+  },
+  {
     "text": "Buscar actualizaciones ahora",
     "path": "Inicio",
     "route": "home"

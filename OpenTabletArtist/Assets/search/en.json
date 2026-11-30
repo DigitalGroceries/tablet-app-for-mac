@@ -50,6 +50,11 @@
     "route": "home"
   },
   {
+    "text": "Donation",
+    "path": "Home",
+    "route": "home"
+  },
+  {
     "text": "Check for updates now",
     "path": "Home",
     "route": "home"

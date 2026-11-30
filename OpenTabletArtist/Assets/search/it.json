@@ -50,6 +50,11 @@
     "route": "home"
   },
   {
+    "text": "Donazione",
+    "path": "Home",
+    "route": "home"
+  },
+  {
     "text": "Verifica aggiornamenti ora",
     "path": "Home",
     "route": "home"

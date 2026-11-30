@@ -50,6 +50,11 @@
     "route": "home"
   },
   {
+    "text": "Don",
+    "path": "Accueil",
+    "route": "home"
+  },
+  {
     "text": "Rechercher des mises à jour maintenant",
     "path": "Accueil",
     "route": "home"

@@ -55,6 +55,11 @@
     "route": "home"
   },
   {
+    "text": "寄付",
+    "path": "ホーム",
+    "route": "home"
+  },
+  {
     "text": "今すぐ更新を確認",
     "path": "ホーム",
     "route": "home"

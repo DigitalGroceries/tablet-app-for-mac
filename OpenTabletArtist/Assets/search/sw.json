@@ -50,6 +50,11 @@
     "route": "home"
   },
   {
+    "text": "Mchango",
+    "path": "Mwanzo",
+    "route": "home"
+  },
+  {
     "text": "Angalia masasisho sasa",
     "path": "Mwanzo",
     "route": "home"
