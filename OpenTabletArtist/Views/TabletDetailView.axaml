@@ -1182,6 +1182,9 @@
                  characters). Digital Groceries 9 Nov: the old 300 px About column sat squeezed in a corner, or dropped
                  under the list, while half the page stayed empty. When the window is too narrow for both,
                  the code-behind (LayoutExpressKeysPage) moves About under the list at the list's width. -->
+            <!-- test build 2 (Grok's check M2: the sunken look was on the Pen and Keyboard tabs only): the page lies on the
+                 same pane as the Pen page, and its two parts are sunken boxes with four slopes. -->
+            <Border x:Name="ExpressKeysPane" Classes="wacomPane" HorizontalAlignment="Stretch">
             <Grid x:Name="ExpressKeysPage" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="40" RowSpacing="28">
             <StackPanel x:Name="ExpressKeysList" Width="600">
                 <!-- Just the master enable toggle. There is no heading: the tab is already called
@@ -1221,7 +1224,8 @@
                             Click="OnKeysDefault" IsEnabled="{Binding AuxButtonsEnabled}"
                             ToolTip.Tip="Clear every ExpressKey action (no action). Asks first." />
                 </Grid>
-                <Grid x:Name="ExpressKeysDiagram" IsVisible="{Binding !NoAuxButtons}" Width="600" HorizontalAlignment="Left">
+                <Border x:Name="ExpressKeysBox" Classes="wacomBox" IsVisible="{Binding !NoAuxButtons}" Width="600" HorizontalAlignment="Left">
+                <Grid x:Name="ExpressKeysDiagram" Width="574" HorizontalAlignment="Left">
                     <Border Width="64" HorizontalAlignment="Left" CornerRadius="14,0,0,14" BorderThickness="2,2,0,2"
                             BorderBrush="{DynamicResource TextMutedBrush}" Background="{DynamicResource GlassBgBrush}" />
                     <ItemsControl x:Name="AuxKeysList" ItemsSource="{Binding AuxButtonsInPlace}" Margin="0,10">
@@ -1242,6 +1246,7 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </Grid>
+                </Border>
 
                 <!-- Empty state when the tablet has no auxiliary buttons. -->
                 <ctrl:Section IsVisible="{Binding NoAuxButtons}">
@@ -1254,7 +1259,9 @@
                  none: explaining keys you do not have is noise. Digital Groceries 9 Nov: plain, short sentences. -->
             <StackPanel x:Name="AboutExpressKeys" Grid.Column="1" MaxWidth="520" HorizontalAlignment="Left"
                         VerticalAlignment="Top" IsVisible="{Binding !NoAuxButtons}">
-                <TextBlock x:Name="LblAboutExpressKeys" Classes="Display section" Text="About ExpressKeys" Margin="0,0,0,8" />
+                <Border x:Name="AboutExpressKeysBox" Classes="wacomBox"><StackPanel>
+                <!-- test build 2 (S2): a bold heading like the Pen page's, not the thin display style -->
+                <TextBlock x:Name="LblAboutExpressKeys" Text="About ExpressKeys" FontSize="15" FontWeight="Bold" Margin="0,0,0,8" />
                 <TextBlock x:Name="LblPerAppBindingsNote" IsVisible="{Binding ShowPerAppBindingsOnlyNote}"
                            TextWrapping="Wrap" Margin="0,0,0,8" Opacity="0.85" />
                 <StackPanel Spacing="10">
@@ -1273,8 +1280,10 @@
                     <TextBlock x:Name="LblExpressKeysPerApp" TextWrapping="Wrap"
                                Text="Your key settings are saved for this tablet. Each application can have its own: pick it in the Application row above." />
                 </StackPanel>
+                </StackPanel></Border>
             </StackPanel>
             </Grid>
+            </Border>
         </ScrollViewer>
 
         <!-- Wheels tab: per-wheel rotation bindings (CW/CCW) + sensitivity + wheel buttons. Reuses the
