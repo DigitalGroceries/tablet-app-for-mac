@@ -339,6 +339,29 @@ public static class LightnessService
         };
     }
 
+    /// <summary>Home's Donation button (Digital Groceries, 30 Nov 2026: its word in the green of CONNECTED). That green is
+    /// made for the page, not for a grey button: on the ordinary button face it had 2.9:1 to 4.3:1, under the palette's
+    /// rule for words (4.5:1). So this one button keeps the raised shape, edge and shadow, and gets a face the green can
+    /// be read on: darker than the other buttons on the dark looks, lighter on the light ones.</summary>
+    public static (Color Top, Color Bottom) DonationFill(int step)
+    {
+        var p = For(step); var ink = ConnectedText(step);
+        var r = Raised(step, RaisedVariant);
+        Color top = r.Top, bottom = r.Bottom;
+        double need = WordContrast + 0.25;
+        if (p.Dark)
+        {
+            while (top.R > 0x06 && Contrast(ink, T(top)) < need) top = Shift(top, -1);
+            bottom = Shift(top, -0x12);
+        }
+        else
+        {
+            while (bottom.R < 0xE4 && Contrast(ink, T(bottom)) < need) bottom = Shift(bottom, 1);
+            top = Shift(bottom, 0x10);
+        }
+        return (top, bottom);
+    }
+
     /// <summary>The raised-button resources (brushes and shadows) for a step, applied with the other colours.</summary>
     public static (string Key, object Value)[] RaisedResources(int step, int variant)
     {
@@ -358,6 +381,7 @@ public static class LightnessService
             ("DangerPressedBrush", new SolidColorBrush(Danger(step).Bottom)),
             ("DangerBorderBrush", new SolidColorBrush(Danger(step).Outline)),
             ("TextControlPlaceholderOpacity", 1.0),
+            ("DonationFillBrush", Shade(DonationFill(step).Top, DonationFill(step).Bottom)),
             ("ButtonRaisedShadow", BoxShadows.Parse(r.Shadow)),
             ("ButtonPressedShadow", BoxShadows.Parse(r.PressedShadow)),
         };

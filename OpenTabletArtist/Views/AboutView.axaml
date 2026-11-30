@@ -1,4 +1,4 @@
-<UserControl x:Class="OpenTabletArtist.Views.AboutView"
+<UserControl x:Class="OpenTabletArtist.Views.AboutView" ClipToBounds="False"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:c="using:OpenTabletArtist.Controls">
@@ -76,8 +76,9 @@
                 <!-- Version 23 (owner's report, 4 Nov 2026: "Go back to Ver…" was cut off at every window size): these
                      rows wrap, so a button that doesn't fit goes under, right-aligned, instead of being cut. -->
                 <!-- Version 31 (Digital Groceries, 30 Nov 2026): "Donation", just above "Check for updates now", opens the website's
-                     Support page; its text is the green of Home's CONNECTED. A user had asked by email where to give. -->
-                <Button x:Name="DonationButton" HorizontalAlignment="Right" Cursor="Hand" Command="{Binding OpenUrlCommand}"
+                     Support page; its text is the green of Home's CONNECTED. A user had asked by email where to give. The button keeps
+                     the raised shape and gets a face of its own (DonationFillBrush) on which that green can be read. -->
+                <Button x:Name="DonationButton" Classes="ownFill" Background="{DynamicResource DonationFillBrush}" HorizontalAlignment="Right" Cursor="Hand" Command="{Binding OpenUrlCommand}"
                         CommandParameter="{Binding SupportUrl}" AutomationProperties.Name="{Binding DonationLabel}">
                     <TextBlock x:Name="DonationText" Text="{Binding DonationLabel}" Foreground="{DynamicResource ConnectedTextBrush}" />
                 </Button>

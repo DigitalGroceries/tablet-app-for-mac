@@ -5,10 +5,11 @@ using System.Runtime.InteropServices;
 namespace OpenTabletArtist.Services;
 
 /// <summary>
-/// Copies a raster image to the Windows clipboard as a device-independent bitmap (CF_DIB), which
-/// pastes into Paint, Office, browsers, chat apps, etc. Windows-only (a no-op returning false
-/// elsewhere). Input is top-down 32-bit BGRA (row stride = width*4); the drawing is opaque, so the
-/// alpha byte is ignored by consumers.
+/// Copies a raster image to the clipboard. On a Mac (Version 31; TASKS #255, from GitHub issue #126: Scribble's Copy
+/// did nothing on a Mac, because only Windows and Linux had a way) the picture goes on the clipboard as a PNG, which
+/// pastes into Preview, drawing apps, Mail and chat apps. On Windows it is a device-independent bitmap (CF_DIB); on
+/// Linux a PNG through wl-copy or xclip. Input is top-down 32-bit BGRA (row stride = width*4); the drawing is opaque,
+/// so the alpha byte is ignored by consumers.
 /// </summary>
 public static class ClipboardImage
 {
@@ -28,10 +29,11 @@ public static class ClipboardImage
     public static bool CopyBgra(byte[] bgraTopDown, int width, int height)
     {
         if (width <= 0 || height <= 0) return false;
-        if (OperatingSystem.IsLinux()) return CopyBgraLinux(bgraTopDown, width, height);
-        if (!OperatingSystem.IsWindows()) return false;
         int stride = width * 4;
         if (bgraTopDown.Length < (long)stride * height) return false;
+        if (OperatingSystem.IsLinux()) return CopyBgraLinux(bgraTopDown, width, height);
+        if (OperatingSystem.IsMacOS()) return CopyBgraMac(bgraTopDown, width, height);
+        if (!OperatingSystem.IsWindows()) return false;
 
         int dataSize = stride * height;
         IntPtr hMem = GlobalAlloc(GMEM_MOVEABLE, (UIntPtr)(HeaderSize + dataSize));
@@ -78,17 +80,48 @@ public static class ClipboardImage
         }
     }
 
+    /// <summary>The drawing as a PNG file's bytes.</summary>
+    internal static byte[] EncodePng(byte[] bgraTopDown, int width, int height)
+    {
+        using var bmp = new SkiaSharp.SKBitmap(width, height, SkiaSharp.SKColorType.Bgra8888, SkiaSharp.SKAlphaType.Premul);
+        bgraTopDown.AsSpan(0, width * 4 * height).CopyTo(bmp.GetPixelSpan());
+        using var data = bmp.Encode(SkiaSharp.SKEncodedImageFormat.Png, 100);
+        return data.ToArray();
+    }
+
+    /// <summary>The words macOS's own script runner is given to put a PNG file on the clipboard as a picture.
+    /// (The app already uses the script runner for the colour palette's Photoshop colour, ColourPick.)</summary>
+    internal static string MacCopyScript(string pngPath) =>
+        "set the clipboard to (read (POSIX file \"" + pngPath.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\") as \u00ABclass PNGf\u00BB)";
+
+    private static bool CopyBgraMac(byte[] bgraTopDown, int width, int height)
+    {
+        string path = Path.Combine(Path.GetTempPath(), "tablet-app-scribble-" + Guid.NewGuid().ToString("N") + ".png");
+        try
+        {
+            File.WriteAllBytes(path, EncodePng(bgraTopDown, width, height));
+            var psi = new System.Diagnostics.ProcessStartInfo("/usr/bin/osascript")
+            {
+                RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true,
+            };
+            psi.ArgumentList.Add("-e");
+            psi.ArgumentList.Add(MacCopyScript(path));
+            using var proc = System.Diagnostics.Process.Start(psi);
+            if (proc == null) { AppLog.Warn("Scribble Copy: macOS's script runner did not start."); return false; }
+            string err = proc.StandardError.ReadToEnd();
+            if (!proc.WaitForExit(5000)) { AppLog.Warn("Scribble Copy: no answer from macOS's script runner after 5 s."); return false; }
+            if (proc.ExitCode == 0) return true;
+            AppLog.Warn($"Scribble Copy: macOS did not take the picture (osascript {proc.ExitCode}): {err.Trim()}");
+            return false;
+        }
+        catch (Exception ex) { AppLog.Warn($"Scribble Copy: {ex.GetType().Name}: {ex.Message}"); return false; }
+        finally { try { File.Delete(path); } catch { /* a temp file; the system clears it */ } }
+    }
+
     private static bool CopyBgraLinux(byte[] bgraTopDown, int width, int height)
     {
         // Encode as PNG via SkiaSharp and pipe to a clipboard tool.
-        byte[] png;
-        using (var bmp = new SkiaSharp.SKBitmap(width, height, SkiaSharp.SKColorType.Bgra8888, SkiaSharp.SKAlphaType.Premul))
-        {
-            var span = bmp.GetPixelSpan();
-            bgraTopDown.AsSpan(0, width * 4 * height).CopyTo(span);
-            using var data = bmp.Encode(SkiaSharp.SKEncodedImageFormat.Png, 100);
-            png = data.ToArray();
-        }
+        byte[] png = EncodePng(bgraTopDown, width, height);
 
         string[][] commands =
         [

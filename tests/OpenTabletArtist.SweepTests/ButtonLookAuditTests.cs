@@ -252,7 +252,10 @@ public class ButtonLookAuditTests
         l.Fill is "clear" or "none"
         || l.Theme is "LinkButton" or "IconButton" or "KeyCapButton" or "ModifierToggle" or "DeleteButton" or "WacomTile"
         || (l.Theme == "other" && l.Kind == "RadioButton")
-        || l.Classes.Split(' ').Any(c => c is "ringCentre" or "flat" or "pathLink" or "dangerText");
+        || l.Classes.Split(' ').Any(c => c is "ringCentre" or "flat" or "pathLink" or "dangerText")
+        // Home's Donation button (Digital Groceries, 30 Nov 2026: its word in the green of CONNECTED): the raised shape,
+        // edge and shadow, with a face of its own on which that green can be read (LightnessService.DonationFill)
+        || (l.Page == "home" && l.Shadow && l.Classes.Split(' ').Any(c => c == "ownFill"));
 
     [AvaloniaFact]
     public async Task Button_look_inventory()
