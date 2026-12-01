@@ -75,8 +75,10 @@
                         HorizontalAlignment="Stretch" FontSize="11" Cursor="Hand">
                     <TextBlock x:Name="RecommendLabelText" Text="{Binding RecommendLabel}" Foreground="{DynamicResource RecommendTextBrush}" />
                     <Button.Flyout>
-                        <Flyout Placement="Bottom">
-                            <StackPanel Spacing="10" Width="440">
+                        <!-- test build 4 (the owner's screenshot, 1 Dec 2026): opened under the button it ran into the window's right
+                             edge and got a scroll bar along its bottom. It now opens leftwards from the button's right edge. -->
+                        <Flyout Placement="BottomEdgeAlignedRight">
+                            <StackPanel x:Name="RecommendFrame" Spacing="10" Width="400">
                                 <TextBox x:Name="RecommendText" Text="{Binding RecommendText, Mode=OneWay}" IsReadOnly="True"
                                          TextWrapping="Wrap" AcceptsReturn="True" MaxHeight="330"
                                          AutomationProperties.Name="{Binding RecommendLabel}" />
