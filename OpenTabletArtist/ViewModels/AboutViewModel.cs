@@ -76,7 +76,8 @@ public partial class AboutViewModel : ObservableObject
     public string CreditsLabel => Services.Localizer.T("home.credits");
     public string CreditsBlurb => Services.Localizer.T("home.licence_blurb");
     public string AboutBlurb => Services.Localizer.T("home.about_blurb");
-    public string AboutLineText => AboutBlurb.TrimEnd() + " " + AppVersionSentence;
+    /// <summary>V32 (Digital Groceries, 1 Dec 2026: "Make the app version to be written in a new line."): the version sits on its own line under the sentence.</summary>
+    public string AboutLineText => AboutBlurb.TrimEnd() + "\n" + AppVersionSentence;
     public string CheckUpdatesLabel => Services.Localizer.T("update.check_now");
     public string UpdateNowLabel => Services.AppUpdateState.Shared.StableOffer is { } s
         ? Services.Localizer.Tf("update.install_stable", ("version", s.Label)) : Services.Localizer.T("update.now");

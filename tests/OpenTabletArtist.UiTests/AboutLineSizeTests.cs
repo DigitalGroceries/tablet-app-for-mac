@@ -26,4 +26,15 @@ public class AboutLineSizeTests
         Assert.Equal(status.Foreground?.ToString(), about.Foreground?.ToString());
         w.Close();
     }
+    /// <summary>V32 (Digital Groceries, 1 Dec 2026: "Make the app version to be written in a new line."): the version is on its
+    /// own line, so it never wraps in the middle ("Version" / "32 test.").</summary>
+    [AvaloniaFact]
+    public void The_version_is_on_its_own_line()
+    {
+        var vm = new AboutViewModel();
+        var lines = vm.AboutLineText.Split('\n');
+        Assert.Equal(2, lines.Length);
+        Assert.Equal(vm.AboutBlurb.TrimEnd(), lines[0]);
+        Assert.Equal(vm.AppVersionSentence, lines[1]);
+    }
 }
