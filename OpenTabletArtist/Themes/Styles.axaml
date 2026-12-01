@@ -1438,11 +1438,10 @@
 
     <!-- V32 (Digital Groceries, 1 Dec 2026, his picture of a hardware slide switch: "Change these to look similar to this", and
          his folder Themes/GUI Examples to learn from): every On/Off switch is a slot cut into the panel with a small chrome
-         lever in it, and three small lamps in the slot beside the lever: dark while the switch is Off, lit white while it
-         is On. The slot is the same black in both positions and in every look; it lies below the panel, shaded under its top
-         edge with a hair of light on its lower lip. The lever is polished metal lit from the top left and casts a soft
-         shadow into the slot. The Fluent switch fades its Off track out and its On track in: both are this slot, the Off
-         one with the dark lamps on its right, the On one with the lit lamps on its left. The selectors carry a state
+         lever in it - the switch's own shape only, no lamps ("You were not supposed to use these lights at all just the
+         buttons layout"). The slot is the same black in both positions and in every look; it lies below the panel, shaded
+         under its top edge with a hair of light on its lower lip. The lever is polished metal lit from the top left and casts
+         a soft shadow into the slot; its side tells On from Off, with the words beside it. The selectors carry a state
          (:checked, :unchecked ...) because the Fluent template sets these values itself, and only a state style beats it. -->
     <Style Selector="ToggleSwitch:checked /template/ Border#OuterBorder, ToggleSwitch:unchecked /template/ Border#OuterBorder, ToggleSwitch:pointerover /template/ Border#OuterBorder, ToggleSwitch:pressed /template/ Border#OuterBorder, ToggleSwitch:disabled /template/ Border#OuterBorder, ToggleSwitch:checked /template/ Border#SwitchKnobBounds, ToggleSwitch:unchecked /template/ Border#SwitchKnobBounds, ToggleSwitch:pointerover /template/ Border#SwitchKnobBounds, ToggleSwitch:pressed /template/ Border#SwitchKnobBounds, ToggleSwitch:disabled /template/ Border#SwitchKnobBounds">
         <Setter Property="Background">
@@ -1455,45 +1454,6 @@
         <Setter Property="BorderBrush" Value="#000000" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BoxShadow" Value="inset 0 2 3 0 #E0000000, 0 1 0 0 #66E4E4E4" />
-    </Style>
-    <Style Selector="ToggleSwitch:checked /template/ Border#OuterBorder, ToggleSwitch:unchecked /template/ Border#OuterBorder, ToggleSwitch:pointerover /template/ Border#OuterBorder, ToggleSwitch:pressed /template/ Border#OuterBorder, ToggleSwitch:disabled /template/ Border#OuterBorder">
-        <Setter Property="Child">
-            <Template>
-                <Grid ColumnDefinitions="*,*" IsHitTestVisible="False">
-                    <StackPanel Classes="switchLamps lampsOff" Grid.Column="1" Orientation="Horizontal" Spacing="2.5"
-                                HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <Ellipse Classes="switchLamp" /><Ellipse Classes="switchLamp" /><Ellipse Classes="switchLamp" />
-                    </StackPanel>
-                </Grid>
-            </Template>
-        </Setter>
-    </Style>
-    <Style Selector="ToggleSwitch:checked /template/ Border#SwitchKnobBounds, ToggleSwitch:unchecked /template/ Border#SwitchKnobBounds, ToggleSwitch:pointerover /template/ Border#SwitchKnobBounds, ToggleSwitch:pressed /template/ Border#SwitchKnobBounds, ToggleSwitch:disabled /template/ Border#SwitchKnobBounds">
-        <Setter Property="Child">
-            <Template>
-                <Grid ColumnDefinitions="*,*" IsHitTestVisible="False">
-                    <StackPanel Classes="switchLamps lampsOn" Grid.Column="0" Orientation="Horizontal" Spacing="2.5"
-                                HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <Ellipse Classes="switchLamp" /><Ellipse Classes="switchLamp" /><Ellipse Classes="switchLamp" />
-                    </StackPanel>
-                </Grid>
-            </Template>
-        </Setter>
-    </Style>
-    <Style Selector="ToggleSwitch Ellipse.switchLamp">
-        <Setter Property="Width" Value="3" />
-        <Setter Property="Height" Value="3" />
-        <Setter Property="Fill" Value="#2C2C2C" />
-    </Style>
-    <Style Selector="ToggleSwitch StackPanel.lampsOn > Ellipse.switchLamp">
-        <Setter Property="Fill" Value="#E4E4E4" />
-        <Setter Property="Effect">
-            <DropShadowEffect Color="#E4E4E4" OffsetX="0" OffsetY="0" BlurRadius="4" Opacity="0.9" />
-        </Setter>
-    </Style>
-    <Style Selector="ToggleSwitch:disabled StackPanel.lampsOn > Ellipse.switchLamp">
-        <Setter Property="Fill" Value="#6A6A6A" />
-        <Setter Property="Effect" Value="{x:Null}" />
     </Style>
     <Style Selector="ToggleSwitch /template/ Grid#PART_MovingKnobs">
         <Setter Property="Effect">
