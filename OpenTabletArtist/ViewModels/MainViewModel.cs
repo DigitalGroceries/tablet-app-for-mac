@@ -667,6 +667,10 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
         var settings = _session.CurrentSettings;
         var profile = settings?.Profiles.FirstOrDefault(p => p.Tablet == name);
+        // V32 (Digital Groceries' test of build 1, 1 Dec 2026): after Reset the footer said "Unsaved changes", so quitting
+        // without Save brought the old settings back, though the question says "This can't be undone". The reset is now
+        // saved at once - unless other changes were not saved yet (V28 #76 rule: never save those with it; Save keeps all).
+        var otherUnsaved = _session.HasUnsavedChanges;
         if (settings != null && profile != null)
         {
             settings.Profiles.Remove(profile);
@@ -688,6 +692,12 @@ public partial class MainViewModel : ObservableObject, IDisposable
                     finally { _session.SettingsBusy = false; }
                 }
             }
+            if (otherUnsaved)
+                AppLog.Info($"Reset {name}: not saved yet, because other changes were not saved yet; Save keeps them all.");
+            else if (_session.HasUnsavedChanges && !await _session.SaveSettingsAsync())
+                AppLog.Warn($"Reset {name}: the reset works now but couldn't be saved; Save on the footer keeps it.");
+            else
+                AppLog.Info($"Reset {name}: saved.");
         }
         TabletPage.ReloadContent(name);
     }

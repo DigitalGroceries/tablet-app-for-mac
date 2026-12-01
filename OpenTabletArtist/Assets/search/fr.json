@@ -1060,12 +1060,12 @@
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "Off",
+    "text": "Désactivé",
     "path": "Tablette › Plus › Survol",
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "On",
+    "text": "Activé",
     "path": "Tablette › Plus › Survol",
     "route": "tablet/ToolMoreButton/HoverTab"
   },

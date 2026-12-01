@@ -1065,12 +1065,12 @@
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "Off",
+    "text": "No",
     "path": "Tavoletta › Altro › Prossimità",
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "On",
+    "text": "Sì",
     "path": "Tavoletta › Altro › Prossimità",
     "route": "tablet/ToolMoreButton/HoverTab"
   },

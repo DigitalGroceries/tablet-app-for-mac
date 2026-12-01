@@ -1045,12 +1045,12 @@
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "Off",
+    "text": "Изкл.",
     "path": "Таблет › Още › Височина",
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "On",
+    "text": "Вкл.",
     "path": "Таблет › Още › Височина",
     "route": "tablet/ToolMoreButton/HoverTab"
   },

@@ -1145,12 +1145,12 @@
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "Off",
+    "text": "オフ",
     "path": "タブレット › その他 › ホバー",
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "On",
+    "text": "オン",
     "path": "タブレット › その他 › ホバー",
     "route": "tablet/ToolMoreButton/HoverTab"
   },

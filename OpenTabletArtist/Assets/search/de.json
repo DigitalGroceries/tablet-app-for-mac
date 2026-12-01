@@ -1060,12 +1060,12 @@
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "Off",
+    "text": "Aus",
     "path": "Tablet › Mehr › Schweben",
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "On",
+    "text": "Ein",
     "path": "Tablet › Mehr › Schweben",
     "route": "tablet/ToolMoreButton/HoverTab"
   },

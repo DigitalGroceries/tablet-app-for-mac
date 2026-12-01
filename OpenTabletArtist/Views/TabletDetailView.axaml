@@ -749,8 +749,11 @@
                               IsVisible="{Binding TouchTrackpadAvailable}">
                             <TextBlock x:Name="LblTouchTrackpad" Grid.Column="0" Text="Touch trackpad (BETA)"
                                        VerticalAlignment="Center" TextWrapping="Wrap" />
-                            <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" OnContent="On" OffContent="Off"
-                                          IsChecked="{Binding TouchTrackpadEnabled}" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <ToggleSwitch x:Name="TouchTrackpadSwitch" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" IsChecked="{Binding TouchTrackpadEnabled}" AutomationProperties.Name="Touch trackpad" />
+                                <TextBlock Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
                         </Grid>
                         <!-- Version 29 (#90, Daniel): how fast one finger moves the pointer, and the scroll glide. -->
                         <StackPanel x:Name="TouchFeel" Spacing="4" Margin="0,10,0,0" IsVisible="{Binding TouchTrackpadAvailable}">
@@ -764,8 +767,11 @@
                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,6,0,0">
                                 <TextBlock x:Name="LblScrollMomentum" Text="{Binding ScrollMomentumLabel}"
                                            VerticalAlignment="Center" TextWrapping="Wrap" />
-                                <ToggleSwitch x:Name="ScrollMomentumSwitch" Grid.Column="1" VerticalAlignment="Center"
-                                              OnContent="On" OffContent="Off" IsChecked="{Binding ScrollMomentum}" />
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    <ToggleSwitch x:Name="ScrollMomentumSwitch" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" IsChecked="{Binding ScrollMomentum}" AutomationProperties.Name="{Binding ScrollMomentumLabel}" />
+                                    <TextBlock Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                </StackPanel>
                             </Grid>
                             <TextBlock x:Name="ScrollMomentumHint" Text="{Binding ScrollMomentumHint}" TextWrapping="Wrap" FontSize="12"
                                        Foreground="{DynamicResource TextMutedBrush}" />
@@ -1563,9 +1569,12 @@
                 <!-- Master On/Off header row. -->
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="2,2,2,10">
                     <TextBlock Grid.Column="0" Text="Hover limit" Classes="SectionLabel" VerticalAlignment="Center" />
-                    <ToggleSwitch Grid.Column="1" VerticalAlignment="Center"
-                                  OnContent="On" OffContent="Off"
-                                  IsChecked="{Binding HoverLimitEnabled}" />
+                    <!-- V32 (Digital Groceries, 1 Dec 2026, Hover page: "These 2"): every switch reads "Off  switch  On", a word on each side. -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <ToggleSwitch x:Name="HoverLimitSwitch" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" IsChecked="{Binding HoverLimitEnabled}" AutomationProperties.Name="Hover limit" />
+                        <TextBlock Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </StackPanel>
                 </Grid>
 
                 <ctrl:Section Margin="0,0,0,10"
@@ -1596,9 +1605,11 @@
                                            TextWrapping="Wrap"
                                            Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0" />
                             </StackPanel>
-                            <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" MinWidth="0"
-                                          OnContent="" OffContent=""
-                                          IsChecked="{Binding NearProximityOnly}" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <ToggleSwitch x:Name="NearProximitySwitch" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" IsChecked="{Binding NearProximityOnly}" AutomationProperties.Name="Near proximity only" />
+                                <TextBlock Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
                         </Grid>
                     </StackPanel>
                 </ctrl:Section>

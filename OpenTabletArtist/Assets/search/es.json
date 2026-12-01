@@ -1060,12 +1060,12 @@
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "Off",
+    "text": "Desactivado",
     "path": "Tableta › Más › Flotación",
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "On",
+    "text": "Activado",
     "path": "Tableta › Más › Flotación",
     "route": "tablet/ToolMoreButton/HoverTab"
   },

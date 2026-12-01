@@ -228,9 +228,11 @@
                 <Grid x:Name="ReverseRow" ColumnDefinitions="Auto,Auto" ColumnSpacing="12" Margin="0,8,0,0" IsVisible="{Binding ShowGestureInvert}"
                       ToolTip.Tip="{Binding ReverseTip}">
                     <TextBlock Text="{Binding ReverseLabel}" VerticalAlignment="Center" />
-                    <ToggleSwitch x:Name="ReverseSwitch" Grid.Column="1" VerticalAlignment="Center" IsChecked="{Binding GestureInvert}"
-                                  OffContent="{Binding SwitchOffLabel}" OnContent="{Binding SwitchOnLabel}"
-                                  AutomationProperties.Name="{Binding ReverseLabel}" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding SwitchOffLabel}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <ToggleSwitch x:Name="ReverseSwitch" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" IsChecked="{Binding GestureInvert}" AutomationProperties.Name="{Binding ReverseLabel}" />
+                        <TextBlock Text="{Binding SwitchOnLabel}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </StackPanel>
                 </Grid>
             </StackPanel>
             </ScrollViewer>

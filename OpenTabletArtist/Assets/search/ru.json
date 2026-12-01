@@ -1060,12 +1060,12 @@
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "Off",
+    "text": "Выкл.",
     "path": "Планшет › Ещё › Наведение",
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "On",
+    "text": "Вкл.",
     "path": "Планшет › Ещё › Наведение",
     "route": "tablet/ToolMoreButton/HoverTab"
   },

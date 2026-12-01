@@ -1060,12 +1060,12 @@
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "Off",
+    "text": "बंद",
     "path": "टैबलेट › अन्य › होवर",
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "On",
+    "text": "चालू",
     "path": "टैबलेट › अन्य › होवर",
     "route": "tablet/ToolMoreButton/HoverTab"
   },

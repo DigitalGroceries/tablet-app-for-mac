@@ -51,7 +51,7 @@ public static class LightnessService
     public static readonly byte[] DarkSkinGreys = { 0x10, 0x14, 0x18, 0x1C, 0x20, 0x24, 0x28, 0x2C, 0x30 };
     public static readonly byte[] LightSkinGreys = { 0x84, 0x89, 0x8E, 0x94, 0x99, 0x9E, 0xA4, 0xA9, 0xAE };
 
-    /// <summary>V32: the two metal looks. Brushed metal keeps nine light steps (its backdrop is light), Black metal nine dark steps.</summary>
+    /// <summary>V32: the two metal looks. Light brushed metal keeps nine light steps (its backdrop is light), Dark brushed metal nine dark steps.</summary>
     public static readonly byte[] LightMaterialGreys = { 0x84, 0x89, 0x8E, 0x94, 0x99, 0x9E, 0xA4, 0xA9, 0xAE };
     public static readonly byte[] DarkMaterialGreys = { 0x10, 0x14, 0x18, 0x1C, 0x20, 0x24, 0x28, 0x2C, 0x30 };
 

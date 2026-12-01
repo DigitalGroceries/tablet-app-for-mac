@@ -1140,16 +1140,6 @@
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "Off",
-    "path": "数位板 › 更多 › 悬停",
-    "route": "tablet/ToolMoreButton/HoverTab"
-  },
-  {
-    "text": "On",
-    "path": "数位板 › 更多 › 悬停",
-    "route": "tablet/ToolMoreButton/HoverTab"
-  },
-  {
     "text": "Max hover",
     "path": "数位板 › 更多 › 悬停",
     "route": "tablet/ToolMoreButton/HoverTab"

@@ -1060,12 +1060,12 @@
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "Off",
+    "text": "Desativado",
     "path": "Tablet › Mais › Proximidade",
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "On",
+    "text": "Ativado",
     "path": "Tablet › Mais › Proximidade",
     "route": "tablet/ToolMoreButton/HoverTab"
   },

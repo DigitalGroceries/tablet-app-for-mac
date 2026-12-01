@@ -35,9 +35,10 @@ public partial class ThemeViewModel : ObservableObject
         new(ThemeService.Dark,   "Charcoal",   "A clean, dark grey theme for low light.", new SolidColorBrush(Color.Parse("#2B2B2B"))),
         new(ThemeService.Anime,  "Rose", "Pink skin with a soft gradient backdrop, falling cherry blossoms and frosted-glass panels.", SakuraSwatch()),
         new(ThemeService.DarkSakura, "Burgundy", "A moody dark skin: pink accents and falling cherry blossoms over a dark gradient backdrop.", DarkSakuraSwatch()),
-        // V32 (Digital Groceries, 1 Dec 2026): brushed metal, light and dark, like the front of a hi-fi
-        new(ThemeService.MetalLight, "Brushed metal", "Brushed silver aluminium, like the front of a hi-fi amplifier.", MaterialSwatch(ThemeService.MetalLight, "#C4C7CA")),
-        new(ThemeService.MetalDark, "Black metal", "Black brushed aluminium for low light.", MaterialSwatch(ThemeService.MetalDark, "#26282A")),
+        // V32 (Digital Groceries, 1 Dec 2026): brushed metal, light and dark, like the front of a hi-fi; named
+        // (Digital Groceries, 1 Dec 2026: "They should be Light brushed and Dark brushed metal themes.")
+        new(ThemeService.MetalLight, "Light brushed metal", "Brushed silver aluminium, like the front of a hi-fi amplifier.", MaterialSwatch(ThemeService.MetalLight, "#C4C7CA")),
+        new(ThemeService.MetalDark, "Dark brushed metal", "Black brushed aluminium for low light.", MaterialSwatch(ThemeService.MetalDark, "#26282A")),
         new(ThemeService.Custom, "Custom", "A translucent skin: pick the accent colour and a background image.", CustomSwatch()),
     };
 

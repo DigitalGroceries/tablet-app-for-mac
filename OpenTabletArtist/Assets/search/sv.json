@@ -1060,12 +1060,12 @@
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "Off",
+    "text": "Av",
     "path": "Ritplatta › Mer › Hovring",
     "route": "tablet/ToolMoreButton/HoverTab"
   },
   {
-    "text": "On",
+    "text": "På",
     "path": "Ritplatta › Mer › Hovring",
     "route": "tablet/ToolMoreButton/HoverTab"
   },
