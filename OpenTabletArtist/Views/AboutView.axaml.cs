@@ -29,6 +29,9 @@ public partial class AboutView : UserControl
             frame.Placement = PlacementMode.AnchorAndGravity;
             frame.PlacementAnchor = Avalonia.Controls.Primitives.PopupPositioning.PopupAnchor.TopLeft;
             frame.PlacementGravity = Avalonia.Controls.Primitives.PopupPositioning.PopupGravity.BottomRight;
+            // The owner's screenshot of build 4 (1 Dec 2026): the frame was narrower than the search box, whose right end
+            // stuck out beside it. The frame is as wide as the search box, so it covers it whole (24 = the frame's own edge).
+            if (frame.Content is Control c && search.Bounds.Width > 300) c.Width = search.Bounds.Width - 24;
             frame.ShowAt(search);
         }
         else
