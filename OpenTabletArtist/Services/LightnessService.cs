@@ -482,10 +482,14 @@ public static class LightnessService
                 ? "inset -12.5 0 0.8 0 #3BE4E4E4, inset 0 -9.5 0.8 0 #2EE4E4E4, inset 12.5 0 0.8 0 #6E000000, inset 0 9.5 0.8 0 #8A000000"
                 : "inset -12.5 0 0.8 0 #B0E4E4E4, inset 0 -9.5 0.8 0 #80E4E4E4, inset 12.5 0 0.8 0 #2E000000, inset 0 9.5 0.8 0 #3C000000")),
             // a frame cut into the page (his pen boxes): the page's own grey, a little darker towards the bottom right, a dark
-            // shade inside its edges and a thin light line round it
+            // shade inside its edges and a thin light line round it. On the light looks (V32, TASKS #257a, S8: in Rose these boxes
+            // read as raised light tiles - a light line all round and a floor hardly darker than the page) the floor is clearly
+            // darker and the edges follow the light from the top left like every sunken box: dark along the top and left, light
+            // along the bottom and right, inside and outside.
             ("InsetBoxBrush", d ? Diagonal((G(pane + 0x04), 0), (G(pane), 0.5), (G(pane - 0x0C), 1))
-                                : Diagonal((G(pane - 0x04), 0), (G(pane - 0x08), 0.5), (G(pane - 0x12), 1))),
-            ("InsetBoxShadow", BoxShadows.Parse(d ? "inset 1 1 6 1 #E0000000, 0 0 0 1.5 #26E4E4E4" : "inset 1 1 5 0 #70000000, 0 0 0 1.5 #B0E4E4E4")),
+                                : Diagonal((G(pane - 0x10), 0), (G(pane - 0x14), 0.5), (G(pane - 0x1C), 1))),
+            ("InsetBoxShadow", BoxShadows.Parse(d ? "inset 1 1 6 1 #E0000000, 0 0 0 1.5 #26E4E4E4"
+                : "inset 2 2 4 0 #80000000, inset -1.5 -1.5 0 0 #90E4E4E4, 1 1 0 0 #C0E4E4E4, -1 -1 0 0 #48000000")),
             // the pen's outline (measured again on the mockup after Grok's check, 26 Nov 2026): light all round on the dark
             // looks - brightest on the left (#979797 on #343434), quieter on the right (#666666) - over a soft dark shadow
             ("PenEmbossEdgeBrush", Across((d ? G(pane + 0x63) : G(0xE4), 0), (d ? G(pane + 0x63) : G(0xE4), 0.3),
