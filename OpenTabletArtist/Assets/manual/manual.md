@@ -91,7 +91,7 @@ Tablet App for Mac sets up a pen tablet on macOS: pen feel, buttons, mapping, Ex
 
 ## Home
 
-![Home, with the Tell a friend text open](img/02-home-overview.png)
+![Home, with the setting search showing what it finds for "Radial"](img/02-home-overview.png)
 
 - **Setting search** (the box under the tabs, with **Find any setting or function** under it): type what you are looking for, in the app's language. A list shows the matching settings and where they are, for example **Settings › System**. Click one, or press Enter for the first: its page opens and the setting is framed for a moment. Down and Up move through the list; Escape empties the box. Settings of the Tablet page open on the tablet shown there; with no tablet set up, the Tablet page opens without them.
 - **Your tablets**: one card per connected or remembered tablet. Click a card to open its settings.
