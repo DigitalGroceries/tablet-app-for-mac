@@ -655,6 +655,16 @@ public partial class MainViewModel : ObservableObject, IDisposable
         if (!await _dialogs.ShowConfirmAsync(title, message, yes, Localizer.Te("app.cancel", "Cancel"), cancelIsDefault: true))
             return;
 
+        // V32 (TASKS #265): the app's own notes for this tablet go too (button order and the "Set up your buttons?" mark,
+        // ring modes, keys turned Off, display choices ...), and the open page for it is built again from scratch, so
+        // nothing of the old settings is left on screen.
+        TabletAppNotes.Forget(name);
+        if (_tabletDetails.TryGetValue(name, out var page))
+        {
+            page.Dispose();
+            _tabletDetails.Remove(name);
+        }
+
         var settings = _session.CurrentSettings;
         var profile = settings?.Profiles.FirstOrDefault(p => p.Tablet == name);
         if (settings != null && profile != null)
@@ -663,7 +673,23 @@ public partial class MainViewModel : ObservableObject, IDisposable
             // Reload rebuilds the list + prunes the VM; the TABLET page reselects a survivor (or shows the
             // no-tablet placeholder) in RebuildTablets.
             await _session.ApplySettingsAsync(settings);
+            // V32 (TASKS #265, Digital Groceries' test of Version 31, 1 Dec 2026): for a CONNECTED tablet the driver makes a
+            // fresh default profile itself as soon as ours is gone, and the app then saw "Something changed the driver's
+            // settings" and paused all editing - though the change was the user's own Reset. The user has just agreed to
+            // lose this tablet's settings, so the driver's fresh defaults are taken in at once (what "Reload settings" does).
+            if (connected)
+            {
+                for (int i = 0; i < 20 && !_session.SettingsPaused; i++) await Task.Delay(250);
+                if (_session.SettingsPaused && !_session.SettingsBusy)
+                {
+                    AppLog.Info($"Reset {name}: the driver made its default profile; taking it in (no 'Editing paused').");
+                    _session.SettingsBusy = true;
+                    try { ResetEditorInput(); await _session.ReloadSettingsAsync(); }
+                    finally { _session.SettingsBusy = false; }
+                }
+            }
         }
+        TabletPage.ReloadContent(name);
     }
 
     /// <summary>Reconcile the TABLET page's switcher list + cached page VMs with the session's tablets.</summary>

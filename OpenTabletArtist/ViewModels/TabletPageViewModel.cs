@@ -94,6 +94,17 @@ public partial class TabletPageViewModel : ObservableObject
         if (!_suppressPersist && value != null) _setLastUsed(value.Name);
     }
 
+    /// <summary>V32 (TASKS #265): after a Reset the page of that tablet is built again from scratch. If it is the one shown,
+    /// the new page is resolved and shown in place of the old (disposed) one.</summary>
+    public void ReloadContent(string name)
+    {
+        if (SelectedTablet is not { } shown || !string.Equals(shown.Name, name, StringComparison.OrdinalIgnoreCase)) return;
+        Content = _resolve(name);
+        if (Content != null) Content.ShowHeader = false;
+        OnPropertyChanged(nameof(Content));
+        OnPropertyChanged(nameof(HasTablet));
+    }
+
     /// <summary>Reconcile the choice list with the freshly-ordered tablets, keeping the current selection
     /// when it survives; otherwise pick the default (first detected, or the last-used one).</summary>
     public void SetTablets(IReadOnlyList<(string Name, bool IsDetected)> ordered)

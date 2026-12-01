@@ -1951,8 +1951,17 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         _offeringKeyMapping = true;
         try
         {
+            // V32 (TASKS #257 b1): marked as asked only once the question has really been answered. Marked before it was
+            // shown, a question that never appeared (the app quit, the sheet failed) meant the user was never asked.
+            bool setUpNow;
+            try { setUpNow = await AskSetUpButtons!(); }
+            catch (Exception ex)
+            {
+                AppLog.Warn("The 'Set up your buttons?' question could not be shown; it will be asked again.", ex);
+                return false;
+            }
             AppSettings.Set(KeyMapOfferedKey, "true");
-            if (!await AskSetUpButtons!()) return false;
+            if (!setUpNow) return false;
             return await RunKeyMappingAsync();
         }
         finally { _offeringKeyMapping = false; }

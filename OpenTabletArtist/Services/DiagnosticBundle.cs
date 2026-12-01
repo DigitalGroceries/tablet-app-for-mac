@@ -110,7 +110,13 @@ public static class DiagnosticBundle
             foreach (var p in o.Properties().Where(p => p.Name.StartsWith(KeyOrderPrefix, StringComparison.Ordinal)).ToList()) p.Remove();
             return o.ToString(Newtonsoft.Json.Formatting.Indented);
         }
-        catch (Newtonsoft.Json.JsonException) { return appSettingsJson; }
+        catch (Newtonsoft.Json.JsonException)
+        {
+            // V32 (TASKS #257 b2): a damaged settings file still goes into the report, but without its key-order lines
+            // (before, it went in unchanged, key orders included, though the user had not ticked the box)
+            var kept = appSettingsJson.Replace("\r", "").Split('\n').Where(l => !l.Contains("\"" + KeyOrderPrefix, StringComparison.Ordinal));
+            return string.Join("\n", kept);
+        }
     }
 
     const string KeyOrderPrefix = "KeyOrder:";

@@ -91,6 +91,22 @@ public class KeyMappingOfferTests
         finally { Cleanup(tablet); }
     }
 
+    /// <summary>V32 (TASKS #257 b1): a question that could not be shown is asked again next time.</summary>
+    [AvaloniaFact]
+    public async Task A_question_that_was_never_shown_is_asked_again()
+    {
+        var tablet = Tablet();
+        try
+        {
+            var vm = VmFor(tablet, detected: true, "A", "B");
+            vm.AskSetUpButtons = () => throw new InvalidOperationException("the sheet could not open");
+            vm.ShowKeyMapping = sheet => Task.FromResult<KeyOrderMap?>(null);
+            Assert.False(await vm.OfferKeyMappingAsync());
+            Assert.True(vm.ShouldOfferKeyMapping());   // still due
+        }
+        finally { Cleanup(tablet); }
+    }
+
     [AvaloniaFact]
     public void The_question_is_not_asked_when_it_should_not_be()
     {

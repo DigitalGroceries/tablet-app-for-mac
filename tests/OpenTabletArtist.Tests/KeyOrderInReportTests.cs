@@ -45,6 +45,17 @@ public class KeyOrderInReportTests
         Assert.Equal("[1,2]", DiagnosticBundle.WithoutKeyOrder("[1,2]"));
     }
 
+    /// <summary>V32 (TASKS #257 b2): a damaged settings file keeps everything but its key-order lines.</summary>
+    [Fact]
+    public void ADamagedSettingsFileLosesItsKeyOrderLines()
+    {
+        var broken = "{\n  \"Theme\": \"dark\",\n  \"KeyOrder:Wacom PTK-440\": \"{\\\"v\\\":1}\",\n  \"AuxEnabled:Wacom PTK-440\": \"true\"\n";
+        var cleaned = DiagnosticBundle.WithoutKeyOrder(broken);
+        Assert.DoesNotContain("KeyOrder:", cleaned);
+        Assert.Contains("Theme", cleaned);
+        Assert.Contains("AuxEnabled:Wacom PTK-440", cleaned);
+    }
+
     [Fact]
     public void TheTextNamesTheModelAndTheKeyNumbersAndNothingElse()
     {
