@@ -293,6 +293,7 @@
   "scribble.hover": "Височина:",
   "scribble.rate": "Честота:",
   "scribble.reports": "Доклади:",
+  "scribble.keys": "Клавиши:",
   "scribble.use_pen_on_screen": "Ползвай писалката върху екрана",
   "scribble.pointer_only_note": "Режимът само показалец не рисува, затова няма да видиш динамиката по-горе. Избери режим с натиск, за да я видиш.",
   "plugins.installed": "Инсталирани добавки",

@@ -151,6 +151,13 @@
             </c:ControlPanel>
         </StackPanel>
 
+        <!-- test build 3 (the owner, 30 Nov 2026): the last keys the app received, to test a tablet button, the ring or
+             the floating keyboard here. -->
+        <StackPanel x:Name="KeysRow" DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0">
+            <TextBlock x:Name="LblKeys" Text="Keys:" Width="58" Foreground="{DynamicResource TextSecondaryBrush}" />
+            <TextBlock x:Name="KeysText" Text="—" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+        </StackPanel>
+
         <!-- Paint surface fills the rest. Square corners (override the default card rounding). -->
         <c:Canvas CornerRadius="0" Padding="0" ClipToBounds="True" MinHeight="320">
             <Grid>
@@ -172,6 +179,9 @@
                                    FontSize="12" Foreground="#9A9A9A" />
                     </StackPanel>
                 </Border>
+                <!-- test build 3 (the owner, 1 Dec 2026): the drawing frame is sunken like the other boxes. Drawn over the
+                     canvas and not hit-testable, so the canvas keeps its size and the pen's mapping. -->
+                <Border x:Name="ScribbleSunkenEdge" IsHitTestVisible="False" Background="Transparent" BoxShadow="{DynamicResource SunkenPanelShadow}" />
             </Grid>
         </c:Canvas>
     </DockPanel>

@@ -135,6 +135,11 @@
     "route": "scribble"
   },
   {
+    "text": "Tangenter",
+    "path": "Scribble",
+    "route": "scribble"
+  },
+  {
     "text": "Saved presets",
     "path": "Inställningar › Förinställningar",
     "route": "settings/Presets"

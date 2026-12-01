@@ -297,6 +297,7 @@
   "scribble.hover": "Hovring:",
   "scribble.rate": "Frekvens:",
   "scribble.reports": "Rapporter:",
+  "scribble.keys": "Tangenter:",
   "scribble.use_pen_on_screen": "Använd pennan på skärmen",
   "scribble.pointer_only_note": "Läget Endast pekare ritar inte, så du ser inte dynamiken ovan. Välj ett läge med tryck för att se den.",
   "plugins.installed": "Installerade tillägg",

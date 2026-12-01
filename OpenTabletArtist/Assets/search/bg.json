@@ -120,6 +120,11 @@
     "route": "scribble"
   },
   {
+    "text": "Клавиши",
+    "path": "Тест",
+    "route": "scribble"
+  },
+  {
     "text": "Saved presets",
     "path": "Настройки › Запазени",
     "route": "settings/Presets"

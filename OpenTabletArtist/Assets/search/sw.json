@@ -135,6 +135,11 @@
     "route": "scribble"
   },
   {
+    "text": "Vitufe",
+    "path": "Scribble",
+    "route": "scribble"
+  },
+  {
     "text": "Saved presets",
     "path": "Mipangilio › Mipangilio-awali",
     "route": "settings/Presets"

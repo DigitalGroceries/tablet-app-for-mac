@@ -297,6 +297,7 @@
   "scribble.hover": "Flotación:",
   "scribble.rate": "Tasa:",
   "scribble.reports": "Informes:",
+  "scribble.keys": "Teclas:",
   "scribble.use_pen_on_screen": "Usar el lápiz en pantalla",
   "scribble.pointer_only_note": "El modo solo puntero no dibuja, así que no verás la dinámica de arriba. Elige un modo de presión para verla.",
   "plugins.installed": "Plugins instalados",

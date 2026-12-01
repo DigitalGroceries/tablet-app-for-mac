@@ -135,6 +135,11 @@
     "route": "scribble"
   },
   {
+    "text": "Touches",
+    "path": "Scribble",
+    "route": "scribble"
+  },
+  {
     "text": "Saved presets",
     "path": "Réglages › Préréglages",
     "route": "settings/Presets"

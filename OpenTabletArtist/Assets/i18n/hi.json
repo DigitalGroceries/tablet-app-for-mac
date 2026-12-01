@@ -297,6 +297,7 @@
   "scribble.hover": "होवर:",
   "scribble.rate": "रेट:",
   "scribble.reports": "रिपोर्ट:",
+  "scribble.keys": "कुंजियाँ:",
   "scribble.use_pen_on_screen": "स्क्रीन पर पेन इस्तेमाल करें",
   "scribble.pointer_only_note": "सिर्फ़ पॉइंटर मोड ड्रॉ नहीं करता, इसलिए आपको ऊपर दिए गए डायनेमिक्स नहीं दिखेंगे। उन्हें देखने के लिए दबाव वाला कोई मोड चुनें।",
   "plugins.installed": "इंस्टॉल किए गए प्लगइन",

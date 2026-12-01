@@ -293,6 +293,7 @@
   "scribble.hover": "Schweben:",
   "scribble.rate": "Rate:",
   "scribble.reports": "Berichte:",
+  "scribble.keys": "Tasten:",
   "scribble.use_pen_on_screen": "Stift auf dem Bildschirm nutzen",
   "scribble.pointer_only_note": "Der Nur-Zeiger-Modus zeichnet nicht, daher siehst du die Dynamik oben nicht. Wähle einen Druckmodus, um sie zu sehen.",
   "plugins.installed": "Installierte Plugins",

@@ -293,6 +293,7 @@
   "scribble.hover": "Наведение:",
   "scribble.rate": "Частота:",
   "scribble.reports": "Отчёты:",
+  "scribble.keys": "Клавиши:",
   "scribble.use_pen_on_screen": "Использовать перо на экране",
   "scribble.pointer_only_note": "Режим только указателя не рисует, поэтому динамика сверху не видна. Выбери режим с давлением, чтобы увидеть её.",
   "plugins.installed": "Установленные плагины",

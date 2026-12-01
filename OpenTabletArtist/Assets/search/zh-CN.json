@@ -140,6 +140,11 @@
     "route": "scribble"
   },
   {
+    "text": "按键",
+    "path": "Scribble",
+    "route": "scribble"
+  },
+  {
     "text": "Saved presets",
     "path": "设置 › 预设",
     "route": "settings/Presets"

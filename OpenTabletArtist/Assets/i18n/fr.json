@@ -293,6 +293,7 @@
   "scribble.hover": "Survol :",
   "scribble.rate": "Fréquence :",
   "scribble.reports": "Rapports :",
+  "scribble.keys": "Touches :",
   "scribble.use_pen_on_screen": "Utiliser le stylet à l'écran",
   "scribble.pointer_only_note": "Le mode pointeur seul ne dessine pas, tu ne verras donc pas la dynamique ci-dessus. Choisis un mode de pression pour la voir.",
   "plugins.installed": "Plugins installés",

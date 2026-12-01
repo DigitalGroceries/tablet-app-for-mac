@@ -135,6 +135,11 @@
     "route": "scribble"
   },
   {
+    "text": "Tasten",
+    "path": "Scribble",
+    "route": "scribble"
+  },
+  {
     "text": "Saved presets",
     "path": "Einstellungen › Vorlagen",
     "route": "settings/Presets"

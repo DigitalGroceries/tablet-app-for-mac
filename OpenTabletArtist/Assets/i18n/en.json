@@ -297,6 +297,7 @@
   "scribble.hover": "Hover:",
   "scribble.rate": "Rate:",
   "scribble.reports": "Reports:",
+  "scribble.keys": "Keys:",
   "scribble.use_pen_on_screen": "Use pen on screen",
   "scribble.pointer_only_note": "Pointer-only mode doesn't draw, so you won't see the dynamics above. Pick a pressure Mode to see them.",
   "plugins.installed": "Installed plugins",

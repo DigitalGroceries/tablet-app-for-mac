@@ -293,6 +293,7 @@
   "scribble.hover": "ホバー:",
   "scribble.rate": "レート:",
   "scribble.reports": "レポート:",
+  "scribble.keys": "キー:",
   "scribble.use_pen_on_screen": "画面でペンを使う",
   "scribble.pointer_only_note": "ポインターのみのモードでは描画しないので、上のダイナミクスは見えません。筆圧モードを選んでください。",
   "plugins.installed": "インストール済みプラグイン",

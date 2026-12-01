@@ -130,6 +130,11 @@
     "route": "scribble"
   },
   {
+    "text": "कुंजियाँ",
+    "path": "Scribble",
+    "route": "scribble"
+  },
+  {
     "text": "Saved presets",
     "path": "सेटिंग्स › प्रीसेट",
     "route": "settings/Presets"

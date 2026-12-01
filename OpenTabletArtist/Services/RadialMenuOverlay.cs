@@ -127,6 +127,9 @@ public sealed class RadialMenuOverlay : IDisposable
         return false;
     }
 
+    /// <summary>Version 31 test build 3: a palette colour ("#RRGGBB") was just picked. Scribble paints with it.</summary>
+    public static event Action<string>? ColourPicked;
+
     private double _cx, _cy;
     private int _size = RadialMenuDef.DefaultSize;
     private RadialMenuPress? _press;
@@ -558,6 +561,7 @@ public sealed class RadialMenuOverlay : IDisposable
                     var hex = u.Keys!.ToUpperInvariant();
                     AppSettings.Set(ColourPalette.LastColourKey, hex);
                     if (_paletteWheel != null) _paletteWheel.LastColour = hex;
+                    try { ColourPicked?.Invoke(hex); } catch (Exception e) { AppLog.Warn("Colour palette: a listener failed", e); }
                 }
                 _toast.Show(picked, _cx, _cy, RadialMenuGeometry.OuterRadius(_size), hold: false);
                 return;

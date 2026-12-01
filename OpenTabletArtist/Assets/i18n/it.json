@@ -297,6 +297,7 @@
   "scribble.hover": "Prossimità:",
   "scribble.rate": "Frequenza:",
   "scribble.reports": "Report:",
+  "scribble.keys": "Tasti:",
   "scribble.use_pen_on_screen": "Usa la penna sullo schermo",
   "scribble.pointer_only_note": "La modalità solo puntatore non disegna, quindi non vedi le dinamiche qui sopra. Scegli una modalità di pressione per vederle.",
   "plugins.installed": "Plugin installati",

@@ -293,6 +293,7 @@
   "scribble.hover": "悬停：",
   "scribble.rate": "速率：",
   "scribble.reports": "报告：",
+  "scribble.keys": "按键:",
   "scribble.use_pen_on_screen": "在屏幕上使用笔",
   "scribble.pointer_only_note": "仅指针模式不会绘制，因此看不到上方的动态。请选择带压感的模式。",
   "plugins.installed": "已安装的插件",

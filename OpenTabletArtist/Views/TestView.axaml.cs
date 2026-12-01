@@ -52,6 +52,7 @@ public partial class TestView : UserControl
         if (LblHover != null) LblHover.Text = Localizer.T("scribble.hover");
         if (LblRate != null) LblRate.Text = Localizer.T("scribble.rate");
         if (LblReports != null) LblReports.Text = Localizer.T("scribble.reports");
+        if (LblKeys != null) LblKeys.Text = Localizer.T("scribble.keys");
         if (UsePenOnScreenButton != null) UsePenOnScreenButton.Content = Localizer.T("scribble.use_pen_on_screen");
     }
 
@@ -120,11 +121,14 @@ public partial class TestView : UserControl
         _top?.RemoveHandler(KeyDownEvent, OnShortcutKeyDown);
         _top = TopLevel.GetTopLevel(this);
         _top?.AddHandler(KeyDownEvent, OnShortcutKeyDown, RoutingStrategies.Tunnel);
+        RadialMenuOverlay.ColourPicked -= OnColourPicked;
+        RadialMenuOverlay.ColourPicked += OnColourPicked;
     }
 
     protected override void OnUnloaded(RoutedEventArgs e)
     {
         base.OnUnloaded(e);
+        RadialMenuOverlay.ColourPicked -= OnColourPicked;
         _top?.RemoveHandler(KeyDownEvent, OnShortcutKeyDown);
         _top = null;
         if (_vm != null)
@@ -149,10 +153,27 @@ public partial class TestView : UserControl
             ProfileToast.Show(ClipboardImage.FailureHint, "IconAlert");
     }
 
+    private readonly OpenTabletArtist.Domain.KeysSeen _keys = new();
+
+    /// <summary>Show a key the app received on the Keys line (tests call it too).</summary>
+    internal void NoteKey(Key key, KeyModifiers mods)
+    {
+        if (!_keys.Add(key, mods, OperatingSystem.IsMacOS())) return;
+        KeysText.Text = _keys.Text;
+        OpenTabletArtist.Services.AppLog.Info($"Scribble: key received: {_keys.Text.Split("  ")[^1]}");
+    }
+
+    private void OnColourPicked(string hex) => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+    {
+        PaintCanvas.InkHex = hex;
+        OpenTabletArtist.Services.AppLog.Info($"Scribble: the brush takes the palette colour {hex}.");
+    });
+
     private void OnShortcutKeyDown(object? sender, KeyEventArgs e)
     {
         if (e.Handled || !IsEffectivelyVisible) return;
         if (e.Source is TextBox) return;   // typing in a text box keeps its own undo, copy and paste
+        NoteKey(e.Key, e.KeyModifiers);
         var shortcut = ScribbleShortcuts.Classify(e.Key, e.KeyModifiers, OperatingSystem.IsMacOS());
         if (shortcut == ScribbleShortcut.None) return;
         Perform(shortcut);

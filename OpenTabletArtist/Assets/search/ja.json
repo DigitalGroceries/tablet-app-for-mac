@@ -140,6 +140,11 @@
     "route": "scribble"
   },
   {
+    "text": "キー",
+    "path": "Scribble",
+    "route": "scribble"
+  },
+  {
     "text": "Saved presets",
     "path": "設定 › プリセット",
     "route": "settings/Presets"
