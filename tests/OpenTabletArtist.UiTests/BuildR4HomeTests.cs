@@ -58,7 +58,7 @@ public class BuildR4HomeTests
         Assert.Equal(3, grid.Columns);
         Assert.Equal(3, grid.Rows);   // R18: Feedback added
         var labels = grid.Children.OfType<Button>().Select(b => (b.Content as TextBlock)?.Text).ToArray();
-        Assert.Equal(new[] { "Get help", "Supported tablets", "Source code", "Releases", "Feedback", "User manual", "Credits and licences" }, labels);
+        Assert.Equal(new[] { "Get help", "Supported tablets", "Source code", "Releases", "Feedback", "User manual", "Credits and licences", "Recommend to a friend" }, labels);   // V31 test build 3
         Assert.Single(grid.Children.OfType<Button>().Select(b => System.Math.Round(b.Bounds.Width)).Distinct());
         w2.Close();
     }

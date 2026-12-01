@@ -50,6 +50,11 @@
     "route": "home"
   },
   {
+    "text": "Einem Freund empfehlen",
+    "path": "Start",
+    "route": "home"
+  },
+  {
     "text": "Spende",
     "path": "Start",
     "route": "home"

@@ -50,6 +50,11 @@
     "route": "home"
   },
   {
+    "text": "Pendekeza kwa rafiki",
+    "path": "Mwanzo",
+    "route": "home"
+  },
+  {
     "text": "Mchango",
     "path": "Mwanzo",
     "route": "home"

@@ -135,6 +135,8 @@
   "home.needs_attention": "behöver åtgärdas",
   "update.check_now": "Sök efter uppdateringar nu",
   "home.donation": "Donation",
+  "home.recommend": "Tipsa en vän",
+  "home.recommend.text": "Jag vill tipsa dig om ett gratis alternativ till Wacoms drivrutin för Mac-datorer med Apple-chip. Wacoms sista Intuos-drivrutin stöder bara upp till macOS 11. Tablet App for Mac tar över därifrån och väcker liv i dina pålitliga Wacom-plattor igen.\n\nNyare Wacom-platta? Du kan använda den här appen i stället för Wacoms drivrutin också. Den känner redan till de flesta aktuella modeller.\n\nTablet App for Mac är upplagd som gränssnittet i Wacoms originalapp, så det finns inget nytt att lära sig. Testad på macOS 27 Golden Gate på en Mac med Apple-chip, och av användare med Wacom Intuos3, Intuos4, Intuos5, Intuos Pro, Intuos Bluetooth och Bamboo Fun.\n\nDu kan ladda ner den här: {url}",
   "update.now": "Uppdatera nu",
   "update.automatic": "Uppdatera automatiskt",
   "update.checking": "Söker…",

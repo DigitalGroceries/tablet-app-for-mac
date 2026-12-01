@@ -135,6 +135,8 @@
   "home.needs_attention": "需要注意",
   "update.check_now": "立即检查更新",
   "home.donation": "捐赠",
+  "home.recommend": "推荐给朋友",
+  "home.recommend.text": "我想向你推荐一款免费的应用，可在 Apple 芯片的 Mac 上代替 Wacom 驱动。Wacom 最后一版 Intuos 驱动最高只支持到 macOS 11。Tablet App for Mac 从那里接手，让你信赖的 Wacom 数位板重获新生。\n\n用的是较新的 Wacom 数位板？你同样可以用这款应用代替 Wacom 的驱动。它已经认识大多数现有型号。\n\nTablet App for Mac 的布局与原版 Wacom 应用的界面相同，所以不需要重新学习。已在 Apple 芯片的 Mac 上、macOS 27 Golden Gate 中测试，用户们用 Wacom Intuos3、Intuos4、Intuos5、Intuos Pro、Intuos Bluetooth 和 Bamboo Fun 做了测试。\n\n可以在这里下载：{url}",
   "update.now": "立即更新",
   "update.automatic": "自动更新",
   "update.checking": "正在检查…",

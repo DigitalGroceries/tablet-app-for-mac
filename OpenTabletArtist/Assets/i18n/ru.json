@@ -135,6 +135,8 @@
   "home.needs_attention": "требует внимания",
   "update.check_now": "Проверить обновления сейчас",
   "home.donation": "Пожертвование",
+  "home.recommend": "Рекомендовать другу",
+  "home.recommend.text": "Хочу порекомендовать тебе бесплатную альтернативу драйверу Wacom для Mac с Apple silicon. Последний драйвер Wacom для Intuos поддерживает только до macOS 11. Tablet App for Mac продолжает с этого места и возвращает к жизни твои проверенные планшеты Wacom.\n\nБолее новый планшет Wacom? Это приложение можно использовать и вместо драйвера Wacom. Оно уже знает большинство нынешних моделей.\n\nTablet App for Mac устроено так же, как интерфейс оригинального приложения Wacom, поэтому учиться ничему новому не нужно. Проверено на macOS 27 Golden Gate на Mac с Apple silicon, а также пользователями с Wacom Intuos3, Intuos4, Intuos5, Intuos Pro, Intuos Bluetooth и Bamboo Fun.\n\nСкачать можно здесь: {url}",
   "update.now": "Обновить сейчас",
   "update.automatic": "Обновлять автоматически",
   "update.checking": "Проверка…",

@@ -50,6 +50,11 @@
     "route": "home"
   },
   {
+    "text": "Tipsa en vän",
+    "path": "Hem",
+    "route": "home"
+  },
+  {
     "text": "Donation",
     "path": "Hem",
     "route": "home"

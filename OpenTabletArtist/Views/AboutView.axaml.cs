@@ -1,4 +1,7 @@
 using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Input.Platform;
+using OpenTabletArtist.ViewModels;
 
 namespace OpenTabletArtist.Views;
 
@@ -9,4 +12,17 @@ namespace OpenTabletArtist.Views;
 public partial class AboutView : UserControl
 {
     public AboutView() => InitializeComponent();
+
+    /// <summary>Version 31 test build 3: copy the recommendation, with the download address, for the user to send.</summary>
+    private async void OnRecommendCopy(object? sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (DataContext is not AboutViewModel vm || TopLevel.GetTopLevel(this)?.Clipboard is not { } clipboard) return;
+            await clipboard.SetTextAsync(vm.RecommendText);
+            OpenTabletArtist.Services.AppLog.Info("Home: the recommendation text was copied.");
+            OpenTabletArtist.Services.ActionConfirmation.Show("confirm.copied", "Copied");
+        }
+        catch (System.Exception ex) { OpenTabletArtist.Services.AppLog.Warn("Home: couldn't copy the recommendation text", ex); }
+    }
 }

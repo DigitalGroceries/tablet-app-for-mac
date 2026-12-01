@@ -135,6 +135,8 @@
   "home.needs_attention": "nécessite une attention",
   "update.check_now": "Rechercher des mises à jour maintenant",
   "home.donation": "Don",
+  "home.recommend": "Recommander à un ami",
+  "home.recommend.text": "J’aimerais te recommander une alternative gratuite au pilote Wacom pour les Mac avec puce Apple. Le dernier pilote Intuos de Wacom ne prend en charge que jusqu’à macOS 11. Tablet App for Mac prend le relais et redonne vie à tes fidèles tablettes Wacom.\n\nUne tablette Wacom plus récente ? Tu peux aussi utiliser cette app à la place du pilote Wacom. Elle connaît déjà la plupart des modèles actuels.\n\nTablet App for Mac est organisée comme l’interface de l’app Wacom d’origine, il n’y a donc rien de nouveau à apprendre. Testée sous macOS 27 Golden Gate sur un Mac avec puce Apple, et par des utilisateurs avec les Wacom Intuos3, Intuos4, Intuos5, Intuos Pro, Intuos Bluetooth et Bamboo Fun.\n\nTu peux la télécharger ici : {url}",
   "update.now": "Mettre à jour maintenant",
   "update.automatic": "Mettre à jour automatiquement",
   "update.checking": "Recherche…",

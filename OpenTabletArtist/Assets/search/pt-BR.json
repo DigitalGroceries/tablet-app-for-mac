@@ -50,6 +50,11 @@
     "route": "home"
   },
   {
+    "text": "Recomendar a um amigo",
+    "path": "Início",
+    "route": "home"
+  },
+  {
     "text": "Doação",
     "path": "Início",
     "route": "home"

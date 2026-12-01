@@ -37,6 +37,9 @@ public partial class AboutViewModel : ObservableObject
             OnPropertyChanged(nameof(UserManualLabel));
             OnPropertyChanged(nameof(CreditsLabel));
             OnPropertyChanged(nameof(CreditsBlurb));
+            OnPropertyChanged(nameof(RecommendLabel));
+            OnPropertyChanged(nameof(RecommendText));
+            OnPropertyChanged(nameof(CopyLabel));
             OnPropertyChanged(nameof(AboutBlurb));
             OnPropertyChanged(nameof(AppVersion));
             OnPropertyChanged(nameof(AppVersionSentence));
@@ -102,6 +105,11 @@ public partial class AboutViewModel : ObservableObject
     /// button opens the website's Support page.</summary>
     public string? SupportUrl => AppLinks.Support;
     public string DonationLabel => Services.Localizer.Te("home.donation", "Donation");
+    /// <summary>Version 31 test build 3 (Digital Groceries, 1 Dec 2026): "Recommend to a friend", right of "Credits and
+    /// licences", opens a small frame with a ready text and the download address to copy and send.</summary>
+    public string RecommendLabel => Services.Localizer.Te("home.recommend", "Recommend to a friend");
+    public string RecommendText => Services.Localizer.Te("home.recommend.text", "You can download it here: {url}").Replace("{url}", AppLinks.Download);
+    public string CopyLabel => Services.Localizer.Te("scribble.copy", "Copy");
     public bool HasFeedbackUrl => FeedbackUrl != null;
     public bool HasCreditsUrl => CreditsUrl != null;
     public string HelpTip => "Report a bug, ask a question or send feedback";

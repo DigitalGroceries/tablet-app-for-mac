@@ -135,6 +135,8 @@
   "home.needs_attention": "requiere atención",
   "update.check_now": "Buscar actualizaciones ahora",
   "home.donation": "Donación",
+  "home.recommend": "Recomendar a un amigo",
+  "home.recommend.text": "Quiero recomendarte una alternativa gratuita al controlador de Wacom para los Mac con Apple silicon. El último controlador de Wacom para Intuos solo funciona hasta macOS 11. Tablet App for Mac continúa a partir de ahí y devuelve la vida a tus tabletas Wacom de confianza.\n\n¿Tienes una tableta Wacom más nueva? También puedes usar esta app en lugar del controlador de Wacom. Ya conoce la mayoría de los modelos actuales.\n\nTablet App for Mac está organizada como la interfaz de la app original de Wacom, así que no hay nada nuevo que aprender. Probada en macOS 27 Golden Gate en un Mac con Apple silicon, y por usuarios con Wacom Intuos3, Intuos4, Intuos5, Intuos Pro, Intuos Bluetooth y Bamboo Fun.\n\nPuedes descargarla aquí: {url}",
   "update.now": "Actualizar ahora",
   "update.automatic": "Actualizar automáticamente",
   "update.checking": "Buscando…",

@@ -71,9 +71,9 @@
     <DockPanel Margin="24">
         <!-- Heading -->
         <StackPanel DockPanel.Dock="Top" Spacing="3" Margin="0,0,0,14">
-            <TextBlock Text="{Binding Title}" FontSize="{DynamicResource TypeTitleSize}" FontWeight="SemiBold"
-                       Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
-            <TextBlock Text="Pick a type, set it, then Save. Clear removes the action."
+            <!-- test build 3 (the owner, 1 Dec 2026): the name ("Pen button 2") was written twice, in the window's top bar and
+                 again here. Once is enough: the top bar keeps it. -->
+            <TextBlock x:Name="ChangeHint" Text="Pick a type, set it, then Save. Clear removes the action."
                        Foreground="{DynamicResource TextMutedBrush}" />
         </StackPanel>
 

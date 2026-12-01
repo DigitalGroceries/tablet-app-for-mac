@@ -55,6 +55,11 @@
     "route": "home"
   },
   {
+    "text": "推荐给朋友",
+    "path": "主页",
+    "route": "home"
+  },
+  {
     "text": "捐赠",
     "path": "主页",
     "route": "home"

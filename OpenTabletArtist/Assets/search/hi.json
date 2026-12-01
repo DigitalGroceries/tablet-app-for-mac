@@ -50,6 +50,11 @@
     "route": "home"
   },
   {
+    "text": "दोस्त को सुझाएँ",
+    "path": "होम",
+    "route": "home"
+  },
+  {
     "text": "दान",
     "path": "होम",
     "route": "home"

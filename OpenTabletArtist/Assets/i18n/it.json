@@ -135,6 +135,8 @@
   "home.needs_attention": "richiede attenzione",
   "update.check_now": "Verifica aggiornamenti ora",
   "home.donation": "Donazione",
+  "home.recommend": "Consiglia a un amico",
+  "home.recommend.text": "Vorrei consigliarti un’alternativa gratuita al driver Wacom per i Mac con chip Apple. L’ultimo driver Intuos di Wacom supporta solo fino a macOS 11. Tablet App for Mac riparte da lì e riporta in vita le tue fidate tavolette Wacom.\n\nHai una tavoletta Wacom più recente? Puoi usare questa app anche al posto del driver Wacom. Conosce già la maggior parte dei modelli attuali.\n\nTablet App for Mac è organizzata come l’interfaccia dell’app Wacom originale, quindi non c’è niente di nuovo da imparare. Provata su macOS 27 Golden Gate su un Mac con chip Apple, e dagli utenti con Wacom Intuos3, Intuos4, Intuos5, Intuos Pro, Intuos Bluetooth e Bamboo Fun.\n\nPuoi scaricarla qui: {url}",
   "update.now": "Aggiorna ora",
   "update.automatic": "Aggiorna automaticamente",
   "update.checking": "Verifica in corso…",

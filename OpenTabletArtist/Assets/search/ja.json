@@ -55,6 +55,11 @@
     "route": "home"
   },
   {
+    "text": "友達にすすめる",
+    "path": "ホーム",
+    "route": "home"
+  },
+  {
     "text": "寄付",
     "path": "ホーム",
     "route": "home"
