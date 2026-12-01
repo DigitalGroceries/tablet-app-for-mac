@@ -1434,20 +1434,89 @@
         <Setter Property="TextElement.Foreground" Value="{DynamicResource TabOffTextBrush}" />
     </Style>
 
-    <!-- ToggleSwitch: the "on" track uses the theme accent (Fluent's default reads blue, off-theme in
-         the Sakura skin — e.g. the Output Mode "Absolute" switch, #297). V30: SwitchOnFillBrush, dark on the light
-         steps (the light track was invisible on a light window, test build 2 check, 23 Nov 2026). -->
-    <Style Selector="ToggleSwitch:checked /template/ Border#SwitchKnobBounds">
-        <Setter Property="Background" Value="{DynamicResource SwitchOnFillBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource SwitchOnFillBrush}" />
+    <!-- (Until Version 31 the "on" track was filled with SwitchOnFillBrush here; since V32 the switch is a black slot with a chrome lever, see below.) -->
+
+    <!-- V32 (Digital Groceries, 1 Dec 2026, his picture of a hardware slide switch: "Change these to look similar to this", and
+         his folder Themes/GUI Examples to learn from): every On/Off switch is a slot cut into the panel with a small chrome
+         lever in it, and three small lamps in the slot beside the lever: dark while the switch is Off, lit white while it
+         is On. The slot is the same black in both positions and in every look; it lies below the panel, shaded under its top
+         edge with a hair of light on its lower lip. The lever is polished metal lit from the top left and casts a soft
+         shadow into the slot. The Fluent switch fades its Off track out and its On track in: both are this slot, the Off
+         one with the dark lamps on its right, the On one with the lit lamps on its left. The selectors carry a state
+         (:checked, :unchecked ...) because the Fluent template sets these values itself, and only a state style beats it. -->
+    <Style Selector="ToggleSwitch:checked /template/ Border#OuterBorder, ToggleSwitch:unchecked /template/ Border#OuterBorder, ToggleSwitch:pointerover /template/ Border#OuterBorder, ToggleSwitch:pressed /template/ Border#OuterBorder, ToggleSwitch:disabled /template/ Border#OuterBorder, ToggleSwitch:checked /template/ Border#SwitchKnobBounds, ToggleSwitch:unchecked /template/ Border#SwitchKnobBounds, ToggleSwitch:pointerover /template/ Border#SwitchKnobBounds, ToggleSwitch:pressed /template/ Border#SwitchKnobBounds, ToggleSwitch:disabled /template/ Border#SwitchKnobBounds">
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                <GradientStop Color="#030303" Offset="0" />
+                <GradientStop Color="#0B0B0B" Offset="0.5" />
+                <GradientStop Color="#1C1C1C" Offset="1" />
+            </LinearGradientBrush>
+        </Setter>
+        <Setter Property="BorderBrush" Value="#000000" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BoxShadow" Value="inset 0 2 3 0 #E0000000, 0 1 0 0 #66E4E4E4" />
     </Style>
-    <Style Selector="ToggleSwitch:checked:pointerover /template/ Border#SwitchKnobBounds">
-        <Setter Property="Background" Value="{DynamicResource SwitchOnFillBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource SwitchOnFillBrush}" />
+    <Style Selector="ToggleSwitch:checked /template/ Border#OuterBorder, ToggleSwitch:unchecked /template/ Border#OuterBorder, ToggleSwitch:pointerover /template/ Border#OuterBorder, ToggleSwitch:pressed /template/ Border#OuterBorder, ToggleSwitch:disabled /template/ Border#OuterBorder">
+        <Setter Property="Child">
+            <Template>
+                <Grid ColumnDefinitions="*,*" IsHitTestVisible="False">
+                    <StackPanel Classes="switchLamps lampsOff" Grid.Column="1" Orientation="Horizontal" Spacing="2.5"
+                                HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Ellipse Classes="switchLamp" /><Ellipse Classes="switchLamp" /><Ellipse Classes="switchLamp" />
+                    </StackPanel>
+                </Grid>
+            </Template>
+        </Setter>
     </Style>
-    <Style Selector="ToggleSwitch:checked:pressed /template/ Border#SwitchKnobBounds">
-        <Setter Property="Background" Value="{DynamicResource SwitchOnFillBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource SwitchOnFillBrush}" />
+    <Style Selector="ToggleSwitch:checked /template/ Border#SwitchKnobBounds, ToggleSwitch:unchecked /template/ Border#SwitchKnobBounds, ToggleSwitch:pointerover /template/ Border#SwitchKnobBounds, ToggleSwitch:pressed /template/ Border#SwitchKnobBounds, ToggleSwitch:disabled /template/ Border#SwitchKnobBounds">
+        <Setter Property="Child">
+            <Template>
+                <Grid ColumnDefinitions="*,*" IsHitTestVisible="False">
+                    <StackPanel Classes="switchLamps lampsOn" Grid.Column="0" Orientation="Horizontal" Spacing="2.5"
+                                HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Ellipse Classes="switchLamp" /><Ellipse Classes="switchLamp" /><Ellipse Classes="switchLamp" />
+                    </StackPanel>
+                </Grid>
+            </Template>
+        </Setter>
+    </Style>
+    <Style Selector="ToggleSwitch Ellipse.switchLamp">
+        <Setter Property="Width" Value="3" />
+        <Setter Property="Height" Value="3" />
+        <Setter Property="Fill" Value="#2C2C2C" />
+    </Style>
+    <Style Selector="ToggleSwitch StackPanel.lampsOn > Ellipse.switchLamp">
+        <Setter Property="Fill" Value="#E4E4E4" />
+        <Setter Property="Effect">
+            <DropShadowEffect Color="#E4E4E4" OffsetX="0" OffsetY="0" BlurRadius="4" Opacity="0.9" />
+        </Setter>
+    </Style>
+    <Style Selector="ToggleSwitch:disabled StackPanel.lampsOn > Ellipse.switchLamp">
+        <Setter Property="Fill" Value="#6A6A6A" />
+        <Setter Property="Effect" Value="{x:Null}" />
+    </Style>
+    <Style Selector="ToggleSwitch /template/ Grid#PART_MovingKnobs">
+        <Setter Property="Effect">
+            <DropShadowEffect Color="#000000" OffsetX="1.5" OffsetY="2" BlurRadius="3" Opacity="0.75" />
+        </Setter>
+    </Style>
+    <Style Selector="ToggleSwitch:checked /template/ Ellipse#SwitchKnobOn, ToggleSwitch:unchecked /template/ Ellipse#SwitchKnobOn, ToggleSwitch:pointerover /template/ Ellipse#SwitchKnobOn, ToggleSwitch:pressed /template/ Ellipse#SwitchKnobOn, ToggleSwitch:disabled /template/ Ellipse#SwitchKnobOn, ToggleSwitch:checked /template/ Ellipse#SwitchKnobOff, ToggleSwitch:unchecked /template/ Ellipse#SwitchKnobOff, ToggleSwitch:pointerover /template/ Ellipse#SwitchKnobOff, ToggleSwitch:pressed /template/ Ellipse#SwitchKnobOff, ToggleSwitch:disabled /template/ Ellipse#SwitchKnobOff">
+        <Setter Property="Width" Value="18" />
+        <Setter Property="Height" Value="14" />
+        <Setter Property="Stroke" Value="#101010" />
+        <Setter Property="StrokeThickness" Value="0.8" />
+        <Setter Property="Fill">
+            <LinearGradientBrush StartPoint="35%,0%" EndPoint="65%,100%">
+                <GradientStop Color="#E4E4E4" Offset="0" />
+                <GradientStop Color="#D2D2D2" Offset="0.28" />
+                <GradientStop Color="#6A6A6A" Offset="0.52" />
+                <GradientStop Color="#9A9A9A" Offset="0.76" />
+                <GradientStop Color="#D4D4D4" Offset="1" />
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+    <Style Selector="ToggleSwitch:disabled /template/ Grid#PART_MovingKnobs">
+        <Setter Property="Opacity" Value="0.45" />
     </Style>
 
     <!-- Version 1: no text box or drop-down wider than the longest entry it holds (Controls/FitWidth.cs). -->
