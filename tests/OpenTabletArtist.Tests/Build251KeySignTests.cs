@@ -17,6 +17,7 @@ public class Build251KeySignTests
     [InlineData("Plus", "+")]
     [InlineData("ForwardSlash", "/")]
     [InlineData("Backslash", "\\")]
+    [InlineData("Clear", "⌧")]
     [InlineData("D7", "7")]
     [InlineData("Home", "Home")]
     public void KeyDisplayName_ShowsTheSignOnTheKey(string value, string shown) =>
@@ -32,6 +33,15 @@ public class Build251KeySignTests
             AuxKeyBinding.None, AuxKeyBinding.None));
         Assert.EndsWith(sign, text);
         Assert.DoesNotContain(key, text);
+    }
+
+    /// <summary>#251 S10: the Change window had two "Clear"s: the keypad key under More keys and the button that
+    /// removes the action. The key now shows Apple's sign for it.</summary>
+    [Fact]
+    public void TheKeypadClearKey_IsNotASecondClear()
+    {
+        Assert.DoesNotContain(AuxKeyBinding.Options, o => o.Display == "Clear");
+        Assert.Equal("⌧", AuxKeyBinding.KeyDisplayName("Clear"));
     }
 
     [Fact]

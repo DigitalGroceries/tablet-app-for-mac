@@ -22,9 +22,10 @@ public static class TypedValue
         return true;
     }
 
-    /// <summary>A value as its box shows it (invariant culture, the box's number of decimals).</summary>
+    /// <summary>A value as its box shows it: the box's number of decimals, with the user's own decimal sign (#251 S3: the
+    /// Mapping Size box showed "100.0" beside "100,0%" in the table). <see cref="TryParse"/> takes a point or a comma.</summary>
     public static string Format(double value, int decimals) =>
-        value.ToString("F" + Math.Max(0, decimals), CultureInfo.InvariantCulture);
+        value.ToString("F" + Math.Max(0, decimals), CultureInfo.CurrentCulture);
 }
 
 /// <summary>

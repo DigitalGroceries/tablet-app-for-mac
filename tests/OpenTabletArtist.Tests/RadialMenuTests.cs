@@ -181,6 +181,16 @@ public class RadialMenuBindingTests
         Assert.StartsWith("Radial menu: Undo, Redo, Copy", d);
     }
 
+    /// <summary>#251 S1 (the test of V31 build 1): the BUTTON 2 box read "Radial menu: Undo, Redo, Copy…", and the
+    /// "…" looked like text cut off. The summary names the first three slices with no "…".</summary>
+    [Fact]
+    public void Describe_HasNoEllipsis_AfterTheFirstThreeSlices()
+    {
+        var d = AuxKeyBinding.Describe(AuxBinding.RadialMenu(RadialMenuJson.Serialize(RadialMenuDefaults.Create())));
+        Assert.Equal("Radial menu: Undo, Redo, Copy", d);
+        Assert.DoesNotContain("…", d);
+    }
+
     [Fact]
     public void RadialMenu_WithNoJson_GetsTheDefaultMenu()
     {

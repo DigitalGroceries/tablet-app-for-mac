@@ -440,6 +440,9 @@ public static class AuxKeyBinding
         "Section" => "§", "Grave" => "`",
         "ForwardSlash" or "Slash" => "/", "Backslash" => "\\",
         "Semicolon" => ";", "Quote" => "'", "Comma" => ",", "Period" => ".",
+        // #251 S10: the keypad's Clear key by Apple's sign for it, so it is not a second "Clear" next to the
+        // Change window's own Clear button (which removes the action).
+        "Clear" => "⌧",
         _ => null,
     };
 
