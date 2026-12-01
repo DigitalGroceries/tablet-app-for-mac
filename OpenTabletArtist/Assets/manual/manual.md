@@ -101,6 +101,7 @@ Tablet App for Mac sets up a pen tablet on macOS: pen feel, buttons, mapping, Ex
 - Health rows: problems found, each with **Fix** or a specific action where one exists. **Fix** works with the pen even while the pen tip or eraser is disabled.
 - **Open driver page**: shown when the driver is not reachable.
 - **Donation** (Version 31, just above Check for updates now) opens the website's Support page, with the ways to give a tip. The app is free.
+- **Tell a friend** (Version 31, the yellow button to the right of Credits and licences) opens a small frame with a short recommendation and the address where the app is downloaded. Click **Copy**, then paste it into a message or an email.
 - **Check for updates now** and **Earlier versions…**: see Updating.
 
 ## Tablet page layout
@@ -292,7 +293,7 @@ A test canvas with a precise crosshair cursor. If the canvas says "Drawing is of
 
 ![Scribble](img/63-scribble-draw.png)
 
-**Mark positions** draws a dot for each position the tablet reports. **Clear**, **Copy**. **Cmd+Z** undoes the last stroke (or a Clear) and **Cmd+Shift+Z** does it again; the radial menu's Undo and Redo send the same keys. **Record** and **Stop** save a stroke recording.
+**Mark positions** draws a dot for each position the tablet reports. **Clear**, **Copy**. **Cmd+Z** undoes the last stroke (or a Clear) and **Cmd+Shift+Z** does it again; the radial menu's Undo and Redo send the same keys. From Version 31: tap a colour on the **colour palette** and the brush here takes that colour; and the **Keys:** line under the canvas shows the last keys the app received, so you can see what a tablet button, the Touch Ring or the floating keyboard really sends. **Record** and **Stop** save a stroke recording.
 
 ## Settings
 
