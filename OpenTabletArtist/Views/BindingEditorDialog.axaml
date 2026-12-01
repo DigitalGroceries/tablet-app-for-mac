@@ -183,9 +183,13 @@
             </StackPanel>
 
             <!-- Scroll -->
-            <StackPanel Spacing="7" IsVisible="{Binding IsScrollTab}">
+            <!-- test build 3 (the owner, 1 Dec 2026: "all smashed together"): with the Reverse switch the seven choices in one
+                 column no longer fitted, and Speed lay under Clear / Save / Cancel. Two columns, and a scroll bar if a
+                 language still needs more room. -->
+            <ScrollViewer x:Name="ScrollTabScroller" VerticalScrollBarVisibility="Auto" IsVisible="{Binding IsScrollTab}">
+            <StackPanel x:Name="ScrollTabPanel" Spacing="7">
                 <TextBlock Text="Direction" Classes="caption" />
-                <StackPanel Spacing="6">
+                <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="56"><StackPanel Spacing="6">
                     <RadioButton Content="Scroll up" GroupName="sc"
                                  IsChecked="{Binding SelectedScroll, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=Up}" />
                     <RadioButton Content="Scroll down" GroupName="sc"
@@ -194,6 +198,7 @@
                                  IsChecked="{Binding SelectedScroll, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=Left}" />
                     <RadioButton Content="Scroll right" GroupName="sc"
                                  IsChecked="{Binding SelectedScroll, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=Right}" />
+                    </StackPanel><StackPanel Grid.Column="1" Spacing="6">
                     <RadioButton Content="{Binding PenScrollLabel}" GroupName="sc"
                                  ToolTip.Tip="{Binding PenScrollTip}"
                                  IsChecked="{Binding SelectedScroll, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=Pen}" />
@@ -203,7 +208,7 @@
                     <RadioButton Content="{Binding PenPanZoomLabel}" GroupName="sc"
                                  ToolTip.Tip="{Binding PenPanZoomTip}"
                                  IsChecked="{Binding SelectedScroll, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=PanZoom}" />
-                </StackPanel>
+                </StackPanel></Grid>
                 <StackPanel Spacing="6" Margin="0,8,0,0" IsVisible="{Binding ShowGestureSpeed}">
                     <TextBlock Text="{Binding SpeedLabel}" Classes="caption" />
                     <Grid ColumnDefinitions="Auto,*,Auto,52" ColumnSpacing="8">
@@ -228,6 +233,7 @@
                                   AutomationProperties.Name="{Binding ReverseLabel}" />
                 </Grid>
             </StackPanel>
+            </ScrollViewer>
 
             <!-- Media (consumer keys — stored as keyboard bindings, no modifiers). -->
             <StackPanel Spacing="7" IsVisible="{Binding IsMediaTab}">
