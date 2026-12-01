@@ -103,8 +103,8 @@ def main():
     to_rgb(brushed(H, W, 196, 9, 26), (0.985, 1.0, 1.015)).save(os.path.join(out, "metal-light.jpg"), quality=90)
     # black anodised aluminium (dark): around #26282A
     to_rgb(brushed(H, W, 38, 5.5, 16), (0.98, 1.0, 1.03)).save(os.path.join(out, "metal-dark.jpg"), quality=90)
-    # curly koa (light): honey gold with darker grain lines and a strong flame
-    figured_wood(H, W, [(0, (118, 66, 28)), (0.35, (170, 104, 48)), (0.7, (204, 140, 70)), (1, (228, 174, 100))],
+    # curly koa (light): honey gold with darker grain lines and a strong flame; light enough for dark words on it (V32 readability)
+    figured_wood(H, W, [(0, (150, 96, 44)), (0.35, (196, 138, 72)), (0.7, (222, 172, 106)), (1, (238, 200, 140))],
                  lines=70, flow=0.06, flame=0.13, flame_waves=30, warp_curl=0.8).save(os.path.join(out, "wood-light.jpg"), quality=90)
     # dark figured rosewood / mahogany: deep red-brown with a quieter curl
     figured_wood(H, W, [(0, (24, 9, 5)), (0.4, (64, 25, 13)), (0.75, (104, 44, 22)), (1, (140, 66, 34))],

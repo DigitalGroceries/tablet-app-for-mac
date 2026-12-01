@@ -51,8 +51,15 @@ public static class LightnessService
     public static readonly byte[] DarkSkinGreys = { 0x10, 0x14, 0x18, 0x1C, 0x20, 0x24, 0x28, 0x2C, 0x30 };
     public static readonly byte[] LightSkinGreys = { 0x84, 0x89, 0x8E, 0x94, 0x99, 0x9E, 0xA4, 0xA9, 0xAE };
 
+    /// <summary>V32: the four material looks. Light metal and light wood keep nine light steps (their backdrops are light),
+    /// the dark ones nine dark steps.</summary>
+    public static readonly byte[] LightMaterialGreys = { 0x84, 0x89, 0x8E, 0x94, 0x99, 0x9E, 0xA4, 0xA9, 0xAE };
+    public static readonly byte[] DarkMaterialGreys = { 0x10, 0x14, 0x18, 0x1C, 0x20, 0x24, 0x28, 0x2C, 0x30 };
+
     public static byte[] GreysFor(string theme) => theme switch
     {
+        ThemeService.MetalLight or ThemeService.WoodLight => LightMaterialGreys,
+        ThemeService.MetalDark or ThemeService.WoodDark => DarkMaterialGreys,
         ThemeService.Anime => LightSkinGreys,
         ThemeService.DarkSakura or ThemeService.Custom => DarkSkinGreys,
         _ => BaseGreys,
@@ -62,13 +69,15 @@ public static class LightnessService
     /// (#181818), Rose on its lightest.</summary>
     public static int DefaultStepFor(string theme) => theme switch
     {
+        ThemeService.MetalLight or ThemeService.WoodLight => 6,
+        ThemeService.MetalDark or ThemeService.WoodDark => 4,
         ThemeService.Anime => LightSkinGreys.Length - 1,
         ThemeService.DarkSakura or ThemeService.Custom => 2,
         _ => DefaultStep,
     };
 
     /// <summary>Each skin remembers its own step; the grey themes share one (the key since build R2).</summary>
-    public static string KeyFor(string theme) => IsSkin(theme) ? Key + ":" + theme : Key;
+    public static string KeyFor(string theme) => IsSkin(theme) || ThemeService.IsMaterial(theme) ? Key + ":" + theme : Key;
 
     static string Theme => ThemeService.SavedChoice;
 
@@ -97,6 +106,10 @@ public static class LightnessService
         ThemeService.Anime => 0.20,
         ThemeService.DarkSakura => 0.16,
         ThemeService.Custom => 0.14,
+        // V32: metal greys lean a little to cool steel, wood greys clearly to the wood's amber
+        ThemeService.MetalLight or ThemeService.MetalDark => 0.08,
+        ThemeService.WoodLight => 0.30,
+        ThemeService.WoodDark => 0.34,
         _ => 0,
     };
 
@@ -108,6 +121,9 @@ public static class LightnessService
             ThemeService.Anime => SkinColorSettings.SakuraAccentHex,
             ThemeService.DarkSakura => SkinColorSettings.DarkSakuraAccentHex,
             ThemeService.Custom => CustomThemeSettings.AccentHex,
+            ThemeService.MetalLight or ThemeService.MetalDark => "#6F8296",
+            ThemeService.WoodLight => "#B07032",
+            ThemeService.WoodDark => "#8A3E1C",
             _ => "#808080",
         };
         return Color.TryParse(hex, out var c) ? c : Color.FromRgb(0xE0, 0x21, 0x8A);
@@ -275,7 +291,7 @@ public static class LightnessService
         // than #E4), down to 3.5:1 at Lightness 5. So the top of the shade is held back until the word has 4.5:1 a fifth of
         // the way down. The darkest step is drawn exactly as before.
         var top = r.Top;
-        double need = IsSkin(Theme) ? WordContrast + 0.1 : WordContrast;   // a skin's greys are tinted afterwards: room for the rounding
+        double need = IsSkin(Theme) || ThemeService.IsMaterial(Theme) ? WordContrast + 0.1 : WordContrast;   // a skin's greys are tinted afterwards: room for the rounding
         while (top.R > p.Control.R + 8 && Contrast(p.Text, ShadeAt(top, r.Bottom, WordBandTop)) < need) top = Shift(top, -1);
         return (top, r.Bottom, r.Outline, r.Edge, r.Shadow, r.PressedShadow);
     }
@@ -544,7 +560,7 @@ public static class LightnessService
     }
 
     public static bool DrivesTheme(string choice) =>
-        choice is ThemeService.Wacom or ThemeService.Light or ThemeService.Dark or ThemeService.System;
+        choice is ThemeService.Wacom or ThemeService.Light or ThemeService.Dark or ThemeService.System || ThemeService.IsMaterial(choice);
 
     /// <summary>The keys this service sets, with their colours, for the given step.</summary>
     public static (string Key, Color Color)[] Resources(int step)
@@ -645,6 +661,13 @@ public static class LightnessService
                 if (!(skin && SkinOwned.Contains(k))) palette[k] = new SolidColorBrush(T(c));
             foreach (var (k, v) in RaisedResources(step, RaisedVariant)) palette[k] = v;
             foreach (var (k, v) in SunkenResources(step)) palette[k] = v;
+            if (ThemeService.IsMaterial(theme) && MaterialBackdrop(theme) is { } backdrop)
+            {
+                palette["AppBackdropImageBrush"] = backdrop;
+                // the words that sit straight on the light wood (Home's about line, the search hint) need a quieter grain under
+                // them: a thin light veil over the picture (V31 readability audit: 3:1 or more on every step)
+                if (theme == ThemeService.WoodLight) palette["BackdropScrimBrush"] = new SolidColorBrush(Color.FromArgb(0x48, 0xE4, 0xE4, 0xE4));
+            }
         }
         // in place of the last palette (it keeps its place: after the app's own colour files, so it comes before them, and
         // before NoNearWhite's dictionary, which stays last)
@@ -655,6 +678,33 @@ public static class LightnessService
         NoNearWhite.Apply(app);   // R12
         Changed?.Invoke();
     }
+
+    /// <summary>V32: the picture behind the window in a material look (Assets/themes, drawn by tools/make_theme_textures.py),
+    /// filling the window. Null if the picture cannot be read - then the look's plain greys show, nothing breaks.</summary>
+    public static IBrush? MaterialBackdrop(string theme)
+    {
+        string? file = theme switch
+        {
+            ThemeService.MetalLight => "metal-light.jpg", ThemeService.MetalDark => "metal-dark.jpg",
+            ThemeService.WoodLight => "wood-light.jpg", ThemeService.WoodDark => "wood-dark.jpg", _ => null,
+        };
+        if (file is null) return null;
+        try
+        {
+            if (!MaterialPictures.TryGetValue(file, out var bmp))
+            {
+                using var s = Avalonia.Platform.AssetLoader.Open(new Uri($"avares://OpenTabletArtist/Assets/themes/{file}"));
+                MaterialPictures[file] = bmp = new Avalonia.Media.Imaging.Bitmap(s);
+            }
+            return new ImageBrush(bmp) { Stretch = Stretch.UniformToFill, AlignmentX = AlignmentX.Center, AlignmentY = AlignmentY.Center };
+        }
+        catch (Exception e)
+        {
+            AppLog.Warn($"Theme picture {file} could not be read", e);
+            return null;
+        }
+    }
+    static readonly System.Collections.Generic.Dictionary<string, Avalonia.Media.Imaging.Bitmap> MaterialPictures = new();
 
     /// <summary>Scribble canvas paper for the current step (soft grey, never white).</summary>
     public static Color CanvasColor => For(Saved).Canvas;

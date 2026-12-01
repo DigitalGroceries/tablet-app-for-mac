@@ -28,6 +28,9 @@ public class V31ThemeShots
     {
         (ThemeService.Wacom, "graphite"), (ThemeService.DarkSakura, "burgundy"),
         (ThemeService.Custom, "custom"), (ThemeService.Anime, "rose"),
+        // V32 (TASKS #262): the four material looks get the same checks at every Lightness step
+        (ThemeService.MetalLight, "brushed-metal"), (ThemeService.MetalDark, "black-metal"),
+        (ThemeService.WoodLight, "golden-wood"), (ThemeService.WoodDark, "dark-wood"),
     };
 
     static void Save(Window w, string name)
@@ -160,7 +163,7 @@ public class V31ThemeShots
         var bad = new System.Collections.Generic.List<string>();
         try
         {
-            foreach (var id in new[] { ThemeService.Wacom, ThemeService.Light, ThemeService.Dark, ThemeService.Anime, ThemeService.DarkSakura, ThemeService.Custom })
+            foreach (var id in new[] { ThemeService.Wacom, ThemeService.Light, ThemeService.Dark, ThemeService.Anime, ThemeService.DarkSakura, ThemeService.Custom, ThemeService.MetalLight, ThemeService.MetalDark, ThemeService.WoodLight, ThemeService.WoodDark })
             {
                 var tvm = Choose(id);
                 Assert.True(tvm.LightnessApplies, $"{id}: the Lightness slider is greyed");   // L7.11
