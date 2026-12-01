@@ -71,7 +71,7 @@ public partial class RadialMenuEditorViewModel : ObservableObject
         Localizer.Te("binding.mouse.left", "Left click"),
         Localizer.Te("binding.mouse.right", "Right click"),
         Localizer.Te("binding.mouse.middle", "Middle click"),
-        Localizer.Te("binding.mouse.double_click", "Double Click"),
+        Localizer.Te("binding.mouse.double_click", "Double click"),
     };
     public string SetKeysLabel => Localizer.Te("radial.set_keys", "Set keystroke…");
     public string ChooseAppLabel => Localizer.Te("radial.choose_app", "Choose app…");

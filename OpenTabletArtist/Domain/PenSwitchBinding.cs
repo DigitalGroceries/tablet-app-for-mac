@@ -45,7 +45,7 @@ public static class PenSwitchBinding
         [AdaptiveBindingPath] = "Adaptive Binding",
         [WindowsInkButtonHandlerPath] = "Windows Ink",
         [MouseBindingPath] = "Mouse Button Binding",
-        [AuxKeyBinding.DoubleClickBindingPath] = "Double Click",
+        [AuxKeyBinding.DoubleClickBindingPath] = "Double click",
         [OwnWindowBindingPath] = "Off (clicks in this app only)",
         [PenScrollBinding.BindingTypeName] = "Pen scroll",
         [PenZoomBinding.BindingTypeName] = "Pen zoom",
@@ -109,7 +109,7 @@ public static class PenSwitchBinding
         // V29 #183: these show on the pen cards ("Modified to None"), so they follow the language
         if (path == null) return Localizer.Te("binding.none", "None");
         if (path == MouseBindingPath) return Localizer.Te("binding.mouse_button", "Mouse button");
-        if (path == AuxKeyBinding.DoubleClickBindingPath) return Localizer.Te("binding.mouse.double_click", "Double Click");
+        if (path == AuxKeyBinding.DoubleClickBindingPath) return Localizer.Te("binding.mouse.double_click", "Double click");
         if (path == OwnWindowBindingPath) return Localizer.Te("binding.own_window_off", "Off (clicks in this app only)");
         if (path.EndsWith("MouseScrollBinding", StringComparison.Ordinal)) return "Mouse scroll";
         if (path == PenScrollBinding.BindingTypeName)

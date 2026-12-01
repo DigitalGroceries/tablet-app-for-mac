@@ -136,7 +136,7 @@ public partial class RingModesEditor : ObservableObject
         Mouse("binding.mouse.left", "Left click", "Left"),
         Mouse("binding.mouse.right", "Right click", "Right"),
         Mouse("binding.mouse.middle", "Middle click", "Middle"),
-        Mouse("binding.mouse.double_click", "Double Click", AuxKeyBinding.DoubleClickValue),
+        Mouse("binding.mouse.double_click", "Double click", AuxKeyBinding.DoubleClickValue),
         MediaItem("Mute"), MediaItem("VolumeUp"), MediaItem("VolumeDown"), MediaItem("PlayPause"),
         MediaItem("PreviousSong"), MediaItem("NextSong"), MediaItem("BrightnessUp"), MediaItem("BrightnessDown"),
     };

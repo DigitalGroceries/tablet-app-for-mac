@@ -87,9 +87,11 @@
 
                 <!-- Combo preview: CTRL + ALT + E (keyboard tab only). -->
                 <Grid Grid.Column="1" IsVisible="{Binding IsKeyboardTab}">
-                    <TextBlock Text="No key selected" IsVisible="{Binding ComboEmpty}"
-                               HorizontalAlignment="Center" VerticalAlignment="Center"
-                               FontStyle="Italic" Foreground="{DynamicResource TextMutedBrush}" />
+                    <!-- V32 (Digital Groceries, 1 Dec 2026: "That text font is so small I couldnt see it"; its slanted last letter was cut
+                         off): upright, at the dialog's text size and in the readable secondary grey. -->
+                    <TextBlock x:Name="NoKeySelectedText" Text="No key selected" IsVisible="{Binding ComboEmpty}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
                     <ItemsControl ItemsSource="{Binding ComboParts}" IsVisible="{Binding !ComboEmpty}" HorizontalAlignment="Center"
                                   VerticalAlignment="Center"
                                   ItemsPanel="{StaticResource ComboPartsPanel}"
@@ -176,7 +178,7 @@
                                  IsChecked="{Binding SelectedMouseButton, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=Backward}" />
                     <RadioButton Content="Forward button" GroupName="mb"
                                  IsChecked="{Binding SelectedMouseButton, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=Forward}" />
-                    <RadioButton Content="Double Click" GroupName="mb"
+                    <RadioButton Content="Double click" GroupName="mb"
                                  ToolTip.Tip="Posts a left-button double-click at the cursor (click count 1 then 2)."
                                  IsChecked="{Binding SelectedMouseButton, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=DoubleClick}" />
                 </StackPanel>

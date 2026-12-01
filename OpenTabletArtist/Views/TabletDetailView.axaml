@@ -1568,7 +1568,8 @@
             <StackPanel IsEnabled="{Binding CanEditHover}">
                 <!-- Master On/Off header row. -->
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="2,2,2,10">
-                    <TextBlock Grid.Column="0" Text="Hover limit" Classes="SectionLabel" VerticalAlignment="Center" />
+                    <!-- V32 (Digital Groceries, 1 Dec 2026: "Do them all"): the heading in plain letters, like "All buttons" and "Touch Ring" beside their switches. -->
+                    <TextBlock x:Name="LblHoverLimit" Grid.Column="0" Text="Hover limit" VerticalAlignment="Center" />
                     <!-- V32 (Digital Groceries, 1 Dec 2026, Hover page: "These 2"): every switch reads "Off  switch  On", a word on each side. -->
                     <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                         <TextBlock Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />

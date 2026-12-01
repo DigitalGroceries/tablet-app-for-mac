@@ -24,7 +24,7 @@ public class DoubleClickBindingTests
         Assert.Equal(AuxKeyBinding.DoubleClickBindingPath, store!.Path);
         Assert.Equal(AuxKind.Mouse, AuxKeyBinding.ReadBinding(store)!.Kind);
         Assert.Equal(AuxKeyBinding.DoubleClickValue, AuxKeyBinding.ReadBinding(store)!.MouseButton);
-        Assert.Equal("Double Click", AuxKeyBinding.Describe(AuxKeyBinding.ReadBinding(store)!));
+        Assert.Equal("Double click", AuxKeyBinding.Describe(AuxKeyBinding.ReadBinding(store)!));
     }
 
     [Fact]
@@ -41,6 +41,6 @@ public class DoubleClickBindingTests
     public void MouseButtonOptions_include_DoubleClick()
     {
         Assert.Contains(AuxKeyBinding.MouseButtonOptions,
-            o => o.Display == "Double Click" && o.Value == AuxKeyBinding.DoubleClickValue);
+            o => o.Display == "Double click" && o.Value == AuxKeyBinding.DoubleClickValue);
     }
 }

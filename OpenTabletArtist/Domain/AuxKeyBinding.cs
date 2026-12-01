@@ -358,7 +358,7 @@ public static class AuxKeyBinding
         "Middle" => Localizer.Te("binding.mouse.middle", "Middle click"),
         "Backward" => Localizer.Te("binding.mouse.back", "Back button"),
         "Forward" => Localizer.Te("binding.mouse.forward", "Forward button"),
-        DoubleClickValue => Localizer.Te("binding.mouse.double_click", "Double Click"),
+        DoubleClickValue => Localizer.Te("binding.mouse.double_click", "Double click"),
         _ => button,
     };
 
@@ -389,7 +389,7 @@ public static class AuxKeyBinding
         new("Middle", "Middle"),
         new("Back", "Backward"),
         new("Forward", "Forward"),
-        new(Localizer.Te("binding.mouse.double_click", "Double Click"), DoubleClickValue),
+        new(Localizer.Te("binding.mouse.double_click", "Double click"), DoubleClickValue),
     };
 
     internal static PluginSettingStore NewStore(string path)

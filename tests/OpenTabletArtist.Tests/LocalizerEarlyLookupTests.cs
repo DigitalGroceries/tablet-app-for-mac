@@ -24,8 +24,8 @@ public class LocalizerEarlyLookupTests
     {
         Localizer.ResetForTests();
 
-        Assert.Equal("Double Click", Localizer.Te("binding.mouse.double_click", "Double Click"));
-        Assert.Contains(AuxKeyBinding.MouseButtonOptions, o => o.Display == "Double Click");
+        Assert.Equal("Double click", Localizer.Te("binding.mouse.double_click", "Double click"));
+        Assert.Contains(AuxKeyBinding.MouseButtonOptions, o => o.Display == "Double click");
         Assert.False(Localizer.IsLoaded);
     }
 }
