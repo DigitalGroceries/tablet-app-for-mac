@@ -96,7 +96,12 @@
                                          button". So: a call-to-action button (light on dark), big type, as wide as the card's text. -->
                                     <!-- The text is its own TextBlock with local size and colour: the app's TextBlock style would
                                          otherwise shrink a button's plain-string text to the body size. -->
+                                    <!-- V32 (Digital Groceries, 1 Dec 2026: "when the pen hovers anywhere in the 'Your tablets' sunken frame ... the same
+                                         message apears 'Double click to open this tablets setting'. This message shouldnt be showing when I hoover over
+                                         the red button"): the card's double-click hint is about the card, not about the buttons on it, so it is
+                                         switched off over both buttons (ToolTip.ServiceEnabled="False"). -->
                                     <Button x:Name="KeysNotSetUpLink" Theme="{StaticResource CallToActionButton}" Command="{Binding OpenExpressKeysCommand}"
+                                            ToolTip.ServiceEnabled="False"
                                             IsVisible="{Binding HasKeysNotSetUp}" Margin="0,16,0,4" Padding="28,20" MinHeight="72"
                                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
                                         <TextBlock x:Name="KeysNotSetUpText" Text="{Binding KeysNotSetUpText}" FontSize="22" FontWeight="SemiBold"
@@ -106,6 +111,7 @@
                                          only other item, Open tablet settings, is the Tablet tab; Forget this tablet stays here as its own
                                          smaller, quieter red button under the big one, and still asks first (#575). -->
                                     <Button x:Name="ForgetTabletButton" Theme="{StaticResource GhostButton}" Classes="dangerText"
+                                            ToolTip.ServiceEnabled="False"
                                             Command="{Binding ForgetCommand}" Content="{Binding ForgetText}"
                                             AutomationProperties.Name="{Binding ForgetText}"
                                             HorizontalAlignment="Left" Margin="0,10,0,0" Padding="14,6" />
