@@ -14,7 +14,7 @@
                           SelectedItem="{Binding SelectedLanguage}"
                           DisplayMemberBinding="{Binding NativeName}" />
                 <TextBlock Text="{Binding LanguageNote}" TextWrapping="Wrap"
-                           Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" />
+                           Foreground="{DynamicResource TextSecondaryBrush}" FontSize="13" />
             </StackPanel>
         </c:Section>
 

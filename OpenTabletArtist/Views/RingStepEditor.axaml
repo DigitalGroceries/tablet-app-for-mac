@@ -29,10 +29,10 @@
         </Grid>
         <!-- Digital Groceries 9 Nov: one plain note on what turning the ring does and where, then the app setting it
              needs on its own "Setup:" line. -->
-        <TextBlock x:Name="ModeNoteText" Grid.Row="1" Grid.ColumnSpan="3" Text="{Binding ModeNote}" FontSize="12" TextWrapping="Wrap"
+        <TextBlock x:Name="ModeNoteText" Grid.Row="1" Grid.ColumnSpan="3" Text="{Binding ModeNote}" FontSize="13" TextWrapping="Wrap"
                    Margin="0,4,0,0" MaxWidth="640" HorizontalAlignment="Left"
                    Foreground="{DynamicResource TextSecondaryBrush}" />
-        <TextBlock x:Name="ModeSetupText" Grid.Row="2" Grid.ColumnSpan="3" Text="{Binding ModeSetup}" FontSize="12" TextWrapping="Wrap"
+        <TextBlock x:Name="ModeSetupText" Grid.Row="2" Grid.ColumnSpan="3" Text="{Binding ModeSetup}" FontSize="13" TextWrapping="Wrap"
                    Margin="0,4,0,0" MaxWidth="640" HorizontalAlignment="Left" IsVisible="{Binding HasModeSetup}"
                    Foreground="{DynamicResource TextMutedBrush}" />
     </Grid>

@@ -31,7 +31,7 @@
                            TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center" />
                 <!-- #481: nudge users to calibrate at their natural pen angle, not bolt-upright. -->
                 <TextBlock x:Name="HoldTip" Text="Tip: hold the pen at the angle you draw at, tilted, not upright."
-                           FontSize="12" Foreground="#B0E4E4E4" TextWrapping="Wrap"
+                           FontSize="13" Foreground="#B0E4E4E4" TextWrapping="Wrap"
                            HorizontalAlignment="Center" TextAlignment="Center"
                            IsVisible="{Binding IsCapturing}" />
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">

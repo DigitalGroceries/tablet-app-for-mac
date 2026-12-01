@@ -160,7 +160,7 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,2">
-                                <TextBlock Classes="attentionNotice" Text="{Binding Title}" FontSize="12"
+                                <TextBlock Classes="attentionNotice" Text="{Binding Title}" FontSize="13"
                                            Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"
                                            TextTrimming="CharacterEllipsis" MaxWidth="460" ToolTip.Tip="{Binding Detail}" />
                                 <Button Content="{Binding Remediation.ActionLabel}"
@@ -173,7 +173,7 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
                 <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding Daemon.ShowDaemonProblem}">
-                    <TextBlock Classes="attentionNotice" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"
+                    <TextBlock Classes="attentionNotice" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}"
                                VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="460"
                                Text="{Binding Daemon.HomeProblemText}" />
                     <!-- V31 (TASKS #216): real buttons. They were 12-point words with no button look, the kind of small link

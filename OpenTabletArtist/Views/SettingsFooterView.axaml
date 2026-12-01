@@ -35,7 +35,7 @@
             <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
                 <TextBlock Text="{Binding FooterStatusText}" TextWrapping="Wrap" />
                 <!-- V28 #80: what "Unsaved changes" means for the artist, while there are some. -->
-                <TextBlock x:Name="UnsavedHint" Text="{Binding UnsavedHint}" TextWrapping="Wrap" FontSize="12"
+                <TextBlock x:Name="UnsavedHint" Text="{Binding UnsavedHint}" TextWrapping="Wrap" FontSize="13"
                            Foreground="{DynamicResource TextSecondaryBrush}"
                            IsVisible="{Binding ShowUnsavedHint, FallbackValue=False}" />
                 <!-- The two notices describe something that already happened and ask for nothing, which

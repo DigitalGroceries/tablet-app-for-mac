@@ -58,7 +58,7 @@
                         SmallChange="0.1" LargeChange="1"
                         Value="{Binding PositionSmoothingScale, Mode=TwoWay}"
                         AutomationProperties.Name="Position smoothing" />
-                <TextBlock x:Name="PositionSmoothingNote" TextWrapping="Wrap" FontSize="12"
+                <TextBlock x:Name="PositionSmoothingNote" TextWrapping="Wrap" FontSize="13"
                            Foreground="{DynamicResource TextMutedBrush}"
                            Text="Steadies wobbly lines, at a little lag. 0 is off, 10 is the strongest." />
             </StackPanel>

@@ -29,7 +29,7 @@
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="vm:SettingsChangeRow">
                                         <TextBlock Text="{Binding Text}" FontFamily="{DynamicResource MonoFontFamily}"
-                                                   FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                                   FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" />
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>

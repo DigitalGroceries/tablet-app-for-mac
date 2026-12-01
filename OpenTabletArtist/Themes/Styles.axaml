@@ -1142,11 +1142,13 @@
          block below without competing with it. It used to sit at the content size, which made every
          heading the same size as the text it headed. Card content/identity titles (names, warnings,
          option choices) use the prominent CardTitle instead. -->
+    <!-- V32 (Digital Groceries, 1 Dec 2026, "What it corrected, per point" and "Hover limit" in tiny spaced letters; "Talking about small
+         fonts..."): a section label is plain words at the body size, semibold, in the secondary grey - no caption size, no spacing. -->
     <Style Selector="TextBlock.SectionLabel">
-        <Setter Property="FontSize" Value="{DynamicResource TypeCaptionSize}" />
+        <Setter Property="FontSize" Value="{DynamicResource ContentFontSize}" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="LetterSpacing" Value="1.5" />
-        <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+        <Setter Property="LetterSpacing" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
     </Style>
 
     <!-- Detail — the incidental line under a title: model numbers, timestamps, "last seen" hints. The

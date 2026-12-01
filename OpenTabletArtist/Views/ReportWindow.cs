@@ -252,7 +252,7 @@ public sealed class ReportWindow : Window
         };
         vm.CopyText = async t => { if (TopLevel.GetTopLevel(this)?.Clipboard is { } cb) await cb.SetTextAsync(t); };
         var done = new Button { Name = "ReportDone", Content = vm.DoneLabel, Padding = new Thickness(22, 10), FontSize = 15, Command = vm.DoneCommand };
-        var savedAt = new SelectableTextBlock { Name = "ReportSavedAt", FontSize = 11, TextWrapping = TextWrapping.Wrap }.Fg("TextSecondaryBrush");
+        var savedAt = new SelectableTextBlock { Name = "ReportSavedAt", FontSize = 12, TextWrapping = TextWrapping.Wrap }.Fg("TextSecondaryBrush");
         // The whole message as one text for screen readers and the tests (not shown).
         var savedText = new SelectableTextBlock { Name = "ReportSavedText", IsVisible = false };
         var saved = new StackPanel

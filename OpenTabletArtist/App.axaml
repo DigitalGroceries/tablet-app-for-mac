@@ -72,8 +72,10 @@
                  separate role: retuning the page menu should not move section headings. -->
             <sys:Double x:Key="TypeSectionSize">22</sys:Double>   <!-- section headings within a tab -->
             <sys:Double x:Key="TypeTitleSize">17</sys:Double>     <!-- subpage / body title -->
-            <sys:Double x:Key="TypeDetailSize">11.5</sys:Double>  <!-- incidental detail under a title -->
-            <sys:Double x:Key="TypeCaptionSize">10</sys:Double>   <!-- captions, badges, chips, status text -->
+            <!-- V32 (Digital Groceries, 1 Dec 2026: "see in how many places there are generous empty spaces while the font is microscopic"):
+                 detail 11.5 -> 12.5 and caption 10 -> 12, so no reading text is smaller than 12. -->
+            <sys:Double x:Key="TypeDetailSize">12.5</sys:Double>  <!-- incidental detail under a title -->
+            <sys:Double x:Key="TypeCaptionSize">12</sys:Double>   <!-- captions, badges, chips, status text -->
 
             <!-- The height the top nav row always occupies, switcher or no switcher.
 
