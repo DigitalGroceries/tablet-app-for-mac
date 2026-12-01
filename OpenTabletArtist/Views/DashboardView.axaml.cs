@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
+using Avalonia.VisualTree;
 using OpenTabletArtist.Domain.Health;
 using OpenTabletArtist.Services;
 using OpenTabletArtist.ViewModels;
@@ -67,4 +68,21 @@ public partial class DashboardView : UserControl
             e.Handled = true;
         }
     }
+
+    // V32 build 3 (Digital Groceries' screenshot, 1 Dec 2026): the card's "Double-click to open this tablet's settings" hint was
+    // already open when the pen reached the red Forget button (the pen always crosses the card first), so it stayed. Over the
+    // card's buttons the hint is taken away (which closes it) and given back when the pen leaves the button.
+    private void OnCardButtonPointerEntered(object? sender, PointerEventArgs e)
+    {
+        if (sender is not Control button || button.FindAncestorOfType<OpenTabletArtist.Controls.Entity>() is not { } card) return;
+        if (ToolTip.GetTip(card) is { } tip) { _cardHint = tip; ToolTip.SetTip(card, null); }
+    }
+
+    private void OnCardButtonPointerExited(object? sender, PointerEventArgs e)
+    {
+        if (sender is not Control button || button.FindAncestorOfType<OpenTabletArtist.Controls.Entity>() is not { } card) return;
+        if (ToolTip.GetTip(card) is null && _cardHint is { } tip) ToolTip.SetTip(card, tip);
+    }
+
+    private object? _cardHint;
 }

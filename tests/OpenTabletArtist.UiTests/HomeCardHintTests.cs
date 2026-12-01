@@ -79,4 +79,39 @@ public class HomeCardHintTests
             w.Close();
         }
     }
+
+    /// <summary>Build 3 (his screenshot): the pen crosses the card first, so the hint is already open when it reaches the red
+    /// button. On the real Home card it closes there, and comes back over the card.</summary>
+    [AvaloniaFact]
+    public async Task The_hint_already_open_over_the_card_closes_on_the_red_button()
+    {
+        var session = new AppSession(FakeSession.Over(new FakeDaemonTransport(), new MemorySettingsFileStore()), new FakeLifecycle());
+        var health = new HealthService(session, new FakeDeviceData(), new DriverConflictMonitor());
+        var overview = new TabletsOverviewViewModel();
+        var page = new DashboardViewModel(session, new DaemonStatusViewModel(session), new FakeDialogService(),
+            navigateToTablet: (_, _) => { }, health, overview);
+        overview.Tablets = new[]
+        {
+            new TabletOverviewItemViewModel("Wacom PTK-440", true, "Detected", "CONNECTED", () => { }, () => Task.CompletedTask),
+        }.ToList();
+        overview.HasTablets = true;
+        var view = new DashboardView { DataContext = page };
+        var w = new Window { Content = view, Width = 1000, Height = 900 };
+        w.Show();
+        for (int i = 0; i < 5; i++) await Settle(w);
+        var card = view.GetVisualDescendants().OfType<Control>().First(c => ToolTip.GetTip(c) is string s && s.StartsWith("Double-click"));
+        ToolTip.SetShowDelay(card, 0);
+        var forget = view.GetVisualDescendants().OfType<Button>().First(b => b.Name == "ForgetTabletButton");
+        var name = view.GetVisualDescendants().OfType<TextBlock>().First(t => t.Name == "TabletNameText");
+        Point At(Visual v) => v.TranslatePoint(new Point(v.Bounds.Width / 2, v.Bounds.Height / 2), w)!.Value;
+
+        w.MouseMove(At(name)); await Settle(w);
+        Assert.True(ToolTip.GetIsOpen(card), "the hint shows over the card");
+        w.MouseMove(At(forget)); await Settle(w);
+        Assert.True(forget.IsPointerOver);
+        Assert.False(ToolTip.GetIsOpen(card), "the hint stays open over the red button");
+        w.MouseMove(At(name)); await Settle(w);
+        Assert.NotNull(ToolTip.GetTip(card));   // given back over the card
+        w.Close();
+    }
 }

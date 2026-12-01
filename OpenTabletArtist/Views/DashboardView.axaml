@@ -99,9 +99,11 @@
                                     <!-- V32 (Digital Groceries, 1 Dec 2026: "when the pen hovers anywhere in the 'Your tablets' sunken frame ... the same
                                          message apears 'Double click to open this tablets setting'. This message shouldnt be showing when I hoover over
                                          the red button"): the card's double-click hint is about the card, not about the buttons on it, so it is
-                                         switched off over both buttons (ToolTip.ServiceEnabled="False"). -->
+                                         switched off over both buttons (ToolTip.ServiceEnabled="False"), and (build 3, his screenshot: still shown,
+                                         because the pen passes over the card first and the hint was already open) closed when the pen reaches
+                                         a button: see OnCardButtonPointerEntered. -->
                                     <Button x:Name="KeysNotSetUpLink" Theme="{StaticResource CallToActionButton}" Command="{Binding OpenExpressKeysCommand}"
-                                            ToolTip.ServiceEnabled="False"
+                                            ToolTip.ServiceEnabled="False" PointerEntered="OnCardButtonPointerEntered" PointerExited="OnCardButtonPointerExited"
                                             IsVisible="{Binding HasKeysNotSetUp}" Margin="0,16,0,4" Padding="28,20" MinHeight="72"
                                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
                                         <TextBlock x:Name="KeysNotSetUpText" Text="{Binding KeysNotSetUpText}" FontSize="22" FontWeight="SemiBold"
@@ -111,7 +113,7 @@
                                          only other item, Open tablet settings, is the Tablet tab; Forget this tablet stays here as its own
                                          smaller, quieter red button under the big one, and still asks first (#575). -->
                                     <Button x:Name="ForgetTabletButton" Theme="{StaticResource GhostButton}" Classes="dangerText"
-                                            ToolTip.ServiceEnabled="False"
+                                            ToolTip.ServiceEnabled="False" PointerEntered="OnCardButtonPointerEntered" PointerExited="OnCardButtonPointerExited"
                                             Command="{Binding ForgetCommand}" Content="{Binding ForgetText}"
                                             AutomationProperties.Name="{Binding ForgetText}"
                                             HorizontalAlignment="Left" Margin="0,10,0,0" Padding="14,6" />
