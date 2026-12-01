@@ -493,4 +493,23 @@ public class CalibrationJourneyTests
             new CalibrationProfile.CalibrationData(Matrix3x2.Identity, Enabled: true, Fingerprint: "f"));
         return settings;
     }
+
+    /// <summary>V32 (Digital Groceries' test of build 5, 1 Dec 2026, reproducing Daniel's GitHub #126): after the last point the
+    /// screen says "Move the pen. If the cursor tracks the nib, Apply", so the pointer must show there. It is hidden only while
+    /// the targets are being captured.</summary>
+    [AvaloniaFact]
+    public async Task ThePointerShowsOnceTheTargetsAreDone()
+    {
+        using var overlay = await Open();
+        var window = new Views.CalibrationOverlayWindow(overlay.Vm, Display);
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(overlay.Vm.IsCapturing);
+        Assert.True(window.PointerHidden, "hidden while the targets are captured");
+        TapAll(overlay.Vm);
+        await PumpUntil(() => overlay.Vm.IsConfirming || overlay.Vm.IsFailed);
+        Assert.False(window.PointerHidden, "the pointer shows once the targets are done");
+        window.Close();
+    }
+
 }

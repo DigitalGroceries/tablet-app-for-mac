@@ -284,6 +284,12 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     /// <summary>Which display the calibration overlay opens on — the tablet's currently-mapped display —
     /// so the user knows which screen to watch. Recomputed whenever the mapping/displays change (via
     /// <see cref="RefreshTabletArea"/>).</summary>
+    /// <summary>V32 (Digital Groceries' test, 1 Dec 2026; Daniel, GitHub #126): calibration is for pen displays. A tablet without a
+    /// screen (Intuos, Bamboo ...) never needs it, and the page says so.</summary>
+    public bool CalibrationNotNeeded => Domain.TabletKinds.IsScreenless(_profile.Tablet);
+    public const string CalibrationNotNeededText =
+        "Calibration is for pen displays, where you draw on the screen itself. With this tablet the pointer always follows the pen, so it doesn't need calibrating.";
+
     /// <summary>V32: what calibration needs, said where the user is (also the message when Calibrate is clicked anyway).</summary>
     public const string CalibrationOneScreenText =
         "Calibration works on one screen. On Tablet › Pen › Mapping, map this tablet to one display, then calibrate.";
@@ -3342,6 +3348,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
             : null;
         // The mapped display drives where the calibration overlay pops up (Calibration tab hint).
         OnPropertyChanged(nameof(CalibrationDisplayText));
+        OnPropertyChanged(nameof(CalibrationNotNeeded));
         // The stored mapping's validity drives the Display Mapping tab's warning/note.
         OnPropertyChanged(nameof(MappingValidity));
         OnPropertyChanged(nameof(IsAllDisplaysMapped));

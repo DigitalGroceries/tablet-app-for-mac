@@ -1034,6 +1034,11 @@
                         <TextBlock Classes="Detail" TextWrapping="Wrap" Margin="0,4,0,0"
                                    IsVisible="{Binding !HasCalibration}"
                                    Text="Calibrate only if the pointer sits away from the nib." />
+                        <!-- V32 (Digital Groceries' test, 1 Dec 2026): an Intuos-type tablet is told it needs no calibration. -->
+                        <TextBlock x:Name="CalibrationNotNeededNote" TextWrapping="Wrap" Margin="0,8,0,0"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   IsVisible="{Binding CalibrationNotNeeded}"
+                                   Text="Calibration is for pen displays, where you draw on the screen itself. With this tablet the pointer always follows the pen, so it doesn't need calibrating." />
                     </StackPanel>
                     <Button Grid.Column="1" Content="{Binding CalibrationToggleText}"
                             Command="{Binding ToggleCalibrationEnabledCommand}"

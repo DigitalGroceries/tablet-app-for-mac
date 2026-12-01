@@ -140,7 +140,11 @@ public partial class CalibrationOverlayWindow : Window
         // Hide the OS cursor over the targets: seeing it invites aligning the *cursor* with the target,
         // when the point of calibration is to aim the *pen nib* there. The panel keeps a normal cursor so
         // its buttons stay easy to click (#127 follow-up).
-        Cursor = new Cursor(StandardCursorType.None);
+        // V32 (Digital Groceries' test, 1 Dec 2026; Daniel, GitHub #126): it stayed hidden after the last point too, where the
+        // panel says "Move the pen. If the cursor tracks the nib, Apply" - so the pointer looked dead, and macOS only brought
+        // it back when the mouse or keyboard was used. Now hidden only while capturing, and never on a tablet without a
+        // screen (there the pointer is the only way to find a target). See UpdatePointer.
+        UpdatePointer();
         Panel.Cursor = new Cursor(StandardCursorType.Arrow);
 
         // Opt the overlay out of Windows' press-and-hold gesture — see the doc block below.
@@ -407,9 +411,24 @@ public partial class CalibrationOverlayWindow : Window
         UpdateVisuals();
     }
 
+    private bool _pointerHidden;
+    /// <summary>For tests: whether the pointer is hidden over the targets now.</summary>
+    internal bool PointerHidden => _pointerHidden;
+
+    /// <summary>V32: the pointer is hidden only while targets are being captured on a pen display.</summary>
+    private void UpdatePointer()
+    {
+        if (_vm == null) return;
+        bool hide = _vm.IsCapturing && !_vm.PointerAlwaysShown;
+        if (hide == _pointerHidden && Cursor != null) return;
+        _pointerHidden = hide;
+        Cursor = new Cursor(hide ? StandardCursorType.None : StandardCursorType.Arrow);
+    }
+
     private void UpdateVisuals()
     {
         if (_vm == null) return;
+        UpdatePointer();
         double w = Surface.Bounds.Width, h = Surface.Bounds.Height;
 
         for (int i = 0; i < _targets.Count; i++)

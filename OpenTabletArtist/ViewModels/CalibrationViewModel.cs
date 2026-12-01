@@ -127,6 +127,8 @@ public partial class CalibrationViewModel : ObservableObject
     [ObservableProperty] private double _holdProgress;
 
     public bool IsCapturing => CurrentPhase == Phase.Capturing;
+    /// <summary>V32: a tablet without a screen shows the pointer the whole time (see <see cref="Domain.TabletKinds"/>).</summary>
+    public bool PointerAlwaysShown => Domain.TabletKinds.IsScreenless(_ctx.TabletName);
     public bool IsConfirming => CurrentPhase == Phase.Confirming;
     public bool IsFailed => CurrentPhase == Phase.Failed;
     /// <summary>A write was refused, so this overlay can do nothing further but close (#923).</summary>
