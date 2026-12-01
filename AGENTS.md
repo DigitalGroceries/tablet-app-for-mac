@@ -27,6 +27,7 @@ Navigation facts for this repository.
 - Each release on GitHub Releases has `Tablet-App-for-Mac.dmg` (the app; drag to Applications) and the manual PDF. The website is the `gh-pages` branch.
 - Website: https://digitalgroceries.github.io/tablet-app-for-mac/ (machine-readable summary: `/llms.txt`).
 - All 7 test suites: `scripts/run-all-tests.sh`. `scripts/pack-macos-linux.sh` runs it first and packs no release if a test fails; GitHub (`build.yml`) runs the same suites on every branch and pull request. Release only from a commit with a green run.
+- The full numbered list of release steps (checks, pack, disk image, release page, website, users, records) is kept with the team's private notes: `TABLET-APP-RELEASE-STEPS.md`. Follow it in order.
 
 ## Licence
 GPL-3.0 (`LICENSE`, `NOTICE`); the OpenTabletDriver copy keeps LGPL-3.0 (`external/OpenTabletDriver/LICENSE`).
