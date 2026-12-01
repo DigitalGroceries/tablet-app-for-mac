@@ -1501,4 +1501,16 @@
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="BoxShadow" Value="{DynamicResource InsetBoxShadow}" />
     </Style>
+
+    <!-- V32 (Digital Groceries, 1 Dec 2026: "See how this overlay card is very hard to read from the text underneath?"): every hint is
+         its own card - its fill, text and edge come from the palette (LightnessService.TipFill / TipText / TipEdge), with a 1 pt edge
+         and room around the words, so it stands off the page instead of running into the text around it. -->
+    <Style Selector="ToolTip">
+        <Setter Property="Background" Value="{DynamicResource ToolTipBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource ToolTipForeground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ToolTipBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="CornerRadius" Value="6" />
+    </Style>
 </Styles>

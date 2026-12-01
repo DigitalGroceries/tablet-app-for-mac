@@ -1035,10 +1035,15 @@
                                    IsVisible="{Binding !HasCalibration}"
                                    Text="Calibrate only if the pointer sits away from the nib." />
                         <!-- V32 (Digital Groceries' test, 1 Dec 2026): an Intuos-type tablet is told it needs no calibration. -->
-                        <TextBlock x:Name="CalibrationNotNeededNote" TextWrapping="Wrap" Margin="0,8,0,0"
-                                   Foreground="{DynamicResource TextPrimaryBrush}"
-                                   IsVisible="{Binding CalibrationNotNeeded}"
-                                   Text="Calibration is for pen displays, where you draw on the screen itself. With this tablet the pointer always follows the pen, so it doesn't need calibrating." />
+                        <!-- (Digital Groceries, 1 Dec 2026: "I think this is important text and should be in yellow."): the app's
+                             attention yellow, as "Not set up" on the ExpressKeys page - yellow words on the dark looks, dark words on a
+                             yellow highlight on the light ones. -->
+                        <Border Background="{DynamicResource AttentionFillBrush}" CornerRadius="4" Padding="6,3" Margin="-6,8,0,0"
+                                HorizontalAlignment="Left" IsVisible="{Binding CalibrationNotNeeded}">
+                            <TextBlock x:Name="CalibrationNotNeededNote" TextWrapping="Wrap" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource AttentionTextBrush}"
+                                       Text="{Binding CalibrationNotNeededNote}" />
+                        </Border>
                     </StackPanel>
                     <Button Grid.Column="1" Content="{Binding CalibrationToggleText}"
                             Command="{Binding ToggleCalibrationEnabledCommand}"

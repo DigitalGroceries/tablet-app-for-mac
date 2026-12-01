@@ -204,6 +204,15 @@ public static class LightnessService
         return 0.2126 * L(c.R) + 0.7152 * L(c.G) + 0.0722 * L(c.B);
     }
 
+    // V32 (Digital Groceries, 1 Dec 2026, a hint over the Calibration text: "See how this overlay card is very hard to read from the text
+    // underneath?"): a hint was the panel's own grey with no edge, so it ran into the words around it. It is now a clearly
+    // different card - light on the dark looks, dark on the light looks - with a visible edge.
+    // Mid-grey panels leave no grey that is both clearly apart from the page and readable with light text, so the card is the
+    // page turned round: a light card with dark words on the dark looks, a dark card with light words on the light looks.
+    public static Color TipFill(Palette p) => p.Dark ? G(0xC8) : G(0x34);
+    public static Color TipText(Palette p) => p.Dark ? G(0x1C) : G(0xE4);
+    public static Color TipEdge(Palette p) => p.Dark ? G(0x70) : G(0x10);
+
     public static double Contrast(Color a, Color b)
     {
         double x = Luminance(a), y = Luminance(b);
@@ -619,7 +628,7 @@ public static class LightnessService
             ("ListBoxBackground", p.Pane), ("ListBoxItemBackground", p.Well), ("ListBoxItemBackgroundPointerOver", p.Control), ("ListBoxItemForeground", p.Text),
             ("FlyoutPresenterBackground", p.Elevated), ("MenuFlyoutPresenterBackground", p.Elevated),
             ("SystemControlBackgroundAltHighBrush", p.Base), ("SystemControlPageBackgroundAltHighBrush", p.Base),
-            ("SystemControlForegroundBaseHighBrush", p.Text), ("ToolTipBackground", p.Elevated), ("ToolTipForeground", p.Text),
+            ("SystemControlForegroundBaseHighBrush", p.Text), ("ToolTipBackground", TipFill(p)), ("ToolTipForeground", TipText(p)), ("ToolTipBorderBrush", TipEdge(p)),
         };
     }
 

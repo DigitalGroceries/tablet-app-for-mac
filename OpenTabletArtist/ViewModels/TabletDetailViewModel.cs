@@ -288,7 +288,9 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     /// screen (Intuos, Bamboo ...) never needs it, and the page says so.</summary>
     public bool CalibrationNotNeeded => Domain.TabletKinds.IsScreenless(_profile.Tablet);
     public const string CalibrationNotNeededText =
-        "Calibration is for pen displays, where you draw on the screen itself. With this tablet the pointer always follows the pen, so it doesn't need calibrating.";
+        "Calibration is for pen displays, where you draw on the screen itself. With the {tablet} the pointer always follows the pen, so it doesn't need calibrating.";
+    /// <summary>The note with the tablet's own name (Digital Groceries, 1 Dec 2026: "No it doesnt mention the name of the tablet").</summary>
+    public string CalibrationNotNeededNote => CalibrationNotNeededText.Replace("{tablet}", _profile.Tablet ?? "tablet");
 
     /// <summary>V32: what calibration needs, said where the user is (also the message when Calibrate is clicked anyway).</summary>
     public const string CalibrationOneScreenText =
@@ -3349,6 +3351,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         // The mapped display drives where the calibration overlay pops up (Calibration tab hint).
         OnPropertyChanged(nameof(CalibrationDisplayText));
         OnPropertyChanged(nameof(CalibrationNotNeeded));
+        OnPropertyChanged(nameof(CalibrationNotNeededNote));
         // The stored mapping's validity drives the Display Mapping tab's warning/note.
         OnPropertyChanged(nameof(MappingValidity));
         OnPropertyChanged(nameof(IsAllDisplaysMapped));

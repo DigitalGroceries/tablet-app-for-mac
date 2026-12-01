@@ -15,5 +15,19 @@ public class CalibrationPointerTests
         Assert.Contains("doesn't need calibrating", TabletDetailViewModel.CalibrationNotNeededText);
         var vm = new TabletDetailViewModel();   // "Design Tablet": unknown kind, keeps the pen-display page
         Assert.False(vm.CalibrationNotNeeded);
+        Assert.Contains("With the Design Tablet the pointer", vm.CalibrationNotNeededNote);   // names the tablet
     }
+
+    [Avalonia.Headless.XUnit.AvaloniaFact]
+    public void The_note_is_in_the_attention_yellow()
+    {
+        var xaml = System.IO.File.ReadAllText(System.IO.Path.Combine(Root(), "OpenTabletArtist", "Views", "TabletDetailView.axaml"));
+        var at = xaml.IndexOf("x:Name=\"CalibrationNotNeededNote\"", System.StringComparison.Ordinal);
+        Assert.True(at > 0);
+        var tag = xaml.Substring(at, xaml.IndexOf("/>", at, System.StringComparison.Ordinal) - at);
+        Assert.Contains("AttentionTextBrush", tag);
+    }
+
+    private static string Root([System.Runtime.CompilerServices.CallerFilePath] string f = "") =>
+        System.IO.Path.GetFullPath(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(f)!, "..", ".."));
 }
