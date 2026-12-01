@@ -22,9 +22,30 @@ public class RecommendButtonTests
         var recommend = view.FindControl<Button>("RecommendButton")!;
         var row = (Panel)credits.Parent!;
         Assert.Equal(row.Children.IndexOf(credits) + 1, row.Children.IndexOf(recommend));
-        var frame = Assert.IsType<StackPanel>(Assert.IsType<Flyout>(recommend.Flyout).Content);
+        var frame = Assert.IsType<StackPanel>(Assert.IsType<Flyout>(Avalonia.Controls.Primitives.FlyoutBase.GetAttachedFlyout(recommend)).Content);
         Assert.Contains(frame.Children, c => c is TextBox { Name: "RecommendText", IsReadOnly: true });
         Assert.Contains(frame.Children, c => c is Button { Name: "RecommendCopyButton" });
+        Assert.Null(recommend.Flyout);   // test build 4: the code opens it, on the far left under Home
+    }
+
+    /// <summary>Test build 4 (the owner, 1 Dec 2026): the frame opens on the far left under Home, over the search box.</summary>
+    [AvaloniaFact]
+    public void The_frame_opens_over_the_search_box_when_the_window_has_one()
+    {
+        var search = new SettingSearchBox { Width = 440, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left };
+        var view = new AboutView();
+        var w = new Window { Width = 1050, Height = 700, Content = new Grid { Children = { search, view } } };
+        w.Show();
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        var recommend = view.FindControl<Button>("RecommendButton")!;
+        var frame = (Flyout)Avalonia.Controls.Primitives.FlyoutBase.GetAttachedFlyout(recommend)!;
+        recommend.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        Assert.True(frame.IsOpen);
+        Assert.Same(search, frame.Target);
+        Assert.Equal(PlacementMode.AnchorAndGravity, frame.Placement);
+        frame.Hide();
+        w.Close();
     }
 
     [Fact]

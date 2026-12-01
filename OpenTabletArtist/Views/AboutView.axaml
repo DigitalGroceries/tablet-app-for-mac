@@ -72,11 +72,11 @@
                 <!-- Version 31 test build 3 (Digital Groceries, 1 Dec 2026): a ready recommendation to copy and send. The frame
                      opens inside the app window, like Credits (rule: no separate pop-up windows). -->
                 <Button x:Name="RecommendButton" Classes="homeLink ownFill" Background="{DynamicResource RecommendFillBrush}"
-                        HorizontalAlignment="Stretch" FontSize="11" Cursor="Hand">
+                        HorizontalAlignment="Stretch" FontSize="11" Cursor="Hand" Click="OnRecommendClick">
                     <TextBlock x:Name="RecommendLabelText" Text="{Binding RecommendLabel}" Foreground="{DynamicResource RecommendTextBrush}" />
-                    <Button.Flyout>
-                        <!-- test build 4 (the owner's screenshot, 1 Dec 2026): opened under the button it ran into the window's right
-                             edge and got a scroll bar along its bottom. It now opens leftwards from the button's right edge. -->
+                    <FlyoutBase.AttachedFlyout>
+                        <!-- test build 4 (the owner, 1 Dec 2026): the frame opens on the far left, directly under the Home button, over
+                             the search box (the code places it there). Under its own button it ran into the window's right edge. -->
                         <Flyout Placement="BottomEdgeAlignedRight">
                             <StackPanel x:Name="RecommendFrame" Spacing="10" Width="400">
                                 <TextBox x:Name="RecommendText" Text="{Binding RecommendText, Mode=OneWay}" IsReadOnly="True"
@@ -86,7 +86,7 @@
                                         Click="OnRecommendCopy" />
                             </StackPanel>
                         </Flyout>
-                    </Button.Flyout>
+                    </FlyoutBase.AttachedFlyout>
                 </Button>
             </UniformGrid>
             <!-- Version 14 (Digital Groceries): the "Feedback is read once a week." line under the links was removed. -->
