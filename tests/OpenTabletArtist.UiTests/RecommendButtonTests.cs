@@ -44,6 +44,17 @@ public class RecommendButtonTests
         Assert.True(frame.IsOpen);
         Assert.Same(search, frame.Target);
         Assert.Equal(PlacementMode.AnchorAndGravity, frame.Placement);
+        // build 5 (the owner: "squished"): the frame is exactly as wide as the search box, nothing inside is cut off
+        for (int i = 0; i < 4; i++) { Avalonia.Threading.Dispatcher.UIThread.RunJobs(); }
+        var content = (Control)frame.Content!;
+        var presenter = Avalonia.VisualTree.VisualExtensions.GetVisualAncestors(content).OfType<FlyoutPresenter>().First();
+        presenter.UpdateLayout();
+        Assert.Equal(search.Bounds.Width, presenter.Bounds.Width, 1.0);
+        var copy = ((StackPanel)content).Children.OfType<Button>().Single();
+        var right = Avalonia.VisualExtensions.TranslatePoint(copy, new Avalonia.Point(copy.Bounds.Width, 0), presenter)!.Value.X;
+        Assert.True(right <= presenter.Bounds.Width - 1, $"Copy ends at {right:0}, the frame is {presenter.Bounds.Width:0} wide");
+        var text = ((StackPanel)content).Children.OfType<TextBox>().Single();
+        Assert.True(text.Bounds.Width <= presenter.Bounds.Width - 8, $"text {text.Bounds.Width:0} in a frame of {presenter.Bounds.Width:0}");
         frame.Hide();
         w.Close();
     }

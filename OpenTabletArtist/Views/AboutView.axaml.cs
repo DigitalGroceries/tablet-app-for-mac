@@ -29,16 +29,30 @@ public partial class AboutView : UserControl
             frame.Placement = PlacementMode.AnchorAndGravity;
             frame.PlacementAnchor = Avalonia.Controls.Primitives.PopupPositioning.PopupAnchor.TopLeft;
             frame.PlacementGravity = Avalonia.Controls.Primitives.PopupPositioning.PopupGravity.BottomRight;
-            // The owner's screenshot of build 4 (1 Dec 2026): the frame was narrower than the search box, whose right end
-            // stuck out beside it. The frame is as wide as the search box, so it covers it whole (24 = the frame's own edge).
-            if (frame.Content is Control c && search.Bounds.Width > 300) c.Width = search.Bounds.Width - 24;
+            // Build 4's frame was narrower than the search box; build 5's guess at the width made it wider than its own
+            // window allows, so the text was cut and Copy was pushed out of sight (the owner, 1 Dec 2026: "squished").
+            // Now it is measured: the frame's window is as wide as the search box, and the text inside is that minus the
+            // window's own padding and edge.
+            if (frame.Content is Control c) c.Width = 400;
             frame.ShowAt(search);
+            FitRecommendFrame(frame, search.Bounds.Width);
         }
         else
         {
             frame.Placement = PlacementMode.BottomEdgeAlignedRight;
             frame.ShowAt(RecommendButton);
         }
+    }
+
+    internal static void FitRecommendFrame(Flyout frame, double width)
+    {
+        if (frame.Content is not Control c || width < 300) return;
+        var presenter = Avalonia.VisualTree.VisualExtensions.GetVisualAncestors(c).OfType<FlyoutPresenter>().FirstOrDefault();
+        if (presenter == null) return;
+        presenter.MaxWidth = width;
+        presenter.MinWidth = width;
+        Avalonia.Controls.ScrollViewer.SetHorizontalScrollBarVisibility(presenter, Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled);
+        c.Width = width - presenter.Padding.Left - presenter.Padding.Right - presenter.BorderThickness.Left - presenter.BorderThickness.Right;
     }
 
     /// <summary>Version 31 test build 3: copy the recommendation, with the download address, for the user to send.</summary>
