@@ -29,15 +29,13 @@ public static class ThemeService
     /// <summary>Build O: a light grey skin laid out like Wacom Tablet Properties' pane (original colours,
     /// no Wacom artwork). Inherits Light.</summary>
     public const string Wacom = "Wacom";
-    /// <summary>V32 (Digital Groceries, 1 Dec 2026: "I want brushed metal in dark and bright and a third theme made out of exotic
-    /// figured wood looks" - then "two light and dark wooden themes as well as the two brushed metal"): four material looks.
+    /// <summary>V32 (Digital Groceries, 1 Dec 2026: "I want brushed metal in dark and bright ..."): two material looks. (Two wood
+    /// looks were made and dropped the same day: "too busy for the eye with all the fibre shapes".)
     /// Each is a grey look driven by the Lightness slider like Graphite, with its own backdrop picture (drawn by
     /// tools/make_theme_textures.py, Assets/themes) behind the window and its greys leaning to the material's colour.</summary>
     public const string MetalLight = "MetalLight";
     public const string MetalDark = "MetalDark";
-    public const string WoodLight = "WoodLight";
-    public const string WoodDark = "WoodDark";
-    public static bool IsMaterial(string choice) => choice is MetalLight or MetalDark or WoodLight or WoodDark;
+    public static bool IsMaterial(string choice) => choice is MetalLight or MetalDark;
     public static readonly ThemeVariant WacomVariant = new(Wacom, ThemeVariant.Light);
 
     /// <summary>The "Anime" skin variant. Inherits Light so unspecified keys (incl. all Fluent
@@ -90,8 +88,8 @@ public static class ThemeService
         DarkSakura => DarkSakuraVariant,
         Custom => CustomVariant,
         Wacom => WacomVariant,
-        MetalLight or WoodLight => LightnessService.LightVariant,
-        MetalDark or WoodDark => LightnessService.DarkVariant,
+        MetalLight => LightnessService.LightVariant,
+        MetalDark => LightnessService.DarkVariant,
         _ => ThemeVariant.Default, // System / unknown → follow the OS
     };
 

@@ -12,7 +12,7 @@ using static OpenTabletArtist.SweepTests.Sweep;
 
 namespace OpenTabletArtist.SweepTests;
 
-/// <summary>V32 (TASKS #262): Home, Pen and Settings › Theme in the four material looks, on the step each starts on. Pictures to
+/// <summary>V32 (TASKS #262): Home, Pen and Settings › Theme in the two metal looks, on the step each starts on. Pictures to
 /// $OTA_SHOTS_DIR (default /tmp/material-probe).</summary>
 public class V32MaterialProbe
 {
@@ -24,7 +24,7 @@ public class V32MaterialProbe
         Directory.CreateDirectory(dir);
         try
         {
-            foreach (var id in new[] { ThemeService.MetalLight, ThemeService.MetalDark, ThemeService.WoodLight, ThemeService.WoodDark })
+            foreach (var id in new[] { ThemeService.MetalLight, ThemeService.MetalDark })
             {
                 V31ThemeShots.Choose(id);
                 var w = new MainWindow { Width = 1030, Height = 1600 };

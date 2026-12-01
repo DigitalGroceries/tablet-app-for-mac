@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Draws the backdrops of the four new themes (Version 32, TASKS #262) from code: brushed metal light and dark,
-figured wood light and dark. Nothing is copied from a photo; the pictures in Team/Tablet App for Mac/Themes were only
+(wood dropped). Nothing is copied from a photo; the pictures in Team/Tablet App for Mac/Themes were only
 looked at to learn the look (Technics silver and black faceplates, curly koa, mahogany and burl).
 
 Usage: python3 tools/make_theme_textures.py OUT_DIR [--size W H]
@@ -103,13 +103,7 @@ def main():
     to_rgb(brushed(H, W, 196, 9, 26), (0.985, 1.0, 1.015)).save(os.path.join(out, "metal-light.jpg"), quality=90)
     # black anodised aluminium (dark): around #26282A
     to_rgb(brushed(H, W, 38, 5.5, 16), (0.98, 1.0, 1.03)).save(os.path.join(out, "metal-dark.jpg"), quality=90)
-    # curly koa (light): honey gold with darker grain lines and a strong flame; light enough for dark words on it (V32 readability)
-    figured_wood(H, W, [(0, (150, 96, 44)), (0.35, (196, 138, 72)), (0.7, (222, 172, 106)), (1, (238, 200, 140))],
-                 lines=70, flow=0.06, flame=0.13, flame_waves=30, warp_curl=0.8).save(os.path.join(out, "wood-light.jpg"), quality=90)
-    # dark figured rosewood / mahogany: deep red-brown with a quieter curl
-    figured_wood(H, W, [(0, (24, 9, 5)), (0.4, (64, 25, 13)), (0.75, (104, 44, 22)), (1, (140, 66, 34))],
-                 lines=55, flow=0.09, flame=0.09, flame_waves=22, colour_bands=0.5, warp_curl=1.9).save(os.path.join(out, "wood-dark.jpg"), quality=90)
-
+    # (two figured-wood backgrounds were drawn here too; Digital Groceries dropped them on 1 Dec 2026: "too busy for the eye")
 
 if __name__ == "__main__":
     main()
