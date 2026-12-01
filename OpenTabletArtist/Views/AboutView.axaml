@@ -112,11 +112,11 @@
                     <Button x:Name="TryBetaButton" Content="{Binding TryBetaLabel}" IsVisible="{Binding BetaOfferReady}" Command="{Binding TryBetaCommand}" />
                     <Button x:Name="GoBackButton" Content="{Binding GoBackLabel}" ToolTip.Tip="{Binding GoBackTip}" IsVisible="{Binding GoBackReady}" Command="{Binding GoBackCommand}" />
                 </WrapPanel>
-                <TextBlock Text="{Binding UpdateStatus}" HorizontalAlignment="Right" TextWrapping="Wrap" />
+                <TextBlock x:Name="UpdateStatusText" Text="{Binding UpdateStatus}" HorizontalAlignment="Right" TextWrapping="Wrap" />
                 <CheckBox x:Name="UpdateAutomaticallyBox" Content="{Binding UpdateAutomaticallyLabel}" IsChecked="{Binding UpdateAutomatically}" HorizontalAlignment="Right" />
             </StackPanel>
-            <TextBlock x:Name="AboutLine" TextWrapping="Wrap" Margin="0,6,0,0" FontSize="10" TextAlignment="Right"
-                       Foreground="{DynamicResource TextMutedBrush}"
+            <!-- V32 (Digital Groceries, 1 Dec 2026: "This font at the bottom is way too small to read. Enlarge it to match the font above it."): the same size and colour as the update line above it. -->
+            <TextBlock x:Name="AboutLine" TextWrapping="Wrap" Margin="0,6,0,0" TextAlignment="Right"
                        Text="{Binding AboutLineText}" />
     </StackPanel>
 </UserControl>
