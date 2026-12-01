@@ -1574,13 +1574,15 @@
                         <TextBlock Text="Stops cursor tracking once the pen lifts past this distance. Drawing is unaffected."
                                    TextWrapping="Wrap"
                                    Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,10" />
-                        <ctrl:LabeledSlider Label="Max hover" LabelWidth="80"
+                        <!-- test build 4 (the owner, 1 Dec 2026: "255 what?"): the tablet's own 1 to 255 scale has no unit, so the
+                             number shown is a percentage of the furthest the tablet can sense; the slider is half as long. -->
+                        <ctrl:LabeledSlider x:Name="MaxHoverSlider" Label="Max hover" LabelWidth="80" Width="520" HorizontalAlignment="Left"
                                             Minimum="1" Maximum="255" TickPlacement="BottomRight" NotchEvery="25.4"
                                             Value="{Binding MaxHoverDistance}"
                                             ValueTextOverride="{Binding MaxHoverDistanceText}"
-                                            Monospace="True" ValueWidth="40"
-                                            ToolTip.Tip="Lower = the cursor stops sooner as you lift the pen. Higher = allow more hover (255 = no limit)." />
-                        <TextBlock Text="Hover distance is 0 to 255, where the tablet provides it. Diagnostics shows the live value."
+                                            ValueWidth="56"
+                                            ToolTip.Tip="Lower = the cursor stops sooner as you lift the pen. Higher = allow more hover (100 % = no limit)." />
+                        <TextBlock x:Name="MaxHoverNote" Text="100 % is the furthest your tablet can sense the pen, where the tablet provides it. Diagnostics shows the live value."
                                    TextWrapping="Wrap"
                                    Foreground="{DynamicResource TextMutedBrush}" Margin="0,10,0,0" />
 

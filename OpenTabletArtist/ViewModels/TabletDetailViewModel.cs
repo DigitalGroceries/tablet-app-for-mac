@@ -3622,7 +3622,10 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     /// <summary>Only track while the pen is in the tablet's near-proximity band (Wacom's default). (#311)</summary>
     [ObservableProperty] private bool _nearProximityOnly;
 
-    public string MaxHoverDistanceText => ((int)MaxHoverDistance).ToString();
+    /// <summary>Test build 4 (the owner, 1 Dec 2026: "255 what?"): the tablet's 1 to 255 has no unit, so it is shown as a
+    /// percentage of the furthest the tablet can sense. 255 is 100 % (no limit); the lowest step still shows 1 %.</summary>
+    public string MaxHoverDistanceText => HoverPercent(MaxHoverDistance) + " %";
+    public static int HoverPercent(double raw) => System.Math.Clamp((int)System.Math.Round(raw / 255.0 * 100), 1, 100);
     /// <summary>Dim the hover controls when the limit is off so they read as inactive (like Dynamics).</summary>
     public double HoverControlsOpacity => HoverLimitEnabled ? 1.0 : 0.4;
 
