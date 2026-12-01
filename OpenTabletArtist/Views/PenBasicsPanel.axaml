@@ -49,7 +49,7 @@
                     <TextBlock x:Name="PositionSmoothingCaption" Text="Position smoothing" VerticalAlignment="Center"
                                Foreground="{DynamicResource TextPrimaryBrush}" />
                     <!-- V29 #140 (Digital Groceries): the value is a box you can type in (0 to 10, one decimal), not just a number to read. -->
-                    <TextBox x:Name="PositionSmoothingValue" Grid.Column="1" Text="{Binding PositionSmoothingInput, UpdateSourceTrigger=LostFocus}"
+                    <TextBox x:Name="PositionSmoothingValue" Classes="lcd" Grid.Column="1" Text="{Binding PositionSmoothingInput, UpdateSourceTrigger=LostFocus}"
                              Width="52" MinWidth="0" HorizontalContentAlignment="Right" VerticalAlignment="Center"
                              FontWeight="SemiBold" MaxLength="6" AutomationProperties.Name="Position smoothing value" />
                 </Grid>

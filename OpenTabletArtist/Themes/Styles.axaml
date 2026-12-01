@@ -502,7 +502,7 @@
                                 LargeChange="{TemplateBinding LargeChange}"
                                 Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
                         <!-- V29 #140 (Digital Groceries 19 Nov): the readout is a box you can type a value into (read on Enter or when you leave it). -->
-                        <TextBox Grid.Column="2" x:Name="PART_Value"
+                        <TextBox Grid.Column="2" x:Name="PART_Value" Classes="lcd"
                                  Width="{TemplateBinding ValueWidth}" MinWidth="52"
                                  IsVisible="{TemplateBinding ShowValue}" HorizontalContentAlignment="Right" FontWeight="SemiBold"
                                  VerticalAlignment="Center" MaxLength="8"
@@ -1453,4 +1453,17 @@
     <!-- Version 1: no text box or drop-down wider than the longest entry it holds (Controls/FitWidth.cs). -->
     <Style Selector="ComboBox"><Setter Property="c:FitWidth.Enabled" Value="True" /></Style>
     <Style Selector="TextBox"><Setter Property="c:FitWidth.Enabled" Value="True" /></Style>
+    <!-- Version 31 (Digital Groceries, 1 Dec 2026): every number box in the app looks like the Pen page's dark value boxes
+         ("Default (erase)"): flat and dark with a fine light edge and a soft shade inside, like a small LCD screen. No
+         sloped sides: those are for the sunken panels that hold groups of controls. The round corners stay (his word). -->
+    <Style Selector="TextBox.lcd">
+        <Setter Property="Background" Value="{DynamicResource InsetBoxBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="TextBox.lcd /template/ Border#PART_BorderElement, TextBox.lcd:pointerover /template/ Border#PART_BorderElement, TextBox.lcd:focus /template/ Border#PART_BorderElement, TextBox.lcd:disabled /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{DynamicResource InsetBoxBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="BoxShadow" Value="{DynamicResource InsetBoxShadow}" />
+    </Style>
 </Styles>

@@ -219,7 +219,7 @@
                                 ToolTip.Tip="{Binding SpeedTip}" />
                         <TextBlock Grid.Column="2" Text="{Binding SpeedFastLabel}" VerticalAlignment="Center" />
                         <!-- V29 #140 (Digital Groceries): type the speed, 1 to 100. -->
-                        <TextBox x:Name="GestureSpeedBox" Grid.Column="3" Width="52" MinWidth="0" HorizontalContentAlignment="Right" VerticalAlignment="Center"
+                        <TextBox x:Name="GestureSpeedBox" Classes="lcd" Grid.Column="3" Width="52" MinWidth="0" HorizontalContentAlignment="Right" VerticalAlignment="Center"
                                  FontWeight="SemiBold" MaxLength="6" Text="{Binding GestureSpeedInput, UpdateSourceTrigger=LostFocus}"
                                  AutomationProperties.Name="Speed value" />
                     </Grid>

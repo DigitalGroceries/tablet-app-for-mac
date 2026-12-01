@@ -223,6 +223,7 @@ public sealed class RadialMenuEditorDialog : Window
             Width = 52, MinWidth = 0, HorizontalContentAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
             FontWeight = FontWeight.SemiBold, MaxLength = 6, Margin = new Thickness(0, 0, 16, 0), Name = "SizeBox",
         };
+        sizeBox.Classes.Add("lcd");   // Version 31: every number box has the one dark LCD look
         sizeBox[!TextBox.TextProperty] = new Binding(nameof(vm.SizeInput)) { Mode = BindingMode.TwoWay, UpdateSourceTrigger = UpdateSourceTrigger.LostFocus };
         Avalonia.Automation.AutomationProperties.SetName(sizeBox, vm.SizeCaption + " value");
         sizeBox.AddHandler(InputElement.KeyDownEvent, (_, e) =>
@@ -249,6 +250,7 @@ public sealed class RadialMenuEditorDialog : Window
             Width = 52, MinWidth = 0, HorizontalContentAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
             FontWeight = FontWeight.SemiBold, MaxLength = 6, Margin = new Thickness(0, 6, 0, 0), Name = "TransparencyBox",
         };
+        transparencyBox.Classes.Add("lcd");
         transparencyBox[!TextBox.TextProperty] = new Binding(nameof(vm.TransparencyInput)) { Mode = BindingMode.TwoWay, UpdateSourceTrigger = UpdateSourceTrigger.LostFocus };
         Avalonia.Automation.AutomationProperties.SetName(transparencyBox, vm.TransparencyCaption + " value");
         transparencyBox.AddHandler(InputElement.KeyDownEvent, (_, e) =>

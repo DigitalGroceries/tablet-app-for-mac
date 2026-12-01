@@ -114,7 +114,7 @@ public class BuildR14Tests
             int page = LightnessService.For(LightnessService.Saved).Pane.R;
             Assert.Contains(stops, c => c.R == page);
             Assert.All(stops, c => Assert.True(Math.Abs(c.R - page) <= 0x0E && c.R == c.G && c.G == c.B, $"fill {c} on a page of {page:X2}"));
-            Assert.Equal(0, b.CornerRadius.TopLeft);
+            Assert.Equal(4, b.CornerRadius.TopLeft);   // Version 31 (Digital Groceries, 1 Dec 2026): these boxes have round corners, like the number boxes
             var shadows = Enumerable.Range(0, b.BoxShadow.Count).Select(i => b.BoxShadow[i]).ToList();
             Assert.Contains(shadows, s => s.IsInset && s.Color.R == 0 && s.Blur >= 4);
             Assert.Contains(shadows, s => !s.IsInset && s.Spread > 0 && s.Color.R > 0xC0);

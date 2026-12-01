@@ -119,7 +119,7 @@
             <Setter Property="HorizontalContentAlignment" Value="Center" /><Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
         <Style Selector="Border.penEndValue">
-            <Setter Property="Background" Value="{DynamicResource InsetBoxBrush}" /><Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Background" Value="{DynamicResource InsetBoxBrush}" /><Setter Property="CornerRadius" Value="4" />
             <Setter Property="BoxShadow" Value="{DynamicResource InsetBoxShadow}" />
             <Setter Property="MinWidth" Value="126" /><Setter Property="MinHeight" Value="34" /><Setter Property="Padding" Value="10,6" />
             <Setter Property="VerticalAlignment" Value="Center" />
@@ -822,7 +822,7 @@
                                         Value="{Binding ActiveAreaSizePercent}" VerticalAlignment="Center" />
                                 <!-- V29 #140 (Digital Groceries): type the size, 10 to 100 %. -->
                                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
-                                    <TextBox x:Name="MapSizeBox" Width="58" MinWidth="0" HorizontalContentAlignment="Right" VerticalAlignment="Center"
+                                    <TextBox x:Name="MapSizeBox" Classes="lcd" Width="58" MinWidth="0" HorizontalContentAlignment="Right" VerticalAlignment="Center"
                                              FontWeight="SemiBold" MaxLength="7" Text="{Binding ActiveAreaSizeInput, UpdateSourceTrigger=LostFocus}"
                                              AutomationProperties.Name="Size value" />
                                     <TextBlock Text="%" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
@@ -1727,7 +1727,7 @@
                                         <Slider x:Name="TipFeelSlider" Classes="compact" Minimum="-0.9" Maximum="0.9" Value="{Binding TipFeel}"
                                         TickFrequency="0.3" TickPlacement="BottomRight" IsEnabled="{Binding CanEditPressure}"
                                         VerticalAlignment="Center" AutomationProperties.Name="Tip Feel" />
-                                        <TextBox x:Name="TipFeelBox" Grid.Column="2" Width="48" MinWidth="0" VerticalAlignment="Center"
+                                        <TextBox x:Name="TipFeelBox" Classes="lcd" Grid.Column="2" Width="48" MinWidth="0" VerticalAlignment="Center"
                                         HorizontalContentAlignment="Right" FontWeight="SemiBold" MaxLength="6" IsEnabled="{Binding CanEditPressure}"
                                         Text="{Binding TipFeelInput, UpdateSourceTrigger=LostFocus}"
                                         ToolTip.Tip="1 is the softest, 100 the firmest, 50 the middle."
@@ -1750,7 +1750,7 @@
                                         <Slider x:Name="EraserFeelSlider" Classes="compact" Minimum="-0.9" Maximum="0.9" Value="{Binding EraserFeel}"
                                         TickFrequency="0.3" TickPlacement="BottomRight" IsEnabled="{Binding CanEditPressure}"
                                         VerticalAlignment="Center" AutomationProperties.Name="Eraser Feel" />
-                                        <TextBox x:Name="EraserFeelBox" Grid.Column="2" Width="48" MinWidth="0" VerticalAlignment="Center"
+                                        <TextBox x:Name="EraserFeelBox" Classes="lcd" Grid.Column="2" Width="48" MinWidth="0" VerticalAlignment="Center"
                                         HorizontalContentAlignment="Right" FontWeight="SemiBold" MaxLength="6" IsEnabled="{Binding CanEditPressure}"
                                         Text="{Binding EraserFeelInput, UpdateSourceTrigger=LostFocus}"
                                         ToolTip.Tip="1 is the softest, 100 the firmest, 50 the middle."
@@ -1780,7 +1780,7 @@
                                             Value="{Binding TipDoubleClickDistance}"
                                             TickFrequency="25" TickPlacement="BottomRight" VerticalAlignment="Center"
                                             AutomationProperties.Name="Double Click Fix" />
-                                    <TextBox x:Name="TipDoubleClickDistanceBox" Grid.Column="1" Width="48" MinWidth="0" VerticalAlignment="Center"
+                                    <TextBox x:Name="TipDoubleClickDistanceBox" Classes="lcd" Grid.Column="1" Width="48" MinWidth="0" VerticalAlignment="Center"
                                              HorizontalContentAlignment="Right" FontWeight="SemiBold"
                                              Text="{Binding TipDoubleClickDistance, UpdateSourceTrigger=LostFocus}"
                                              AutomationProperties.Name="Double Click Fix value" />
@@ -1820,7 +1820,7 @@
                                     <Slider x:Name="ManualTipPressureSlider" Classes="compact" Minimum="0" Maximum="1" SmallChange="0.01" LargeChange="0.1"
                                             TickFrequency="0.25" TickPlacement="BottomRight" VerticalAlignment="Center"
                                             Value="{Binding ManualTipPressure}" AutomationProperties.Name="Manual Pen Tip Pressure" />
-                                    <TextBox x:Name="ManualTipPressureBox" Grid.Column="1" Width="48" MinWidth="0" VerticalAlignment="Center"
+                                    <TextBox x:Name="ManualTipPressureBox" Classes="lcd" Grid.Column="1" Width="48" MinWidth="0" VerticalAlignment="Center"
                                              HorizontalContentAlignment="Right" Text="{Binding ManualTipPercent, UpdateSourceTrigger=LostFocus}"
                                              AutomationProperties.Name="Manual Pen Tip Pressure (%)" />
                                     <TextBlock Grid.Column="2" Text="%" VerticalAlignment="Center" />
@@ -1837,7 +1837,7 @@
                                     <Slider x:Name="ManualEraserPressureSlider" Classes="compact" Minimum="0" Maximum="1" SmallChange="0.01" LargeChange="0.1"
                                             TickFrequency="0.25" TickPlacement="BottomRight" VerticalAlignment="Center"
                                             Value="{Binding ManualEraserPressure}" AutomationProperties.Name="Manual Eraser Pressure" />
-                                    <TextBox x:Name="ManualEraserPressureBox" Grid.Column="1" Width="48" MinWidth="0" VerticalAlignment="Center"
+                                    <TextBox x:Name="ManualEraserPressureBox" Classes="lcd" Grid.Column="1" Width="48" MinWidth="0" VerticalAlignment="Center"
                                              HorizontalContentAlignment="Right" Text="{Binding ManualEraserPercent, UpdateSourceTrigger=LostFocus}"
                                              AutomationProperties.Name="Manual Eraser Pressure (%)" />
                                     <TextBlock Grid.Column="2" Text="%" VerticalAlignment="Center" />
@@ -2015,7 +2015,7 @@
                                             TickPlacement="BottomRight" ctrl:SliderNotches.Every="10"
                                             Value="{Binding RadialPreview.Transparency, Mode=TwoWay}" VerticalAlignment="Center"
                                             AutomationProperties.Name="Menu transparency" />
-                                    <TextBox x:Name="RadialTransparencyBox" Grid.Column="2" Width="52" MinWidth="0" HorizontalContentAlignment="Right"
+                                    <TextBox x:Name="RadialTransparencyBox" Classes="lcd" Grid.Column="2" Width="52" MinWidth="0" HorizontalContentAlignment="Right"
                                              VerticalAlignment="Center" FontWeight="SemiBold" MaxLength="6"
                                              Text="{Binding RadialPreview.TransparencyInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                              AutomationProperties.Name="Menu transparency value" />
@@ -2026,7 +2026,7 @@
                                     <Slider x:Name="RadialSizeSlider" Classes="stops" Minimum="1" Maximum="10" TickFrequency="1" IsSnapToTickEnabled="True" TickPlacement="BottomRight"
                                             Value="{Binding RadialPreview.SizeStep, Mode=TwoWay}" VerticalAlignment="Center"
                                             AutomationProperties.Name="Menu size" />
-                                    <TextBox x:Name="RadialSizeBox" Grid.Column="2" Width="52" MinWidth="0" HorizontalContentAlignment="Right"
+                                    <TextBox x:Name="RadialSizeBox" Classes="lcd" Grid.Column="2" Width="52" MinWidth="0" HorizontalContentAlignment="Right"
                                              VerticalAlignment="Center" FontWeight="SemiBold" MaxLength="6"
                                              Text="{Binding RadialPreview.SizeInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                              AutomationProperties.Name="Menu size value" />
@@ -2071,7 +2071,7 @@
                                     <Slider x:Name="PaletteSizeSlider" Classes="stops" Minimum="1" Maximum="10" TickFrequency="1" IsSnapToTickEnabled="True" TickPlacement="BottomRight"
                                             Value="{Binding RadialPreview.PaletteSizeStep, Mode=TwoWay}" VerticalAlignment="Center"
                                             AutomationProperties.Name="Palette size" />
-                                    <TextBox x:Name="PaletteSizeBox" Grid.Column="2" Width="52" MinWidth="0" HorizontalContentAlignment="Right"
+                                    <TextBox x:Name="PaletteSizeBox" Classes="lcd" Grid.Column="2" Width="52" MinWidth="0" HorizontalContentAlignment="Right"
                                              VerticalAlignment="Center" FontWeight="SemiBold" MaxLength="6"
                                              Text="{Binding RadialPreview.PaletteSizeInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                              AutomationProperties.Name="Palette size value" />
@@ -2131,7 +2131,7 @@
                                         TickFrequency="10" IsSnapToTickEnabled="False" SmallChange="5" LargeChange="20"
                                         Value="{Binding KeyboardLook.Size, Mode=TwoWay}" VerticalAlignment="Center"
                                         AutomationProperties.Name="Keyboard size" />
-                                <TextBox x:Name="KeyboardSizeBox" Grid.Column="2" Width="52" MinWidth="0" HorizontalContentAlignment="Right"
+                                <TextBox x:Name="KeyboardSizeBox" Classes="lcd" Grid.Column="2" Width="52" MinWidth="0" HorizontalContentAlignment="Right"
                                          VerticalAlignment="Center" FontWeight="SemiBold" MaxLength="6"
                                          Text="{Binding KeyboardLook.SizeInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                          AutomationProperties.Name="Keyboard size value" />
@@ -2143,7 +2143,7 @@
                                         TickPlacement="BottomRight" ctrl:SliderNotches.Every="10"
                                         Value="{Binding KeyboardLook.Transparency, Mode=TwoWay}" VerticalAlignment="Center"
                                         AutomationProperties.Name="Keyboard transparency" />
-                                <TextBox x:Name="KeyboardTransparencyBox" Grid.Column="2" Width="52" MinWidth="0" HorizontalContentAlignment="Right"
+                                <TextBox x:Name="KeyboardTransparencyBox" Classes="lcd" Grid.Column="2" Width="52" MinWidth="0" HorizontalContentAlignment="Right"
                                          VerticalAlignment="Center" FontWeight="SemiBold" MaxLength="6"
                                          Text="{Binding KeyboardLook.TransparencyInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                          AutomationProperties.Name="Keyboard transparency value" />

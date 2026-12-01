@@ -20,7 +20,7 @@
                     TickFrequency="10" TickPlacement="BottomRight"
                     Value="{Binding SpeedSlider}" IsEnabled="{Binding CanEdit}" AutomationProperties.Name="Speed slider"
                     ToolTip.Tip="Speed 1–100. Higher is always faster, for keys and smooth actions alike. 50 is the middle." />
-            <TextBox x:Name="SpeedBox" Grid.Column="2" Width="52" HorizontalContentAlignment="Right" VerticalAlignment="Center"
+            <TextBox x:Name="SpeedBox" Classes="lcd" Grid.Column="2" Width="52" HorizontalContentAlignment="Right" VerticalAlignment="Center"
                      Text="{Binding SpeedText, UpdateSourceTrigger=LostFocus}" IsEnabled="{Binding CanEdit}"
                      AutomationProperties.Name="Speed" />
             <TextBlock Grid.Row="1" Text="Slow" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
