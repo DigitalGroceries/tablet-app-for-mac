@@ -343,7 +343,7 @@ public static class LightnessService
     /// made for the page, not for a grey button: on the ordinary button face it had 2.9:1 to 4.3:1, under the palette's
     /// rule for words (4.5:1). So this one button keeps the raised shape, edge and shadow, and gets a face the green can
     /// be read on: darker than the other buttons on the dark looks, lighter on the light ones.</summary>
-    /// <summary>Home's "Recommend to a friend" button (Digital Groceries, 1 Dec 2026: its word in yellow, to stand out from the
+    /// <summary>Home's "Tell a friend" button (Digital Groceries, 1 Dec 2026: its word in yellow, to stand out from the
     /// other buttons). The yellow of "Not set up" can only be read on a dark face, so this one button keeps the raised
     /// shape, edge and shadow and gets a face dark enough for it on every look, the light ones too (4.5:1 or better).</summary>
     public static (Color Top, Color Bottom) RecommendFill(int step)

@@ -8,7 +8,7 @@ using Xunit;
 
 namespace OpenTabletArtist.UiTests;
 
-/// <summary>Version 31 test build 3 (Digital Groceries, 1 Dec 2026): Home has "Recommend to a friend" right after "Credits and
+/// <summary>Version 31 test build 3 (Digital Groceries, 1 Dec 2026): Home has "Tell a friend" right after "Credits and
 /// licences"; it opens a frame in the app window with a text to copy and the address where the app is downloaded.</summary>
 public class RecommendButtonTests
 {

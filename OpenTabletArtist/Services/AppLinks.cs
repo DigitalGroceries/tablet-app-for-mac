@@ -20,6 +20,6 @@ public static class AppLinks
     public const string? Feedback = Site + "#feedback";
     /// <summary>The website's Support page: the ways to give a tip (Home's Donation button; Digital Groceries, 30 Nov 2026).</summary>
     public const string? Support = Site + "support/";
-    /// <summary>Version 31 test build 3: the website's front page, where the app is downloaded ("Recommend to a friend").</summary>
+    /// <summary>Version 31 test build 3: the website's front page, where the app is downloaded ("Tell a friend").</summary>
     public const string Download = Site;
 }
