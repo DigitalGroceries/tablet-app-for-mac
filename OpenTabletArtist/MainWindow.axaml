@@ -8,7 +8,7 @@
         Title="Tablet App for Mac"
         Icon="/Assets/appicon.png"
         Width="1100" Height="720"
-        MinWidth="800" MinHeight="500"
+        MinWidth="1040" MinHeight="500"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource BgBaseBrush}"
         ExtendClientAreaToDecorationsHint="True"

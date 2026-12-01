@@ -785,11 +785,14 @@
                  the right. They're two halves of the same question ("what maps where"), so they read
                  better side by side than stacked in separate cards. The pivot already says "mapping", so
                  the section headings are gone (#map-merge). -->
+            <!-- test build 2 (Grok's check M4): the page lies on the same pane as the Pen page, and its two halves are
+                 sunken boxes with four slopes. -->
+            <Border x:Name="MappingPane" Classes="wacomPane" HorizontalAlignment="Stretch" Padding="6,8" IsVisible="{Binding HasAreaMapping}">
             <ctrl:Section IsVisible="{Binding HasAreaMapping}">
-                <Grid ColumnDefinitions="*,32,*">
+                <Grid ColumnDefinitions="*,10,*">
 
                     <!-- RIGHT: active area. -->
-                    <StackPanel Grid.Column="2">
+                    <Border x:Name="MappingDisplayBox" Classes="wacomBox" Padding="8,9" Grid.Column="2" VerticalAlignment="Top"><StackPanel>
                         <!-- Diagram + stats when we have digitizer specs. -->
                         <StackPanel IsVisible="{Binding TabletArea, Converter={x:Static conv:ObjectConverters.IsNotNull}}">
                             <ctrl:ActiveAreaDiagram x:Name="ActiveAreaDiagramControl"
@@ -894,10 +897,10 @@
                                    Margin="0,4,0,0" TextWrapping="Wrap"
                                    Foreground="{DynamicResource TextMutedBrush}"
                                    IsVisible="{Binding TabletArea, Converter={x:Static conv:ObjectConverters.IsNull}}" />
-                    </StackPanel>
+                    </StackPanel></Border>
 
                     <!-- LEFT: the display it maps onto. -->
-                    <StackPanel Grid.Column="0">
+                    <Border x:Name="MappingTabletBox" Classes="wacomBox" Padding="8,9" Grid.Column="0" VerticalAlignment="Top"><StackPanel>
                         <!-- Flags a mapping that isn't a clean single-monitor one (#displaymap): an off-screen
                              area is a warning (the pen hits dead zones); a custom/multi-display area is an
                              informational note. Apply mapping below is the one-click fix for both. -->
@@ -984,9 +987,10 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                    </StackPanel>
+                    </StackPanel></Border>
                 </Grid>
             </ctrl:Section>
+            </Border>
         </ScrollViewer>
 
         <!-- Calibration tab content: split out of MAPPING (#252 merged it in; it has outgrown that).
@@ -1293,7 +1297,9 @@
             <!-- R18: a top band (Enable wheels + the wheel's own rows on the left, About in the top right
                  corner), then the Touch Ring modes across the FULL width. The About block overlays the right of
                  the band; the band's left part keeps clear of it (right margin on WheelTopBand). -->
-            <Grid x:Name="WheelsPage" Margin="0,0,4,0">
+            <!-- test build 2 (Grok's check M3): on the same pane as the Pen page; About in a sunken box with four slopes. -->
+            <Border x:Name="WheelsPane" Classes="wacomPane" HorizontalAlignment="Stretch" Margin="0,0,4,0">
+            <Grid x:Name="WheelsPage">
             <StackPanel>
                 <!-- Just the master enable toggle, matching Buttons. The heading here said "TABLET
                      WHEELS" under a tab called "wheels" — the same restatement, dropped for the same
@@ -1532,7 +1538,8 @@
             <!-- What the touch ring is (R18: rewritten; top right corner, level with Enable wheels). Always shown:
                  the pivot itself is hidden when the tablet reports no wheel, so reaching this tab means there is one. -->
             <StackPanel x:Name="AboutTouchRing" Width="340" HorizontalAlignment="Right" VerticalAlignment="Top">
-                <TextBlock x:Name="LblAboutTouchRing" Classes="Display section" Text="About the Touch Ring" Margin="0,0,0,8" />
+                <Border x:Name="AboutTouchRingBox" Classes="wacomBox"><StackPanel>
+                <TextBlock x:Name="LblAboutTouchRing" Text="About the Touch Ring" FontSize="15" FontWeight="Bold" Margin="0,0,0,8" />
                 <StackPanel Spacing="10">
                     <!-- Digital Groceries 9 Nov: plain, short sentences. -->
                     <TextBlock x:Name="LblRingAboutTurns" TextWrapping="Wrap"
@@ -1542,8 +1549,10 @@
                     <TextBlock x:Name="LblRingAboutEnable" TextWrapping="Wrap"
                                Text="{Binding WheelAboutEnableText}" />
                 </StackPanel>
+                </StackPanel></Border>
             </StackPanel>
             </Grid>
+            </Border>
         </ScrollViewer>
 
         <!-- Hover tab content (#188) -->

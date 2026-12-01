@@ -45,7 +45,10 @@
                     <TextBlock Text="{Binding PermissionsResetStatus}" TextWrapping="Wrap" Foreground="#E4E4E4" />
                 </StackPanel>
             </Border>
-            <TextBlock x:Name="LblYourTablets" Text="Your tablets" Classes="Display" Margin="0,10,0,12" />
+            <!-- test build 2 (Grok's check S2): a bold heading like the Pen page's, and the tablets in a sunken box with four slopes -->
+            <TextBlock x:Name="LblYourTablets" Text="Your tablets" FontSize="20" FontWeight="Bold" Margin="0,10,0,12" />
+            <Border x:Name="HomeTabletsBox" Background="{DynamicResource SunkenPanelBrush}" BorderThickness="0" CornerRadius="10" Padding="17,13"
+                    BoxShadow="{DynamicResource SunkenPanelShadow}" Margin="4,0,8,8" IsVisible="{Binding TabletsOverview.HasTablets}">
             <ItemsControl ItemsSource="{Binding TabletsOverview.Tablets}"
                           IsVisible="{Binding TabletsOverview.HasTablets}">
                 <ItemsControl.ItemTemplate>
@@ -112,6 +115,7 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
+            </Border>
 
             <!-- No tablets at all → a quiet inline empty state (boxless, left-aligned to the section
                  rhythm — the full Zune hero lives on the TABLET page). -->
