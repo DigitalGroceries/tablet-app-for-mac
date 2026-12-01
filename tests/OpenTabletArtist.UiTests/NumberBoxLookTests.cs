@@ -25,7 +25,10 @@ public class NumberBoxLookTests
         Assert.True(edge.CornerRadius.TopLeft > 0, "the corners are round");
         var shadows = Enumerable.Range(0, edge.BoxShadow.Count).Select(i => edge.BoxShadow[i]).ToList();
         Assert.Contains(shadows, s => s.IsInset);                      // the shade inside
-        Assert.Contains(shadows, s => !s.IsInset && s.Spread > 0);     // the fine light line round it
+        // V32 (Digital Groceries, 1 Dec 2026: "one level down and covered with glass", "not with embossed effect"): a hair of
+        // light on the lip below and right, no light band inside (ValueScreenUnderGlassTests checks every Lightness step)
+        Assert.Contains(shadows, s => !s.IsInset && s.OffsetX > 0 && s.OffsetY > 0 && s.Color.R > 0xC0);
+        Assert.DoesNotContain(shadows, s => s.IsInset && s.Color.R > 0x80);
         Assert.Equal(0, edge.BorderThickness.Left);
         w.Close();
     }

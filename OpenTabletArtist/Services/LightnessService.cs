@@ -435,6 +435,10 @@ public static class LightnessService
     /// 1.276 dots for each point of the app: 1314 dots across a window of 1030 points.)
     /// Every colour is taken from the page's grey, so it follows the Lightness step, and is tinted in a skin like the rest.
     /// The light looks follow his light sample: a grey rim, a dark-grey groove and a white handle.</summary>
+    /// <summary>The grey of a value screen (LCD) under its glass: on the dark looks a little darker than the panel it sits
+    /// in, on the light looks a fixed dark grey (a dark screen in a light front).</summary>
+    public static int Lcd(bool dark, int pane) => dark ? Math.Max(pane - 0x0A, 0x12) : 0x26;
+
     public static (string Key, object Value)[] SunkenResources(int step)
     {
         var p = For(step); int pane = p.Pane.R; bool d = p.Dark;
@@ -481,15 +485,19 @@ public static class LightnessService
             ("SunkenTrayShadow", BoxShadows.Parse(d
                 ? "inset -12.5 0 0.8 0 #3BE4E4E4, inset 0 -9.5 0.8 0 #2EE4E4E4, inset 12.5 0 0.8 0 #6E000000, inset 0 9.5 0.8 0 #8A000000"
                 : "inset -12.5 0 0.8 0 #B0E4E4E4, inset 0 -9.5 0.8 0 #80E4E4E4, inset 12.5 0 0.8 0 #2E000000, inset 0 9.5 0.8 0 #3C000000")),
-            // a frame cut into the page (his pen boxes): the page's own grey, a little darker towards the bottom right, a dark
-            // shade inside its edges and a thin light line round it. On the light looks (V32, TASKS #257a, S8: in Rose these boxes
-            // read as raised light tiles - a light line all round and a floor hardly darker than the page) the floor is clearly
-            // darker and the edges follow the light from the top left like every sunken box: dark along the top and left, light
-            // along the bottom and right, inside and outside.
-            ("InsetBoxBrush", d ? Diagonal((G(pane + 0x04), 0), (G(pane), 0.5), (G(pane - 0x0C), 1))
-                                : Diagonal((G(pane - 0x10), 0), (G(pane - 0x14), 0.5), (G(pane - 0x1C), 1))),
-            ("InsetBoxShadow", BoxShadows.Parse(d ? "inset 1 1 6 1 #E0000000, 0 0 0 1.5 #26E4E4E4"
-                : "inset 2 2 4 0 #80000000, inset -1.5 -1.5 0 0 #90E4E4E4, 1 1 0 0 #C0E4E4E4, -1 -1 0 0 #48000000")),
+            // V32 (Digital Groceries, 1 Dec 2026 ~15:45 UTC): "The pen 'what it does' boxes (Default (erase), and the boxes under
+            // BUTTON 2 and BUTTON 1) should look like the way they look as sunken LCD panels and not with embossed effect. They
+            // and all number value windows should look the same as if they are one level down and covered with glass."
+            // (Also his 1 Dec V31 decision: the dark LCD look, NO sloped sides.) So in EVERY look these are small dark screens:
+            // set one level into the page (a soft shade inside along the top and left, a hair of light on the lip below
+            // and right - no bevel), and a sheet of glass over the screen: a faint reflection on its upper part that stops at a
+            // soft line, darker glass below. On the light looks the screen stays dark too, as on a silver hi-fi front.
+            ("InsetBoxBrush", Shade((G(Lcd(d, pane) + 0x10), 0), (G(Lcd(d, pane) + 0x08), 0.44),
+                                     (G(Lcd(d, pane) + 0x02), 0.48), (G(Math.Max(Lcd(d, pane) - 0x06, 0x08)), 1))),
+            ("InsetBoxShadow", BoxShadows.Parse(d
+                ? "inset 1 1 5 1 #D0000000, 0.8 0.8 0 0 #30E4E4E4"
+                : "inset 1 1 5 1 #D0000000, 0.8 0.8 0 0 #C0E4E4E4")),
+            ("LcdTextBrush", B(G(0xE4))),
             // the pen's outline (measured again on the mockup after Grok's check, 26 Nov 2026): light all round on the dark
             // looks - brightest on the left (#979797 on #343434), quieter on the right (#666666) - over a soft dark shadow
             ("PenEmbossEdgeBrush", Across((d ? G(pane + 0x63) : G(0xE4), 0), (d ? G(pane + 0x63) : G(0xE4), 0.3),

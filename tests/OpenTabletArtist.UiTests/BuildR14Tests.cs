@@ -108,16 +108,19 @@ public class BuildR14Tests
         var boxes = new[] { c1, c2 }.Select(c => c.FindControl<Border>("ValueBox")!).ToList();
         foreach (var b in boxes)
         {
-            // V31 (task list L7.19, the mockup of 25 Nov 2026): a square-cornered frame cut into the page - the page's grey
-            // (no longer a black box), a dark shade inside its edges and a thin light line round it
-            var stops = ((IGradientBrush)b.Background!).GradientStops.Select(s => s.Color).ToList();
+            // V32 (Digital Groceries, 1 Dec 2026: "They and all number value windows should look the same as if they are one
+            // level down and covered with glass", "sunken LCD panels and not with embossed effect"): the same dark screen
+            // under glass as the number boxes - lighter at the top (the glass's reflection), deeper below than the page
+            var stops = ((IGradientBrush)b.Background!).GradientStops.OrderBy(s => s.Offset).Select(s => s.Color).ToList();
             int page = LightnessService.For(LightnessService.Saved).Pane.R;
-            Assert.Contains(stops, c => c.R == page);
-            Assert.All(stops, c => Assert.True(Math.Abs(c.R - page) <= 0x0E && c.R == c.G && c.G == c.B, $"fill {c} on a page of {page:X2}"));
+            Assert.True(stops[0].R > stops[^1].R, "the glass's reflection at the top");
+            Assert.True(stops[^1].R < page, $"the screen lies below the page ({stops[^1]} on {page:X2})");
+            Assert.All(stops, c => Assert.True(c.R == c.G && c.G == c.B, $"fill {c} is grey"));
             Assert.Equal(4, b.CornerRadius.TopLeft);   // Version 31 (Digital Groceries, 1 Dec 2026): these boxes have round corners, like the number boxes
             var shadows = Enumerable.Range(0, b.BoxShadow.Count).Select(i => b.BoxShadow[i]).ToList();
             Assert.Contains(shadows, s => s.IsInset && s.Color.R == 0 && s.Blur >= 4);
-            Assert.Contains(shadows, s => !s.IsInset && s.Spread > 0 && s.Color.R > 0xC0);
+            Assert.Contains(shadows, s => !s.IsInset && s.OffsetX > 0 && s.OffsetY > 0 && s.Color.R > 0xC0);
+            Assert.DoesNotContain(shadows, s => s.IsInset && s.Color.R > 0x80);
             var words = b.GetVisualDescendants().OfType<TextBlock>().Single();
             var fg = ((ISolidColorBrush)words.Foreground!).Color;
             Assert.True(fg.R <= 0xE4 && fg.R >= 0xC0, $"text {fg}");

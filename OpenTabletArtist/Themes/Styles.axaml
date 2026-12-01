@@ -1460,6 +1460,12 @@
         <Setter Property="Background" Value="{DynamicResource InsetBoxBrush}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{DynamicResource LcdTextBrush}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource LcdTextBrush}" />
+    </Style>
+    <!-- V32 (Digital Groceries, 1 Dec 2026): the value screens are dark under glass in every look, so their words are light in every look. -->
+    <Style Selector="TextBox.lcd:pointerover, TextBox.lcd:focus, TextBox.lcd:disabled">
+        <Setter Property="Foreground" Value="{DynamicResource LcdTextBrush}" />
     </Style>
     <Style Selector="TextBox.lcd /template/ Border#PART_BorderElement, TextBox.lcd:pointerover /template/ Border#PART_BorderElement, TextBox.lcd:focus /template/ Border#PART_BorderElement, TextBox.lcd:disabled /template/ Border#PART_BorderElement">
         <Setter Property="Background" Value="{DynamicResource InsetBoxBrush}" />
