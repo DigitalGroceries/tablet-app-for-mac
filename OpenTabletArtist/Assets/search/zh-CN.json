@@ -1120,11 +1120,6 @@
     "route": "tablet/ToolMoreButton/CalibrationTab"
   },
   {
-    "text": "The calibration screen opens on your tablet's mapped display",
-    "path": "数位板 › 更多 › 校准",
-    "route": "tablet/ToolMoreButton/CalibrationTab"
-  },
-  {
     "text": "Calibrate · 4 points",
     "path": "数位板 › 更多 › 校准",
     "route": "tablet/ToolMoreButton/CalibrationTab"

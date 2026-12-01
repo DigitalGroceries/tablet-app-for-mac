@@ -174,7 +174,7 @@ public class DialogService : IDialogService
         if (display is null)
         {
             await ShowMessageAsync("Calibration unavailable",
-                "Couldn't match this tablet's mapped area to a connected display. Re-apply the display mapping and try again.");
+                ViewModels.TabletDetailViewModel.CalibrationOneScreenText);
             return;
         }
 

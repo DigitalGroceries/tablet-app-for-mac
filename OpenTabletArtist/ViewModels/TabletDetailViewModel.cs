@@ -284,6 +284,10 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     /// <summary>Which display the calibration overlay opens on — the tablet's currently-mapped display —
     /// so the user knows which screen to watch. Recomputed whenever the mapping/displays change (via
     /// <see cref="RefreshTabletArea"/>).</summary>
+    /// <summary>V32: what calibration needs, said where the user is (also the message when Calibrate is clicked anyway).</summary>
+    public const string CalibrationOneScreenText =
+        "Calibration works on one screen. On Tablet › Pen › Mapping, map this tablet to one display, then calibrate.";
+
     public string CalibrationDisplayText
     {
         get
@@ -292,6 +296,10 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
             // exists, and where the overlay will appear when one doesn't. "Calibration opens on: …" was
             // right beneath a Start button and wrong beneath "Calibrated · 9 points" (#cal-state-first).
             var mapped = DisplayMappingApplier.CurrentlyMapped(_profile, Displays);
+            // V32 (Digital Groceries' test, 1 Dec 2026: calibration refused with "Couldn't match ... Re-apply the display mapping"
+            // after a Reset left the tablet mapped across all his screens; "I am lost"): calibration works on ONE whole screen,
+            // so when the tablet is mapped to several (or part of one) the line says so, and where to change it.
+            if (mapped == null && !HasCalibration) return CalibrationOneScreenText;
             var where = mapped != null ? $"Display {mapped.Number} ({mapped.Name})" : "your tablet's mapped display";
             return HasCalibration ? $"For {where}" : $"The calibration screen opens on {where}";
         }

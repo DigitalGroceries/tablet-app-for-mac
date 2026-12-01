@@ -1025,11 +1025,6 @@
     "route": "tablet/ToolMoreButton/CalibrationTab"
   },
   {
-    "text": "The calibration screen opens on your tablet's mapped display",
-    "path": "Таблет › Още › Калибриране",
-    "route": "tablet/ToolMoreButton/CalibrationTab"
-  },
-  {
     "text": "Calibrate · 4 points",
     "path": "Таблет › Още › Калибриране",
     "route": "tablet/ToolMoreButton/CalibrationTab"
