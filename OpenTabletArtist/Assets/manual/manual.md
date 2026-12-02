@@ -233,11 +233,11 @@ A pen button or an ExpressKey can open a radial menu, like the one in Wacom's dr
 - **The picture** (Version 33) is the part your tablet has: the ring, drawn with a raised rim and a sunken groove round a flat middle with its centre button, a **dial** with ridges round its rim and no button (the 2025 Intuos Pro's dials can't be pressed; under it, the way you turn it), or a **Touch Strip**, a slim slot sunk into the tablet (up to Version 32 a strip tablet showed no picture). The box on the right is about the part too: **About the Touch Ring**, **About the Dials** or **About the Touch Strips**.
 - **The dials' four modes** (Version 33): each dial of the 2025 Intuos Pro has the Touch Ring's four modes, with the same menus and Speed sliders. A dial can't be pressed, so the ExpressKey in the middle of the keys next to it switches its modes, as Wacom's **Dial toggle** does: **ExpressKey 5** for Dial 1 and **ExpressKey 10** for Dial 2. On the Dial tab the menu with that key's name (where a ring has **Centre button**) sets what the key does: **Next mode**, **Do nothing** or a shortcut (then the dial always uses mode 1). On the ExpressKeys page the key reads **Dial 1 toggle**, and its **Change…** has a **Dial** tab to put the toggle back. A dial nobody has set up gets the four modes and its toggle key the first time you open the Dial tab, but only if that key has nothing on it yet; a key you set up keeps what it does. Each mode says how many clicks of the dial send its keys once. (Which key is the middle one is worked out from the tablet's report and not yet tested on the tablet itself: press the key on the ExpressKeys page and its tile lights.)
 - **The Touch Strips' four modes** (Version 33): each Touch Strip has the same four modes, menus and Speed sliders as the Touch Ring, with **Up** and **Down** instead of Clockwise and Anticlockwise. A strip has no button of its own, so **Switch modes with** (where a ring has **Centre button**) chooses the ExpressKey that switches its modes, like Wacom's **Touch Strip Toggle**: the menu lists every key with what it does now, and the key you choose stops doing that. **No key** (the start) keeps the strip on mode 1. On the ExpressKeys page the key reads **Touch Strip toggle** (or **Left** / **Right Touch Strip toggle**). Keys you had on a strip's Up and Down carry over as mode 1, so the strip does what it did before; a strip nobody set up still does nothing until you choose. Each mode says how many steps along the strip send its keys once.
-- **Touch Ring** (a tablet with one ring), **Touch Rings** (two rings, for example Cintiq 24HD), or **Touch Strip** / **Touch Strips** (tablets with touch strips, for example Intuos3 or Cintiq 22HD): an Off / On switch, On. Off pauses the ring or strip actions without deleting them. With two rings or strips, each one also has its own Off / On switch next to its name; it works only while the main switch is On, and the main switch never changes it.
+- **Touch Ring** (a tablet with one ring), **Touch Rings** (two rings, for example Cintiq 24HD), **Dial** / **Dials** (the 2025 Intuos Pro), or **Touch Strip** / **Touch Strips** (tablets with touch strips, for example Intuos3 or Cintiq 22HD): an Off / On switch, On. Off pauses the ring or strip actions without deleting them. With two rings or strips, each one also has its own Off / On switch next to its name; it works only while the main switch is On, and the main switch never changes it.
 - **One switch, one menu** (since Version 29): the **Touch Ring** switch above is the only one. Every ring has up to four modes; the factory ones are Rotate, Zoom, Brush size and Brush hardness (see **Default** below). The old **Touch Ring modes** switch and the plain Clockwise / Anticlockwise rows are gone. A ring that used the plain rows moves into **mode 1** by itself, with the same keys and the same centre button, so it keeps doing what it did.
 - **Centre button**: its own menu, next to the ring. **Next mode** (the factory choice) switches between the modes and the on-screen display shows each one. **Do nothing** turns the centre button off. **Keyboard shortcut…** shows a box: click it and press the keys. Every shortcut box is a small dark screen with the keys in green, like the number boxes (Version 33). Or pick a click (**Left**, **Right**, **Middle**, **Double click**) or a **Media** key (Mute, Volume, Play / Pause, tracks, Brightness). With anything but **Next mode**, nothing switches the modes, so the ring always does what **mode 1** is set to and modes 2 to 4 are dimmed. The line under the menu says what the ring does.
 - Each mode's **name** (Rotate, Zoom, …) is in a small dark screen at the top of its box, in green (Version 32); click it to rename the mode. Its number circle on the left is as tall as that screen and level with it, with the number in the middle (Version 33). Under it, the **Function** menu, and on the right the **Speed** slider with its number box.
-- **Show touch ring setting (on-screen mode display)**: shows the mode name when you switch.
+- **Show touch ring setting (on-screen mode display)**: shows the mode name when you switch (**Show Dial setting** or **Show Touch Strip setting** on those tablets).
 - The dial follows the ring live: the dot sits under your finger. The angle and turn direction show under the ring, for example "0° · Clockwise". 12 o'clock is 0° and 3 o'clock is 90°.
 - The active mode is highlighted; its number is lit, centred, and also shows on the centre button.
 
@@ -259,7 +259,7 @@ A pen button or an ExpressKey can open a radial menu, like the one in Wacom's dr
 | Brush size | ] | [ | 8° |
 | Brush hardness | Shift+] | Shift+[ | 60° |
 
-**Touch strips** (Intuos3, Cintiq 21UX, Cintiq 12WX and Cintiq 22HD; new in Version 16, not yet tested on these tablets): the page shows each strip, **Touch strip** or **Left touch strip** and **Right touch strip**, with an **Up** and a **Down** row instead of the ring. Slide your finger up or down the strip to send that row's keys. Strips have no centre button, so they have no ring modes.
+**Touch strips** (Intuos3, Cintiq 21UX, Cintiq 12WX and Cintiq 22HD; new in Version 16, not yet tested on these tablets): the page shows each strip, **Touch strip** or **Left touch strip** and **Right touch strip**, with an **Up** and a **Down** row instead of the ring. Slide your finger up or down the strip to send that row's keys. Since Version 33 a strip has the Touch Ring's four modes too, switched with an ExpressKey you choose (see **The Touch Strips' four modes** above).
 
 ## Tablet › More
 
@@ -433,6 +433,12 @@ Version 16 adds the following. None of it has been tested on these tablets yet, 
 - Bamboo Fun (CTE-450, CTE-650): the Touch Ring.
 - Wacom CTK-4120: newly listed.
 
+Version 33 adds (not yet tested on these tablets either):
+
+- Intuos Pro 2025 (PTK-470, PTK-670, PTK-870): each dial has the Touch Ring's four modes, switched with ExpressKey 5 (Dial 1) and ExpressKey 10 (Dial 2).
+- Touch strips: the Touch Ring's four modes, switched with an ExpressKey you choose.
+- Cintiq 27QHD (DTH-2700): Wacom's ExpressKey Remote (EKR-100): 17 ExpressKeys and a Touch Ring with its centre button.
+
 Version 19 adds: Cintiq 21UX (DTK-2100) and Cintiq 22HD (DTK-2200, DTH-2200): the ExpressKeys are read the way the Linux Wacom driver reads them, so each key sends its own setting. If you set up these keys in an earlier version, check them once on **Tablet › Functions › ExpressKeys**; the app shows a note in the main window. Not yet tested on these tablets.
 
 ## Wacom driver conflict
@@ -479,7 +485,7 @@ Tablet App for Mac is a modified version of OpenTabletArtist by TheSevenPens (GP
 - **Double Click Fix**: how far the pen tip may wobble during a click before it counts as a drag (Off = 0, Default 50 = 1 mm, 100 = 2 mm).
 - **Double click**: a pen-button or ExpressKey action that posts a left-button double-click at the cursor.
 - **Touch Ring modes**: up to four sets of ring actions, switched with the centre button.
-- **Touch strip**: the finger strip on Intuos3 and older Cintiqs. It works like the ring, with Up and Down.
+- **Touch strip**: the finger strip on Intuos3 and older Cintiqs. It works like the ring, with Up and Down, and since Version 33 the same four modes.
 - **Preset**: a named copy of the whole configuration.
 - **Application row**: per-app settings; **All** applies everywhere else.
 - **Driver**: the background part of the app that reads the pen and moves the pointer, built on OpenTabletDriver.
