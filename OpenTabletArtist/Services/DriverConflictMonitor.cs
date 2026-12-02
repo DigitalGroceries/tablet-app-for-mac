@@ -108,7 +108,24 @@ public partial class DriverConflictMonitor : ObservableObject, IDisposable
             }
             HasConflicts = Drivers.Count > 0;
         }
-        if (Dispatcher.UIThread.CheckAccess()) Apply(); else Dispatcher.UIThread.Post(Apply);
+        // V32 (2 Dec 2026): this runs on a timer thread. When the UI thread's dispatcher is already gone (the app quitting, or a
+        // headless test session that ended), Post threw a NullReferenceException on that thread and took the whole process down
+        // (seen on GitHub's macOS runner: exit 134). Without a UI thread there is nothing left to show the result on, so the scan is
+        // dropped and logged.
+        if (Dispatcher.UIThread.CheckAccess()) Apply(); else PostOrDrop(Apply, "running-process scan");
+    }
+
+    /// <summary>Hand work to the UI thread from a timer or driver thread. When the UI thread's dispatcher is already gone (the app
+    /// quitting, or a headless test session that ended), Post threw a NullReferenceException on that thread and took the whole
+    /// process down (V32, 2 Dec 2026: seen on GitHub's macOS runner, exit 134). With no UI thread there is nothing to show the result
+    /// on, so it is dropped and logged.</summary>
+    /// <summary>How work reaches the UI thread; tests replace it.</summary>
+    internal static Action<Action> PostToUi = work => Dispatcher.UIThread.Post(work);
+
+    private static void PostOrDrop(Action work, string what)
+    {
+        try { PostToUi(work); }
+        catch (Exception ex) { AppLog.Debug($"Driver conflicts: the UI thread is gone, so the {what} result is dropped.", ex); }
     }
 
     private void OnConnectionChanged(object? sender, PropertyChangedEventArgs e)
@@ -121,20 +138,20 @@ public partial class DriverConflictMonitor : ObservableObject, IDisposable
     {
         if (_log == null) return;
         var log = await _log.GetCurrentLogAsync();
-        Dispatcher.UIThread.Post(() =>
+        PostOrDrop(() =>
         {
             foreach (var d in Drivers.Where(d => !_processFound.Contains(d.Name)).ToList()) Drivers.Remove(d);
             foreach (var m in log) Add(ConflictingDriverParser.TryParse(m));
             HasConflicts = Drivers.Count > 0;
-        });
+        }, "driver log");
     }
 
     private void OnLogReceived(LogMessage message) =>
-        Dispatcher.UIThread.Post(() =>
+        PostOrDrop(() =>
         {
             if (Add(ConflictingDriverParser.TryParse(message)))
                 HasConflicts = Drivers.Count > 0;
-        });
+        }, "driver message");
 
     private bool Add(DetectedDriver? driver)
     {

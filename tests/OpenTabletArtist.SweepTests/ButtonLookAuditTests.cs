@@ -85,7 +85,11 @@ public class ButtonLookAuditTests
         for (int i = 0; i < 2; i++) { Pump(2); w.UpdateLayout(); }
         var d = Path.Combine(Dir, "pages-" + look);
         Directory.CreateDirectory(d);
-        w.CaptureRenderedFrame()!.Save(Path.Combine(d, Slug(slug) + ".png"));
+        // V32 (2 Dec 2026): the headless capture crashed the test process now and then (native SIGSEGV, at a different picture each
+        // run, Version 31's code too). Finish the finalizers of the windows already closed before taking the next picture.
+        GC.Collect(); GC.WaitForPendingFinalizers(); GC.Collect();
+        using var frame = w.CaptureRenderedFrame()!;
+        frame.Save(Path.Combine(d, Slug(slug) + ".png"));
     }
 
     /// <summary>What one walk through the app saw: every button and tab with its look, every word with its measured contrast
