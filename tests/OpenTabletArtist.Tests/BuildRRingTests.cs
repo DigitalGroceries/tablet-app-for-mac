@@ -168,7 +168,9 @@ public class BuildRRingTests : IDisposable
         p.Press(kb, new[] { "LeftBracket" });
         p.Press(kb, new[] { "RightBracket" });
         Assert.Equal("+LeftBracket,-LeftBracket,+RightBracket", string.Join(",", kb.Snap()));
-        SpinWait.SpinUntil(() => !p.Holding, 2000);
+        // V33 (2 Dec 2026): 2 s was too short once while the whole suite loaded every core (the 60 ms timer ran late); the wait
+        // ends as soon as the key is let go, so a longer limit costs nothing when the timer is on time.
+        Assert.True(SpinWait.SpinUntil(() => !p.Holding, 10000), "the held key was never let go");
         Assert.Equal("+LeftBracket,-LeftBracket,+RightBracket,-RightBracket", string.Join(",", kb.Snap()));
     }
 
