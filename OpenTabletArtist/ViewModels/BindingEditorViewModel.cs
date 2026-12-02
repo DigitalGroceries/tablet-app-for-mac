@@ -16,7 +16,7 @@ namespace OpenTabletArtist.ViewModels;
 /// </summary>
 public partial class BindingEditorViewModel : ObservableObject
 {
-    public const int KeyboardTab = 0, MouseTab = 1, ScrollTab = 2, MediaTab = 3, RadialTab = 4, TouchTab = 5;
+    public const int KeyboardTab = 0, MouseTab = 1, ScrollTab = 2, MediaTab = 3, RadialTab = 4, TouchTab = 5, DialTab = 6;
 
     /// <summary>Media / consumer keys, surfaced on their own MEDIA tab. They're keyboard keys under the
     /// hood, so a media binding is still an <see cref="AuxKind.Keyboard"/> binding (no modifiers).</summary>
@@ -119,6 +119,14 @@ public partial class BindingEditorViewModel : ObservableObject
     public string TouchIntro => Localizer.Te("binding.touch.text",
         "Each press of this button turns finger touch on or off, like Wacom's Touch On/Off. The Touch trackpad switch on the tablet's page sets how touch starts.");
 
+    // ── Dial toggle (V33 #267 step 5) ──────────────────────────────────────────
+    /// <summary>Offered only on the key that toggles a dial's modes (<see cref="BindingEditorContext.DialToggle"/>).</summary>
+    public bool ShowDialTab { get; } = BindingEditorContext.DialToggle != null && !BindingEditorContext.KeysOnly;
+    public string DialTabLabel => Localizer.Te("tablet.tab.dial", "Dial");
+    public string DialToggleChoice => AuxKeyBinding.DescribeDialToggle(BindingEditorContext.DialToggle ?? 0);
+    public string DialIntro => Localizer.Te("binding.dial.text",
+        "Each press of this key moves the dial on to its next mode, like Wacom's Dial toggle. The modes are set on the Dial tab.");
+
     [RelayCommand]
     private async System.Threading.Tasks.Task EditRadial()
     {
@@ -160,6 +168,9 @@ public partial class BindingEditorViewModel : ObservableObject
             case AuxKind.TouchToggle when ShowTouchTab:
                 SelectedTabIndex = TouchTab;
                 break;
+            case AuxKind.DialToggle when ShowDialTab:
+                SelectedTabIndex = DialTab;
+                break;
             case AuxKind.Scroll:
                 SelectedTabIndex = ScrollTab;
                 SelectedScroll = initial.Scroll == AuxKeyBinding.None ? null : initial.Scroll;
@@ -181,11 +192,12 @@ public partial class BindingEditorViewModel : ObservableObject
 
     private static string TabName(int tab) => tab switch
     {
-        KeyboardTab => "Keyboard", MouseTab => "Mouse", ScrollTab => "Scroll", MediaTab => "Media", RadialTab => "Radial menu", TouchTab => "Touch", _ => $"tab {tab}",
+        KeyboardTab => "Keyboard", MouseTab => "Mouse", ScrollTab => "Scroll", MediaTab => "Media", RadialTab => "Radial menu", TouchTab => "Touch", DialTab => "Dial", _ => $"tab {tab}",
     };
 
     private static string Describe(AuxBinding b) =>
-        b.Kind == AuxKind.RadialMenu ? "Radial menu" : b.Kind == AuxKind.TouchToggle ? "Touch on/off" : $"{b.Kind}: {AuxKeyBinding.Describe(b)}";
+        b.Kind == AuxKind.RadialMenu ? "Radial menu" : b.Kind == AuxKind.TouchToggle ? "Touch on/off"
+        : b.Kind == AuxKind.DialToggle ? $"Dial {b.Dial + 1} toggle" : $"{b.Kind}: {AuxKeyBinding.Describe(b)}";
 
     /// <summary>Save is enabled only when the active tab has a complete selection.</summary>
     public bool CanSave => SelectedTabIndex switch
@@ -196,6 +208,7 @@ public partial class BindingEditorViewModel : ObservableObject
         MediaTab => !string.IsNullOrEmpty(SelectedMediaKey),
         RadialTab => ShowRadialTab,
         TouchTab => ShowTouchTab,
+        DialTab => ShowDialTab,
         _ => false,
     };
 
@@ -209,6 +222,7 @@ public partial class BindingEditorViewModel : ObservableObject
     public bool ShowBrightnessKeys => Services.UiPlatform.IsMac;
     public bool IsRadialTab { get => SelectedTabIndex == RadialTab; set { if (value) SelectedTabIndex = RadialTab; } }
     public bool IsTouchTab { get => SelectedTabIndex == TouchTab; set { if (value) SelectedTabIndex = TouchTab; } }
+    public bool IsDialTab { get => SelectedTabIndex == DialTab; set { if (value) SelectedTabIndex = DialTab; } }
 
     partial void OnSelectedTabIndexChanged(int value)
     {
@@ -220,6 +234,7 @@ public partial class BindingEditorViewModel : ObservableObject
         OnPropertyChanged(nameof(IsMediaTab));
         OnPropertyChanged(nameof(IsRadialTab));
         OnPropertyChanged(nameof(IsTouchTab));
+        OnPropertyChanged(nameof(IsDialTab));
     }
 
     partial void OnSelectedKeyOptionChanged(KeyOption? value) { SaveCommand.NotifyCanExecuteChanged(); UpdateCombo(); }
@@ -265,6 +280,7 @@ public partial class BindingEditorViewModel : ObservableObject
                                        AuxKeyBinding.None, AuxKeyBinding.None),
             RadialTab => AuxBinding.RadialMenu(RadialMenuText),
             TouchTab => AuxBinding.TouchToggle,
+            DialTab => AuxBinding.DialToggle(BindingEditorContext.DialToggle ?? 0),
             _ => AuxBinding.Unbound,
         };
         AppLog.Info($"Binding editor '{Title}': Save clicked on the {TabName(SelectedTabIndex)} tab, new binding: {Describe(Result)}.");
@@ -478,6 +494,23 @@ public static class BindingEditorContext
     private sealed class RestoreMenu(string? before) : IDisposable
     {
         public void Dispose() => _sharedMenu.Value = before;
+    }
+
+    private static readonly System.Threading.AsyncLocal<int?> _dialToggle = new();
+    /// <summary>V33 #267 step 5: the editor was opened for the key that toggles this dial's modes (0-based), so the Dial tab
+    /// (Dial toggle) is offered. Null: not a dial's key.</summary>
+    public static int? DialToggle => _dialToggle.Value;
+
+    public static IDisposable DialToggleScope(int? dial)
+    {
+        var before = _dialToggle.Value;
+        _dialToggle.Value = dial;
+        return new RestoreDial(before);
+    }
+
+    private sealed class RestoreDial(int? before) : IDisposable
+    {
+        public void Dispose() => _dialToggle.Value = before;
     }
 
     public static IDisposable KeysOnlyScope()

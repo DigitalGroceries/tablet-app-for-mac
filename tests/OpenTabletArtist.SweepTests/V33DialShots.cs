@@ -84,4 +84,60 @@ public class V33DialShots
         w.CaptureRenderedFrame()!.Save($"{Dir}/v33-dial-real.png");
         w.Close();
     }
+
+    /// <summary>V33 #267 step 5 (Wacom User Help PTK670: "Dial toggle" on the centre ExpressKey next to the dial): a 2025 Intuos Pro nobody set up
+    /// gets the four modes on each dial, with key 5 toggling Dial 1 and key 10 toggling Dial 2; the Dial page names that key, and the key's editor
+    /// offers Dial toggle.</summary>
+    [AvaloniaFact]
+    public async Task Each_dial_gets_its_modes_and_its_toggle_key()
+    {
+        _ = new ThemeViewModel();
+        var config = Config("PTK-670");
+        string name = config["Name"]!.ToString() + " dial-toggle-" + Guid.NewGuid().ToString("N")[..6];
+        config["Name"] = name;
+        var profile = new Profile { Tablet = name, OutputMode = new PluginSettingStore(typeof(OpenTabletDriver.Desktop.Output.AbsoluteMode)) };
+        profile.BindingSettings.AuxButtons = new PluginSettingStoreCollection(Enumerable.Repeat((PluginSettingStore)null!, 10));
+        profile.BindingSettings.WheelBindings = new List<WheelBindingSettings>
+            { new() { WheelButtons = new PluginSettingStoreCollection() }, new() { WheelButtons = new PluginSettingStoreCollection() } };
+        var settings = new OpenTabletDriver.Desktop.Settings { Profiles = new ProfileCollection { profile } };
+        var device = new Device { Tablets = new JArray { new JObject { ["Properties"] = config } } };
+        AuxBinding? offered = null;
+        var vm = new TabletDetailViewModel(profile, settings, tabletDigitizer: null, deviceData: device,
+            applyAction: _ => Task.FromResult(OtdInterop.SettingsApplyOutcome.Live),
+            editBinding: (b, _) => { offered = BindingEditorContext.DialToggle is int d ? AuxBinding.DialToggle(d) : null; return Task.FromResult<AuxBinding?>(null); });
+        for (int i = 0; i < 20; i++) { Dispatcher.UIThread.RunJobs(); await Task.Delay(20); }
+        Assert.Equal("ExpressKey 5", vm.Wheels[0].RingModes!.CentreLabel);
+        Assert.Equal("ExpressKey 10", vm.Wheels[1].RingModes!.CentreLabel);
+        Assert.Empty(vm.Wheels[0].Buttons);                             // no "Centre button" row for a dial
+        Assert.Equal(RingModeBinding.NextTypeName, profile.BindingSettings.AuxButtons[4]?.Path);
+        Assert.Equal(1, RingModeBinding.WheelOf(profile.BindingSettings.AuxButtons[9]!));
+        Assert.Equal(RingModeBinding.TurnTypeName, profile.BindingSettings.WheelBindings[1].ClockwiseRotation?.Path);
+        Assert.Equal("Dial 1 toggle", vm.AuxButtons[4].Summary);
+        Assert.Equal("Dial 2 toggle", vm.AuxButtons[9].Summary);
+        Assert.Null(profile.BindingSettings.AuxButtons[3]);              // other keys untouched
+        await vm.AuxButtons[9].EditCommand.ExecuteAsync(null);
+        Assert.Equal(AuxBinding.DialToggle(1), offered);                 // the editor of key 10 offers Dial 2 toggle
+
+        // Pictures: the Dial page (its key named where a ring's centre button is) and key 10's editor on its Dial tab.
+        Directory.CreateDirectory(Dir);
+        var view = new TabletDetailView { DataContext = vm };
+        var w = new Window { Content = view, Width = 1100, Height = 1500 }; w.Show();
+        view.FindControl<RadioButton>("WheelsTab")!.IsChecked = true;
+        for (int i = 0; i < 4; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+        w.CaptureRenderedFrame()!.Save($"{Dir}/v33-dial-toggle-page.png");
+        w.Close();
+        using (BindingEditorContext.DialToggleScope(1))
+        {
+            var evm = new BindingEditorViewModel(AuxBinding.DialToggle(1), "ExpressKey 10");
+            Assert.True(evm.ShowDialTab);
+            Assert.True(evm.IsDialTab);
+            Assert.True(evm.CanSave);
+            var d = new BindingEditorDialog(evm) { Width = 900, Height = 600 }; d.Show();
+            for (int i = 0; i < 4; i++) { Dispatcher.UIThread.RunJobs(); d.UpdateLayout(); }
+            Assert.Equal("Dial 2 toggle", d.FindControl<TextBlock>("DialToggleChoice")!.Text);
+            d.CaptureRenderedFrame()!.Save($"{Dir}/v33-dial-toggle-editor.png");
+            d.Close();
+        }
+        Assert.False(new BindingEditorViewModel(AuxBinding.Unbound, "ExpressKey 3").ShowDialTab);   // other keys: no Dial tab
+    }
 }

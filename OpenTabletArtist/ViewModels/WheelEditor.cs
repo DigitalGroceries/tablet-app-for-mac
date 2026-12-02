@@ -71,6 +71,9 @@ public partial class WheelEditor : ObservableObject
     /// <summary>V33 #267: this wheel is a dial (the 2025 Intuos Pro): it reports clicks, has no centre button, and is drawn as a dial.</summary>
     public bool IsDial { get; init; }
     /// <summary>V33 #267: the ring picture for a ring, the dial picture for a dial.</summary>
+    /// <summary>V33 #267 step 5: the on-screen mode display's switch names the part.</summary>
+    public string ShowOnScreenLabel => IsDial ? "Show Dial setting (on-screen mode display)" : "Show Touch Ring setting (on-screen mode display)";
+
     public bool ShowsRingPicture => IsRing && !IsDial;
     /// <summary>V33 #273: the plain ring / dial panel (picture + readout) is for a ring or dial without its modes page. Worked out here,
     /// not by a MultiBinding in the page: that one showed the panel's "Touch the strip" line on strip tablets too.</summary>

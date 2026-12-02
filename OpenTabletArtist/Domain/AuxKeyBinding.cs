@@ -25,13 +25,13 @@ public sealed record AuxCombo(bool Ctrl, bool Shift, bool Alt, string Key, bool 
 
 /// <summary>The kind of action an express key performs. <see cref="None"/> is an explicit "do
 /// nothing" so an intentionally-unbound button reads clearly in the UI.</summary>
-public enum AuxKind { None, Keyboard, Mouse, Scroll, RadialMenu, TouchToggle }
+public enum AuxKind { None, Keyboard, Mouse, Scroll, RadialMenu, TouchToggle, DialToggle }
 
 /// <summary>A full express-key binding the editor can model: nothing, a keyboard <see cref="AuxCombo"/>,
 /// a mouse button, or a scroll direction. Carries each value so the UI keeps every editor's state
 /// while switching type.</summary>
 public sealed record AuxBinding(AuxKind Kind, AuxCombo Combo, string MouseButton, string Scroll, int? GestureSpeed = null,
-    string? Menu = null, bool GestureInvert = false)
+    string? Menu = null, bool GestureInvert = false, int Dial = 0)
 {
     public static readonly AuxBinding Unbound =
         new(AuxKind.None, AuxCombo.Unbound, AuxKeyBinding.None, AuxKeyBinding.None);
@@ -43,12 +43,18 @@ public sealed record AuxBinding(AuxKind Kind, AuxCombo Combo, string MouseButton
         AuxKind.Scroll => IsSet(Scroll),
         AuxKind.RadialMenu => true,   // a radial menu with no slices set still opens (and closes on a tap)
         AuxKind.TouchToggle => true,
+        AuxKind.DialToggle => true,
         _ => false,
     };
 
     /// <summary>V28 #77: "Touch on/off" (finger touch on or off with each press).</summary>
     public static readonly AuxBinding TouchToggle =
         new(AuxKind.TouchToggle, AuxCombo.Unbound, AuxKeyBinding.None, AuxKeyBinding.None);
+
+    /// <summary>V33 #267 step 5: "Dial toggle" (Wacom's name): the key steps dial <paramref name="dial"/>'s (0-based) four modes. Only
+    /// offered on that dial's own key (<see cref="DialToggle.KeyFor"/>); the page writes it through the dial's modes.</summary>
+    public static AuxBinding DialToggle(int dial) =>
+        new(AuxKind.DialToggle, AuxCombo.Unbound, AuxKeyBinding.None, AuxKeyBinding.None, Dial: dial);
 
     /// <summary>TASKS #42: a radial-menu binding holding <paramref name="menuJson"/> (null = the default menu).</summary>
     public static AuxBinding RadialMenu(string? menuJson) =>
@@ -266,6 +272,7 @@ public static class AuxKeyBinding
         AuxKind.Scroll => MakeScrollBinding(binding.Scroll, binding.GestureSpeed, binding.GestureInvert),
         AuxKind.RadialMenu => RadialMenuBinding.Make(binding.Menu),
         AuxKind.TouchToggle => TouchToggleBinding.Make(),
+        AuxKind.DialToggle => RingModeBinding.MakeDialToggle(binding.Dial),   // the page normally writes it with the dial's modes
         _ => null,
     };
 
@@ -278,8 +285,13 @@ public static class AuxKeyBinding
         AuxKind.Scroll => DescribeScroll(binding.Scroll),
         AuxKind.RadialMenu => RadialMenuBinding.Describe(RadialMenuJson.Parse(binding.Menu), Localizer.Te),
         AuxKind.TouchToggle => TouchToggleBinding.Describe(),
+        AuxKind.DialToggle => DescribeDialToggle(binding.Dial),
         _ => "Do nothing",
     };
+
+    /// <summary>V33 #267 step 5: "Dial 1 toggle".</summary>
+    public static string DescribeDialToggle(int dial) =>
+        Localizer.Te("binding.dial.toggle", "Dial {number} toggle").Replace("{number}", (dial + 1).ToString(System.Globalization.CultureInfo.InvariantCulture));
 
     private static string DescribeScroll(string scroll) => scroll switch
     {

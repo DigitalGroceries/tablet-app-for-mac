@@ -124,6 +124,9 @@
                 <RadioButton Theme="{StaticResource PivotTab}" Content="{Binding TouchTabLabel}" GroupName="type"
                              IsVisible="{Binding ShowTouchTab}"
                              IsChecked="{Binding IsTouchTab, Mode=TwoWay}" />
+                <RadioButton x:Name="DialTabButton" Theme="{StaticResource PivotTab}" Content="{Binding DialTabLabel}" GroupName="type"
+                             IsVisible="{Binding ShowDialTab}"
+                             IsChecked="{Binding IsDialTab, Mode=TwoWay}" />
             </StackPanel>
         </Border>
 
@@ -286,6 +289,14 @@
             <!-- Touch on/off (V28 #77): only for tablets whose finger touch the app drives. -->
             <StackPanel Spacing="12" IsVisible="{Binding IsTouchTab}" MaxWidth="620" HorizontalAlignment="Left">
                 <TextBlock Text="{Binding TouchIntro}" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextPrimaryBrush}" />
+            </StackPanel>
+
+            <!-- Dial toggle (V33 #267 step 5): only on the key that toggles a dial's modes. -->
+            <StackPanel Spacing="12" IsVisible="{Binding IsDialTab}" MaxWidth="620" HorizontalAlignment="Left">
+                <TextBlock x:Name="DialToggleChoice" Text="{Binding DialToggleChoice}" FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock Text="{Binding DialIntro}" TextWrapping="Wrap"
                            Foreground="{DynamicResource TextPrimaryBrush}" />
             </StackPanel>
         </Panel>

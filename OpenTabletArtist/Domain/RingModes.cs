@@ -128,6 +128,22 @@ public static partial class RingModeBinding
         }
     }
 
+    /// <summary>V33 #267 step 5: a bare Dial toggle for dial <paramref name="wheel"/> (one mode until the dial's modes are written).</summary>
+    public static PluginSettingStore MakeDialToggle(int wheel)
+    {
+        var store = MakeNext(1, Array.Empty<string>());
+        store.Settings.Add(new PluginSetting(WheelProperty, wheel));
+        return store;
+    }
+
+    /// <summary>V33 #267 step 5: the wheel a Next binding steps (0 when not set).</summary>
+    public static int WheelOf(PluginSettingStore store)
+    {
+        var v = store.Settings?.FirstOrDefault(s => s.Property == WheelProperty)?.Value;
+        return v != null && int.TryParse(Convert.ToString(v, System.Globalization.CultureInfo.InvariantCulture),
+            System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var n) ? n : 0;
+    }
+
     private static void StampOne(PluginSettingStore store, int wheel)
     {
         var have = store.Settings.FirstOrDefault(s => s.Property == WheelProperty);

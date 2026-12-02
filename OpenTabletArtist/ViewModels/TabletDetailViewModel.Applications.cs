@@ -188,6 +188,14 @@ public partial class TabletDetailViewModel
         {
             var store = AuxKeyOffStore.Shown(auxStores, off, i + 1);
             var binding = AuxKeyBinding.ReadBinding(store);
+            // V33 #267 step 5: the key that toggles a dial's modes shows "Dial 1 toggle", and its editor offers it.
+            var dial = DialOfKey(i);
+            if (store?.Path == RingModeBinding.NextTypeName)
+                binding = AuxBinding.DialToggle(RingModeBinding.WheelOf(store));
+            var plainEdit = _editBinding;
+            Func<AuxBinding, string, Task<AuxBinding?>>? edit = dial != null && plainEdit != null
+                ? async (b, t) => { using (BindingEditorContext.DialToggleScope(dial)) return await plainEdit(b, t); }
+                : plainEdit;
             newAuxButtons.Add(new ButtonBinding(
                 index: i + 1,
                 binding: binding ?? AuxBinding.Unbound,
@@ -195,7 +203,7 @@ public partial class TabletDetailViewModel
                 otherLabel: binding == null ? GetBindingName(store) : "",
                 canEdit: canEditAux,
                 applyBinding: ApplyAuxBindingAsync,
-                editBinding: _editBinding,
+                editBinding: dial != null ? edit : _editBinding,
                 keyOn: AuxKeyOffStore.IsOn(off, i + 1),
                 allButtonsOn: AuxButtonsEnabled,
                 applyKeyOn: SetAuxKeyOnAsync));

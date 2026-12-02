@@ -1485,7 +1485,7 @@
                                     <Border Classes="wheelRowDivider" Margin="0,10,0,0" IsVisible="{Binding IsRing}" />
                                     <!-- V29 #158 (Digital Groceries 20 Nov: one switch, one menu): the Touch Ring modes switch is gone; the centre button's
                                          menu above says whether the modes switch, and Do nothing turns a mode off. -->
-                                    <CheckBox x:Name="ChkShowTouchRing" Content="Show Touch Ring setting (on-screen mode display)"
+                                    <CheckBox x:Name="ChkShowTouchRing" Content="{Binding ShowOnScreenLabel}"
                                               IsChecked="{Binding RingModes.ShowOnScreen}"
                                               IsVisible="{Binding RingModes.IsOn, FallbackValue=False}"
                                               Margin="0,0,0,4" />
@@ -1500,7 +1500,25 @@
                                             <Grid Grid.Column="0" RowDefinitions="Auto,*" Width="170">
                                                 <TextBlock Text="Toggle" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,6" />
                                                 <StackPanel Grid.Row="1" VerticalAlignment="Top" Margin="0,24,0,0" Spacing="8">
-                                                <Panel Width="150" Height="150">
+                                                <!-- V33 #267 step 5: a dial has no centre button. Its modes switch with an ExpressKey, drawn as a key under
+                                                     the dial with the active mode's number on it and the key's name under that. -->
+                                                <StackPanel x:Name="DialToggleDiagram" Spacing="6" IsVisible="{Binding IsDial}">
+                                                    <ctrl:DialPicture Width="150" Height="150" HorizontalAlignment="Center" />
+                                                    <TextBlock x:Name="DialReadout" Text="{Binding LiveReadout}" HorizontalAlignment="Center"
+                                                               FontSize="15" FontWeight="SemiBold" Foreground="#E4E4E4" MinHeight="20" TextAlignment="Center" />
+                                                    <Button x:Name="DialToggleKey" Width="48" Height="30" CornerRadius="6" Padding="0"
+                                                            HorizontalAlignment="Center" Background="#9A9A9A"
+                                                            Command="{Binding RingModes.StepActiveCommand}"
+                                                            AutomationProperties.Name="Dial toggle key"
+                                                            ToolTip.Tip="Show the next mode here. The tablet's own key switches the driver's mode.">
+                                                        <ctrl:CentredNumber Text="{Binding RingModes.ActiveMode}"
+                                                                   IsVisible="{Binding RingModes.HasActiveMode, FallbackValue=False}"
+                                                                   FontSize="16" FontWeight="Bold" Foreground="#141414" Width="48" Height="30" />
+                                                    </Button>
+                                                    <TextBlock Text="{Binding RingModes.CentreLabel}" HorizontalAlignment="Center" FontSize="12"
+                                                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                                                </StackPanel>
+                                                <Panel Width="150" Height="150" IsVisible="{Binding ShowsRingPicture}">
                                                     <!-- V33 #267 (a) (Digital Groceries, 2 Dec 2026: "make the Touch Ring graphic more 3D"): raised rim, sunken middle. -->
                                                     <ctrl:RingPicture3D IsHitTestVisible="False" />
                                                     <ctrl:WheelGauge x:Name="BigRingGauge" ShowIdleDash="False" ShowReadout="False" ShowTrack="False" IsHitTestVisible="False" Position="{Binding LivePosition}"
@@ -1588,13 +1606,13 @@
                  the pivot itself is hidden when the tablet reports no wheel, so reaching this tab means there is one. -->
             <StackPanel x:Name="AboutTouchRing" Width="340" HorizontalAlignment="Right" VerticalAlignment="Top">
                 <Border x:Name="AboutTouchRingBox" Classes="wacomBox"><StackPanel>
-                <TextBlock x:Name="LblAboutTouchRing" Text="About the Touch Ring" FontSize="15" FontWeight="Bold" Margin="0,0,0,8" />
+                <TextBlock x:Name="LblAboutTouchRing" Text="{Binding WheelAboutTitle}" FontSize="15" FontWeight="Bold" Margin="0,0,0,8" />
                 <StackPanel Spacing="10">
                     <!-- Digital Groceries 9 Nov: plain, short sentences. -->
                     <TextBlock x:Name="LblRingAboutTurns" TextWrapping="Wrap"
-                               Text="Clockwise and anticlockwise turns can do different things. So can the centre button." />
+                               Text="{Binding WheelAboutTurnsText}" />
                     <TextBlock x:Name="LblRingAboutDial" TextWrapping="Wrap"
-                               Text="The ring picture on screen moves when you touch the ring, so you can check that it works." />
+                               Text="{Binding WheelAboutCheckText}" />
                     <TextBlock x:Name="LblRingAboutEnable" TextWrapping="Wrap"
                                Text="{Binding WheelAboutEnableText}" />
                 </StackPanel>

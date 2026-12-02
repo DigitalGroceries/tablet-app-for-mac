@@ -212,7 +212,7 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         if (LblWheelsOn != null) LblWheelsOn.Text = Localizer.Te("tablet.switch.on", "On");
         if (LblButtonsOff != null) LblButtonsOff.Text = Localizer.Te("tablet.switch.off", "Off");
         if (LblButtonsOn != null) LblButtonsOn.Text = Localizer.Te("tablet.switch.on", "On");
-        if (LblAboutTouchRing != null) LblAboutTouchRing.Text = Localizer.T("tablet.ring.about");
+        // LblAboutTouchRing, LblRingAboutTurns and LblRingAboutDial are bound to the view model (V33: they name the tablet's part).
         if (LblAboutExpressKeys != null) LblAboutExpressKeys.Text = Localizer.T("tablet.expresskeys.about");
         if (LblPerAppBindingsNote != null) LblPerAppBindingsNote.Text = Localizer.T("tablet.app.bindings_only_note");
         if (BtnOptions != null) BtnOptions.Content = Localizer.T("tablet.options");
@@ -235,10 +235,6 @@ public partial class TabletDetailView : UserControl, ITabbedContent
             "Click ••• next to a key to choose what it does: a keyboard shortcut, a mouse click or scrolling.");
         if (LblExpressKeysPerApp != null) LblExpressKeysPerApp.Text = Localizer.Te("tablet.expresskeys.per_app",
             "Your key settings are saved for this tablet. Each application can have its own: pick it in the Application row above.");
-        if (LblRingAboutTurns != null) LblRingAboutTurns.Text = Localizer.Te("tablet.ring.about_turns",
-            "Clockwise and anticlockwise turns can do different things. So can the centre button.");
-        if (LblRingAboutDial != null) LblRingAboutDial.Text = Localizer.Te("tablet.ring.about_dial",
-            "The ring picture on screen moves when you touch the ring, so you can check that it works.");
         if (LblExpressKeysKeyNote != null) LblExpressKeysKeyNote.Text = Localizer.Te("tablet.expresskeys.key_note",
             "To turn off just one key, click ••• next to it and choose Turn off. A key works only when All buttons and the key are both On.");
         // LblRingAboutEnable is bound to the view model's WheelAboutEnableText (one ring or several).

@@ -106,6 +106,18 @@ public partial class RingModesEditor : ObservableObject
             if (!HasRingButton) return Localizer.Te("tablet.ring.no_button", "This tablet's ring has no button to switch modes.");
             if (!IsOn) return Localizer.Te("tablet.ring.plain_kept",
                 "This ring was set up in OpenTabletDriver in a way the modes can't show, so it keeps these rows.");
+            // V33 #267 step 5: a dial's modes switch with its ExpressKey (CentreName), so its lines name that key.
+            if (CentreName is { } key)
+            {
+                int dn = Modes.Count(m => m.Enabled && m.IsMapped);
+                string line = !_centre.NextMode
+                    ? Localizer.Te("tablet.dial.mode1_only", "{key} doesn't switch modes, so the dial always does what mode 1 is set to.")
+                    : dn == 0 ? Localizer.Te("tablet.dial.no_mode", "No mode does anything, so the dial does nothing.")
+                    : dn == 1 ? Localizer.Te("tablet.dial.one_mode", "1 mode. {key} has nothing to switch.")
+                    : Localizer.Te("tablet.dial.n_modes", "{count} modes. Press {key} to switch.");
+                return line.Replace("{key}", key, StringComparison.Ordinal)
+                    .Replace("{count}", dn.ToString(System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal);
+            }
             if (!_centre.NextMode) return Localizer.Te("tablet.ring.mode1_only",
                 "The centre button doesn't switch modes, so the ring always does what mode 1 is set to.");
             int n = Modes.Count(m => m.Enabled && m.IsMapped);
@@ -144,7 +156,19 @@ public partial class RingModesEditor : ObservableObject
 
     public IReadOnlyList<string> CentreChoices => CentreItems.Select(i => i.Label()).ToList();
 
-    public string CentreLabel => Localizer.Te("tablet.ring.centre", "Centre button");
+    public string CentreLabel => CentreName ?? Localizer.Te("tablet.ring.centre", "Centre button");
+
+    /// <summary>V33 #267 step 5: a dial has no centre button; its modes switch with an ExpressKey, named here ("ExpressKey 5").</summary>
+    public string? CentreName { get; init; }
+
+    /// <summary>V33 #267 step 5: degrees per click of a dial (15° on the 2025 Intuos Pro), so each mode says how many clicks it
+    /// takes to send its keys. Null for a ring or strip.</summary>
+    public double? DialClickDegrees
+    {
+        get => _dialClick;
+        init { _dialClick = value; foreach (var r in Rows) r.DialClickDegrees = value; }
+    }
+    private readonly double? _dialClick;
     public string KeysHint => Localizer.Te("tablet.ring.keys_hint", "Click, then press the keys");
 
     /// <summary>What the centre button does now.</summary>
@@ -467,8 +491,20 @@ public partial class RingModeRow : ObservableObject
 
     private const string HeldKeys = "Any keys it holds are let go 0.3 s after the ring stops (3 s at most).";
 
+    /// <summary>V33 #267 step 5: set for a dial (degrees per click).</summary>
+    public double? DialClickDegrees { get; set; }
+
     private string KeysNote()
     {
+        if (DialClickDegrees is double click && click > 0)
+        {
+            // RingStepCounter: a step not coarser than one click fires every click; a coarser one fires on average every step.
+            double clicks = Math.Max(1, Math.Round(_step / click, 1));
+            return clicks <= 1
+                ? Localizer.Te("tablet.dial.note.keys_one", "Turning the dial sends the keys below at every click.")
+                : Localizer.Te("tablet.dial.note.keys", "Turning the dial sends the keys below, once every {clicks} clicks.")
+                    .Replace("{clicks}", clicks.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal);
+        }
         var degrees = FormatDegrees(_step < 5 ? 5 : _step);
         var t = Localizer.Tf("tablet.ring.note.keys", ("degrees", degrees));
         return t == "tablet.ring.note.keys" ? $"Turning the ring sends the keys below, once every {degrees}°." : t;

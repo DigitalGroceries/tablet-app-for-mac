@@ -1075,6 +1075,9 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(WheelEnableLabel));
         OnPropertyChanged(nameof(WheelsTabLabel));
         OnPropertyChanged(nameof(WheelAboutEnableText));
+        OnPropertyChanged(nameof(WheelAboutTitle));
+        OnPropertyChanged(nameof(WheelAboutTurnsText));
+        OnPropertyChanged(nameof(WheelAboutCheckText));
         RefreshRadialSpot();   // TASKS #63: the radial picture's texts follow the language
         foreach (var n in new[] { nameof(TouchSpeedLabel), nameof(TouchSpeedHint), nameof(ScrollMomentumLabel), nameof(ScrollMomentumHint) })
             OnPropertyChanged(n);
@@ -2064,6 +2067,17 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     private async Task ApplyAuxBindingAsync(int buttonIndex, AuxBinding binding)
     {
         if (!AuxButtonsEnabled) return; // editing is locked while suspended
+        // V33 #267 step 5: a dial's toggle key is that dial's centre button: what it does is written with the dial's modes, so the
+        // dial never goes on stepping modes nobody can switch (or the other way round).
+        if (DialOfKey(buttonIndex - 1) is int dial && AuxKeyOffStore.IsOn(AuxKeyOffStore.Load(AuxKeyOffScope()), buttonIndex))
+        {
+            var centre = binding.Kind == AuxKind.DialToggle ? RingCentre.Next : new RingCentre(false, binding);
+            var modes = RingModeBinding.LoadLayout(WheelForModes(WorkingBindings(), WorkingBindings().WheelBindings, dial), SavedRingModes(dial));
+            AppLog.Info($"ExpressKey {buttonIndex}: it toggles Dial {dial + 1}, so it is written with that dial's modes.");
+            await SetRingCentreAsync(dial, centre, modes);
+            RefreshWheels();
+            return;
+        }
         var store = AuxKeyBinding.MakeBinding(binding); // null = unbound
         var scope = AuxKeyOffScope();
         var off = AuxKeyOffStore.Load(scope);
@@ -2143,8 +2157,31 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         : WheelsAreStrips ? Localizer.Te("tablet.strip.one", "Touch Strip")
         : Localizer.Te("tablet.tab.touch_ring", "Touch Ring");
 
+    /// <summary>V33 #267 / #273: the About box names the part the tablet has (Touch Ring, Dial or Touch Strip).</summary>
+    public string WheelAboutTitle => WheelsAreStrips
+        ? (HasSeveralRings ? Localizer.Te("tablet.strip.about_many", "About the Touch Strips") : Localizer.Te("tablet.strip.about", "About the Touch Strip"))
+        : WheelsAreDials
+        ? (HasSeveralRings ? Localizer.Te("tablet.dial.about_many", "About the Dials") : Localizer.Te("tablet.dial.about", "About the Dial"))
+        : Localizer.Te("tablet.ring.about", "About the Touch Ring");
+
+    public string WheelAboutTurnsText => WheelsAreStrips
+        ? Localizer.Te("tablet.strip.about_turns", "Sliding up and sliding down can do different things.")
+        : WheelsAreDials
+        ? Localizer.Te("tablet.dial.about_turns", "Clockwise and anticlockwise turns can do different things. The ExpressKey next to each dial switches its modes.")
+        : Localizer.Te("tablet.ring.about_turns", "Clockwise and anticlockwise turns can do different things. So can the centre button.");
+
+    public string WheelAboutCheckText => WheelsAreStrips
+        ? Localizer.Te("tablet.strip.about_check", "When you slide a finger on the strip, the page shows it, so you can check that it works.")
+        : WheelsAreDials
+        ? Localizer.Te("tablet.dial.about_check", "When you turn the dial, the page shows which way it turned, so you can check that it works.")
+        : Localizer.Te("tablet.ring.about_dial", "The ring picture on screen moves when you touch the ring, so you can check that it works.");
+
     /// <summary>The About line that says how to pause the ring(s) or strip(s), worded for the same label.</summary>
-    public string WheelAboutEnableText => WheelsAreStrips
+    public string WheelAboutEnableText => WheelsAreDials
+        ? (HasSeveralRings
+            ? Localizer.Te("tablet.dial.about_enable_all", "Turn Dials Off to pause every dial, or use each dial's own On/Off. Your settings are kept.")
+            : Localizer.Te("tablet.dial.about_enable", "Turn Dial Off to pause the dial. Your settings are kept."))
+        : WheelsAreStrips
         ? (HasSeveralRings
             ? Localizer.Te("tablet.strip.about_enable_all", "Turn Touch Strips Off to pause every strip, or use each strip's own On/Off. Your settings are kept.")
             : Localizer.Te("tablet.strip.about_enable", "Turn Touch Strip Off to pause the strip. Your settings are kept."))
@@ -2171,6 +2208,9 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(WheelsTabLabel));
         OnPropertyChanged(nameof(WheelEnableLabel));
         OnPropertyChanged(nameof(WheelAboutEnableText));
+        OnPropertyChanged(nameof(WheelAboutTitle));
+        OnPropertyChanged(nameof(WheelAboutTurnsText));
+        OnPropertyChanged(nameof(WheelAboutCheckText));
         OnPropertyChanged(nameof(HasWheels));
         OnPropertyChanged(nameof(NoWheels));
         OnPropertyChanged(nameof(ShowWheelControls));
@@ -2193,6 +2233,28 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
 
     /// <summary>Live wheel bindings, or the stashed set while wheels are suspended (so the greyed
     /// editor still shows what will come back).</summary>
+    /// <summary>V33 #267 step 5: this tablet's wheels are dials (the 2025 Intuos Pro).</summary>
+    private bool IsDialTablet => _deviceData != null && TabletAboutInfo.From(_deviceData.TabletsWithRemembered, TabletName)?.WheelsAreDials == true;
+
+    /// <summary>V33 #267 step 5: the ExpressKey that toggles dial <paramref name="wheelIndex"/>'s modes (<see cref="DialToggle"/>), or null for a ring
+    /// or strip.</summary>
+    private int? DialKey(BindingSettings b, int wheelIndex) => IsDialTablet ? DialToggle.KeyFor(wheelIndex, b.AuxButtons.Count) : null;
+
+    /// <summary>V33 #267 step 5: the dial (0-based) whose modes ExpressKey <paramref name="keyIndex"/> (0-based) toggles, or null.
+    /// Only for All's table of the main pen, where the dial's modes are written.</summary>
+    internal int? DialOfKey(int keyIndex)
+    {
+        if (!IsDialTablet || !string.IsNullOrEmpty(SelectedPenKey) || !string.IsNullOrEmpty(SelectedAppBundleId)) return null;
+        var b = WorkingBindings();
+        for (int w = 0; w < b.WheelBindings.Count; w++)
+            if (DialToggle.KeyFor(w, b.AuxButtons.Count) == keyIndex) return w;
+        return null;
+    }
+
+    /// <summary>V33 #267 step 5: a wheel as the ring-mode code reads it - for a dial, with its toggle key as its centre button.</summary>
+    private WheelBindingSettings WheelForModes(BindingSettings b, List<WheelBindingSettings> wheels, int wheelIndex) =>
+        DialKey(b, wheelIndex) is int k && ReferenceEquals(wheels, b.WheelBindings) ? DialToggle.View(b, wheelIndex, k) : wheels[wheelIndex];
+
     private List<WheelBindingSettings> EffectiveWheelBindings()
     {
         if (!WheelEnabled)
@@ -2232,6 +2294,9 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
             bool ringOn = !offRings.ContainsKey(wi + 1);
             var ws = ringOn ? wheels[w] : offRings[wi + 1];
             canEdit = allCanEdit && ringOn;
+            // V33 #267 step 5: a dial is read as a ring whose centre button is its toggle ExpressKey (DialToggle).
+            int? dialKey = dials && ringOn ? DialKey(WorkingBindings(), wi) : null;
+            if (dialKey != null) ws = WheelForModes(WorkingBindings(), wheels, wi);
             // Version 16 BETA 2: "Clockwise" is OTD's ClockwiseRotation. OTD fires it for a rising ring position,
             // which is a clockwise turn on Wacom rings (Digital Groceries' PTK-440: the readout and every ring mode in
             // Photoshop, Affinity and PhotoCraft showed it; the Intuos Pro 2017 ring, which counts the other way,
@@ -2252,7 +2317,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
                 : MakeWheelRow(wi, Localizer.Te("tablet.ring.anticlockwise", "Anticlockwise"), ws.CounterClockwiseRotation, canEdit,
                     (_, b) => ApplyWheelRotationAsync(wi, false, b));
             var buttons = new List<ButtonBinding>();
-            for (int b = 0; b < ws.WheelButtons.Count; b++)
+            for (int b = 0; dialKey == null && b < ws.WheelButtons.Count; b++)   // V33 #267: a dial's key is on the ExpressKeys page
             {
                 int bi = b;
                 var label = ws.WheelButtons.Count > 1 ? Localizer.Tf("tablet.pen.button_n", ("number", b + 1))
@@ -2287,7 +2352,12 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
                 setOn: null,
                 changed: canEdit ? m => RingModesChangedAsync(wi, m) : null,
                 centre: RingModeBinding.ReadCentre(ws),
-                setCentre: canEdit ? (c, m) => SetRingCentreAsync(wi, c, m) : null);
+                setCentre: canEdit ? (c, m) => SetRingCentreAsync(wi, c, m) : null)
+            {
+                CentreName = dialKey is int dk ? Localizer.Tf("tablet.key.n", ("number", dk + 1)) : null,   // V33 #267
+                DialClickDegrees = dials && TabletAboutInfo.From(_deviceData!.TabletsWithRemembered, TabletName)?.DialClicksPerTurn is int dc and > 0
+                    ? 360.0 / dc : null,
+            };
             // Build H: a ring set up by an earlier build has no per-mode steps in the profile yet; write them
             // once so the steps shown are the ones in effect (latched, so it can't loop).
             // Version 16 BETA 2: bindings from BETA 1 or earlier (reversed directions) are rewritten too, every time
@@ -2344,8 +2414,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         bool written = false;
         await ApplyRingBindingsAsync(b =>
         {
-            var w = b.WheelBindings;
-            if (wheelIndex < w.Count) written = RingModeBinding.ApplyLayout(w[wheelIndex], modes, RingCentre.Next);
+            written = DialToggle.ApplyLayout(b, wheelIndex, DialKey(b, wheelIndex), modes, RingCentre.Next);   // V33 #267: a dial too
         });
         AppLog.Info($"Touch Ring {wheelIndex + 1}: nothing was set on it, so it got the four factory modes with the centre button "
                     + "switching them (V29 #190)" + (written ? "." : "; nothing was written."));
@@ -2362,8 +2431,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         bool written = false;
         await ApplyRingBindingsAsync(b =>
         {
-            var w = b.WheelBindings;
-            if (wheelIndex < w.Count) written = RingModeBinding.ApplyLayout(w[wheelIndex], modes, centre);
+            written = DialToggle.ApplyLayout(b, wheelIndex, DialKey(b, wheelIndex), modes, centre);   // V33 #267: a dial too
         });
         AppLog.Info($"Touch Ring {wheelIndex + 1}: its plain rows moved into mode 1 (V29 #158; centre button kept: "
                     + (centre.NextMode ? "Next mode" : centre.Other?.Path ?? AuxKeyBinding.Describe(centre.Binding))
@@ -2382,8 +2450,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         bool written = false;
         var applied = await ApplyRingBindingsAsync(b =>
         {
-            var w = b.WheelBindings;
-            if (wheelIndex < w.Count) written = RingModeBinding.ApplyLayout(w[wheelIndex], modes, centre);
+            written = DialToggle.ApplyLayout(b, wheelIndex, DialKey(b, wheelIndex), modes, centre);   // V33 #267: a dial too
         });
         AppLog.Info($"Touch Ring {wheelIndex + 1}: the centre button now does "
                     + (centre.NextMode ? "Next mode" : centre.Other?.Path ?? AuxKeyBinding.Describe(centre.Binding))
@@ -2536,16 +2603,17 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     private Task<bool> RingModesChangedAsync(int wheelIndex, IReadOnlyList<RingMode> modes)
     {
         AppSettings.Set(RingModesKey(wheelIndex), RingModeBinding.Serialize(modes));
-        var wheels = WorkingBindings().WheelBindings;
+        var working = WorkingBindings();
+        var wheels = working.WheelBindings;
         // V29 #158: a ring shown as its modes is written with its centre button's choice; a ring that kept its plain rows
-        // (set up in OpenTabletDriver) only remembers the list.
-        if (!WheelEnabled || wheelIndex < 0 || wheelIndex >= wheels.Count || !RingModeBinding.IsModesLayout(wheels[wheelIndex]))
+        // (set up in OpenTabletDriver) only remembers the list. V33 #267: a dial is read with its toggle key as its centre.
+        if (!WheelEnabled || wheelIndex < 0 || wheelIndex >= wheels.Count
+            || !RingModeBinding.IsModesLayout(WheelForModes(working, wheels, wheelIndex)))
             return Task.FromResult(true);
-        var centre = RingModeBinding.ReadCentre(wheels[wheelIndex]);
+        var centre = RingModeBinding.ReadCentre(WheelForModes(working, wheels, wheelIndex));
         return ApplyRingBindingsAsync(b =>
         {
-            var w = b.WheelBindings;
-            if (wheelIndex < w.Count) RingModeBinding.ApplyLayout(w[wheelIndex], modes, centre);
+            DialToggle.ApplyLayout(b, wheelIndex, DialKey(b, wheelIndex), modes, centre);   // V33 #267: a dial too
         });
     }
 

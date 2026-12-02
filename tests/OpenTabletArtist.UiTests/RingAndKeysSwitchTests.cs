@@ -253,7 +253,7 @@ public class RingAndKeysSwitchTests
             { RingModes = new RingModesEditor(0, RingModeBinding.Defaults, false, false, true, null, null, _ => Task.CompletedTask), IsDial = true };
         vm.Wheels = new[] { dial }.ToList();
         for (int i = 0; i < 3; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
-        Assert.True(view.GetVisualDescendants().OfType<OpenTabletArtist.Controls.DialPicture>().Single().IsEffectivelyVisible);
+        Assert.Single(view.GetVisualDescendants().OfType<OpenTabletArtist.Controls.DialPicture>(), p => p.IsEffectivelyVisible);   // the plain panel's or the modes diagram's, one at a time
         Assert.DoesNotContain(view.GetVisualDescendants().OfType<Panel>(), p => p.Name == "PlainRingPicture" && p.IsEffectivelyVisible);
         Assert.DoesNotContain(view.GetVisualDescendants().OfType<Button>(), b => b.Classes.Contains("ringCentre") && b.IsEffectivelyVisible);
         Assert.Equal("", dial.LiveReadout);
