@@ -25,6 +25,7 @@ public class SpanishLeftoversTests
         ["perm.device_control"] = "macOS setting name, kept in English throughout es.json",
         ["advanced.tab.plugins"] = "'plugins' is the usual Spanish word too",
         ["tablet.tab.expresskeys"] = "Wacom feature name",
+        ["tablet.tab.dial"] = "V33 #273: Wacom part name, kept in English until a second reader checks a Spanish word (team rule 7.8)",
         ["tablet.tab.json"] = "file format",
         ["tablet.mapping.diagonal"] = "same word in Spanish",
         ["radial.no"] = "No is the same word in Spanish",

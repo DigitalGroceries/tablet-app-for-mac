@@ -97,7 +97,9 @@ internal sealed class FakeDialogService : IDialogService
 /// <summary>Minimal <see cref="IDeviceData"/> with settable data and a manual DataLoaded trigger.</summary>
 internal sealed class FakeDeviceData : IDeviceData
 {
-    public JToken? Tablets => null;
+    /// <summary>V33 #273: tests can give the tablets' driver data (null by default).</summary>
+    public JToken? TabletsJson { get; set; }
+    public JToken? Tablets => TabletsJson;
     public IReadOnlyList<DetectedTablet> DetectedTablets { get; set; } = new List<DetectedTablet>();
     public string? ActiveTabletName { get; set; }
     public void SetActiveTablet(string? name) => ActiveTabletName = name;

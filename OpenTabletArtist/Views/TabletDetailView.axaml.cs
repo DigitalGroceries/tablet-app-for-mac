@@ -161,7 +161,7 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         if (BtnReport != null) BtnReport.Content = ReportViewModel.MenuLabel;
 
         if (ButtonsTab != null) ButtonsTab.Content = Localizer.T("tablet.tab.expresskeys");
-        if (WheelsTab != null) WheelsTab.Content = Localizer.T("tablet.tab.touch_ring");
+        // V33 #273: WheelsTab is bound to WheelsTabLabel (Touch Ring / Dial / Touch Strip), which follows the language itself.
         if (PenTab != null) PenTab.Content = Localizer.T("tablet.tab.pen");
         if (MappingTab != null) MappingTab.Content = Localizer.T("tablet.tab.mapping");
         if (KeyboardTab != null) KeyboardTab.Content = Localizer.Te("tablet.tab.keyboard", "keyboard");

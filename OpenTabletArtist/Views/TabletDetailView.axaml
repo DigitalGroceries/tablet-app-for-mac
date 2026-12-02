@@ -629,7 +629,7 @@
                 <!-- Build O: tabs follow the selected Tool tile, like Wacom. -->
                 <RadioButton Content="expresskeys" x:Name="ButtonsTab" IsVisible="{Binding #ToolFunctionsButton.IsChecked}"
                              Theme="{StaticResource PivotTab}" Margin="0,3,8,3" />
-                <RadioButton Content="Touch Ring" x:Name="WheelsTab"
+                <RadioButton Content="{Binding WheelsTabLabel}" x:Name="WheelsTab"
                              Theme="{StaticResource PivotTab}" Margin="0,3,8,3">
                     <RadioButton.IsVisible>
                         <MultiBinding Converter="{x:Static BoolConverters.And}">

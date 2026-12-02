@@ -1073,6 +1073,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(PenButtonTestText));
         OnPropertyChanged(nameof(PenButtonTestAllTexts));
         OnPropertyChanged(nameof(WheelEnableLabel));
+        OnPropertyChanged(nameof(WheelsTabLabel));
         OnPropertyChanged(nameof(WheelAboutEnableText));
         RefreshRadialSpot();   // TASKS #63: the radial picture's texts follow the language
         foreach (var n in new[] { nameof(TouchSpeedLabel), nameof(TouchSpeedHint), nameof(ScrollMomentumLabel), nameof(ScrollMomentumHint) })
@@ -2128,6 +2129,15 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         ? (HasSeveralRings ? Localizer.Te("tablet.strip.enable_all", "Touch Strips") : Localizer.Te("tablet.strip.enable", "Touch Strip"))
         : (HasSeveralRings ? Localizer.Te("tablet.ring.enable_all", "Touch Rings") : Localizer.Te("tablet.ring.enable", "Touch Ring"));
 
+    /// <summary>V33 #273 (Digital Groceries, 2 Dec 2026: "let is show as Touch Ring on models with touch ring and as Dial on models with
+    /// rocked dials", and "if the tablet has touch strips ... the app has to show touch strips in the GUI and on the tab"): the tab is
+    /// named after the part the tablet really has.</summary>
+    public bool WheelsAreDials => Wheels.Count > 0 && _deviceData != null
+        && TabletAboutInfo.From(_deviceData.TabletsWithRemembered, TabletName)?.WheelsAreDials == true;
+    public string WheelsTabLabel => WheelsAreDials ? Localizer.Te("tablet.tab.dial", "Dial")
+        : WheelsAreStrips ? Localizer.Te("tablet.strip.one", "Touch Strip")
+        : Localizer.Te("tablet.tab.touch_ring", "Touch Ring");
+
     /// <summary>The About line that says how to pause the ring(s) or strip(s), worded for the same label.</summary>
     public string WheelAboutEnableText => WheelsAreStrips
         ? (HasSeveralRings
@@ -2141,6 +2151,8 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     {
         OnPropertyChanged(nameof(HasSeveralRings));
         OnPropertyChanged(nameof(WheelsAreStrips));
+        OnPropertyChanged(nameof(WheelsAreDials));
+        OnPropertyChanged(nameof(WheelsTabLabel));
         OnPropertyChanged(nameof(WheelEnableLabel));
         OnPropertyChanged(nameof(WheelAboutEnableText));
         OnPropertyChanged(nameof(HasWheels));
