@@ -1,3 +1,4 @@
+using System.Linq;
 using OpenTabletDriver.Plugin;
 using OpenTabletDriver.Plugin.Attributes;
 using OpenTabletDriver.Plugin.DependencyInjection;
@@ -19,82 +20,100 @@ namespace OpenTabletArtist.Dynamics;
 public static class RingModeState
 {
     public const int MaxModes = 4;
+    /// <summary>V33 #267 (Digital Groceries, 2 Dec 2026: Dial 1 / Dial 2, "they each have to remember separate settings"): every wheel
+    /// (ring, dial or strip) keeps its own mode. Wheel 0 is the one every setting written before Version 33 means.</summary>
+    public const int MaxWheels = 4;
+
+    private sealed class Wheel
+    {
+        public int Mode;            // 0-based
+        public int Count = MaxModes;
+        public string[] Names = [];
+    }
 
     private static readonly object Gate = new();
-    private static int _mode;       // 0-based
-    private static int _count = MaxModes;
-    private static string[] _names = [];
+    private static readonly Wheel[] Wheels = Enumerable.Range(0, MaxWheels).Select(_ => new Wheel()).ToArray();
+
+    private static Wheel W(int wheel) => Wheels[Math.Clamp(wheel, 0, MaxWheels - 1)];
 
     /// <summary>Raised after the mode changes: (1-based mode, mode count).</summary>
     public static event Action<int, int>? Changed;
 
-    /// <summary>The current mode, 0-based, always within the configured count.</summary>
-    public static int Current
-    {
-        get { lock (Gate) return _mode; }
-    }
+    /// <summary>The current mode of wheel 0, 0-based, always within the configured count.</summary>
+    public static int Current => CurrentOf(0);
+    /// <summary>V33 #267: the current mode of <paramref name="wheel"/>, 0-based.</summary>
+    public static int CurrentOf(int wheel) { lock (Gate) return W(wheel).Mode; }
 
-    public static int Count
-    {
-        get { lock (Gate) return _count; }
-    }
+    public static int Count => CountOf(0);
+    public static int CountOf(int wheel) { lock (Gate) return W(wheel).Count; }
 
     /// <summary>Per-user temp folder; the daemon and the app run as the same user, so both see it.</summary>
     public static string StateFilePath { get; set; } =
         Path.Combine(Path.GetTempPath(), "OpenTabletArtist", "ring-mode");
 
-    public static void SetCount(int count)
+    public static void SetCount(int count) => SetCount(0, count);
+    public static void SetCount(int wheel, int count)
     {
         int clamped = Math.Clamp(count, 1, MaxModes);
         lock (Gate)
         {
-            _count = clamped;
-            if (_mode >= _count) _mode = 0;
+            var w = W(wheel);
+            w.Count = clamped;
+            if (w.Mode >= w.Count) w.Mode = 0;
         }
     }
 
     /// <summary>Mode names for the on-screen display, "|"-separated in mode order.</summary>
-    public static void SetNames(string? names)
+    public static void SetNames(string? names) => SetNames(0, names);
+    public static void SetNames(int wheel, string? names)
     {
         var list = (names ?? "").Split('|', StringSplitOptions.TrimEntries);
-        lock (Gate) _names = list;
+        lock (Gate) W(wheel).Names = list;
     }
 
-    public static string NameOf(int mode)
+    public static string NameOf(int mode) => NameOf(0, mode);
+    public static string NameOf(int wheel, int mode)
     {
         lock (Gate)
-            return mode >= 0 && mode < _names.Length && _names[mode].Length > 0 ? _names[mode] : $"Mode {mode + 1}";
+        {
+            var names = W(wheel).Names;
+            return mode >= 0 && mode < names.Length && names[mode].Length > 0 ? names[mode] : $"Mode {mode + 1}";
+        }
     }
 
-    /// <summary>Advance to the next mode (wrapping), publish it, and return it 0-based.</summary>
-    public static int Next()
+    /// <summary>Advance wheel 0 to the next mode (wrapping), publish it, and return it 0-based.</summary>
+    public static int Next() => Next(0);
+    /// <summary>V33 #267: advance <paramref name="wheel"/> to its next mode; the other wheels keep theirs.</summary>
+    public static int Next(int wheel)
     {
         int mode, count;
         lock (Gate)
         {
-            _mode = (_mode + 1) % _count;
-            mode = _mode;
-            count = _count;
+            var w = W(wheel);
+            w.Mode = (w.Mode + 1) % w.Count;
+            mode = w.Mode;
+            count = w.Count;
         }
-        Publish(mode, count, NameOf(mode));
+        Publish(wheel, mode, count, NameOf(wheel, mode));
         return mode;
     }
 
-    /// <summary>Back to mode 1 (tests, and a fresh settings apply).</summary>
+    /// <summary>Back to mode 1 on every wheel (tests, and a fresh settings apply).</summary>
     public static void Reset()
     {
-        lock (Gate) _mode = 0;
+        lock (Gate) foreach (var w in Wheels) w.Mode = 0;
     }
 
-    private static void Publish(int mode, int count, string name)
+    private static void Publish(int wheel, int mode, int count, string name)
     {
         try
         {
             var dir = Path.GetDirectoryName(StateFilePath);
             if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
-            // Write then rename, so a reader never sees half a file.
+            // Write then rename, so a reader never sees half a file. V33 #267: a third line "wheel N" (0-based) only for a wheel
+            // other than 0, so the file a single-ring tablet writes is exactly what Version 32 wrote.
             var tmp = StateFilePath + ".tmp";
-            File.WriteAllText(tmp, $"{mode + 1} {count}\n{name.Replace('\n', ' ')}\n");
+            File.WriteAllText(tmp, $"{mode + 1} {count}\n{name.Replace('\n', ' ')}\n" + (wheel > 0 ? $"wheel {wheel}\n" : ""));
             File.Move(tmp, StateFilePath, overwrite: true);
         }
         catch (Exception e)
@@ -112,6 +131,20 @@ public class RingModeNextBinding : IStateBinding
     public const string PLUGIN_NAME = "OpenTabletArtist - Ring Mode: Next Mode";
 
     private int _modeCount = RingModeState.MaxModes;
+    private int _wheel;
+
+    /// <summary>V33 #267: which wheel (ring, dial or strip) this button steps, 0-based. Settings from before Version 33 have none: 0.</summary>
+    [Property("Wheel"), DefaultPropertyValue(0), ToolTip("Which ring or dial this button switches (0 = the first). Set by OpenTabletArtist.")]
+    public int Wheel
+    {
+        get => _wheel;
+        set
+        {
+            _wheel = Math.Clamp(value, 0, RingModeState.MaxWheels - 1);
+            RingModeState.SetCount(_wheel, _modeCount);
+            RingModeState.SetNames(_wheel, _modeNames);
+        }
+    }
 
     [Property("Number of modes"), DefaultPropertyValue(4),
      ToolTip("How many Touch Ring modes the ring button steps through (1-4).")]
@@ -121,7 +154,7 @@ public class RingModeNextBinding : IStateBinding
         set
         {
             _modeCount = Math.Clamp(value, 1, RingModeState.MaxModes);
-            RingModeState.SetCount(_modeCount);
+            RingModeState.SetCount(_wheel, _modeCount);
         }
     }
 
@@ -133,17 +166,23 @@ public class RingModeNextBinding : IStateBinding
         set
         {
             _modeNames = value;
-            RingModeState.SetNames(value);
+            RingModeState.SetNames(_wheel, value);
         }
     }
 
     private string? _modeNames;
 
-    public void Press(TabletReference tablet, IDeviceReport report) => RingModeState.Next();
+    public void Press(TabletReference tablet, IDeviceReport report)
+    {
+        // V33 #267: the driver may set Wheel after the count and names, so each press puts this wheel's own count and names back first.
+        RingModeState.SetCount(_wheel, _modeCount);
+        RingModeState.SetNames(_wheel, _modeNames);
+        RingModeState.Next(_wheel);
+    }
 
     public void Release(TabletReference tablet, IDeviceReport report) { }
 
-    public override string ToString() => $"{PLUGIN_NAME} ({ModeCount})";
+    public override string ToString() => $"{PLUGIN_NAME} ({ModeCount}{(_wheel > 0 ? $", wheel {_wheel + 1}" : "")})";
 }
 
 /// <summary>
@@ -158,6 +197,10 @@ public class RingModeTurnBinding : IStateBinding
     private const char KeysSplitter = '+';
 
     private readonly string?[] _modeKeys = new string?[RingModeState.MaxModes];
+
+    /// <summary>V33 #267: the wheel whose mode this turn follows, 0-based (settings from before Version 33: 0).</summary>
+    [Property("Wheel"), DefaultPropertyValue(0), ToolTip("Which ring or dial's mode this turn follows (0 = the first). Set by OpenTabletArtist.")]
+    public int Wheel { get; set; }
     [Resolved]
     public IVirtualKeyboard? Keyboard { set; get; }
 
@@ -306,7 +349,7 @@ public class RingModeTurnBinding : IStateBinding
 
     public void Press(TabletReference tablet, IDeviceReport report)
     {
-        int mode = ModesSwitch ? RingModeState.Current : 0;
+        int mode = ModesSwitch ? RingModeState.CurrentOf(Wheel) : 0;
         bool valid = mode >= 0 && mode < RingModeState.MaxModes;
         double ring = RingStep > 0 ? RingStep : 5;
         if (valid && _modeWheel[mode] != 0)

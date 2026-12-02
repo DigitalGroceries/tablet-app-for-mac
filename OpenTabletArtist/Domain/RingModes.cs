@@ -107,6 +107,33 @@ public static partial class RingModeBinding
     public const string ModeNamesProperty = "ModeNames";
     public const int MaxModes = 4;
     public const string RingStepProperty = "RingStep";
+    /// <summary>V33 #267: the plug-in's per-wheel mode (RingModeNextBinding.Wheel / RingModeTurnBinding.Wheel, 0-based).</summary>
+    public const string WheelProperty = "Wheel";
+
+    /// <summary>V33 #267 (Digital Groceries, 2 Dec 2026: Dial 1 / Dial 2, each with its own settings): write each wheel's number into its own
+    /// mode stores (its turns and its centre button's Next), so every ring, dial or strip keeps its own mode in the plug-in. Called on every
+    /// binding table just before the settings go to the driver, so no path that writes ring modes can miss it. A Dial toggle on an ExpressKey
+    /// keeps the wheel it was given. Wheel 0 is written as nothing, so a one-ring tablet's settings stay exactly as before.</summary>
+    public static void StampWheels(BindingSettings? b)
+    {
+        if (b?.WheelBindings == null) return;
+        for (int i = 0; i < b.WheelBindings.Count; i++)
+        {
+            var w = b.WheelBindings[i];
+            if (w == null) continue;
+            foreach (var store in new[] { w.ClockwiseRotation, w.CounterClockwiseRotation })
+                if (store?.Path == TurnTypeName) StampOne(store, i);
+            foreach (var store in w.WheelButtons)
+                if (store?.Path == NextTypeName) StampOne(store, i);
+        }
+    }
+
+    private static void StampOne(PluginSettingStore store, int wheel)
+    {
+        var have = store.Settings.FirstOrDefault(s => s.Property == WheelProperty);
+        if (wheel == 0) { if (have != null) store.Settings.Remove(have); return; }
+        store[WheelProperty] = new PluginSetting(WheelProperty, wheel);
+    }
     /// <summary>The PTK-440 ring reports 72 positions per turn: 5° is the finest step there is.</summary>
     public const float HardwareRingStepDegrees = 5f;
 

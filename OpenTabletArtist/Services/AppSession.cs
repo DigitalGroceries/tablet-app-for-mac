@@ -1253,11 +1253,17 @@ public partial class AppSession : ObservableObject, IConnectionState, ISettingsC
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
     }
 
-    public Task<SettingsApplyOutcome> ApplySettingsAsync(Settings settings) =>
-        ApplyThroughAsync(workspace => workspace.ApplyAsync(settings));
+    public Task<SettingsApplyOutcome> ApplySettingsAsync(Settings settings)
+    {
+        foreach (var p in settings.Profiles) Domain.RingModeBinding.StampWheels(p.BindingSettings);   // V33 #267: a mode per wheel
+        return ApplyThroughAsync(workspace => workspace.ApplyAsync(settings));
+    }
 
-    public Task<SettingsApplyOutcome> ApplyProfileAsync(OpenTabletDriver.Desktop.Profiles.Profile profile) =>
-        ApplyThroughAsync(workspace => workspace.ApplyProfileAsync(profile));
+    public Task<SettingsApplyOutcome> ApplyProfileAsync(OpenTabletDriver.Desktop.Profiles.Profile profile)
+    {
+        Domain.RingModeBinding.StampWheels(profile.BindingSettings);   // V33 #267
+        return ApplyThroughAsync(workspace => workspace.ApplyProfileAsync(profile));
+    }
 
     private async Task<SettingsApplyOutcome> ApplyThroughAsync(
         Func<SettingsWorkspace, Task<SettingsApplyOutcome>> apply)
