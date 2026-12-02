@@ -1489,6 +1489,13 @@
 
     <!-- Version 1: no text box or drop-down wider than the longest entry it holds (Controls/FitWidth.cs). -->
     <Style Selector="ComboBox"><Setter Property="c:FitWidth.Enabled" Value="True" /></Style>
+    <!-- V33 #280 (Digital Groceries, 2 Dec 2026: the open list "blurs with the menu behind it. It needs outline or different colour"):
+         every open drop-down list stands out from the page: an edge (ComboBoxDropDownBorderBrush, LightnessService) and a shadow below it. -->
+    <Style Selector="ComboBox /template/ Border#PopupBorder">
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BoxShadow" Value="0 6 16 0 #8C000000" />
+        <Setter Property="Margin" Value="0,0,0,12" />
+    </Style>
     <Style Selector="TextBox"><Setter Property="c:FitWidth.Enabled" Value="True" /></Style>
     <!-- Version 31 (Digital Groceries, 1 Dec 2026): every number box in the app looks like the Pen page's dark value boxes
          ("Default (erase)"): flat and dark with a fine light edge and a soft shade inside, like a small LCD screen. No

@@ -624,7 +624,9 @@ public static class LightnessService
             ("TextControlPlaceholderForeground", p.TextMuted), ("TextControlPlaceholderForegroundPointerOver", p.TextMuted),
             ("TextControlPlaceholderForegroundFocused", p.TextMuted),
             ("ComboBoxBackground", p.Control), ("ComboBoxBackgroundPointerOver", p.ControlHover),
-            ("ComboBoxDropDownBackground", p.Elevated), ("ComboBoxForeground", p.Text),
+            // V33 #280 (Digital Groceries, 2 Dec 2026: an open drop-down list "blurs with the menu behind it. It needs outline or different
+            // colour"): the list has the closed box's own fill (not the page's) and the tooltip's clear edge; Styles.axaml adds its shadow.
+            ("ComboBoxDropDownBackground", p.Control), ("ComboBoxDropDownBorderBrush", TipEdge(p)), ("ComboBoxForeground", p.Text),
             ("ButtonBackground", p.Control), ("ButtonBackgroundPointerOver", p.ControlHover), ("ButtonForeground", p.Text),
             ("ListBoxBackground", p.Pane), ("ListBoxItemBackground", p.Well), ("ListBoxItemBackgroundPointerOver", p.Control), ("ListBoxItemForeground", p.Text),
             ("FlyoutPresenterBackground", p.Elevated), ("MenuFlyoutPresenterBackground", p.Elevated),
