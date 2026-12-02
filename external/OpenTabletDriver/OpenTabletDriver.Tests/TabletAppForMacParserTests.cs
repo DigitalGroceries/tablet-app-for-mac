@@ -365,5 +365,73 @@ namespace OpenTabletDriver.Tests
             Assert.IsType<DeviceReport>(parser.Parse(other));
             Assert.IsType<DeviceReport>(parser.Parse(new byte[] { 0x81, 0xE0 }));
         }
-    }
+    
+        // ---- Version 33 (TASKS #259): the Wacom ExpressKey Remote (EKR-100), from the Linux driver's wacom_remote_irq ----
+        private static byte[] Remote(byte b9 = 0, byte b10 = 0, byte b11 = 0, byte ring = 0)
+        {
+            var r = new byte[32];
+            r[0] = 17; r[3] = 0x12; r[4] = 0x34; r[5] = 0x56;   // serial (not used)
+            r[9] = b9; r[10] = b10; r[11] = b11; r[12] = ring;
+            return r;
+        }
+
+        [Fact]
+        public void Remote_Key_A_Is_The_Ring_Button_And_The_Other_17_Are_ExpressKeys()
+        {
+            var parser = new OpenTabletDriver.Configurations.Parsers.Wacom.ExpressKeyRemote.ExpressKeyRemoteReportParser();
+            var a = parser.Parse(Remote(b9: 0x01));
+            Assert.True(((IWheelButtonReport)a).WheelButtons[0][0]);
+            Assert.All(((IAuxReport)a).AuxButtons, Assert.False);
+
+            var keys = (IAuxReport)parser.Parse(Remote(b9: 0x02, b10: 0x80, b11: 0x02));
+            Assert.Equal(17, keys.AuxButtons.Length);
+            Assert.True(keys.AuxButtons[0]);     // B (byte 9 bit 1)
+            Assert.True(keys.AuxButtons[14]);    // byte 10 bit 7
+            Assert.True(keys.AuxButtons[16]);    // R (byte 11 bit 1)
+            Assert.Equal(3, keys.AuxButtons.Count(b => b));
+            Assert.False(((IWheelButtonReport)keys).WheelButtons[0][0]);
+        }
+
+        [Theory]
+        [InlineData(0x81, 0u)]
+        [InlineData(0x80 | 72, 71u)]
+        [InlineData(0x80 | 37, 36u)]
+        public void Remote_Ring_Reads_0_To_71_While_Touched(int raw, uint expected) =>
+            Assert.Equal(expected, ((IAbsoluteWheelReport)new OpenTabletDriver.Configurations.Parsers.Wacom.ExpressKeyRemote.ExpressKeyRemoteReportParser()
+                .Parse(Remote(ring: (byte)raw))).AnalogPositions[0]);
+
+        [Theory]
+        [InlineData(0x00)]
+        [InlineData(0x25)]   // a position without the touch bit
+        [InlineData(0x80)]   // the touch bit with position 0 can't be placed
+        public void Remote_Ring_Untouched_Is_Null(int raw) =>
+            Assert.Null(((IAbsoluteWheelReport)new OpenTabletDriver.Configurations.Parsers.Wacom.ExpressKeyRemote.ExpressKeyRemoteReportParser()
+                .Parse(Remote(ring: (byte)raw))).AnalogPositions[0]);
+
+        [Fact]
+        public void Remote_Other_Reports_Pass_Through_Raw()
+        {
+            var parser = new OpenTabletDriver.Configurations.Parsers.Wacom.ExpressKeyRemote.ExpressKeyRemoteReportParser();
+            var pairing = new byte[32]; pairing[0] = 16;
+            Assert.IsType<DeviceReport>(parser.Parse(pairing));
+            Assert.IsType<DeviceReport>(parser.Parse(new byte[] { 17, 0, 0 }));   // too short for a key report
+        }
+
+        /// <summary>Only the Cintiq 27QHD for now: the one tablet a user has used the remote with (issue #128). OpenTabletDriver lets a
+        /// device belong to one configuration only (DeviceIdentifierTest), so other tablets wait for their own report.</summary>
+        [Theory]
+        [InlineData("DTH-2700")]
+        public void Remote_Is_The_Auxiliary_Device_Of_The_Cintiq_27QHD(string model)
+        {
+            var dir = System.IO.Path.GetDirectoryName(typeof(TabletAppForMacParserTests).Assembly.Location)!;
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir, "OpenTabletDriver.Configurations"))) dir = System.IO.Path.GetDirectoryName(dir);
+            var json = Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(dir!, "OpenTabletDriver.Configurations", "Configurations", "Wacom", model + ".json")));
+            var aux = json["AuxiliaryDeviceIdentifiers"]![0]!;
+            Assert.Equal(1386, (int)aux["VendorID"]!);
+            Assert.Equal(817, (int)aux["ProductID"]!);
+            Assert.EndsWith("ExpressKeyRemoteReportParser", aux["ReportParser"]!.ToString());
+            Assert.Equal(17, (int)json["Specifications"]!["AuxiliaryButtons"]!["ButtonCount"]!);
+            Assert.Equal(71, (int)json["Specifications"]!["Wheels"]![0]!["AbsoluteWheelMax"]!);
+        }
+}
 }

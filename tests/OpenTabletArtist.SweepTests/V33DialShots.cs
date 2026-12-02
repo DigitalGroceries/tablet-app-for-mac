@@ -201,4 +201,43 @@ public class V33DialShots
         Assert.Null(profile.BindingSettings.AuxButtons[2]);
         Assert.Equal(0, vm.Wheels[0].RingModes!.ToggleKeyIndex);
     }
+
+    /// <summary>V33 #259 (issue #128, Zsolt's Cintiq 27QHD with an ExpressKey Remote): with the remote in the 27QHD's driver file, the page shows
+    /// 17 ExpressKeys and a Touch Ring tab whose ring has its centre button (key A of the remote).</summary>
+    [AvaloniaFact]
+    public async Task The_Cintiq_27QHD_shows_the_remote_keys_and_ring()
+    {
+        _ = new ThemeViewModel();
+        var config = Config("DTH-2700");
+        string name = config["Name"]!.ToString() + " ekr-" + Guid.NewGuid().ToString("N")[..6];
+        config["Name"] = name;
+        var profile = new Profile { Tablet = name, OutputMode = new PluginSettingStore(typeof(OpenTabletDriver.Desktop.Output.AbsoluteMode)) };
+        profile.BindingSettings.AuxButtons = new PluginSettingStoreCollection(Enumerable.Repeat((PluginSettingStore)null!, 17));
+        profile.BindingSettings.WheelBindings = new List<WheelBindingSettings>
+            { new() { WheelButtons = new PluginSettingStoreCollection(new[] { (PluginSettingStore)null! }) } };
+        var settings = new OpenTabletDriver.Desktop.Settings { Profiles = new ProfileCollection { profile } };
+        var device = new Device { Tablets = new JArray { new JObject { ["Properties"] = config } } };
+        var vm = new TabletDetailViewModel(profile, settings, tabletDigitizer: null, deviceData: device,
+            applyAction: _ => Task.FromResult(OtdInterop.SettingsApplyOutcome.Live));
+        for (int i = 0; i < 20; i++) { Dispatcher.UIThread.RunJobs(); await Task.Delay(20); }
+        Assert.Equal(17, vm.AuxButtons.Count);
+        Assert.Single(vm.Wheels);
+        Assert.False(vm.Wheels[0].IsDial);
+        Assert.False(vm.Wheels[0].IsStrip);
+        Assert.True(vm.Wheels[0].RingModes!.IsOn);                       // an unset ring gets the four modes, centre button switching
+        Assert.Equal("Centre button", vm.Wheels[0].RingModes!.CentreLabel);
+        Assert.Equal(RingModeBinding.NextTypeName, profile.BindingSettings.WheelBindings[0].WheelButtons[0]?.Path);
+
+        Directory.CreateDirectory(Dir);
+        var view = new TabletDetailView { DataContext = vm };
+        var w = new Window { Content = view, Width = 1100, Height = 1300 }; w.Show();
+        view.FindControl<RadioButton>("WheelsTab")!.IsChecked = true;
+        for (int i = 0; i < 4; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+        Assert.Equal("Touch Ring", view.FindControl<RadioButton>("WheelsTab")!.Content?.ToString());
+        w.CaptureRenderedFrame()!.Save($"{Dir}/v33-ekr-ring.png");
+        view.FindControl<RadioButton>("ButtonsTab")!.IsChecked = true;
+        for (int i = 0; i < 4; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+        w.CaptureRenderedFrame()!.Save($"{Dir}/v33-ekr-keys.png");
+        w.Close();
+    }
 }

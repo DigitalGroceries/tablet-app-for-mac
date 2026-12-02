@@ -10,7 +10,16 @@
     "Pen": {
       "MaxPressure": 2047,
       "ButtonCount": 2
-    }
+    },
+    "AuxiliaryButtons": {
+      "ButtonCount": 17
+    },
+    "Wheels": [
+      {
+        "AbsoluteWheelMax": 71,
+        "ButtonCount": 1
+      }
+    ]
   },
   "DigitizerIdentifiers": [
     {
@@ -21,6 +30,14 @@
       "FeatureInitReport": [
         "AgI="
       ]
+    }
+  ],
+  "AuxiliaryDeviceIdentifiers": [
+    {
+      "VendorID": 1386,
+      "ProductID": 817,
+      "InputReportLength": 32,
+      "ReportParser": "OpenTabletDriver.Configurations.Parsers.Wacom.ExpressKeyRemote.ExpressKeyRemoteReportParser"
     }
   ]
 }

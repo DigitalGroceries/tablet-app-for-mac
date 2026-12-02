@@ -174,6 +174,7 @@ The **Keyboard** tab (Version 29, between Pen and Mapping) holds the **Floating 
 - Row **⋯**: **Edit…** opens the function editor, **Clear** removes the action, **Turn off** / **Turn on** switches just that key (an Off key is greyed and keeps its shortcut). Each application keeps its own On/Off for every key.
 - **All buttons** (Off / On switch) turns every ExpressKey off or on; actions and each key's own On/Off are kept. A key works only when **All buttons** and the key are both On. While **All buttons** is Off, the per-key item is greyed ("Turn on All buttons first").
 - **Default**: clears every ExpressKey action, after asking.
+- **ExpressKey Remote** (Version 33): on a **Cintiq 27QHD** (DTH-2700), which has no keys of its own, Wacom's ExpressKey Remote (EKR-100) works through its USB receiver. Its 17 keys are this page's ExpressKeys, and its ring is the **Touch Ring** tab, with the button in the middle of the ring as the ring's **Centre button** (four modes, as on any Touch Ring). The remote's own three mode lights don't follow the app's modes. Written from Wacom's published layout and not yet tried on a real remote: if a key or the ring does something else, send a report with **Record the problem** (it records what the remote sends).
 - **Set up my buttons**: shows the app where each key sits on your tablet (see below). After it, the keys are listed top to bottom in the order they sit, and numbered in that order.
 
 ### Set up my buttons

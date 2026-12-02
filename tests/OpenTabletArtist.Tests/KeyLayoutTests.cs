@@ -51,13 +51,15 @@ public class KeyLayoutTests
     {
         "PTH-450", "PTK-450", "PTH-451", "PTH-460", "PTH-660", "PTH-860", "PTK-470", "PTK-670", "PTK-870",
         "DTK-1300", "DTH-1300", "DTK-2100", "DTZ-2100", "DTK-2200", "DTH-2200", "DTZ-1200W", "DTH-227", "DTH-271",
+        "DTH-2700",   // V33 #259: its ExpressKey Remote, drawn as the plain column until the remote's layout is proven on a real one
         "CTH-300", "CTH-301", "CTL-680", "CTH-490", "CTH-690", "CTL-490", "CTL-690",
     };
 
     [Fact]
-    public void There_are_59_Wacom_models_with_keys()
+    public void There_are_60_Wacom_models_with_keys()
     {
-        Assert.Equal(59, WacomWithKeys().Count());
+        // V33 #259: 60 with the Cintiq 27QHD, whose keys are its ExpressKey Remote's 17.
+        Assert.Equal(60, WacomWithKeys().Count());
     }
 
     [Theory]
