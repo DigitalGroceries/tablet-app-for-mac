@@ -26,6 +26,34 @@ public sealed class TabletAutoMapper : IDisposable
         _setup = new SetupActions(session, session);
         _seen = LoadSeen();
         _session.DataLoaded += OnDataLoaded;
+        _session.DataLoaded += OnDataLoadedEnsurePenDynamics;
+    }
+
+    private bool _ensuringDynamics;
+
+    /// <summary>V32 (GitHub #129): a profile without the Pen Dynamics filter never reports which pen is near, so extra pens
+    /// never get a tile. When the app's own driver has such a profile, the filter is added at once and saved (unless other
+    /// changes are unsaved, which Save then keeps together).</summary>
+    private async void OnDataLoadedEnsurePenDynamics()
+    {
+        if (_ensuringDynamics || !_session.IsConnected || !_session.IsAppOwnedDaemon) return;
+        if (_session.CurrentSettings?.Profiles is not { } profiles) return;
+        var missing = profiles.Where(p => p?.Filters != null
+                && !p.Filters.Any(f => f.Path == PressureCurveProfile.FilterTypeName && f.Enable))
+            .Select(p => p.Tablet).ToList();
+        if (missing.Count == 0) return;
+        _ensuringDynamics = true;
+        try
+        {
+            var otherUnsaved = _session.HasUnsavedChanges;
+            if (await _session.EnsureDynamicsAsync())
+            {
+                AppLog.Info($"Pen dynamics: added to {string.Join(", ", missing)} (it also tells the app which pen is near).");
+                if (!otherUnsaved && _session.HasUnsavedChanges) await _session.SaveSettingsAsync();
+            }
+        }
+        catch (Exception ex) { AppLog.Warn("Pen dynamics: couldn't add it to every tablet.", ex); }
+        finally { _ensuringDynamics = false; }
     }
 
     private async void OnDataLoaded()

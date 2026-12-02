@@ -9,6 +9,10 @@ public static class OtaSettingsPolicy
     public static void Prepare(Settings workingCopy, bool ownedDaemon)
     {
         ProfileFilterMaintenance.CleanLegacyFilters(workingCopy);
+        // V32 (GitHub #129, zsoltmar's Cintiq 27QHD report of 1 Dec 2026): the Pen Dynamics filter is also what tells the app
+        // which pen is near (DynamicsFilter.AnnouncePen). It was added only when Tip Feel was changed (or by the Home Fix),
+        // so on an untouched profile a second pen never got its tile. Every settings send now carries it.
+        PressureCurveProfile.EnsureEnabled(workingCopy);
         // Pen scroll needs its filter to read pen movement: in the profile exactly while a pen scroll
         // binding is. Here, because every settings send (All, per-app and per-pen bindings) passes through.
         if (workingCopy.Profiles != null)
