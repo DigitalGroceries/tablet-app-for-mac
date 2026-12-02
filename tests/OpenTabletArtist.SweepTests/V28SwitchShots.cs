@@ -78,5 +78,30 @@ public class V28SwitchShots
         w.CaptureRenderedFrame()!.Save($"{Dir}/v33-wheel-switch-2.png");
         w.Close();
     }
+    /// <summary>V33 #267 / #273: the dial picture (2025 Intuos Pro, two dials) and the strip picture. Output: v33-dial-*.png, v33-strip.png.</summary>
+    [AvaloniaFact]
+    public void V33_dial_and_strip_pictures()
+    {
+        System.IO.Directory.CreateDirectory(Dir);
+        var (vm, _, w) = Open("Wacom PTK-670", 2, 8, "WheelsTab");
+        WheelEditor Dial(int i)
+        {
+            ButtonBinding Row(string l) => new(0, AuxBinding.Unbound, isOtherBinding: false, otherLabel: "", canEdit: true, applyBinding: null, label: l);
+            return new WheelEditor(i, "Dial " + (i + 1), true, Row("Clockwise"), Row("Anticlockwise"), new List<ButtonBinding>(), 15, 15, 15, null)
+            { RingModes = new RingModesEditor(i, RingModeBinding.Defaults, false, false, true, null, null, _ => Task.CompletedTask), IsDial = true };
+        }
+        vm.Wheels = new List<WheelEditor> { Dial(0), Dial(1) };
+        Settle(w);
+        w.CaptureRenderedFrame()!.Save($"{Dir}/v33-dial.png");
+        ButtonBinding R(string l) => new(0, AuxBinding.Unbound, isOtherBinding: false, otherLabel: "", canEdit: true, applyBinding: null, label: l);
+        vm.Wheels = new List<WheelEditor>
+        {
+            new(0, "Left Touch Strip", true, R("Up"), R("Down"), new List<ButtonBinding>(), 30, 30, 30, null, isStrip: true),
+            new(1, "Right Touch Strip", true, R("Up"), R("Down"), new List<ButtonBinding>(), 30, 30, 30, null, isStrip: true),
+        };
+        Settle(w);
+        w.CaptureRenderedFrame()!.Save($"{Dir}/v33-strip.png");
+        w.Close();
+    }
 }
 

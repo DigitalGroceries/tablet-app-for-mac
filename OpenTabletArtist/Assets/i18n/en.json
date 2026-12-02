@@ -201,6 +201,7 @@
   "tablet.tab.touch_ring": "Touch Ring",
   "tablet.tab.dial": "Dial",
   "tablet.dial.n": "Dial {number}",
+  "tablet.dial.enable_all": "Dials",
   "tablet.tab.pen": "pen",
   "tablet.tab.eraser": "eraser",
   "tablet.tab.keyboard": "keyboard",

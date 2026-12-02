@@ -1380,17 +1380,16 @@
                                         <!-- Live gauge: marker + fading trail + current angle. -->
                                         <!-- Build N.1: hidden while ring modes are on — the big ring picture below lights the position instead. -->
                                         <!-- Version 16: no ring picture for a touch strip (IsRing false). -->
-                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                            <StackPanel.IsVisible>
-                                                <MultiBinding Converter="{x:Static BoolConverters.And}">
-                                                    <Binding Path="IsRing" />
-                                                    <Binding Path="!RingModes.IsOn" FallbackValue="True" />
-                                                </MultiBinding>
-                                            </StackPanel.IsVisible>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" IsVisible="{Binding ShowPlainWheelPanel}">
                                             <!-- V29 #150 (Digital Groceries 20 Nov: "the touch ring shouldnt look like that when its On"): the same bright
                                                  ring picture as the modes page (ring, centre button, live position, readout under it); here
                                                  the centre button is only drawn, its action is the Centre button row. -->
-                                            <Panel x:Name="PlainRingPicture" Width="150" Height="150" HorizontalAlignment="Center">
+                                            <!-- V33 #267 (Digital Groceries, 2 Dec 2026: "show rocker dial instead of touch ring if the tablet has rocker
+                                                 dials"): a dial is drawn as a ridged dial with no centre button. -->
+                                            <ctrl:DialPicture x:Name="PlainDialPicture" Width="150" Height="150" HorizontalAlignment="Center"
+                                                              IsVisible="{Binding IsDial}" />
+                                            <Panel x:Name="PlainRingPicture" Width="150" Height="150" HorizontalAlignment="Center"
+                                                   IsVisible="{Binding ShowsRingPicture}">
                                                 <Ellipse Fill="{DynamicResource PenDiagramFillBrush}" />
                                                 <Ellipse Margin="16" Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="14" Opacity="0.6" />
                                                 <ctrl:WheelGauge ShowIdleDash="False" ShowReadout="False" IsHitTestVisible="False" Position="{Binding LivePosition}"
@@ -1404,6 +1403,14 @@
                                             <TextBlock x:Name="PlainRingReadout" Text="{Binding LiveReadout}" HorizontalAlignment="Center"
                                                        FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" MinHeight="20" TextAlignment="Center"
                                                        Margin="0,8,0,0" />
+                                        </StackPanel>
+                                        <!-- V33 #273 (Digital Groceries, 2 Dec 2026: "the app has to show touch strips in the GUI"): a strip tablet shows a
+                                             Touch Strip where a ring tablet shows its ring (up to Version 32 it showed nothing). -->
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" IsVisible="{Binding IsStrip}" Margin="0,0,16,0">
+                                            <ctrl:StripPicture x:Name="StripPicture" Width="60" Height="150" HorizontalAlignment="Center" />
+                                            <TextBlock x:Name="StripReadout" Text="{Binding LiveReadout}" HorizontalAlignment="Center"
+                                                       FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" MinHeight="20"
+                                                       TextAlignment="Center" Margin="0,8,0,0" />
                                         </StackPanel>
 
                                         <!-- All mappings for this wheel, as flat rows in the one card. -->

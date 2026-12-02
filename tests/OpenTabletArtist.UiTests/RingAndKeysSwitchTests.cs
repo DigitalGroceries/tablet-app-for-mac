@@ -244,5 +244,27 @@ public class RingAndKeysSwitchTests
         Assert.False(view.FindControl<ItemsControl>("WheelSwitch")!.IsVisible);
         w.Close();
     }
+    /// <summary>V33 #267 / #273 (Digital Groceries, 2 Dec 2026): a dial is drawn as a dial (no ring, no centre button), a strip as a strip.</summary>
+    [AvaloniaFact]
+    public void A_dial_shows_the_dial_picture_and_a_strip_the_strip_picture()
+    {
+        var (vm, view, w) = Open("Wacom PTK-670", 1, "WheelsTab");
+        var d = Wheel(0); var dial = new WheelEditor(0, "Dial", false, d.Clockwise, d.CounterClockwise, new List<ButtonBinding>(), 15, 15, 15, null)
+            { RingModes = new RingModesEditor(0, RingModeBinding.Defaults, false, false, true, null, null, _ => Task.CompletedTask), IsDial = true };
+        vm.Wheels = new[] { dial }.ToList();
+        for (int i = 0; i < 3; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+        Assert.True(view.GetVisualDescendants().OfType<OpenTabletArtist.Controls.DialPicture>().Single().IsEffectivelyVisible);
+        Assert.DoesNotContain(view.GetVisualDescendants().OfType<Panel>(), p => p.Name == "PlainRingPicture" && p.IsEffectivelyVisible);
+        Assert.DoesNotContain(view.GetVisualDescendants().OfType<Button>(), b => b.Classes.Contains("ringCentre") && b.IsEffectivelyVisible);
+        Assert.Equal("", dial.LiveReadout);
+        dial.TurningClockwise = true;
+        Assert.Equal("Clockwise", dial.LiveReadout);
+
+        vm.Wheels = new[] { Wheel(0, strip: true) }.ToList();
+        for (int i = 0; i < 3; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+        Assert.True(view.GetVisualDescendants().OfType<OpenTabletArtist.Controls.StripPicture>().Single().IsEffectivelyVisible);
+        Assert.DoesNotContain(view.GetVisualDescendants().OfType<OpenTabletArtist.Controls.DialPicture>(), x => x.IsEffectivelyVisible);
+        w.Close();
+    }
 }
 

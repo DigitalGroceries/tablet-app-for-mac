@@ -197,6 +197,7 @@
   "tablet.tab.touch_ring": "сензорен пръстен",
   "tablet.tab.dial": "Dial",
   "tablet.dial.n": "Dial {number}",
+  "tablet.dial.enable_all": "Dials",
   "tablet.tab.pen": "писалка",
   "tablet.tab.eraser": "гума",
   "tablet.tab.keyboard": "клавиатура",

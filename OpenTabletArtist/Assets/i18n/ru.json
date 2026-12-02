@@ -197,6 +197,7 @@
   "tablet.tab.touch_ring": "тач-ринг",
   "tablet.tab.dial": "Dial",
   "tablet.dial.n": "Dial {number}",
+  "tablet.dial.enable_all": "Dials",
   "tablet.tab.pen": "перо",
   "tablet.tab.eraser": "ластик",
   "tablet.tab.keyboard": "клавиатура",

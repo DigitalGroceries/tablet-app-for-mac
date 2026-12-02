@@ -68,6 +68,14 @@ public partial class WheelEditor : ObservableObject
     /// or strips only one card is shown at a time; the switch above the cards (one button per wheel, bound to this) picks it.</summary>
     [ObservableProperty] private bool _isShown = true;
 
+    /// <summary>V33 #267: this wheel is a dial (the 2025 Intuos Pro): it reports clicks, has no centre button, and is drawn as a dial.</summary>
+    public bool IsDial { get; init; }
+    /// <summary>V33 #267: the ring picture for a ring, the dial picture for a dial.</summary>
+    public bool ShowsRingPicture => IsRing && !IsDial;
+    /// <summary>V33 #273: the plain ring / dial panel (picture + readout) is for a ring or dial without its modes page. Worked out here,
+    /// not by a MultiBinding in the page: that one showed the panel's "Touch the strip" line on strip tablets too.</summary>
+    public bool ShowPlainWheelPanel => IsRing && !(RingModes?.IsOn ?? false);
+
     /// <summary>The ring picture only makes sense for a ring.</summary>
     public bool IsRing => !IsStrip;
 
@@ -120,6 +128,8 @@ public partial class WheelEditor : ObservableObject
             // V29 #120: in the app's language (was English in every language).
             string? dir = TurningClockwise ? Services.Localizer.Te("tablet.ring.clockwise", "Clockwise")
                         : TurningCounterClockwise ? Services.Localizer.Te("tablet.ring.anticlockwise", "Anticlockwise") : null;
+            // V33 #267: a dial reports clicks, not where a finger is: only the way it turns, nothing while it is still.
+            if (IsDial) return dir ?? "";
             if (LivePosition is double n)
             {
                 var deg = Math.Round(OpenTabletArtist.Controls.WheelGauge.AngleDeg(n)) % 360.0;   // Version 4: same zero as the marker (12 o'clock = 0°)

@@ -2128,7 +2128,9 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     public bool ShowWheelSwitch => Wheels.Count > 1;
     private int _shownWheel;
     public bool WheelsAreStrips => Wheels.Count > 0 && Wheels[0].IsStrip;
-    public string WheelEnableLabel => WheelsAreStrips
+    public string WheelEnableLabel => WheelsAreDials   // V33 #267: the 2025 Intuos Pro's dials
+        ? (HasSeveralRings ? Localizer.Te("tablet.dial.enable_all", "Dials") : Localizer.Te("tablet.tab.dial", "Dial"))
+        : WheelsAreStrips
         ? (HasSeveralRings ? Localizer.Te("tablet.strip.enable_all", "Touch Strips") : Localizer.Te("tablet.strip.enable", "Touch Strip"))
         : (HasSeveralRings ? Localizer.Te("tablet.ring.enable_all", "Touch Rings") : Localizer.Te("tablet.ring.enable", "Touch Ring"));
 
@@ -2310,6 +2312,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
                 isOn: ringOn, setOn: _applyAction != null ? on => SetRingOnAsync(wi, on) : null)
             {
                 RingModes = ringModes,
+                IsDial = dials,   // V33 #267
                 ShowOnOff = multi && _applyAction != null,
                 CanToggleOn = WheelEnabled,
                 OnOffTip = WheelEnabled ? ""
