@@ -44,6 +44,7 @@ public class V33CentredNumberTests
     [InlineData("2", 26, 14.0)]
     [InlineData("3", 26, 14.0)]
     [InlineData("4", 26, 14.0)]
+    [InlineData("1", 34, 16.0)]
     [InlineData("1", 44, 20.0)]
     [InlineData("4", 44, 20.0)]
     public void The_number_sits_in_the_middle_of_its_circle(string digit, int size, double font)

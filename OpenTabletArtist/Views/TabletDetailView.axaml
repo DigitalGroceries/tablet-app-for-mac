@@ -177,7 +177,9 @@
         </Style>
         <Style Selector="Button.ringCentre">
             <Setter Property="Padding" Value="0" />
-            <Setter Property="CornerRadius" Value="22" />
+            <!-- V33 #267 (a) (Digital Groceries, 2 Dec 2026: "Make the centre button smaller in the same proportion as the example"): 44 -> 34,
+                 as the ring's middle went from 0.56 to 0.445 of the ring. -->
+            <Setter Property="CornerRadius" Value="17" />
             <Setter Property="Background" Value="#9A9A9A" />
             <Setter Property="BorderBrush" Value="#B4B4B4" />
             <Setter Property="BorderThickness" Value="1" />
@@ -1392,11 +1394,11 @@
                                                    IsVisible="{Binding ShowsRingPicture}">
                                                 <!-- V33 #267 (a) (Digital Groceries, 2 Dec 2026: "make the Touch Ring graphic more 3D"): raised rim, sunken middle. -->
                                                 <ctrl:RingPicture3D IsHitTestVisible="False" />
-                                                <ctrl:WheelGauge ShowIdleDash="False" ShowReadout="False" IsHitTestVisible="False" Position="{Binding LivePosition}"
+                                                <ctrl:WheelGauge ShowIdleDash="False" ShowReadout="False" ShowTrack="False" IsHitTestVisible="False" Position="{Binding LivePosition}"
                                                                  TurningClockwise="{Binding TurningClockwise}"
                                                                  TurningCounterClockwise="{Binding TurningCounterClockwise}"
                                                                  AccentBrush="{DynamicResource AccentBrush}" Margin="2" />
-                                                <Button Classes="ringCentre" Width="44" Height="44" IsHitTestVisible="False" Focusable="False"
+                                                <Button Classes="ringCentre" Width="34" Height="34" IsHitTestVisible="False" Focusable="False"
                                                         HorizontalAlignment="Center" VerticalAlignment="Center"
                                                         AutomationProperties.Name="Ring centre button" />
                                             </Panel>
@@ -1501,13 +1503,13 @@
                                                 <Panel Width="150" Height="150">
                                                     <!-- V33 #267 (a) (Digital Groceries, 2 Dec 2026: "make the Touch Ring graphic more 3D"): raised rim, sunken middle. -->
                                                     <ctrl:RingPicture3D IsHitTestVisible="False" />
-                                                    <ctrl:WheelGauge x:Name="BigRingGauge" ShowIdleDash="False" ShowReadout="False" IsHitTestVisible="False" Position="{Binding LivePosition}"
+                                                    <ctrl:WheelGauge x:Name="BigRingGauge" ShowIdleDash="False" ShowReadout="False" ShowTrack="False" IsHitTestVisible="False" Position="{Binding LivePosition}"
                                                                      TurningClockwise="{Binding TurningClockwise}"
                                                                      TurningCounterClockwise="{Binding TurningCounterClockwise}"
                                                                      AccentBrush="{DynamicResource AccentBrush}" Margin="2" />
                                                     <!-- R18: the centre button, lighter (#9A9A9A; nothing above #E4E4E4) and clickable: a click
                                                          steps the highlighted mode like a press of the real button (UI only). -->
-                                                    <Button x:Name="RingCentreButton" Classes="ringCentre" Width="44" Height="44"
+                                                    <Button x:Name="RingCentreButton" Classes="ringCentre" Width="34" Height="34"
                                                             HorizontalAlignment="Center" VerticalAlignment="Center"
                                                             Command="{Binding RingModes.StepActiveCommand}"
                                                             AutomationProperties.Name="Ring centre button"
@@ -1516,7 +1518,7 @@
                                                         <!-- V33 #271: the number's ink centred on the button (Controls/CentredNumber.cs). -->
                                                         <ctrl:CentredNumber x:Name="RingCentreNumber" Text="{Binding RingModes.ActiveMode}"
                                                                    IsVisible="{Binding RingModes.HasActiveMode, FallbackValue=False}"
-                                                                   FontSize="20" FontWeight="Bold" Foreground="#141414" Width="44" Height="44" />
+                                                                   FontSize="16" FontWeight="Bold" Foreground="#141414" Width="34" Height="34" />
                                                     </Button>
                                                 </Panel>
                                                 <!-- Version 1: angle and direction under the ring, bright and readable. -->

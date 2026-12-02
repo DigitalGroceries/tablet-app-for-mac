@@ -22,7 +22,7 @@ public class RingPicture3D : Control
         var c = new Point(Bounds.Width / 2, Bounds.Height / 2);
         double r = size / 2;
         Color baseC = this.TryFindResource("PenDiagramFillBrush", ActualThemeVariant, out var v) && v is ISolidColorBrush b ? b.Color : Color.FromRgb(0x4A, 0x4A, 0x4A);
-        double inner = r * 0.56;       // the flat middle disc
+        double inner = r * 0.445;      // the flat middle disc: 0.445 of the ring, as in the owner's example (measured: 57 of 128 px)
 
         // 1. the outer rim: a dark body with a bright lip that catches the light (brighter at the top)
         context.DrawEllipse(new SolidColorBrush(Shade(baseC, -0x34)), null, c, r, r);

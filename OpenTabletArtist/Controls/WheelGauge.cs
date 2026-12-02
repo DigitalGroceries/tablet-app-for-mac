@@ -29,6 +29,11 @@ public sealed class WheelGauge : Control
     public static readonly StyledProperty<bool> ShowIdleDashProperty =
         AvaloniaProperty.Register<WheelGauge, bool>(nameof(ShowIdleDash), true);
     public bool ShowIdleDash { get => GetValue(ShowIdleDashProperty); set => SetValue(ShowIdleDashProperty, value); }
+    /// <summary>V33 #267 (a) (Digital Groceries, 2 Dec 2026: "Remove the highlight thin secondary ring that is inside in the middle of the
+    /// shadow"): off draws no faint track circle - the 3D ring picture under the gauge already shows where the ring is.</summary>
+    public static readonly StyledProperty<bool> ShowTrackProperty =
+        AvaloniaProperty.Register<WheelGauge, bool>(nameof(ShowTrack), true);
+    public bool ShowTrack { get => GetValue(ShowTrackProperty); set => SetValue(ShowTrackProperty, value); }
     /// <summary>Version 1: off draws no angle or direction in the centre (the Touch ring page shows them under the ring).</summary>
     public static readonly StyledProperty<bool> ShowReadoutProperty =
         AvaloniaProperty.Register<WheelGauge, bool>(nameof(ShowReadout), true);
@@ -139,7 +144,7 @@ public sealed class WheelGauge : Control
         if (radius <= 0) return;
 
         // Faint track ring for context — no fill "bar" (#309).
-        ctx.DrawEllipse(null, new Pen(Track, 4), center, radius, radius);
+        if (ShowTrack) ctx.DrawEllipse(null, new Pen(Track, 4), center, radius, radius);
 
         // Fading motion trail behind the marker (newest brightest); it glows brighter the faster you spin.
         foreach (var dot in _trail)
