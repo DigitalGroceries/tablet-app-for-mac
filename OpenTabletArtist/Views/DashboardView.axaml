@@ -112,6 +112,12 @@
                                     <!-- V30 build 3 (Digital Groceries 24 Nov, task list L6.2): the ••• menu beside the card sat over the big button. Its
                                          only other item, Open tablet settings, is the Tablet tab; Forget this tablet stays here as its own
                                          smaller, quieter red button under the big one, and still asks first (#575). -->
+                                    <!-- V33 #279 (Digital Groceries, 2 Dec 2026): set up another tablet model from the supported list without unplugging
+                                         or forgetting this one; between the CONNECTED line (and the big keys button) and Forget this tablet. -->
+                                    <Button x:Name="AddTabletButton" Content="{Binding AddTabletText}" IsVisible="{Binding ShowAddTablet}"
+                                            Command="{Binding AddTabletCommand}" AutomationProperties.Name="{Binding AddTabletText}"
+                                            ToolTip.ServiceEnabled="False" PointerEntered="OnCardButtonPointerEntered" PointerExited="OnCardButtonPointerExited"
+                                            HorizontalAlignment="Left" Margin="0,12,0,0" Padding="14,6" />
                                     <Button x:Name="ForgetTabletButton" Theme="{StaticResource GhostButton}" Classes="dangerText"
                                             ToolTip.ServiceEnabled="False" PointerEntered="OnCardButtonPointerEntered" PointerExited="OnCardButtonPointerExited"
                                             Command="{Binding ForgetCommand}" Content="{Binding ForgetText}"

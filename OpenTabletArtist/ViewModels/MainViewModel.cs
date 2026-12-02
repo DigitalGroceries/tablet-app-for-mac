@@ -748,7 +748,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
         // Rebuild the richer overview rows (Home cards, same order) — status, last-seen, navigable (#307).
         TabletsOverview.Tablets = ordered
-            .Select(p =>
+            .Select((p, index) =>
             {
                 var tablet = p.Tablet;
                 return new TabletOverviewItemViewModel(tablet, p.IsDetected, p.StatusText,
@@ -756,7 +756,9 @@ public partial class MainViewModel : ObservableObject, IDisposable
                     () => NavigateToTabletByName(tablet),
                     () => ForgetTabletByNameAsync(tablet),
                     KeysNotSetUp(p.Profile),
-                    () => NavigateToTabletByName(tablet, TabletDetailTab.ExpressKeys));
+                    () => NavigateToTabletByName(tablet, TabletDetailTab.ExpressKeys),
+                    // V33 #279: "Add a new tablet" once, on the first card (the same for every tablet, so not repeated).
+                    addTablet: index == 0 ? () => ChooseTabletCommand.ExecuteAsync(null) : null);
             })
             .ToList();
         TabletsOverview.HasTablets = ordered.Count > 0;

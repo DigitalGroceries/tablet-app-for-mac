@@ -29,8 +29,10 @@ public partial class TabletOverviewItemViewModel : ObservableObject
     private readonly Func<Task> _forget;
 
     public TabletOverviewItemViewModel(string name, bool isDetected, string statusText,
-        string? statusDetail, Action navigate, Func<Task> forget, int keysNotSetUp = 0, Action? openExpressKeys = null)
+        string? statusDetail, Action navigate, Func<Task> forget, int keysNotSetUp = 0, Action? openExpressKeys = null,
+        Func<Task>? addTablet = null)
     {
+        _addTablet = addTablet;
         Name = name;
         IsDetected = isDetected;
         StatusText = statusText;
@@ -53,6 +55,17 @@ public partial class TabletOverviewItemViewModel : ObservableObject
     public string KeysNotSetUpText => KeysNotSetUp == 1
         ? Services.Localizer.Te("home.keys_not_set_up.one", "1 ExpressKey not set up: Click this button to choose what it does or restore to factory settings")
         : Services.Localizer.Te("home.keys_not_set_up.many", "{n} ExpressKeys not set up: Click this button to choose what they do or restore to factory settings").Replace("{n}", KeysNotSetUp.ToString());
+
+    private readonly Func<Task>? _addTablet;
+
+    /// <summary>V33 #279 (Digital Groceries, 2 Dec 2026): "Add a new tablet" sits between the card's CONNECTED line and its Forget button, so
+    /// another model can be set up (from the supported list, MainViewModel.ChooseTablet) without unplugging or forgetting this one.
+    /// Shown on the first card only.</summary>
+    public bool ShowAddTablet => _addTablet != null;
+    public string AddTabletText => Services.Localizer.Te("home.add_tablet", "Add a new tablet");
+
+    [RelayCommand]
+    private Task AddTablet() => _addTablet?.Invoke() ?? Task.CompletedTask;
 
     /// <summary>V30 build 3 (task list L6.2): the card's own red Forget button (was in the ••• menu).</summary>
     public string ForgetText => Services.Localizer.Te("home.forget", "Forget this tablet");

@@ -202,6 +202,7 @@
   "tablet.tab.dial": "Dial",
   "tablet.dial.n": "Dial {number}",
   "tablet.dial.enable_all": "Dials",
+  "home.add_tablet": "Add a new tablet",
   "binding.strip.toggle": "Touch Strip toggle",
   "binding.strip.toggle_left": "Left Touch Strip toggle",
   "binding.strip.toggle_right": "Right Touch Strip toggle",
