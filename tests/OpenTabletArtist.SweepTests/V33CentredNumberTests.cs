@@ -18,21 +18,21 @@ public class V33CentredNumberTests
 {
     static string Dir => System.Environment.GetEnvironmentVariable("OTA_SHOTS") ?? Sweep.ShotsRoot;
 
-    /// <summary>The middle of the box round the dark pixels (the digit) inside a light disc drawn on a light-grey window.</summary>
+    /// <summary>Left-right: the middle of the dark pixels' weight (what the eye goes by; Zak 2 Dec: a "1" looked right of centre). Up-down: the middle of the box round them. The digit is the dark pixels inside a light disc drawn on a light-grey window.</summary>
     static (double x, double y) InkCentre(WriteableBitmap bmp, PixelRect area)
     {
         using var fb = bmp.Lock();
         var bytes = new byte[fb.RowBytes * fb.Size.Height];
         System.Runtime.InteropServices.Marshal.Copy(fb.Address, bytes, 0, bytes.Length);
-        int x0 = int.MaxValue, y0 = int.MaxValue, x1 = -1, y1 = -1;
+        int x0 = int.MaxValue, y0 = int.MaxValue, x1 = -1, y1 = -1; double sx = 0; int n = 0;
         for (int y = area.Y; y < area.Bottom; y++)
         for (int x = area.X; x < area.Right; x++)
         {
             int i = y * fb.RowBytes + x * 4;
             int lum = (bytes[i] + bytes[i + 1] + bytes[i + 2]) / 3;
-            if (lum < 90) { if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y; }
+            if (lum < 90) { sx += x + 0.5; n++; if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y; }
         }
-        return ((x0 + x1 + 1) / 2.0, (y0 + y1 + 1) / 2.0);
+        return (sx / n, (y0 + y1 + 1) / 2.0);
     }
 
     [AvaloniaTheory]

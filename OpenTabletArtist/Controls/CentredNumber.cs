@@ -37,14 +37,34 @@ public class CentredNumber : Control
         new FormattedText(Text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
             new Typeface(FontFamily, FontStyle.Normal, FontWeight), FontSize, Foreground ?? Brushes.Black);
 
-    /// <summary>Where the text is drawn so its ink is centred in <paramref name="size"/>, or null when there is nothing to draw.</summary>
+    private (string? text, double size, FontWeight weight, FontFamily? family) _key;
+    private double _inkMiddleX;
+
+    /// <summary>Where the text is drawn so its ink is centred in <paramref name="size"/>, or null when there is nothing to draw.
+    /// Up and down: the middle of the ink's outline. Left and right: the middle of the ink's WEIGHT (Zak, 2 Dec 2026: "the numbers are
+    /// still a bit off centre to the right" - a "1" is mostly its upright stroke, which sat 1.5 px right of the middle when its
+    /// outline, thin flag included, was centred).</summary>
     public Point? Origin(Size size)
     {
         var ft = Formatted();
         if (ft == null) return null;
-        var ink = ft.BuildGeometry(default)?.Bounds ?? new Rect(0, 0, ft.Width, ft.Height);
-        if (ink.Width <= 0 || ink.Height <= 0) ink = new Rect(0, 0, ft.Width, ft.Height);
-        return new Point(size.Width / 2 - (ink.X + ink.Width / 2), size.Height / 2 - (ink.Y + ink.Height / 2));
+        var geo = ft.BuildGeometry(default);
+        var ink = geo?.Bounds ?? new Rect(0, 0, ft.Width, ft.Height);
+        if (ink.Width <= 0 || ink.Height <= 0) { ink = new Rect(0, 0, ft.Width, ft.Height); geo = null; }
+        var key = (Text, FontSize, FontWeight, (FontFamily?)FontFamily);
+        if (key != _key) { _key = key; _inkMiddleX = geo == null ? ink.X + ink.Width / 2 : WeightMiddleX(geo, ink); }
+        return new Point(size.Width / 2 - _inkMiddleX, size.Height / 2 - (ink.Y + ink.Height / 2));
+    }
+
+    /// <summary>The left-right middle of the filled part of <paramref name="geo"/>, sampled on a quarter-pixel grid.</summary>
+    internal static double WeightMiddleX(Geometry geo, Rect ink)
+    {
+        const double step = 0.25;
+        double sum = 0; int n = 0;
+        for (double y = ink.Top + step / 2; y < ink.Bottom; y += step)
+            for (double x = ink.Left + step / 2; x < ink.Right; x += step)
+                if (geo.FillContains(new Point(x, y))) { sum += x; n++; }
+        return n == 0 ? ink.X + ink.Width / 2 : sum / n;
     }
 
     protected override Size MeasureOverride(Size availableSize)
