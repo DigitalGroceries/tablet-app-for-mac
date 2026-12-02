@@ -18,7 +18,7 @@ public class V33CentredNumberTests
 {
     static string Dir => System.Environment.GetEnvironmentVariable("OTA_SHOTS") ?? Sweep.ShotsRoot;
 
-    /// <summary>Left-right: the middle of the dark pixels' weight (what the eye goes by; Zak 2 Dec: a "1" looked right of centre). Up-down: the middle of the box round them. The digit is the dark pixels inside a light disc drawn on a light-grey window.</summary>
+    /// <summary>Left-right: the middle of the dark pixels' weight (what the eye goes by; Digital Groceries 2 Dec: a "1" looked right of centre). Up-down: the middle of the box round them. The digit is the dark pixels inside a light disc drawn on a light-grey window.</summary>
     static (double x, double y) InkCentre(WriteableBitmap bmp, PixelRect area)
     {
         using var fb = bmp.Lock();

@@ -28,6 +28,12 @@ public sealed record TabletAboutInfo
     /// <summary>Version 16: the tablet's Wheels are touch strips (config attribute WheelsAreTouchStrips =
     /// "true", set for Intuos3 and the older Cintiqs), so the app shows Up / Down instead of a ring.</summary>
     public bool WheelsAreTouchStrips { get; init; }
+    /// <summary>V33 #267 (Digital Groceries, 2 Dec 2026: Dial 1 / Dial 2): the tablet's Wheels are dials that only report clicks
+    /// (RelativeWheelSteps in the driver's file, e.g. the 2025 Intuos Pro PTK-670 / PTK-870: two dials of 24 clicks), not rings
+    /// that report where the finger is (AbsoluteWheelMax).</summary>
+    public bool WheelsAreDials { get; init; }
+    /// <summary>Clicks per turn of the first dial (24 on the 2025 Intuos Pro), or null when the wheels are not dials.</summary>
+    public int? DialClicksPerTurn { get; init; }
     public bool HasTouch { get; init; }
     public int? VendorId { get; init; }
     public int? ProductId { get; init; }
@@ -98,6 +104,8 @@ public sealed record TabletAboutInfo
     private static JObject? Obj(JToken? t) => t as JObject;
     private static JObject? Props(JToken? t) => t is JObject o ? Obj(o["Properties"]) ?? o : null;
 
+    private static JObject? FirstWheel(JObject? specs) => Obj((specs?["Wheels"] as JArray)?.FirstOrDefault());
+
     internal static TabletAboutInfo Parse(JToken t)
     {
         var props = Props(t) ?? new JObject();
@@ -131,6 +139,8 @@ public sealed record TabletAboutInfo
             // Attributes is null (JSON null) for most tablets: only index it when it is an object.
             WheelsAreTouchStrips = props["Attributes"] is JObject attrs
                 && string.Equals(attrs["WheelsAreTouchStrips"]?.ToString(), "true", StringComparison.OrdinalIgnoreCase),
+            WheelsAreDials = FirstWheel(specs)?["RelativeWheelSteps"]?.Value<int?>() is > 0,
+            DialClicksPerTurn = FirstWheel(specs)?["RelativeWheelSteps"]?.Value<int?>() is > 0 and var clicks ? clicks : null,
             HasTouch = specs?["Touch"] is { Type: not JTokenType.Null },
             VendorId = id?["VendorID"]?.Value<int?>(),
             ProductId = id?["ProductID"]?.Value<int?>(),

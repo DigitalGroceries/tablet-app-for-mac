@@ -41,7 +41,7 @@ public class CentredNumber : Control
     private double _inkMiddleX;
 
     /// <summary>Where the text is drawn so its ink is centred in <paramref name="size"/>, or null when there is nothing to draw.
-    /// Up and down: the middle of the ink's outline. Left and right: the middle of the ink's WEIGHT (Zak, 2 Dec 2026: "the numbers are
+    /// Up and down: the middle of the ink's outline. Left and right: the middle of the ink's WEIGHT (Digital Groceries, 2 Dec 2026: "the numbers are
     /// still a bit off centre to the right" - a "1" is mostly its upright stroke, which sat 1.5 px right of the middle when its
     /// outline, thin flag included, was centred).</summary>
     public Point? Origin(Size size)
