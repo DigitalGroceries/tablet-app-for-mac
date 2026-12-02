@@ -135,7 +135,7 @@
   "home.needs_attention": "ध्यान देने की ज़रूरत है",
   "update.check_now": "अभी अपडेट की जाँच करें",
   "home.donation": "दान",
-  "home.recommend": "दोस्त को सुझाएँ",
+  "home.recommend": "दोस्त को बताएँ",
   "home.recommend.text": "मैं आपको Apple silicon वाले Mac के लिए Wacom ड्राइवर का एक मुफ़्त विकल्प सुझाना चाहता हूँ। Wacom का आख़िरी Intuos ड्राइवर केवल macOS 11 तक चलता है। Tablet App for Mac वहीं से आगे का काम सँभालता है और आपके भरोसेमंद Wacom टैबलेट को फिर से काम में ले आता है।\n\nनया Wacom टैबलेट है? तब भी आप Wacom के ड्राइवर की जगह यह ऐप इस्तेमाल कर सकते हैं। यह ज़्यादातर मौजूदा मॉडल पहले से पहचानता है।\n\nTablet App for Mac मूल Wacom ऐप के इंटरफ़ेस जैसा ही बना है, इसलिए कुछ नया सीखने की ज़रूरत नहीं। इसे Apple silicon वाले Mac पर macOS 27 Golden Gate में परखा गया है, और उपयोगकर्ताओं ने Wacom Intuos3, Intuos4, Intuos5, Intuos Pro, Intuos Bluetooth और Bamboo Fun के साथ परखा है।\n\nइसे यहाँ से डाउनलोड करें: {url}",
   "update.now": "अभी अपडेट करें",
   "update.automatic": "अपने-आप अपडेट करें",

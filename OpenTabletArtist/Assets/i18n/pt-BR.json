@@ -135,7 +135,7 @@
   "home.needs_attention": "precisa de atenção",
   "update.check_now": "Verificar atualizações agora",
   "home.donation": "Doação",
-  "home.recommend": "Recomendar a um amigo",
+  "home.recommend": "Conte a um amigo",
   "home.recommend.text": "Quero recomendar a você uma alternativa gratuita ao driver da Wacom para Macs com Apple silicon. O último driver Intuos da Wacom só funciona até o macOS 11. O Tablet App for Mac continua a partir daí e traz de volta à vida as suas mesas digitalizadoras Wacom de confiança.\n\nTem uma mesa digitalizadora Wacom mais nova? Você também pode usar este app no lugar do driver da Wacom. Ele já conhece a maioria dos modelos atuais.\n\nO Tablet App for Mac é organizado como a interface do app original da Wacom, então não há nada novo para aprender. Testado no macOS 27 Golden Gate em um Mac com Apple silicon, e por usuários com Wacom Intuos3, Intuos4, Intuos5, Intuos Pro, Intuos Bluetooth e Bamboo Fun.\n\nVocê pode baixá-lo aqui: {url}",
   "update.now": "Atualizar agora",
   "update.automatic": "Atualizar automaticamente",

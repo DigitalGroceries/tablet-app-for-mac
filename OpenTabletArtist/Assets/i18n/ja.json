@@ -135,7 +135,7 @@
   "home.needs_attention": "要確認",
   "update.check_now": "今すぐ更新を確認",
   "home.donation": "寄付",
-  "home.recommend": "友達にすすめる",
+  "home.recommend": "友達に教える",
   "home.recommend.text": "AppleシリコンMac用のWacomドライバに代わる無料のアプリをおすすめします。Wacomの最後のIntuosドライバはmacOS 11までしか対応していません。Tablet App for Macはその先を引き継ぎ、使い慣れたWacomタブレットをよみがえらせます。\n\nもっと新しいWacomタブレットをお使いですか？その場合も、Wacomのドライバの代わりにこのアプリを使えます。現行モデルのほとんどにすでに対応しています。\n\nTablet App for Macは元のWacomアプリの画面と同じように作られているので、新しく覚えることはありません。AppleシリコンMacのmacOS 27 Golden Gateでテスト済みで、ユーザーの方々がWacom Intuos3、Intuos4、Intuos5、Intuos Pro、Intuos Bluetooth、Bamboo Funでテストしています。\n\nダウンロードはこちら: {url}",
   "update.now": "今すぐ更新",
   "update.automatic": "自動で更新",

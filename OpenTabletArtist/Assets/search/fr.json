@@ -50,7 +50,7 @@
     "route": "home"
   },
   {
-    "text": "Recommander à un ami",
+    "text": "Parlez-en à un ami",
     "path": "Accueil",
     "route": "home"
   },

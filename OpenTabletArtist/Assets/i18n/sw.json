@@ -135,7 +135,7 @@
   "home.needs_attention": "inahitaji kuangaliwa",
   "update.check_now": "Angalia masasisho sasa",
   "home.donation": "Mchango",
-  "home.recommend": "Pendekeza kwa rafiki",
+  "home.recommend": "Mwambie rafiki",
   "home.recommend.text": "Ningependa kukupendekezea mbadala wa bure wa kiendeshi cha Wacom kwa Mac zenye Apple silicon. Kiendeshi cha mwisho cha Wacom cha Intuos kinafanya kazi hadi macOS 11 tu. Tablet App for Mac inaendelea kutoka hapo, na inazirudishia uhai tableti zako za Wacom unazoziamini.\n\nUna tableti mpya zaidi ya Wacom? Unaweza kutumia programu hii badala ya kiendeshi cha Wacom pia. Tayari inazijua modeli nyingi za sasa.\n\nTablet App for Mac imepangwa kama kiolesura cha programu asili ya Wacom, kwa hiyo hakuna jipya la kujifunza. Imejaribiwa kwenye macOS 27 Golden Gate kwenye Mac yenye Apple silicon, na watumiaji kwa Wacom Intuos3, Intuos4, Intuos5, Intuos Pro, Intuos Bluetooth na Bamboo Fun.\n\nUnaweza kuipakua hapa: {url}",
   "update.now": "Sasisha sasa",
   "update.automatic": "Sasisha kiotomatiki",
