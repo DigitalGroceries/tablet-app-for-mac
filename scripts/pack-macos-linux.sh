@@ -26,7 +26,19 @@ case "$BETA" in 0|no|"") ;; yes) INFO="$VER-beta" ;; *) INFO="$VER-beta$BETA" ;;
 TEST=${TEST:-}
 [ -z "$TEST" ] || { [ "$BETA" = 0 ] || [ "$BETA" = no ] || [ -z "$BETA" ] || { echo "TEST and BETA can't be used together." >&2; exit 1; }; INFO="$VER-test"; }
 # Digital Groceries, 16 Nov 2026: no release without every test suite passing. Only an unpublished TEST build may skip them.
-if [ -z "$TEST" ]; then
+# Release pack (Digital Groceries, 2 Dec 2026: the Version 32 pack took over an hour because it ran every suite again).
+# GitHub's "build" workflow runs all 7 suites on every push (Linux: all of them, sweep included; macOS: all but the sweep).
+# CI_CHECKED=yes packs only when that workflow passed on exactly this commit and nothing is changed since; otherwise it runs
+# every suite here, as before. Either way, no release is packed from code whose tests did not pass.
+if [ -z "$TEST" ] && [ "${CI_CHECKED:-}" = yes ]; then
+  REPO_DIR=$(cd "$(dirname "$0")/.." && pwd)
+  [ -z "$(git -C "$REPO_DIR" status --porcelain)" ] || { echo "CI_CHECKED: the work tree has changes; GitHub did not test them. No release is packed." >&2; exit 1; }
+  SHA=$(git -C "$REPO_DIR" rev-parse HEAD)
+  CONC=$(gh api "repos/DigitalGroceries/tablet-app-for-mac/actions/runs?head_sha=$SHA&per_page=20" \
+    --jq '[.workflow_runs[]|select(.name=="build" and .status=="completed")][0].conclusion' 2>/dev/null || true)
+  [ "$CONC" = success ] || { echo "CI_CHECKED: GitHub's build workflow has not passed on ${SHA:0:7} (found: '${CONC:-none}'). No release is packed." >&2; exit 1; }
+  echo "All 7 test suites passed on GitHub on ${SHA:0:7} (build workflow: success); not run again here."
+elif [ -z "$TEST" ]; then
   "$(dirname "$0")/run-all-tests.sh" || { echo "Tests failed: no release is packed. Fix them first." >&2; exit 1; }
 else
   echo "TEST build: test suites not run (never publish this build)." >&2
