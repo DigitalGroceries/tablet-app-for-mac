@@ -67,4 +67,16 @@ public class V28SwitchShots
         var (_, _, w2) = Open("Wacom Cintiq 24HD", 2, 8, "WheelsTab");
         w2.CaptureRenderedFrame()!.Save($"{Dir}/touchring-two-rings-cintiq24hd.png"); w2.Close();
     }
+    /// <summary>V33 #267: the switch between two rings (Dial 1 / Dial 2 on the 2025 Intuos Pro looks the same). Output: v33-wheel-switch-*.png.</summary>
+    [AvaloniaFact]
+    public void V33_wheel_switch()
+    {
+        System.IO.Directory.CreateDirectory(Dir);
+        var (vm, _, w) = Open("Wacom Cintiq 24HD", 2, 8, "WheelsTab");
+        w.CaptureRenderedFrame()!.Save($"{Dir}/v33-wheel-switch-1.png");
+        vm.Wheels[1].IsShown = true; vm.Wheels[0].IsShown = false; Settle(w);
+        w.CaptureRenderedFrame()!.Save($"{Dir}/v33-wheel-switch-2.png");
+        w.Close();
+    }
 }
+
