@@ -1390,8 +1390,8 @@
                                                               IsVisible="{Binding IsDial}" />
                                             <Panel x:Name="PlainRingPicture" Width="150" Height="150" HorizontalAlignment="Center"
                                                    IsVisible="{Binding ShowsRingPicture}">
-                                                <Ellipse Fill="{DynamicResource PenDiagramFillBrush}" />
-                                                <Ellipse Margin="16" Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="14" Opacity="0.6" />
+                                                <!-- V33 #267 (a) (Digital Groceries, 2 Dec 2026: "make the Touch Ring graphic more 3D"): raised rim, sunken middle. -->
+                                                <ctrl:RingPicture3D IsHitTestVisible="False" />
                                                 <ctrl:WheelGauge ShowIdleDash="False" ShowReadout="False" IsHitTestVisible="False" Position="{Binding LivePosition}"
                                                                  TurningClockwise="{Binding TurningClockwise}"
                                                                  TurningCounterClockwise="{Binding TurningCounterClockwise}"
@@ -1499,8 +1499,8 @@
                                                 <TextBlock Text="Toggle" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,6" />
                                                 <StackPanel Grid.Row="1" VerticalAlignment="Top" Margin="0,24,0,0" Spacing="8">
                                                 <Panel Width="150" Height="150">
-                                                    <Ellipse Fill="{DynamicResource PenDiagramFillBrush}" />
-                                                    <Ellipse Margin="16" Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="14" Opacity="0.6" />
+                                                    <!-- V33 #267 (a) (Digital Groceries, 2 Dec 2026: "make the Touch Ring graphic more 3D"): raised rim, sunken middle. -->
+                                                    <ctrl:RingPicture3D IsHitTestVisible="False" />
                                                     <ctrl:WheelGauge x:Name="BigRingGauge" ShowIdleDash="False" ShowReadout="False" IsHitTestVisible="False" Position="{Binding LivePosition}"
                                                                      TurningClockwise="{Binding TurningClockwise}"
                                                                      TurningCounterClockwise="{Binding TurningCounterClockwise}"
