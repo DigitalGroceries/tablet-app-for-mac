@@ -63,6 +63,11 @@ public partial class WheelEditor : ObservableObject
     /// strip's Up row (both are OTD's CounterClockwiseRotation store).</summary>
     public bool IsStrip { get; }
 
+    /// <summary>V33 #267 (Digital Groceries, 2 Dec 2026: "a button ... that switches between Rocker 1 and Rocker 2 settings (just like we
+    /// used 1 pen graphic for both the pen tip and pen eraser settings)"; agreed: Dial 1 / Dial 2): on a tablet with two rings, dials
+    /// or strips only one card is shown at a time; the switch above the cards (one button per wheel, bound to this) picks it.</summary>
+    [ObservableProperty] private bool _isShown = true;
+
     /// <summary>The ring picture only makes sense for a ring.</summary>
     public bool IsRing => !IsStrip;
 

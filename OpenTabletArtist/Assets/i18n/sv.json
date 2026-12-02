@@ -200,6 +200,7 @@
   "tablet.tab.expresskeys": "expresskeys",
   "tablet.tab.touch_ring": "Touch Ring",
   "tablet.tab.dial": "Dial",
+  "tablet.dial.n": "Dial {number}",
   "tablet.tab.pen": "penna",
   "tablet.tab.eraser": "suddgummi",
   "tablet.tab.keyboard": "tangentbord",

@@ -1343,10 +1343,22 @@
                 <!-- One card per wheel: the live gauge on the left, and every mapping for that wheel
                      (clockwise + counter-clockwise actions with sensitivity, and the wheel button)
                      grouped on the right — so a wheel is a single self-contained unit (#310). -->
+                <!-- V33 #267 (Digital Groceries, 2 Dec 2026: a switch between Rocker 1 and Rocker 2, "just like we used 1 pen graphic for
+                     both the pen tip and pen eraser settings"; agreed: Dial 1 / Dial 2): with two rings, dials or strips, one button
+                     each; the card of the chosen one is shown, each with its own settings. -->
+                <ItemsControl x:Name="WheelSwitch" ItemsSource="{Binding Wheels}" IsVisible="{Binding ShowWheelSwitch}" Margin="0,0,0,8">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="8" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <RadioButton Theme="{StaticResource PivotTab}" GroupName="WheelSwitch" Content="{Binding Title}"
+                                         IsChecked="{Binding IsShown, Mode=TwoWay}" AutomationProperties.Name="{Binding Title}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
                 <ItemsControl x:Name="WheelsList" ItemsSource="{Binding Wheels}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <ctrl:Entity>
+                            <ctrl:Entity IsVisible="{Binding IsShown}">
                                 <StackPanel>
                                     <!-- TASKS #29: on a tablet with two rings or strips, each card has its own On/Off
                                          (Off left, On right, like the main switch); greyed while the main switch is Off. -->

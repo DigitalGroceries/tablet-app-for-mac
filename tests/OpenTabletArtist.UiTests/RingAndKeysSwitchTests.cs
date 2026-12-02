@@ -123,17 +123,30 @@ public class RingAndKeysSwitchTests
         var (vm, view, w) = Open("Wacom Cintiq 24HD", 2, "WheelsTab");
         vm.Wheels = new[] { Wheel(0, false, showOnOff: true), Wheel(1, false, showOnOff: true, isOn: false) }.ToList();
         for (int i = 0; i < 3; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
-        var rows = CardSwitchRows(view);
-        Assert.Equal(2, rows.Count);
-        Assert.All(rows, r => Assert.Equal(new[] { "Off", "[switch]", "On" }, r));
-        var switches = view.GetVisualDescendants().OfType<ToggleSwitch>().Where(t => t.Name == "RingOwnSwitch").ToList();
+        // V33 #267: one card shows at a time (the switch above picks it), so each card's own switch is checked in turn
+        var switches = new List<ToggleSwitch>();
+        for (int card = 0; card < 2; card++)
+        {
+            for (int k = 0; k < 2; k++) vm.Wheels[k].IsShown = k == card;
+            for (int i = 0; i < 3; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+            var rows = CardSwitchRows(view).Where(r => r.Length > 0).ToList();
+            Assert.Contains(new[] { "Off", "[switch]", "On" }, rows);
+            switches.Add(view.GetVisualDescendants().OfType<ToggleSwitch>()
+                .First(t => t.Name == "RingOwnSwitch" && t.DataContext == vm.Wheels[card]));
+        }
         Assert.Equal(new bool?[] { true, false }, switches.Select(s => s.IsChecked).ToArray());
         Assert.All(switches, s => Assert.True(s.IsEnabled));
 
         // main switch Off: each card's switch is greyed and keeps its own state
         vm.Wheels = new[] { Wheel(0, false, showOnOff: true, canToggle: false), Wheel(1, false, showOnOff: true, canToggle: false, isOn: false) }.ToList();
-        for (int i = 0; i < 3; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
-        switches = view.GetVisualDescendants().OfType<ToggleSwitch>().Where(t => t.Name == "RingOwnSwitch").ToList();
+        switches.Clear();
+        for (int card = 0; card < 2; card++)
+        {
+            for (int k = 0; k < 2; k++) vm.Wheels[k].IsShown = k == card;
+            for (int i = 0; i < 3; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+            switches.Add(view.GetVisualDescendants().OfType<ToggleSwitch>()
+                .First(t => t.Name == "RingOwnSwitch" && t.DataContext == vm.Wheels[card]));
+        }
         Assert.All(switches, s => Assert.False(s.IsEnabled));
         Assert.Equal(new bool?[] { true, false }, switches.Select(s => s.IsChecked).ToArray());
         w.Close();
@@ -202,4 +215,34 @@ public class RingAndKeysSwitchTests
                 foreach (var k in keys) Assert.DoesNotMatch(@"\btablet\b", t[k]);
         }
     }
+    /// <summary>V33 #267 (Digital Groceries, 2 Dec 2026: a switch between the two, each with its own settings; agreed: Dial 1 / Dial 2):
+    /// with two wheels one card shows at a time, and the switch above picks it.</summary>
+    [AvaloniaFact]
+    public void TwoWheels_TheSwitchShowsOneCardAtATime()
+    {
+        var (vm, view, w) = Open("Wacom Cintiq 24HD", 2, "WheelsTab");
+        var cards = view.GetVisualDescendants().OfType<OpenTabletArtist.Controls.Entity>()
+            .Where(e => e.DataContext is WheelEditor).ToList();
+        var buttons = view.FindControl<ItemsControl>("WheelSwitch")!.GetVisualDescendants().OfType<RadioButton>().ToList();
+        Assert.True(view.FindControl<ItemsControl>("WheelSwitch")!.IsVisible);
+        Assert.Equal(new[] { "Touch Ring 1", "Touch Ring 2" }, buttons.Select(b => b.Content?.ToString()).ToArray());
+        Assert.Equal(new[] { true, false }, cards.Select(c => c.IsVisible).ToArray());
+        Assert.Equal(new bool?[] { true, false }, buttons.Select(b => b.IsChecked).ToArray());
+
+        buttons[1].IsChecked = true;                       // pick the second
+        for (int i = 0; i < 3; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+        Assert.Equal(new[] { false, true }, cards.Select(c => c.IsVisible).ToArray());
+        Assert.False(vm.Wheels[0].IsShown);
+        Assert.True(vm.Wheels[1].IsShown);
+        w.Close();
+    }
+
+    [AvaloniaFact]
+    public void OneWheel_HasNoSwitch()
+    {
+        var (_, view, w) = Open("Wacom Intuos4 PTK-440", 1, "WheelsTab");
+        Assert.False(view.FindControl<ItemsControl>("WheelSwitch")!.IsVisible);
+        w.Close();
+    }
 }
+

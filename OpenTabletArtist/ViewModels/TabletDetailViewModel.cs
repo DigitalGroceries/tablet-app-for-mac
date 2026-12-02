@@ -2124,6 +2124,9 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     /// capitals: "Touch Ring" (one ring, Intuos4 PTK-440), "Touch Rings" (two, Cintiq 24HD), "Touch Strip" /
     /// "Touch Strips" for the tablets with touch strips (Intuos3, Cintiq 21UX/22HD). Never "wheel".</summary>
     public bool HasSeveralRings => Wheels.Count > 1;
+    /// <summary>V33 #267: the switch between the rings / dials / strips (one button each) shows only when there are two or more.</summary>
+    public bool ShowWheelSwitch => Wheels.Count > 1;
+    private int _shownWheel;
     public bool WheelsAreStrips => Wheels.Count > 0 && Wheels[0].IsStrip;
     public string WheelEnableLabel => WheelsAreStrips
         ? (HasSeveralRings ? Localizer.Te("tablet.strip.enable_all", "Touch Strips") : Localizer.Te("tablet.strip.enable", "Touch Strip"))
@@ -2149,6 +2152,17 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
 
     partial void OnWheelsChanged(List<WheelEditor> value)
     {
+        // V33 #267: with two or more rings, dials or strips one card shows at a time; keep the one that was shown, else the first.
+        if (value is { Count: > 1 })
+        {
+            int keep = System.Math.Clamp(_shownWheel, 0, value.Count - 1);
+            for (int i = 0; i < value.Count; i++) value[i].IsShown = i == keep;
+            foreach (var w in value) w.PropertyChanged += (o, e) =>
+            {
+                if (e.PropertyName == nameof(WheelEditor.IsShown) && o is WheelEditor we && we.IsShown) _shownWheel = we.WheelIndex;
+            };
+        }
+        OnPropertyChanged(nameof(ShowWheelSwitch));
         OnPropertyChanged(nameof(HasSeveralRings));
         OnPropertyChanged(nameof(WheelsAreStrips));
         OnPropertyChanged(nameof(WheelsAreDials));
@@ -2206,6 +2220,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         bool multi = wheels.Count > 1;
         // Version 16: Intuos3 and the older Cintiqs report their touch strips as wheels; label them Up / Down.
         bool strips = _deviceData != null && TabletAboutInfo.From(_deviceData.TabletsWithRemembered, TabletName)?.WheelsAreTouchStrips == true;
+        bool dials = _deviceData != null && TabletAboutInfo.From(_deviceData.TabletsWithRemembered, TabletName)?.WheelsAreDials == true;   // V33 #267
         // TASKS #29: an Off ring is empty in the profile; show the settings kept for it, greyed.
         var offRings = WheelOffStore.Load(_profile.Tablet ?? "");
         var allCanEdit = canEdit;
@@ -2285,7 +2300,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
                 stepSync.Add((wi, modes));
             var editor = new WheelEditor(
                 wheelIndex: wi,
-                title: strips ? StripTitle(w, wheels.Count) : RingTitle(w, wheels.Count),
+                title: strips ? StripTitle(w, wheels.Count) : dials ? DialTitle(w, wheels.Count) : RingTitle(w, wheels.Count),
                 showTitle: multi || strips,
                 clockwise: cw, counterClockwise: ccw, buttons: buttons,
                 clockwiseThreshold: strips ? ws.CounterClockwiseActivationThreshold : ws.ClockwiseActivationThreshold,
@@ -2383,6 +2398,11 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
 
     /// <summary>TASKS #29: Wacom's word, never "wheel": "Touch Ring" for a tablet with one (the title is hidden
     /// then), "Touch Ring 1" / "Touch Ring 2" for two (Cintiq 24HD).</summary>
+    /// <summary>V33 #267 (Digital Groceries, 2 Dec 2026: Dial 1 / Dial 2): the 2025 Intuos Pro's dials.</summary>
+    internal static string DialTitle(int index, int count) =>
+        count <= 1 ? Localizer.Te("tablet.tab.dial", "Dial")
+        : Localizer.Te("tablet.dial.n", "Dial {number}").Replace("{number}", (index + 1).ToString());
+
     internal static string RingTitle(int index, int count) =>
         count <= 1 ? Localizer.Te("tablet.ring.one", "Touch Ring")
         : Localizer.Te("tablet.ring.n", "Touch Ring {number}").Replace("{number}", (index + 1).ToString());

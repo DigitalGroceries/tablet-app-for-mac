@@ -20,6 +20,7 @@ public class ManualV33Tests
     [InlineData("#269 green shortcut boxes", "Every shortcut box is a small dark screen with the keys in green")]
     [InlineData("#271/#272 number circles", "Its number circle on the left is as tall as that screen and level with it")]
     [InlineData("#273 tab name", "**Dial** on the 2025 Intuos Pro")]
+    [InlineData("#267 switch between two wheels", "a switch above the box has one button for each, for example **Dial 1** and **Dial 2**")]
     public void The_manual_describes_the_change(string task, string words) =>
         Assert.True(Manual().Contains(words), $"{task}: the in-app manual does not describe it yet (release step 9a)");
 }
