@@ -42,3 +42,20 @@ public class DialTests
         Assert.Null(info.DialClicksPerTurn);
     }
 }
+
+/// <summary>V33 #267: a dial's step is whole clicks (15 deg each on the 2025 Intuos Pro), never finer than one click.</summary>
+public class DialStepTests
+{
+    [Theory]
+    [InlineData(5, 15)]     // finer than a click: one click
+    [InlineData(10, 15)]
+    [InlineData(15, 15)]
+    [InlineData(20, 15)]
+    [InlineData(25, 30)]    // nearest whole number of clicks
+    [InlineData(45, 45)]
+    public void A_dial_step_is_whole_clicks(double asked, double written) =>
+        Assert.Equal(written, DialStep.Snap(asked, 24), 3);
+
+    [Fact]
+    public void Rings_and_strips_keep_their_step() => Assert.Equal(5, DialStep.Snap(5, null), 3);
+}

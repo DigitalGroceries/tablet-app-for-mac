@@ -2547,7 +2547,10 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         if (_pendingThresholds.Count == 0 || !WheelEnabled) return;
         var pending = new Dictionary<(int Wheel, bool Clockwise), double>(_pendingThresholds);
         _pendingThresholds.Clear();
-        bool strips = _deviceData != null && TabletAboutInfo.From(_deviceData.TabletsWithRemembered, TabletName)?.WheelsAreTouchStrips == true;
+        var about = _deviceData != null ? TabletAboutInfo.From(_deviceData.TabletsWithRemembered, TabletName) : null;
+        bool strips = about?.WheelsAreTouchStrips == true;
+        // V33 #267: on a dial a step is a whole number of clicks (DialStep), so one click never presses the keys twice.
+        int? dialClicks = about?.WheelsAreDials == true ? about.DialClicksPerTurn : null;
         // Version 16: written to the table on screen (All, or the selected app's/pen's), like the ring modes.
         await ApplyBindingMutationAsync(b =>
         {
@@ -2557,8 +2560,9 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
                 if (key.Wheel < 0 || key.Wheel >= wheels.Count) continue;
                 // Version 16 BETA 2: the Clockwise row is OTD's Clockwise; a strip's Up row is OTD's
                 // CounterClockwise (see RefreshWheels).
-                if (key.Clockwise != strips) wheels[key.Wheel].ClockwiseActivationThreshold = (float)deg;
-                else wheels[key.Wheel].CounterClockwiseActivationThreshold = (float)deg;
+                var step = (float)DialStep.Snap(deg, dialClicks);
+                if (key.Clockwise != strips) wheels[key.Wheel].ClockwiseActivationThreshold = step;
+                else wheels[key.Wheel].CounterClockwiseActivationThreshold = step;
             }
         });
     }
