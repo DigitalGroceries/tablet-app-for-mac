@@ -31,6 +31,9 @@ public class KeyCaptureBox : TextBox
     {
         IsReadOnly = true;
         Cursor = new Cursor(StandardCursorType.Hand);
+        // V33 #269 (Digital Groceries, 2 Dec 2026: "Every menu showing the keyboard combinations should be now following the LCD
+        // sunken look with a green font in it."): every shortcut box is a sunken dark screen with green text, like the number boxes.
+        Classes.Add("lcd");
         AddHandler(KeyDownEvent, OnKey, RoutingStrategies.Tunnel);
     }
 
