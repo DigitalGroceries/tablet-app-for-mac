@@ -262,7 +262,7 @@ public class RingAndKeysSwitchTests
 
         vm.Wheels = new[] { Wheel(0, strip: true) }.ToList();
         for (int i = 0; i < 3; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
-        Assert.True(view.GetVisualDescendants().OfType<OpenTabletArtist.Controls.StripPicture>().Single().IsEffectivelyVisible);
+        Assert.Single(view.GetVisualDescendants().OfType<OpenTabletArtist.Controls.StripPicture>(), p => p.IsEffectivelyVisible);   // the plain panel's or the modes diagram's
         Assert.DoesNotContain(view.GetVisualDescendants().OfType<OpenTabletArtist.Controls.DialPicture>(), x => x.IsEffectivelyVisible);
         w.Close();
     }

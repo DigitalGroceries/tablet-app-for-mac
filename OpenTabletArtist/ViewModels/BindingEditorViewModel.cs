@@ -120,12 +120,16 @@ public partial class BindingEditorViewModel : ObservableObject
         "Each press of this button turns finger touch on or off, like Wacom's Touch On/Off. The Touch trackpad switch on the tablet's page sets how touch starts.");
 
     // ── Dial toggle (V33 #267 step 5) ──────────────────────────────────────────
-    /// <summary>Offered only on the key that toggles a dial's modes (<see cref="BindingEditorContext.DialToggle"/>).</summary>
-    public bool ShowDialTab { get; } = BindingEditorContext.DialToggle != null && !BindingEditorContext.KeysOnly;
-    public string DialTabLabel => Localizer.Te("tablet.tab.dial", "Dial");
-    public string DialToggleChoice => AuxKeyBinding.DescribeDialToggle(BindingEditorContext.DialToggle ?? 0);
+    /// <summary>Offered only on the key that toggles a dial's or a strip's modes (<see cref="BindingEditorContext.WheelToggle"/>).</summary>
+    public bool ShowDialTab { get; } = BindingEditorContext.WheelToggle != null && !BindingEditorContext.KeysOnly;
+    private readonly AuxBinding _toggle = BindingEditorContext.WheelToggle ?? AuxBinding.DialToggle(0);
+    public string DialTabLabel => _toggle.Strip ? Localizer.Te("tablet.strip.one", "Touch Strip") : Localizer.Te("tablet.tab.dial", "Dial");
+    public string DialToggleChoice => AuxKeyBinding.Describe(_toggle);
     public string DialIntro => Localizer.Te("binding.dial.text",
         "Each press of this key moves the dial on to its next mode, like Wacom's Dial toggle. The modes are set on the Dial tab.");
+    public string StripIntro => Localizer.Te("binding.strip.text",
+        "Each press of this key moves the Touch Strip on to its next mode, like Wacom's Touch Strip Toggle. The modes are set on the Touch Strip tab.");
+    public string ToggleIntro => _toggle.Strip ? StripIntro : DialIntro;
 
     [RelayCommand]
     private async System.Threading.Tasks.Task EditRadial()
@@ -197,7 +201,7 @@ public partial class BindingEditorViewModel : ObservableObject
 
     private static string Describe(AuxBinding b) =>
         b.Kind == AuxKind.RadialMenu ? "Radial menu" : b.Kind == AuxKind.TouchToggle ? "Touch on/off"
-        : b.Kind == AuxKind.DialToggle ? $"Dial {b.Dial + 1} toggle" : $"{b.Kind}: {AuxKeyBinding.Describe(b)}";
+        : b.Kind == AuxKind.DialToggle ? (b.Strip ? $"Strip {b.Dial + 1} toggle" : $"Dial {b.Dial + 1} toggle") : $"{b.Kind}: {AuxKeyBinding.Describe(b)}";
 
     /// <summary>Save is enabled only when the active tab has a complete selection.</summary>
     public bool CanSave => SelectedTabIndex switch
@@ -280,7 +284,7 @@ public partial class BindingEditorViewModel : ObservableObject
                                        AuxKeyBinding.None, AuxKeyBinding.None),
             RadialTab => AuxBinding.RadialMenu(RadialMenuText),
             TouchTab => AuxBinding.TouchToggle,
-            DialTab => AuxBinding.DialToggle(BindingEditorContext.DialToggle ?? 0),
+            DialTab => _toggle,
             _ => AuxBinding.Unbound,
         };
         AppLog.Info($"Binding editor '{Title}': Save clicked on the {TabName(SelectedTabIndex)} tab, new binding: {Describe(Result)}.");
@@ -496,21 +500,21 @@ public static class BindingEditorContext
         public void Dispose() => _sharedMenu.Value = before;
     }
 
-    private static readonly System.Threading.AsyncLocal<int?> _dialToggle = new();
-    /// <summary>V33 #267 step 5: the editor was opened for the key that toggles this dial's modes (0-based), so the Dial tab
-    /// (Dial toggle) is offered. Null: not a dial's key.</summary>
-    public static int? DialToggle => _dialToggle.Value;
+    private static readonly System.Threading.AsyncLocal<AuxBinding?> _wheelToggle = new();
+    /// <summary>V33 #267 step 5 / #273: the editor was opened for the key that toggles a dial's or strip's modes, so the Dial (or Touch Strip)
+    /// tab offers that toggle (<see cref="AuxBinding.DialToggle"/> / <see cref="AuxBinding.StripToggle"/>). Null: not such a key.</summary>
+    public static AuxBinding? WheelToggle => _wheelToggle.Value;
 
-    public static IDisposable DialToggleScope(int? dial)
+    public static IDisposable WheelToggleScope(AuxBinding? toggle)
     {
-        var before = _dialToggle.Value;
-        _dialToggle.Value = dial;
+        var before = _wheelToggle.Value;
+        _wheelToggle.Value = toggle;
         return new RestoreDial(before);
     }
 
-    private sealed class RestoreDial(int? before) : IDisposable
+    private sealed class RestoreDial(AuxBinding? before) : IDisposable
     {
-        public void Dispose() => _dialToggle.Value = before;
+        public void Dispose() => _wheelToggle.Value = before;
     }
 
     public static IDisposable KeysOnlyScope()

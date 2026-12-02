@@ -34,6 +34,9 @@ public sealed record TabletAboutInfo
     public bool WheelsAreDials { get; init; }
     /// <summary>Clicks per turn of the first dial (24 on the 2025 Intuos Pro), or null when the wheels are not dials.</summary>
     public int? DialClicksPerTurn { get; init; }
+
+    /// <summary>V33 #273: OpenTabletDriver's steps per turn of the first wheel (a strip's positions, a ring's or dial's steps), or null.</summary>
+    public int? WheelStepCount { get; init; }
     public bool HasTouch { get; init; }
     public int? VendorId { get; init; }
     public int? ProductId { get; init; }
@@ -141,6 +144,8 @@ public sealed record TabletAboutInfo
                 && string.Equals(attrs["WheelsAreTouchStrips"]?.ToString(), "true", StringComparison.OrdinalIgnoreCase),
             WheelsAreDials = FirstWheel(specs)?["RelativeWheelSteps"]?.Value<int?>() is > 0,
             DialClicksPerTurn = FirstWheel(specs)?["RelativeWheelSteps"]?.Value<int?>() is > 0 and var clicks ? clicks : null,
+            WheelStepCount = FirstWheel(specs)?["AbsoluteWheelMax"]?.Value<int?>() is >= 0 and var max ? max + 1
+                : FirstWheel(specs)?["RelativeWheelSteps"]?.Value<int?>() is > 0 and var rel ? rel : null,
             HasTouch = specs?["Touch"] is { Type: not JTokenType.Null },
             VendorId = id?["VendorID"]?.Value<int?>(),
             ProductId = id?["ProductID"]?.Value<int?>(),

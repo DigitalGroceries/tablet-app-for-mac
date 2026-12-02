@@ -104,7 +104,7 @@ public class V33DialShots
         AuxBinding? offered = null;
         var vm = new TabletDetailViewModel(profile, settings, tabletDigitizer: null, deviceData: device,
             applyAction: _ => Task.FromResult(OtdInterop.SettingsApplyOutcome.Live),
-            editBinding: (b, _) => { offered = BindingEditorContext.DialToggle is int d ? AuxBinding.DialToggle(d) : null; return Task.FromResult<AuxBinding?>(null); });
+            editBinding: (b, _) => { offered = BindingEditorContext.WheelToggle; return Task.FromResult<AuxBinding?>(null); });
         for (int i = 0; i < 20; i++) { Dispatcher.UIThread.RunJobs(); await Task.Delay(20); }
         Assert.Equal("ExpressKey 5", vm.Wheels[0].RingModes!.CentreLabel);
         Assert.Equal("ExpressKey 10", vm.Wheels[1].RingModes!.CentreLabel);
@@ -126,7 +126,7 @@ public class V33DialShots
         for (int i = 0; i < 4; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
         w.CaptureRenderedFrame()!.Save($"{Dir}/v33-dial-toggle-page.png");
         w.Close();
-        using (BindingEditorContext.DialToggleScope(1))
+        using (BindingEditorContext.WheelToggleScope(AuxBinding.DialToggle(1)))
         {
             var evm = new BindingEditorViewModel(AuxBinding.DialToggle(1), "ExpressKey 10");
             Assert.True(evm.ShowDialTab);
@@ -139,5 +139,66 @@ public class V33DialShots
             d.Close();
         }
         Assert.False(new BindingEditorViewModel(AuxBinding.Unbound, "ExpressKey 3").ShowDialTab);   // other keys: no Dial tab
+    }
+
+    /// <summary>V33 #273 (Digital Groceries, 2 Dec 2026: "touch rings, dials or strips, they should all use the same style menu and functions"): an
+    /// Intuos3 (real PTZ-630 driver file) shows each strip's four modes with Up / Down, a strip with plain keys keeps them as mode 1, and the key
+    /// chosen under "Switch modes with" toggles that strip's modes.</summary>
+    [AvaloniaFact]
+    public async Task Each_strip_gets_the_modes_and_a_key_of_your_choice()
+    {
+        _ = new ThemeViewModel();
+        var config = Config("PTZ-630");
+        string name = config["Name"]!.ToString() + " strip-" + Guid.NewGuid().ToString("N")[..6];
+        config["Name"] = name;
+        var profile = new Profile { Tablet = name, OutputMode = new PluginSettingStore(typeof(OpenTabletDriver.Desktop.Output.AbsoluteMode)) };
+        profile.BindingSettings.AuxButtons = new PluginSettingStoreCollection(Enumerable.Repeat((PluginSettingStore)null!, 8));
+        var up = AuxKeyBinding.MakeBinding(new AuxCombo(false, false, false, "Up"))!;
+        var down = AuxKeyBinding.MakeBinding(new AuxCombo(false, false, false, "Down"))!;
+        profile.BindingSettings.AuxButtons[2] = AuxKeyBinding.MakeBinding(new AuxCombo(true, false, false, "Z"))!;
+        profile.BindingSettings.WheelBindings = new List<WheelBindingSettings>
+        {
+            new() { WheelButtons = new PluginSettingStoreCollection(), CounterClockwiseRotation = up, ClockwiseRotation = down },
+            new() { WheelButtons = new PluginSettingStoreCollection() },
+        };
+        var settings = new OpenTabletDriver.Desktop.Settings { Profiles = new ProfileCollection { profile } };
+        var device = new Device { Tablets = new JArray { new JObject { ["Properties"] = config } } };
+        var vm = new TabletDetailViewModel(profile, settings, tabletDigitizer: null, deviceData: device,
+            applyAction: _ => Task.FromResult(OtdInterop.SettingsApplyOutcome.Live));
+        for (int i = 0; i < 20; i++) { Dispatcher.UIThread.RunJobs(); await Task.Delay(20); }
+
+        var left = vm.Wheels[0].RingModes!;
+        Assert.True(left.IsOn);                                          // the same modes page as a ring
+        Assert.True(left.IsStrip);
+        Assert.Equal("Down", left.Rows[0].Clockwise.Label);
+        Assert.Equal("Up", left.Rows[0].CounterClockwise.Label);
+        Assert.Equal("Up", AuxKeyBinding.Describe(new AuxBinding(AuxKind.Keyboard, left.Rows[0].ToMode().CounterClockwise, AuxKeyBinding.None, AuxKeyBinding.None)));
+        Assert.Equal(RingModeBinding.TurnTypeName, profile.BindingSettings.WheelBindings[0].CounterClockwiseRotation?.Path);   // plain keys became mode 1
+        Assert.Equal("No key", left.ToggleKeyChoices![0]);
+        Assert.Equal("ExpressKey 3 - Ctrl + Z", left.ToggleKeyChoices[3]);
+        Assert.Equal(0, left.ToggleKeyIndex);
+        Assert.Contains("No key switches the strip's modes", left.Summary);
+        Assert.Null(profile.BindingSettings.WheelBindings[1].ClockwiseRotation);   // a strip nobody set up stays doing nothing
+
+        left.ToggleKeyIndex = 3;                                         // ExpressKey 3
+        for (int i = 0; i < 20; i++) { Dispatcher.UIThread.RunJobs(); await Task.Delay(20); }
+        Assert.Equal(RingModeBinding.NextTypeName, profile.BindingSettings.AuxButtons[2]?.Path);
+        Assert.Equal(0, RingModeBinding.WheelOf(profile.BindingSettings.AuxButtons[2]!));
+        Assert.Equal("Left Touch Strip toggle", vm.AuxButtons[2].Summary);
+        Assert.Equal(3, vm.Wheels[0].RingModes!.ToggleKeyIndex);
+        Assert.Equal("ExpressKey 3", vm.Wheels[0].RingModes!.ToggleKeyName);
+
+        Directory.CreateDirectory(Dir);
+        var view = new TabletDetailView { DataContext = vm };
+        var w = new Window { Content = view, Width = 1100, Height = 1500 }; w.Show();
+        view.FindControl<RadioButton>("WheelsTab")!.IsChecked = true;
+        for (int i = 0; i < 4; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+        Assert.Equal("Touch Strip", view.FindControl<RadioButton>("WheelsTab")!.Content?.ToString());
+        w.CaptureRenderedFrame()!.Save($"{Dir}/v33-strip-modes.png");
+        w.Close();
+
+        await vm.Wheels[0].RingModes!.SetToggleKey!(null);              // No key: the key is cleared, the strip back on mode 1
+        Assert.Null(profile.BindingSettings.AuxButtons[2]);
+        Assert.Equal(0, vm.Wheels[0].RingModes!.ToggleKeyIndex);
     }
 }

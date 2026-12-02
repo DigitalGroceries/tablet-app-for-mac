@@ -72,7 +72,14 @@ public partial class WheelEditor : ObservableObject
     public bool IsDial { get; init; }
     /// <summary>V33 #267: the ring picture for a ring, the dial picture for a dial.</summary>
     /// <summary>V33 #267 step 5: the on-screen mode display's switch names the part.</summary>
-    public string ShowOnScreenLabel => IsDial ? "Show Dial setting (on-screen mode display)" : "Show Touch Ring setting (on-screen mode display)";
+    public string ShowOnScreenLabel => IsDial ? "Show Dial setting (on-screen mode display)"
+        : IsStrip ? "Show Touch Strip setting (on-screen mode display)" : "Show Touch Ring setting (on-screen mode display)";
+
+    /// <summary>V33 #273: a strip's own panel (picture and readout) while it shows plain Up / Down rows; with modes, the picture is in the diagram.</summary>
+    public bool ShowPlainStripPanel => IsStrip && !(RingModes?.IsOn ?? false);
+
+    /// <summary>V33 #267 step 5 / #273: a dial or strip switches its modes with an ExpressKey, drawn under its picture in the modes diagram.</summary>
+    public bool UsesToggleKey => IsDial || IsStrip;
 
     public bool ShowsRingPicture => IsRing && !IsDial;
     /// <summary>V33 #273: the plain ring / dial panel (picture + readout) is for a ring or dial without its modes page. Worked out here,

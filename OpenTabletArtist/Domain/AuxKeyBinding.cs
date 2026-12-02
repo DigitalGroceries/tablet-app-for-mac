@@ -31,7 +31,7 @@ public enum AuxKind { None, Keyboard, Mouse, Scroll, RadialMenu, TouchToggle, Di
 /// a mouse button, or a scroll direction. Carries each value so the UI keeps every editor's state
 /// while switching type.</summary>
 public sealed record AuxBinding(AuxKind Kind, AuxCombo Combo, string MouseButton, string Scroll, int? GestureSpeed = null,
-    string? Menu = null, bool GestureInvert = false, int Dial = 0)
+    string? Menu = null, bool GestureInvert = false, int Dial = 0, bool Strip = false, int Parts = 0)
 {
     public static readonly AuxBinding Unbound =
         new(AuxKind.None, AuxCombo.Unbound, AuxKeyBinding.None, AuxKeyBinding.None);
@@ -55,6 +55,11 @@ public sealed record AuxBinding(AuxKind Kind, AuxCombo Combo, string MouseButton
     /// offered on that dial's own key (<see cref="DialToggle.KeyFor"/>); the page writes it through the dial's modes.</summary>
     public static AuxBinding DialToggle(int dial) =>
         new(AuxKind.DialToggle, AuxCombo.Unbound, AuxKeyBinding.None, AuxKeyBinding.None, Dial: dial);
+
+    /// <summary>V33 #273: Wacom's "Touch Strip Toggle" for strip <paramref name="strip"/> (0-based) of a tablet with <paramref name="strips"/>
+    /// strips: the same binding as a dial's toggle, named for the strip.</summary>
+    public static AuxBinding StripToggle(int strip, int strips) =>
+        new(AuxKind.DialToggle, AuxCombo.Unbound, AuxKeyBinding.None, AuxKeyBinding.None, Dial: strip, Strip: true, Parts: strips);
 
     /// <summary>TASKS #42: a radial-menu binding holding <paramref name="menuJson"/> (null = the default menu).</summary>
     public static AuxBinding RadialMenu(string? menuJson) =>
@@ -285,13 +290,19 @@ public static class AuxKeyBinding
         AuxKind.Scroll => DescribeScroll(binding.Scroll),
         AuxKind.RadialMenu => RadialMenuBinding.Describe(RadialMenuJson.Parse(binding.Menu), Localizer.Te),
         AuxKind.TouchToggle => TouchToggleBinding.Describe(),
-        AuxKind.DialToggle => DescribeDialToggle(binding.Dial),
+        AuxKind.DialToggle => binding.Strip ? DescribeStripToggle(binding.Dial, binding.Parts) : DescribeDialToggle(binding.Dial),
         _ => "Do nothing",
     };
 
     /// <summary>V33 #267 step 5: "Dial 1 toggle".</summary>
     public static string DescribeDialToggle(int dial) =>
         Localizer.Te("binding.dial.toggle", "Dial {number} toggle").Replace("{number}", (dial + 1).ToString(System.Globalization.CultureInfo.InvariantCulture));
+
+    /// <summary>V33 #273: "Touch Strip toggle", or "Left Touch Strip toggle" / "Right Touch Strip toggle" with two strips.</summary>
+    public static string DescribeStripToggle(int strip, int strips) =>
+        strips <= 1 ? Localizer.Te("binding.strip.toggle", "Touch Strip toggle")
+        : strip == 0 ? Localizer.Te("binding.strip.toggle_left", "Left Touch Strip toggle")
+        : Localizer.Te("binding.strip.toggle_right", "Right Touch Strip toggle");
 
     private static string DescribeScroll(string scroll) => scroll switch
     {

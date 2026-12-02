@@ -39,7 +39,8 @@ public static class DialToggle
             ClockwiseActivationThreshold = w.ClockwiseActivationThreshold,
             CounterClockwiseActivationThreshold = w.CounterClockwiseActivationThreshold,
             StepSize = w.StepSize,
-            WheelButtons = new PluginSettingStoreCollection(new[] { key < b.AuxButtons.Count ? b.AuxButtons[key] : null! }),
+            // V33 #273: a strip with no toggle key yet is read with an empty slot (key -1): its modes stay on mode 1.
+            WheelButtons = new PluginSettingStoreCollection(new[] { key >= 0 && key < b.AuxButtons.Count ? b.AuxButtons[key] : null! }),
         };
     }
 
@@ -50,11 +51,32 @@ public static class DialToggle
         var w = b.WheelBindings[wheelIndex];
         w.ClockwiseRotation = view.ClockwiseRotation;
         w.CounterClockwiseRotation = view.CounterClockwiseRotation;
-        if (key >= b.AuxButtons.Count) return;
+        if (key < 0 || key >= b.AuxButtons.Count) return;   // V33 #273: a strip with no toggle key: nothing to write
         var toggle = view.WheelButtons.Count > 0 ? view.WheelButtons[0] : null;
         if (toggle?.Path == RingModeBinding.NextTypeName)
             toggle[RingModeBinding.WheelProperty] = new PluginSetting(RingModeBinding.WheelProperty, wheelIndex);
         b.AuxButtons[key] = toggle!;
+    }
+
+    /// <summary>V33 #273: the ExpressKey (0-based) that toggles wheel <paramref name="wheelIndex"/>'s modes, found by its binding (a Next for that
+    /// wheel), or null. A Touch Strip's key is chosen by the user, so it is read from the key, not from a fixed place.</summary>
+    public static int? FindKey(BindingSettings b, int wheelIndex)
+    {
+        for (int i = 0; i < b.AuxButtons.Count; i++)
+            if (b.AuxButtons[i] is { Path: RingModeBinding.NextTypeName } s && RingModeBinding.WheelOf(s) == wheelIndex) return i;
+        return null;
+    }
+
+    /// <summary>V33 #273 (Digital Groceries, 2 Dec 2026: "touch rings, dials or strips, they should all use the same style menu and functions"):
+    /// make ExpressKey <paramref name="key"/> (null: none) the one that toggles strip <paramref name="wheelIndex"/>'s modes. The key's old binding
+    /// is replaced; a key that toggled this strip before is cleared. With no key the strip uses mode 1.</summary>
+    public static bool SetKey(BindingSettings b, int wheelIndex, int? key, IEnumerable<RingMode> modes)
+    {
+        if (wheelIndex < 0 || wheelIndex >= b.WheelBindings.Count) return false;
+        if (FindKey(b, wheelIndex) is int old) b.AuxButtons[old] = null!;
+        return key is int k && k >= 0 && k < b.AuxButtons.Count
+            ? ApplyLayout(b, wheelIndex, k, modes, RingCentre.Next)
+            : ApplyLayout(b, wheelIndex, -1, modes, RingCentre.Nothing);
     }
 
     /// <summary><see cref="RingModeBinding.ApplyLayout"/> for a dial (with <paramref name="key"/>) or a ring / strip (key null).</summary>

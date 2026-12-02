@@ -191,10 +191,11 @@ public partial class TabletDetailViewModel
             // V33 #267 step 5: the key that toggles a dial's modes shows "Dial 1 toggle", and its editor offers it.
             var dial = DialOfKey(i);
             if (store?.Path == RingModeBinding.NextTypeName)
-                binding = AuxBinding.DialToggle(RingModeBinding.WheelOf(store));
+                binding = ToggleOf(RingModeBinding.WheelOf(store));
             var plainEdit = _editBinding;
-            Func<AuxBinding, string, Task<AuxBinding?>>? edit = dial != null && plainEdit != null
-                ? async (b, t) => { using (BindingEditorContext.DialToggleScope(dial)) return await plainEdit(b, t); }
+            AuxBinding? toggle = dial is int dw ? ToggleOf(dw) : null;
+            Func<AuxBinding, string, Task<AuxBinding?>>? edit = toggle != null && plainEdit != null
+                ? async (b, t) => { using (BindingEditorContext.WheelToggleScope(toggle)) return await plainEdit(b, t); }
                 : plainEdit;
             newAuxButtons.Add(new ButtonBinding(
                 index: i + 1,

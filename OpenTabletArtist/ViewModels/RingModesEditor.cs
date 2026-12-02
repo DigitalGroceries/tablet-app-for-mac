@@ -29,8 +29,9 @@ public partial class RingModesEditor : ObservableObject
     public RingModesEditor(int wheelIndex, IReadOnlyList<RingMode> modes, bool isOn, bool hasRingButton,
         bool canEdit, Func<AuxBinding, string, Task<AuxBinding?>>? editBinding,
         Func<bool, IReadOnlyList<RingMode>, Task<bool>>? setOn, Func<IReadOnlyList<RingMode>, Task>? changed,
-        RingCentre? centre = null, Func<RingCentre, IReadOnlyList<RingMode>, Task<bool>>? setCentre = null)
+        RingCentre? centre = null, Func<RingCentre, IReadOnlyList<RingMode>, Task<bool>>? setCentre = null, bool strip = false)
     {
+        IsStrip = strip;
         _ = setOn;
         WheelIndex = wheelIndex;
         HasRingButton = hasRingButton;
@@ -40,7 +41,7 @@ public partial class RingModesEditor : ObservableObject
         _centre = centre ?? RingCentre.Next;
         IsOn = isOn;
         Rows = modes.Take(RingModeBinding.MaxModes)
-            .Select((m, i) => new RingModeRow(i + 1, m, CanEdit, editBinding, OnRowChanged))
+            .Select((m, i) => new RingModeRow(i + 1, m, CanEdit, editBinding, OnRowChanged, strip))
             .ToList();
         SizeNameBoxes();
         UpdateReach();
@@ -106,6 +107,18 @@ public partial class RingModesEditor : ObservableObject
             if (!HasRingButton) return Localizer.Te("tablet.ring.no_button", "This tablet's ring has no button to switch modes.");
             if (!IsOn) return Localizer.Te("tablet.ring.plain_kept",
                 "This ring was set up in OpenTabletDriver in a way the modes can't show, so it keeps these rows.");
+            // V33 #273: a strip's modes switch with the ExpressKey the user chose (or none).
+            if (IsStrip)
+            {
+                int sn = Modes.Count(m => m.Enabled && m.IsMapped);
+                string line = ToggleKeyIndex <= 0
+                    ? Localizer.Te("tablet.strip.mode1_only", "No key switches the strip's modes, so the strip always does what mode 1 is set to. Choose a key above to switch them.")
+                    : sn == 0 ? Localizer.Te("tablet.strip.no_mode", "No mode does anything, so the strip does nothing.")
+                    : sn == 1 ? Localizer.Te("tablet.dial.one_mode", "1 mode. {key} has nothing to switch.")
+                    : Localizer.Te("tablet.dial.n_modes", "{count} modes. Press {key} to switch.");
+                return line.Replace("{key}", Localizer.Tf("tablet.key.n", ("number", ToggleKeyIndex)), StringComparison.Ordinal)
+                    .Replace("{count}", sn.ToString(System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal);
+            }
             // V33 #267 step 5: a dial's modes switch with its ExpressKey (CentreName), so its lines name that key.
             if (CentreName is { } key)
             {
@@ -156,7 +169,44 @@ public partial class RingModesEditor : ObservableObject
 
     public IReadOnlyList<string> CentreChoices => CentreItems.Select(i => i.Label()).ToList();
 
-    public string CentreLabel => CentreName ?? Localizer.Te("tablet.ring.centre", "Centre button");
+    public string CentreLabel => IsStrip ? Localizer.Te("tablet.strip.toggle_key", "Switch modes with")
+        : CentreName ?? Localizer.Te("tablet.ring.centre", "Centre button");
+
+    /// <summary>V33 #273: a Touch Strip's modes (Digital Groceries, 2 Dec 2026: "touch rings, dials or strips, they should all use the same style
+    /// menu and functions"). Its directions are Up and Down, and the key that switches its modes is chosen here (<see cref="ToggleKeyChoices"/>).</summary>
+    public bool IsStrip { get; }
+
+    /// <summary>V33 #273: "No key", then every ExpressKey with what it does now; the chosen one switches the strip's modes. Null for a ring or dial.</summary>
+    public IReadOnlyList<string>? ToggleKeyChoices { get; init; }
+    public bool ShowToggleKeyPicker => ToggleKeyChoices != null;
+    /// <summary>The key under the dial or strip picture: shown when there is one.</summary>
+    public bool HasToggleKey => IsStrip ? ToggleKeyIndex > 0 : CentreName != null;
+    public string ToggleKeyName => IsStrip ? (ToggleKeyIndex > 0 ? Localizer.Tf("tablet.key.n", ("number", ToggleKeyIndex)) : "") : CentreName ?? "";
+    /// <summary>The ring's and dial's own menu (Next mode, Do nothing, a shortcut…); a strip has the key picker instead.</summary>
+    public bool ShowCentreMenu => !ShowToggleKeyPicker;
+    /// <summary>V33 #273: called with the chosen key (0-based), or null for No key.</summary>
+    public Func<int?, Task<bool>>? SetToggleKey { get; init; }
+
+    private int _toggleKeyIndex;
+    /// <summary>0 = No key; n = ExpressKey n.</summary>
+    public int ToggleKeyIndex
+    {
+        get => _toggleKeyIndex;
+        set
+        {
+            if (value < 0 || value == _toggleKeyIndex) return;
+            bool user = _toggleKeyReady;
+            _toggleKeyIndex = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(Summary));
+            OnPropertyChanged(nameof(HasToggleKey));
+            OnPropertyChanged(nameof(ToggleKeyName));
+            if (user && SetToggleKey != null) _ = SetToggleKey(value == 0 ? null : value - 1);
+        }
+    }
+    private bool _toggleKeyReady;
+    /// <summary>Sets the shown key without writing anything (the page reads it from the settings).</summary>
+    public int InitialToggleKeyIndex { init { _toggleKeyIndex = value; _toggleKeyReady = true; } }
 
     /// <summary>V33 #267 step 5: a dial has no centre button; its modes switch with an ExpressKey, named here ("ExpressKey 5").</summary>
     public string? CentreName { get; init; }
@@ -342,8 +392,9 @@ public partial class RingModeRow : ObservableObject
     public double ActionWidth => ActionBoxWidth;
 
     public RingModeRow(int number, RingMode mode, bool canEdit,
-        Func<AuxBinding, string, Task<AuxBinding?>>? editBinding, Func<Task> changed)
+        Func<AuxBinding, string, Task<AuxBinding?>>? editBinding, Func<Task> changed, bool strip = false)
     {
+        _strip = strip;
         Number = number;
         _changed = changed;
         CanEdit = canEdit;
@@ -498,6 +549,14 @@ public partial class RingModeRow : ObservableObject
     {
         if (DialClickDegrees is double click && click > 0)
         {
+            if (_strip)   // V33 #273: a strip's steps along its length
+            {
+                double steps = Math.Max(1, Math.Round(_step / click, 1));
+                return steps <= 1
+                    ? Localizer.Te("tablet.strip.note.keys_one", "Sliding along the strip sends the keys below at every step.")
+                    : Localizer.Te("tablet.strip.note.keys", "Sliding along the strip sends the keys below, once every {steps} steps.")
+                        .Replace("{steps}", steps.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal);
+            }
             // RingStepCounter: a step not coarser than one click fires every click; a coarser one fires on average every step.
             double clicks = Math.Max(1, Math.Round(_step / click, 1));
             return clicks <= 1
@@ -849,12 +908,17 @@ public partial class RingModeRow : ObservableObject
             OnPropertyChanged(n);
     }
 
+    private readonly bool _strip;
+
     private ButtonBinding MakeDirection(bool clockwise, AuxCombo combo,
         Func<AuxBinding, string, Task<AuxBinding?>>? editBinding)
     {
         // V29 #120: the direction names in the app's language (the side is passed in, not read back from the English label).
-        var label = clockwise ? Services.Localizer.Te("tablet.ring.clockwise", "Clockwise")
-                              : Services.Localizer.Te("tablet.ring.anticlockwise", "Anticlockwise");
+        // V33 #273: on a strip OpenTabletDriver's clockwise is a finger moving down, anticlockwise a finger moving up (WheelEditor.IsStrip).
+        var label = _strip
+            ? (clockwise ? Services.Localizer.Te("tablet.strip.down", "Down") : Services.Localizer.Te("tablet.strip.up", "Up"))
+            : clockwise ? Services.Localizer.Te("tablet.ring.clockwise", "Clockwise")
+                        : Services.Localizer.Te("tablet.ring.anticlockwise", "Anticlockwise");
         if (clockwise) _cw = combo; else _ccw = combo;
         var binding = combo.IsBound ? new AuxBinding(AuxKind.Keyboard, combo, AuxKeyBinding.None, AuxKeyBinding.None)
                                     : AuxBinding.Unbound;

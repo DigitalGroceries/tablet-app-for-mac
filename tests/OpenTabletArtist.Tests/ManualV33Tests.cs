@@ -24,6 +24,7 @@ public class ManualV33Tests
     [InlineData("#267 (a) 3D Touch Ring", "the ring, drawn with a raised rim and a sunken groove round a flat middle")]
     [InlineData("#267 / #273 dial and strip pictures", "a **dial** with ridges round its rim")]
     [InlineData("#267 step 5 dial toggle", "the ExpressKey in the middle of the keys next to it switches its modes, as Wacom's **Dial toggle** does")]
+    [InlineData("#273 strip modes", "**Switch modes with** (where a ring has **Centre button**) chooses the ExpressKey that switches its modes")]
     [InlineData("#273 sunken strip and About box", "a slim slot sunk into the tablet")]
     [InlineData("#267 switch between two wheels", "a switch above the box has one button for each, for example **Dial 1** and **Dial 2**")]
     public void The_manual_describes_the_change(string task, string words) =>

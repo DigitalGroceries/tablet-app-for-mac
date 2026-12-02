@@ -2073,7 +2073,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         {
             var centre = binding.Kind == AuxKind.DialToggle ? RingCentre.Next : new RingCentre(false, binding);
             var modes = RingModeBinding.LoadLayout(WheelForModes(WorkingBindings(), WorkingBindings().WheelBindings, dial), SavedRingModes(dial));
-            AppLog.Info($"ExpressKey {buttonIndex}: it toggles Dial {dial + 1}, so it is written with that dial's modes.");
+            AppLog.Info($"ExpressKey {buttonIndex}: it toggles {(IsStripTablet ? "Touch Strip" : "Dial")} {dial + 1}, so it is written with its modes.");
             await SetRingCentreAsync(dial, centre, modes);
             RefreshWheels();
             return;
@@ -2231,30 +2231,75 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         _suppressWheelEnabledApply = false;
     }
 
-    /// <summary>Live wheel bindings, or the stashed set while wheels are suspended (so the greyed
-    /// editor still shows what will come back).</summary>
     /// <summary>V33 #267 step 5: this tablet's wheels are dials (the 2025 Intuos Pro).</summary>
     private bool IsDialTablet => _deviceData != null && TabletAboutInfo.From(_deviceData.TabletsWithRemembered, TabletName)?.WheelsAreDials == true;
 
-    /// <summary>V33 #267 step 5: the ExpressKey that toggles dial <paramref name="wheelIndex"/>'s modes (<see cref="DialToggle"/>), or null for a ring
-    /// or strip.</summary>
-    private int? DialKey(BindingSettings b, int wheelIndex) => IsDialTablet ? DialToggle.KeyFor(wheelIndex, b.AuxButtons.Count) : null;
+    /// <summary>V33 #273: this tablet's wheels are Touch Strips.</summary>
+    private bool IsStripTablet => _deviceData != null && TabletAboutInfo.From(_deviceData.TabletsWithRemembered, TabletName)?.WheelsAreTouchStrips == true;
 
-    /// <summary>V33 #267 step 5: the dial (0-based) whose modes ExpressKey <paramref name="keyIndex"/> (0-based) toggles, or null.
-    /// Only for All's table of the main pen, where the dial's modes are written.</summary>
+    /// <summary>V33 #267 step 5 / #273: the ExpressKey that switches wheel <paramref name="wheelIndex"/>'s modes, standing in for a ring's centre
+    /// button: a dial's is fixed (<see cref="DialToggle.KeyFor"/>); a strip's is the key the user chose (<see cref="DialToggle.FindKey"/>), or -1
+    /// while none is chosen (the strip then uses mode 1). Null for a ring, which has its own centre button.</summary>
+    private int? DialKey(BindingSettings b, int wheelIndex) =>
+        IsDialTablet ? DialToggle.KeyFor(wheelIndex, b.AuxButtons.Count)
+        : IsStripTablet ? DialToggle.FindKey(b, wheelIndex) ?? -1
+        : null;
+
+    /// <summary>V33 #267 step 5 / #273: the dial or strip (0-based) whose modes ExpressKey <paramref name="keyIndex"/> (0-based) toggles, or null.
+    /// Only for All's table of the main pen, where the modes are written.</summary>
     internal int? DialOfKey(int keyIndex)
     {
-        if (!IsDialTablet || !string.IsNullOrEmpty(SelectedPenKey) || !string.IsNullOrEmpty(SelectedAppBundleId)) return null;
+        if ((!IsDialTablet && !IsStripTablet) || !string.IsNullOrEmpty(SelectedPenKey) || !string.IsNullOrEmpty(SelectedAppBundleId)) return null;
         var b = WorkingBindings();
         for (int w = 0; w < b.WheelBindings.Count; w++)
-            if (DialToggle.KeyFor(w, b.AuxButtons.Count) == keyIndex) return w;
+            if (DialKey(b, w) == keyIndex) return w;
         return null;
     }
 
-    /// <summary>V33 #267 step 5: a wheel as the ring-mode code reads it - for a dial, with its toggle key as its centre button.</summary>
+    /// <summary>V33 #267 step 5 / #273: what the toggle key of wheel <paramref name="wheel"/> is called on the ExpressKeys page.</summary>
+    private AuxBinding ToggleOf(int wheel) =>
+        IsStripTablet ? AuxBinding.StripToggle(wheel, WorkingBindings().WheelBindings.Count) : AuxBinding.DialToggle(wheel);
+
+    /// <summary>V33 #267 step 5: a wheel as the ring-mode code reads it - for a dial or strip, with its toggle key as its centre button.</summary>
     private WheelBindingSettings WheelForModes(BindingSettings b, List<WheelBindingSettings> wheels, int wheelIndex) =>
         DialKey(b, wheelIndex) is int k && ReferenceEquals(wheels, b.WheelBindings) ? DialToggle.View(b, wheelIndex, k) : wheels[wheelIndex];
 
+    /// <summary>V33 #273: the strip page's key menu: "No key", then "ExpressKey 1 - Ctrl + Z" ... with what each key does now, so nobody
+    /// replaces a key's job without seeing it.</summary>
+    private List<string> StripKeyChoices(int wheelIndex)
+    {
+        var b = WorkingBindings();
+        var list = new List<string> { Localizer.Te("tablet.strip.no_key", "No key") };
+        for (int i = 0; i < b.AuxButtons.Count; i++)
+        {
+            var store = b.AuxButtons[i];
+            string now = store?.Path == RingModeBinding.NextTypeName ? AuxKeyBinding.Describe(ToggleOf(RingModeBinding.WheelOf(store)))
+                : AuxKeyBinding.ReadBinding(store) is { } a ? AuxKeyBinding.Describe(a) : GetBindingName(store);
+            list.Add($"{Localizer.Tf("tablet.key.n", ("number", i + 1))} - {now}");
+        }
+        return list;
+    }
+
+    /// <summary>V33 #273: make ExpressKey <paramref name="key"/> (0-based; null: none) the one that switches strip <paramref name="wheelIndex"/>'s
+    /// modes. The key's old job is replaced.</summary>
+    internal async Task<bool> SetStripKeyAsync(int wheelIndex, int? key)
+    {
+        if (!WheelEnabled || !AuxButtonsEnabled) return false;
+        var working = WorkingBindings();
+        if (wheelIndex < 0 || wheelIndex >= working.WheelBindings.Count) return false;
+        var modes = RingModeBinding.LoadLayout(WheelForModes(working, working.WheelBindings, wheelIndex), SavedRingModes(wheelIndex));
+        AppSettings.Set(RingModesKey(wheelIndex), RingModeBinding.Serialize(modes));
+        bool written = false;
+        var applied = await ApplyRingBindingsAsync(b => written = DialToggle.SetKey(b, wheelIndex, key, modes));
+        AppLog.Info($"Touch Strip {wheelIndex + 1}: modes now switch with " + (key is int k ? $"ExpressKey {k + 1}" : "no key")
+                    + (applied && written ? "." : " (NOT applied)."));
+        RefreshWheels();
+        RebuildAuxButtonsFromWorking();
+        return applied && written;
+    }
+
+    /// <summary>Live wheel bindings, or the stashed set while wheels are suspended (so the greyed
+    /// editor still shows what will come back).</summary>
     private List<WheelBindingSettings> EffectiveWheelBindings()
     {
         if (!WheelEnabled)
@@ -2295,7 +2340,8 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
             var ws = ringOn ? wheels[w] : offRings[wi + 1];
             canEdit = allCanEdit && ringOn;
             // V33 #267 step 5: a dial is read as a ring whose centre button is its toggle ExpressKey (DialToggle).
-            int? dialKey = dials && ringOn ? DialKey(WorkingBindings(), wi) : null;
+            // V33 #273: a strip too, with the key the user chose (-1: none yet).
+            int? dialKey = (dials || strips) && ringOn ? DialKey(WorkingBindings(), wi) : null;
             if (dialKey != null) ws = WheelForModes(WorkingBindings(), wheels, wi);
             // Version 16 BETA 2: "Clockwise" is OTD's ClockwiseRotation. OTD fires it for a rising ring position,
             // which is a clockwise turn on Wacom rings (Digital Groceries' PTK-440: the readout and every ring mode in
@@ -2330,8 +2376,8 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
             // A ring still set up with plain rows moves into mode 1 once (same keys, same pace, centre unchanged); one whose
             // plain rows hold something a mode can't send keeps them.
             bool hasCentre = ws.WheelButtons.Count > 0;
-            bool modesLayout = !strips && hasCentre && RingModeBinding.IsModesLayout(ws);
-            if (!strips && hasCentre && !modesLayout && canEdit && string.IsNullOrEmpty(SelectedPenKey)
+            bool modesLayout = hasCentre && RingModeBinding.IsModesLayout(ws);   // V33 #273: strips too
+            if (hasCentre && !modesLayout && canEdit && string.IsNullOrEmpty(SelectedPenKey)
                 && !RingDowngrade.IsPrepared(_profile.Tablet) && RingModeBinding.TryPlainAsMode(ws, out var modeOne)
                 && _ringPlainMoveTried.Add($"{_profile.Tablet}:{SelectedAppBundleId}:{wi}"))
                 plainMoves.Add((wi, modeOne, RingModeBinding.ReadCentre(ws)));
@@ -2352,11 +2398,16 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
                 setOn: null,
                 changed: canEdit ? m => RingModesChangedAsync(wi, m) : null,
                 centre: RingModeBinding.ReadCentre(ws),
-                setCentre: canEdit ? (c, m) => SetRingCentreAsync(wi, c, m) : null)
+                setCentre: canEdit ? (c, m) => SetRingCentreAsync(wi, c, m) : null,
+                strip: strips)
             {
-                CentreName = dialKey is int dk ? Localizer.Tf("tablet.key.n", ("number", dk + 1)) : null,   // V33 #267
-                DialClickDegrees = dials && TabletAboutInfo.From(_deviceData!.TabletsWithRemembered, TabletName)?.DialClicksPerTurn is int dc and > 0
+                CentreName = dialKey is int dk && dk >= 0 ? Localizer.Tf("tablet.key.n", ("number", dk + 1)) : null,   // V33 #267
+                DialClickDegrees = (dials || strips) && TabletAboutInfo.From(_deviceData!.TabletsWithRemembered, TabletName)?.WheelStepCount is int dc and > 0
                     ? 360.0 / dc : null,
+                // V33 #273: a strip's mode key is chosen from every ExpressKey, each with what it does now.
+                ToggleKeyChoices = strips && dialKey != null ? StripKeyChoices(wi) : null,
+                InitialToggleKeyIndex = strips && dialKey is int sk && sk >= 0 ? sk + 1 : 0,
+                SetToggleKey = strips && canEdit ? k => SetStripKeyAsync(wi, k) : null,
             };
             // Build H: a ring set up by an earlier build has no per-mode steps in the profile yet; write them
             // once so the steps shown are the ones in effect (latched, so it can't loop).

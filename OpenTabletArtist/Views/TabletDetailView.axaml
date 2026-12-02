@@ -1408,7 +1408,7 @@
                                         </StackPanel>
                                         <!-- V33 #273 (Digital Groceries, 2 Dec 2026: "the app has to show touch strips in the GUI"): a strip tablet shows a
                                              Touch Strip where a ring tablet shows its ring (up to Version 32 it showed nothing). -->
-                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" IsVisible="{Binding IsStrip}" Margin="0,0,16,0">
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" IsVisible="{Binding ShowPlainStripPanel}" Margin="0,0,16,0">
                                             <ctrl:StripPicture x:Name="StripPicture" Width="60" Height="150" HorizontalAlignment="Center" />
                                             <TextBlock x:Name="StripReadout" Text="{Binding LiveReadout}" HorizontalAlignment="Center"
                                                        FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" MinHeight="20"
@@ -1436,7 +1436,13 @@
                                                         IsVisible="{Binding RingModes.IsOn, FallbackValue=False}">
                                                 <TextBlock x:Name="LblCentreButton" Text="{Binding RingModes.CentreLabel}" FontWeight="SemiBold"
                                                            Foreground="{DynamicResource TextPrimaryBrush}" />
+                                                <!-- V33 #273: a strip's key menu: No key, then every ExpressKey with what it does now. -->
+                                                <ComboBox x:Name="StripKeyBox" ItemsSource="{Binding RingModes.ToggleKeyChoices}"
+                                                          SelectedIndex="{Binding RingModes.ToggleKeyIndex}" MinWidth="340" MaxWidth="460" HorizontalAlignment="Left"
+                                                          IsVisible="{Binding RingModes.ShowToggleKeyPicker}"
+                                                          IsEnabled="{Binding RingModes.CanEdit}" AutomationProperties.Name="Switch modes with" />
                                                 <ComboBox x:Name="RingCentreBox" ItemsSource="{Binding RingModes.CentreChoices}"
+                                                          IsVisible="{Binding RingModes.ShowCentreMenu}"
                                                           SelectedIndex="{Binding RingModes.CentreIndex}" MinWidth="220"
                                                           IsEnabled="{Binding RingModes.CanEdit}" AutomationProperties.Name="Centre button" />
                                                 <ctrl:KeyCaptureBox x:Name="RingCentreKeys" Width="220" HorizontalAlignment="Left"
@@ -1482,7 +1488,7 @@
                                     <!-- Wacom-style Touch Ring modes: the ring button steps through up to four
                                          modes, each sending its own keys per direction (brush size, zoom, …). -->
                                     <!-- Version 16: touch strips have no ring modes (no centre button). -->
-                                    <Border Classes="wheelRowDivider" Margin="0,10,0,0" IsVisible="{Binding IsRing}" />
+                                    <Border Classes="wheelRowDivider" Margin="0,10,0,0" />
                                     <!-- V29 #158 (Digital Groceries 20 Nov: one switch, one menu): the Touch Ring modes switch is gone; the centre button's
                                          menu above says whether the modes switch, and Do nothing turns a mode off. -->
                                     <CheckBox x:Name="ChkShowTouchRing" Content="{Binding ShowOnScreenLabel}"
@@ -1502,12 +1508,15 @@
                                                 <StackPanel Grid.Row="1" VerticalAlignment="Top" Margin="0,24,0,0" Spacing="8">
                                                 <!-- V33 #267 step 5: a dial has no centre button. Its modes switch with an ExpressKey, drawn as a key under
                                                      the dial with the active mode's number on it and the key's name under that. -->
-                                                <StackPanel x:Name="DialToggleDiagram" Spacing="6" IsVisible="{Binding IsDial}">
-                                                    <ctrl:DialPicture Width="150" Height="150" HorizontalAlignment="Center" />
+                                                <!-- V33 #273: a strip's modes the same way, with the key the user chose (none: no key drawn). -->
+                                                <StackPanel x:Name="DialToggleDiagram" Spacing="6" IsVisible="{Binding UsesToggleKey}">
+                                                    <ctrl:DialPicture Width="150" Height="150" HorizontalAlignment="Center" IsVisible="{Binding IsDial}" />
+                                                    <ctrl:StripPicture x:Name="StripModesPicture" Width="60" Height="150" HorizontalAlignment="Center" IsVisible="{Binding IsStrip}" />
                                                     <TextBlock x:Name="DialReadout" Text="{Binding LiveReadout}" HorizontalAlignment="Center"
                                                                FontSize="15" FontWeight="SemiBold" Foreground="#E4E4E4" MinHeight="20" TextAlignment="Center" />
                                                     <Button x:Name="DialToggleKey" Width="48" Height="30" CornerRadius="6" Padding="0"
                                                             HorizontalAlignment="Center" Background="#9A9A9A"
+                                                            IsVisible="{Binding RingModes.HasToggleKey, FallbackValue=False}"
                                                             Command="{Binding RingModes.StepActiveCommand}"
                                                             AutomationProperties.Name="Dial toggle key"
                                                             ToolTip.Tip="Show the next mode here. The tablet's own key switches the driver's mode.">
@@ -1515,7 +1524,7 @@
                                                                    IsVisible="{Binding RingModes.HasActiveMode, FallbackValue=False}"
                                                                    FontSize="16" FontWeight="Bold" Foreground="#141414" Width="48" Height="30" />
                                                     </Button>
-                                                    <TextBlock Text="{Binding RingModes.CentreLabel}" HorizontalAlignment="Center" FontSize="12"
+                                                    <TextBlock Text="{Binding RingModes.ToggleKeyName}" HorizontalAlignment="Center" FontSize="12"
                                                                Foreground="{DynamicResource TextSecondaryBrush}" />
                                                 </StackPanel>
                                                 <Panel Width="150" Height="150" IsVisible="{Binding ShowsRingPicture}">
@@ -1541,6 +1550,7 @@
                                                 </Panel>
                                                 <!-- Version 1: angle and direction under the ring, bright and readable. -->
                                                 <TextBlock x:Name="RingReadout" Text="{Binding LiveReadout}" HorizontalAlignment="Center"
+                                                           IsVisible="{Binding ShowsRingPicture}"
                                                            FontSize="15" FontWeight="SemiBold" Foreground="#E4E4E4" MinHeight="20" TextAlignment="Center" />
                                                 </StackPanel>
                                             </Grid>

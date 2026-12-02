@@ -296,7 +296,7 @@
             <StackPanel Spacing="12" IsVisible="{Binding IsDialTab}" MaxWidth="620" HorizontalAlignment="Left">
                 <TextBlock x:Name="DialToggleChoice" Text="{Binding DialToggleChoice}" FontWeight="SemiBold"
                            Foreground="{DynamicResource TextPrimaryBrush}" />
-                <TextBlock Text="{Binding DialIntro}" TextWrapping="Wrap"
+                <TextBlock Text="{Binding ToggleIntro}" TextWrapping="Wrap"
                            Foreground="{DynamicResource TextPrimaryBrush}" />
             </StackPanel>
         </Panel>
