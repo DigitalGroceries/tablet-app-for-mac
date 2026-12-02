@@ -160,12 +160,14 @@
         <!-- Version 1: unselected badges are plain; the selected one is the brightest (#E4E4E4, dark
              number). Number centred both ways. -->
         <Style Selector="Border.ringBadge">
-            <Setter Property="Width" Value="26" /><Setter Property="Height" Value="26" /><Setter Property="CornerRadius" Value="13" />
+            <!-- V33 #272 (Digital Groceries, 2 Dec 2026: "Make the circles diameter to be the same size as the LCD screen next to it"):
+                 34, the height of the mode's name screen (RingModeName, MinHeight 34). -->
+            <Setter Property="Width" Value="34" /><Setter Property="Height" Value="34" /><Setter Property="CornerRadius" Value="17" />
             <Setter Property="HorizontalAlignment" Value="Left" />
             <Setter Property="Background" Value="{DynamicResource GlassBgHoverBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource TextMutedBrush}" /><Setter Property="BorderThickness" Value="1" />
             <Setter Property="TextElement.Foreground" Value="{DynamicResource TextPrimaryBrush}" />
-            <Setter Property="TextElement.FontSize" Value="14" />
+            <Setter Property="TextElement.FontSize" Value="17" />
             <Setter Property="TextElement.FontWeight" Value="Bold" />
         </Style>
         <Style Selector="Border.ringBadge.activeMode">
@@ -1492,10 +1494,10 @@
                                                             AutomationProperties.Name="Ring centre button"
                                                             ToolTip.Tip="Show the next mode here. The tablet's own centre button switches the driver's mode.">
                                                         <!-- Version 1: the active mode's number on the toggle button. -->
-                                                        <TextBlock x:Name="RingCentreNumber" Text="{Binding RingModes.ActiveMode}"
+                                                        <!-- V33 #271: the number's ink centred on the button (Controls/CentredNumber.cs). -->
+                                                        <ctrl:CentredNumber x:Name="RingCentreNumber" Text="{Binding RingModes.ActiveMode}"
                                                                    IsVisible="{Binding RingModes.HasActiveMode, FallbackValue=False}"
-                                                                   FontSize="20" FontWeight="Bold" Foreground="#141414"
-                                                                   HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" />
+                                                                   FontSize="20" FontWeight="Bold" Foreground="#141414" Width="44" Height="44" />
                                                     </Button>
                                                 </Panel>
                                                 <!-- Version 1: angle and direction under the ring, bright and readable. -->
@@ -1504,20 +1506,24 @@
                                                 </StackPanel>
                                             </Grid>
                                             <StackPanel Grid.Column="1" Spacing="0">
-                                                <Grid ColumnDefinitions="34,*,24,*" Margin="0,0,0,6">
+                                                <Grid ColumnDefinitions="44,*,24,*" Margin="0,0,0,6">
                                                     <TextBlock Grid.Column="1" Text="Function" FontWeight="SemiBold" HorizontalAlignment="Center" />
                                                     <TextBlock Grid.Column="3" Text="Speed" FontWeight="SemiBold" HorizontalAlignment="Center" />
                                                 </Grid>
                                                 <ItemsControl ItemsSource="{Binding RingModes.Rows}">
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate>
-                                                            <Grid ColumnDefinitions="34,*" Margin="0,0,0,14" Opacity="{Binding RowOpacity}">
+                                                            <Grid ColumnDefinitions="44,*" Margin="0,0,0,14" Opacity="{Binding RowOpacity}">
                                                                 <!-- connector from the ring to this row -->
-                                                                <Border Height="1" Width="40" Margin="-30,14,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"
+                                                                <!-- V33 #272 (Digital Groceries, 2 Dec 2026: "align the toggle circles with the LCD screen telling us what it does. Currently
+                                                                     the circles are higher than the screens."): the name screen starts 9 below the row (wacomBox padding) and is
+                                                                     34 high, so its middle is 26 down; the badge (34) starts at 9 and the connector line runs at 26. -->
+                                                                <Border Height="1" Width="40" Margin="-30,26,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"
                                                                         Background="{DynamicResource TextMutedBrush}" />
-                                                                <Border Classes="ringBadge" Classes.activeMode="{Binding IsActive}" Margin="0,4,0,0" VerticalAlignment="Top">
-                                                                    <TextBlock x:Name="RingBadgeNumber" Text="{Binding Number}" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                                               TextAlignment="Center" LineHeight="14" Margin="0,0,0,1" />
+                                                                <Border x:Name="RingBadge" Classes="ringBadge" Classes.activeMode="{Binding IsActive}" Margin="0,9,0,0" VerticalAlignment="Top">
+                                                                    <!-- V33 #271 (Digital Groceries, 2 Dec 2026: "All toggle numbers are off centre from their circles. Make them centred."):
+                                                                         the digit's ink is centred on the badge (Controls/CentredNumber.cs), not its text line. -->
+                                                                    <ctrl:CentredNumber x:Name="RingBadgeNumber" Text="{Binding Number}" />
                                                                 </Border>
                                                                 <!-- test build 3 (the owner, 1 Dec 2026): each Function with its slider sunken into its own frame -->
                                                                 <Border x:Name="RingModeBox" Grid.Column="1" Classes="wacomBox"><StackPanel>

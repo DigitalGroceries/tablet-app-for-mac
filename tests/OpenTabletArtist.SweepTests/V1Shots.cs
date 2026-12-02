@@ -73,4 +73,27 @@ public class V1Shots
             w.Close();
         }
     }
+    /// <summary>V33 #272 (Digital Groceries, 2 Dec 2026): "align the toggle circles with the LCD screen telling us what it does" and
+    /// "Make the circles diameter to be the same size as the LCD screen next to it" - measured on the real Touch Ring page.</summary>
+    [AvaloniaFact]
+    public void Mode_circles_match_their_name_screens()
+    {
+        var (_, _, w) = Open("WheelsTab", 1100, 1000, wheel: true);
+        var all = Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(w).OfType<Control>().ToList();
+        var badges = all.Where(c => c.Name == "RingBadge").ToList();
+        var names = all.Where(c => c.Name == "RingModeName").ToList();
+        Assert.Equal(4, badges.Count);
+        Assert.Equal(badges.Count, names.Count);
+        for (int i = 0; i < badges.Count; i++)
+        {
+            var b = badges[i]; var n = names[i];
+            double by = b.TranslatePoint(new Point(0, b.Bounds.Height / 2), w)!.Value.Y;
+            double ny = n.TranslatePoint(new Point(0, n.Bounds.Height / 2), w)!.Value.Y;
+            Assert.True(System.Math.Abs(b.Bounds.Height - n.Bounds.Height) < 0.5, $"circle {i + 1}: {b.Bounds.Height} high, screen {n.Bounds.Height}");
+            Assert.True(System.Math.Abs(by - ny) < 0.5, $"circle {i + 1}: middle at {by}, screen middle at {ny}");
+        }
+        w.CaptureRenderedFrame()!.Save($"{Dir}/v33-touchring-circles.png");
+        w.Close();
+    }
 }
+
