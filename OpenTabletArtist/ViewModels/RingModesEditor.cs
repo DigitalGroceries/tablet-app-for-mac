@@ -69,7 +69,8 @@ public partial class RingModesEditor : ObservableObject
     /// <summary>Every mode's name box gets one width: the longest name among the modes.</summary>
     private void SizeNameBoxes()
     {
-        var w = FitWidth(Rows.Select(r => string.IsNullOrWhiteSpace(r.Name) ? r.Title : r.Name), 12, 20);
+        // V32 2 Dec: the names are now 15 pt bold on an LCD screen (bold is ~10% wider), and never narrower than the pen's screens (146).
+        var w = Math.Max(146, Math.Ceiling(FitWidth(Rows.Select(r => string.IsNullOrWhiteSpace(r.Name) ? r.Title : r.Name), 15, 0) * 1.1 + 28));
         foreach (var r in Rows) r.NameBoxWidth = w;
     }
 

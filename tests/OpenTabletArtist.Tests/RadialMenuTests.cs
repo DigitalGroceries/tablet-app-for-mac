@@ -430,6 +430,24 @@ public class RadialMenuStateTests : IDisposable
 
     // ── V29 #142 (Digital Groceries 19 Nov 19:35): a double press on the same pen button opens the colour palette or swaps ──
 
+    /// <summary>V32 (Digital Groceries, 2 Dec 2026): a button can open the colour palette alone. One press opens it, the next closes it,
+    /// and the radial menu never opens from it.</summary>
+    [Fact]
+    public void PaletteOnlyButton_OnePressOpensThePalette_TheNextClosesIt_NoRadialMenu()
+    {
+        var b = new PluginBinding { Menu = RadialMenuJson.Serialize(RadialMenuDefaults.Create()), NoMenu = true };
+        b.Press(null!, null!); b.Release(null!, null!);
+        Assert.True(RadialMenuState.PaletteOpen);
+        Assert.False(RadialMenuState.MenuOpen);
+        b.Press(null!, null!); b.Release(null!, null!);
+        Assert.False(RadialMenuState.PaletteOpen);
+        Assert.False(RadialMenuState.MenuOpen);
+        RadialMenuState.DoublePressMs = 400;                       // quick presses are still single presses on this button
+        b.Press(null!, null!); b.Release(null!, null!);
+        Assert.True(RadialMenuState.PaletteOpen);
+        Assert.False(RadialMenuState.MenuOpen);
+    }
+
     [Fact]
     public void DoublePress_OpensTheColourPalette_AndAnotherDoublePressClosesIt()
     {

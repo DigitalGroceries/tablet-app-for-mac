@@ -116,7 +116,9 @@ public partial class PenSwitchRowViewModel : ObservableObject
         BindingLabel = PenSwitchBinding.GetDisplayLabel(store, _kind, _penButtonIndex, GetPluginFriendlyName);
         CurrentPlainLabel = PenSwitchBinding.GetPlainCurrentLabel(store, _kind, _penButtonIndex, GetPluginFriendlyName);
         // A keystroke / mouse button / scroll reads as what it does ("Right click", "⌘Z"), not its type.
-        if (HoldKeyboardBinding.Is(store))   // V29 #160
+        if (RadialMenuBinding.IsPaletteOnly(store))   // V32 2 Dec 2026: a button that opens the colour palette alone
+            CurrentPlainLabel = Localizer.Te("tablet.pen.palette_only_label", "Colour palette");
+        else if (HoldKeyboardBinding.Is(store))   // V29 #160
             CurrentPlainLabel = Localizer.Te("tablet.pen.hold_keyboard_label", "Right click; hold for the keyboard");
         else if (AuxKeyBinding.ReadBinding(store) is { IsBound: true } action)
             CurrentPlainLabel = AuxKeyBinding.Describe(action);

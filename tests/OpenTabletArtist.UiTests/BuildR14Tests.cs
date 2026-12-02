@@ -123,7 +123,7 @@ public class BuildR14Tests
             Assert.DoesNotContain(shadows, s => s.IsInset && s.Color.R > 0x80);
             var words = b.GetVisualDescendants().OfType<TextBlock>().Single();
             var fg = ((ISolidColorBrush)words.Foreground!).Color;
-            Assert.True(fg.R <= 0xE4 && fg.R >= 0xC0, $"text {fg}");
+            Assert.Equal(Color.FromRgb(0x50, 0xE8, 0x8A), fg);   // V32 2 Dec 2026: "Use the same green colour for the Pen button functions LCD text."
         }
         Assert.Equal(boxes[0].Bounds.Width, boxes[1].Bounds.Width);
         Assert.Equal(boxes[0].TranslatePoint(new Avalonia.Point(0, 0), w)!.Value.X, boxes[1].TranslatePoint(new Avalonia.Point(0, 0), w)!.Value.X);

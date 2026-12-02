@@ -25,7 +25,8 @@
         <Style Selector="TextBlock.penValue">
             <Setter Property="FontSize" Value="15" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Foreground" Value="{DynamicResource LcdTextBrush}" />
+            <!-- V32 (Digital Groceries, 2 Dec 2026): "Use the same green colour for the Pen button functions LCD text." -->
+            <Setter Property="Foreground" Value="{DynamicResource LcdGreenTextBrush}" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="TextAlignment" Value="Center" />

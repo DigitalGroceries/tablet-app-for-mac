@@ -50,7 +50,7 @@
                                Foreground="{DynamicResource TextPrimaryBrush}" />
                     <!-- V29 #140 (Digital Groceries): the value is a box you can type in (0 to 10, one decimal), not just a number to read. -->
                     <TextBox x:Name="PositionSmoothingValue" Classes="lcd" Grid.Column="1" Text="{Binding PositionSmoothingInput, UpdateSourceTrigger=LostFocus}"
-                             Width="52" MinWidth="0" HorizontalContentAlignment="Right" VerticalAlignment="Center"
+                             Width="62" MinWidth="0" HorizontalContentAlignment="Right" VerticalAlignment="Center"
                              FontWeight="SemiBold" MaxLength="6" AutomationProperties.Name="Position smoothing value" />
                 </Grid>
                 <Slider x:Name="PositionSmoothingSlider" HorizontalAlignment="Stretch" TickPlacement="BottomRight" ctrl:SliderNotches.Every="1"
@@ -58,7 +58,7 @@
                         SmallChange="0.1" LargeChange="1"
                         Value="{Binding PositionSmoothingScale, Mode=TwoWay}"
                         AutomationProperties.Name="Position smoothing" />
-                <TextBlock x:Name="PositionSmoothingNote" TextWrapping="Wrap" FontSize="13"
+                <TextBlock x:Name="PositionSmoothingNote" TextWrapping="Wrap" FontSize="14"
                            Foreground="{DynamicResource TextMutedBrush}"
                            Text="Steadies wobbly lines, at a little lag. 0 is off, 10 is the strongest." />
             </StackPanel>

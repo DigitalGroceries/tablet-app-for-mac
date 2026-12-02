@@ -87,7 +87,7 @@ public class MappingTabTests
     /// </remarks>
     [AvaloniaTheory]
     [InlineData(800)]
-    [InlineData(1100)]
+    [InlineData(1300)]   // V32 2 Dec: text grew 13 -> 15, so the one-line control moved from 1100 to 1300
     public void TheMeasurementCellsFitTheWindow(double width)
     {
         var settings = Mapped("T");
@@ -115,7 +115,7 @@ public class MappingTabTests
                 + $"{cell.TextLayout.Height:0.#}px of laid-out text");
         }
 
-        if (width >= 1100)
+        if (width >= 1300)
         {
             Assert.All(cells, c => Assert.Single(c.TextLayout.TextLines));
         }

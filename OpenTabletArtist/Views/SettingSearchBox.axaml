@@ -27,7 +27,7 @@
         <!-- fullWidth: the box runs the width of the tab row (the app's fit-to-text rule would shrink it). -->
         <TextBox x:Name="SearchBox" Classes="fullWidth" Text="{Binding Query, Mode=TwoWay}" PlaceholderText="{Binding Label}"
                  AutomationProperties.Name="{Binding Label}" MinWidth="0" HorizontalAlignment="Stretch" />
-        <TextBlock x:Name="SearchHint" Text="{Binding Hint}" FontSize="13"
+        <TextBlock x:Name="SearchHint" Text="{Binding Hint}" FontSize="14"
                    Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" />
         <Popup x:Name="ResultsPopup" PlacementTarget="{Binding #SearchBox}" Placement="BottomEdgeAlignedLeft"
                VerticalOffset="4" ShouldUseOverlayLayer="True" IsLightDismissEnabled="True"
@@ -47,7 +47,7 @@
                                         <StackPanel Spacing="1" HorizontalAlignment="Left">
                                             <TextBlock Text="{Binding Text}" FontWeight="SemiBold"
                                                        Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
-                                            <TextBlock Text="{Binding Path}" FontSize="12"
+                                            <TextBlock Text="{Binding Path}" FontSize="14"
                                                        Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" />
                                         </StackPanel>
                                     </Button>

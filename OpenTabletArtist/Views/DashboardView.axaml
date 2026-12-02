@@ -46,7 +46,7 @@
                 </StackPanel>
             </Border>
             <!-- test build 2 (Grok's check S2): a bold heading like the Pen page's, and the tablets in a sunken box with four slopes -->
-            <TextBlock x:Name="LblYourTablets" Text="Your tablets" FontSize="20" FontWeight="Bold" Margin="0,10,0,12" />
+            <TextBlock x:Name="LblYourTablets" Text="Your tablets" FontSize="18" FontWeight="Bold" Margin="0,10,0,12" />
             <Border x:Name="HomeTabletsBox" Background="{DynamicResource SunkenPanelBrush}" BorderThickness="0" CornerRadius="10" Padding="17,13"
                     BoxShadow="{DynamicResource SunkenPanelShadow}" Margin="4,0,8,8" IsVisible="{Binding TabletsOverview.HasTablets}">
             <ItemsControl ItemsSource="{Binding TabletsOverview.Tablets}"
@@ -87,7 +87,7 @@
                                                IsVisible="{Binding HasStatusDetail}"
                                                TextWrapping="Wrap" />
                                     <!-- #27/#30: not found = where to look next (the tablet page has the help and buttons). -->
-                                    <TextBlock x:Name="TabletNotFoundHint" Text="{Binding NotFoundHint}" Margin="0,4,0,0" FontSize="16"
+                                    <TextBlock x:Name="TabletNotFoundHint" Text="{Binding NotFoundHint}" Margin="0,4,0,0" FontSize="15"
                                                Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"
                                                IsVisible="{Binding !IsDetected}" />
                                     <!-- V30 #200 B2 (Digital Groceries 23 Nov 2026; team vote): keys with nothing on them, said on Home with a button
@@ -160,7 +160,7 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,2">
-                                <TextBlock Classes="attentionNotice" Text="{Binding Title}" FontSize="13"
+                                <TextBlock Classes="attentionNotice" Text="{Binding Title}" FontSize="14"
                                            Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"
                                            TextTrimming="CharacterEllipsis" MaxWidth="460" ToolTip.Tip="{Binding Detail}" />
                                 <Button Content="{Binding Remediation.ActionLabel}"
@@ -173,7 +173,7 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
                 <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding Daemon.ShowDaemonProblem}">
-                    <TextBlock Classes="attentionNotice" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}"
+                    <TextBlock Classes="attentionNotice" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}"
                                VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="460"
                                Text="{Binding Daemon.HomeProblemText}" />
                     <!-- V31 (TASKS #216): real buttons. They were 12-point words with no button look, the kind of small link

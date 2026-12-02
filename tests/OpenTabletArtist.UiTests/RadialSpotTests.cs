@@ -172,7 +172,9 @@ public class RadialSpotTests
             sw.IsChecked = true; await Pump(100); Settle(window);
             Assert.True(RadialMenuBinding.Is(profile.BindingSettings.PenButtons[1]));
             Assert.True(sw.IsChecked);
-            Assert.Equal("By default Radial Menu opens with Pen Button 2", Find<TextBlock>(view, "RadialSpotLine").Text);
+            // V32 2 Dec: Radial On leaves the palette off, so this is not the factory set-up (menu and palette on button 2)
+            Assert.False(Find<ToggleSwitch>(view, "PaletteSwitch").IsChecked);
+            Assert.Equal("Radial Menu opens with Pen Button 2", Find<TextBlock>(view, "RadialSpotLine").Text);
             Assert.True(Find<Button>(view, "RadialSpotButton").IsEnabled);
 
             // Off: pen button 2 does what it did before (E), not the radial menu
@@ -207,10 +209,85 @@ public class RadialSpotTests
             IReadOnlyList<string>? asked = null;
             vm.ChooseMenuButton = (_, _, c) => { asked = c; return Task.FromResult<int?>(1); };
             pal.IsChecked = true; await Pump(100); Settle(window);
-            Assert.Equal(new[] { "Pen button 1, pressed twice", "Pen button 2, pressed twice" }, asked);
+            // V32 2 Dec: "pressed twice" only on the button that opens the radial menu; on button 1 one press would open the palette alone
+            Assert.Equal(new[] { "Pen button 1", "Pen button 2, pressed twice" }, asked);
             Assert.True(RadialMenuBinding.OpensPalette(profile.BindingSettings.PenButtons[1]));
             Assert.Equal("Undo", RadialMenuBinding.ReadMenu(profile.BindingSettings.PenButtons[1]).Slices[0].Label);
             Assert.True(pal.IsChecked);
+        }
+        finally { window.Close(); }
+    }
+
+    /// <summary>V32 (Digital Groceries, 2 Dec 2026): "When the On / Off switch for the Radial menu is turned off, it automatically turns Off the
+    /// Colour palette switch, so the user cant have just the Colour palette if they want."</summary>
+    [AvaloniaFact]
+    public async Task RadialOff_KeepsTheColourPalette_OnThatButton_WithOnePress()
+    {
+        var profile = NewProfile(Name(), new PluginSettingStore?[] { null, Radial("Undo") });
+        var (_, view, window, _) = Open(profile);
+        try
+        {
+            var radial = Find<ToggleSwitch>(view, "RadialSwitch"); var pal = Find<ToggleSwitch>(view, "PaletteSwitch");
+            Assert.True(radial.IsChecked); Assert.True(pal.IsChecked);
+            radial.IsChecked = false; await Pump(100); Settle(window);
+            var b2 = profile.BindingSettings.PenButtons[1];
+            Assert.False(RadialMenuBinding.OpensMenu(b2));
+            Assert.True(RadialMenuBinding.IsPaletteOnly(b2));
+            Assert.Equal("Undo", RadialMenuBinding.ReadMenu(b2).Slices[0].Label);   // its colours and sizes kept
+            Assert.False(radial.IsChecked);
+            Assert.True(pal.IsChecked);
+            Assert.Equal("No pen button opens the radial menu", Find<TextBlock>(view, "RadialSpotLine").Text);
+            Assert.Equal("Colour Palette opens with Pen button 2", Find<TextBlock>(view, "PaletteSpotLine").Text);
+
+            // and back: Radial On on the same button gives the menu (one press) and the palette (two presses) again
+            ((TabletDetailViewModel)view.DataContext!).ChooseMenuButton = (_, _, _) => Task.FromResult<int?>(1);
+            radial.IsChecked = true; await Pump(100); Settle(window);
+            b2 = profile.BindingSettings.PenButtons[1];
+            Assert.True(RadialMenuBinding.OpensMenu(b2)); Assert.True(RadialMenuBinding.OpensPalette(b2));
+            Assert.True(radial.IsChecked); Assert.True(pal.IsChecked);
+        }
+        finally { window.Close(); }
+    }
+
+    /// <summary>V32 (Digital Groceries, 2 Dec 2026): "when I turn On the Colour palette button the turned Off radial menyu switch turns On".</summary>
+    [AvaloniaFact]
+    public async Task PaletteOn_WithTheRadialMenuOff_LeavesTheRadialMenuOff_AndOffGivesTheButtonBack()
+    {
+        var profile = NewProfile(Name(), new PluginSettingStore?[] { null, AuxKeyBinding.MakeKeyBinding("E") });
+        var (vm, view, window, _) = Open(profile);
+        try
+        {
+            var radial = Find<ToggleSwitch>(view, "RadialSwitch"); var pal = Find<ToggleSwitch>(view, "PaletteSwitch");
+            Assert.False(radial.IsChecked); Assert.False(pal.IsChecked);
+            IReadOnlyList<string>? asked = null;
+            vm.ChooseMenuButton = (_, _, c) => { asked = c; return Task.FromResult<int?>(1); };
+            pal.IsChecked = true; await Pump(100); Settle(window);
+            Assert.Equal(new[] { "Pen button 1", "Pen button 2" }, asked);          // one press: no radial menu on either
+            Assert.True(RadialMenuBinding.IsPaletteOnly(profile.BindingSettings.PenButtons[1]));
+            Assert.True(pal.IsChecked);
+            Assert.False(radial.IsChecked);
+            Assert.Equal("Colour palette", vm.PenButton2Row?.CurrentPlainLabel ?? "Colour palette");
+
+            pal.IsChecked = false; await Pump(100); Settle(window);
+            Assert.Equal(AuxKeyBinding.ReadBinding(AuxKeyBinding.MakeKeyBinding("E")), AuxKeyBinding.ReadBinding(profile.BindingSettings.PenButtons[1]));
+            Assert.False(pal.IsChecked); Assert.False(radial.IsChecked);
+        }
+        finally { window.Close(); }
+    }
+
+    /// <summary>V32 2 Dec 2026, the other way round: Radial On never switches the colour palette on by itself.</summary>
+    [AvaloniaFact]
+    public async Task RadialOn_WithThePaletteOff_LeavesThePaletteOff()
+    {
+        var profile = NewProfile(Name(), new PluginSettingStore?[] { null, AuxKeyBinding.MakeKeyBinding("E") });
+        var (vm, view, window, _) = Open(profile);
+        try
+        {
+            vm.ChooseMenuButton = (_, _, _) => Task.FromResult<int?>(1);
+            Find<ToggleSwitch>(view, "RadialSwitch").IsChecked = true; await Pump(100); Settle(window);
+            Assert.True(RadialMenuBinding.OpensMenu(profile.BindingSettings.PenButtons[1]));
+            Assert.False(RadialMenuBinding.OpensPalette(profile.BindingSettings.PenButtons[1]));
+            Assert.False(Find<ToggleSwitch>(view, "PaletteSwitch").IsChecked);
         }
         finally { window.Close(); }
     }

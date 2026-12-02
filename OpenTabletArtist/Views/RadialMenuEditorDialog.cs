@@ -220,7 +220,7 @@ public sealed class RadialMenuEditorDialog : Window
         // v27 (Digital Groceries): the size is a box you can type in, the same as Menu transparency and the Pen page.
         var sizeBox = new TextBox
         {
-            Width = 52, MinWidth = 0, HorizontalContentAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
+            Width = 62, MinWidth = 0, HorizontalContentAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
             FontWeight = FontWeight.SemiBold, MaxLength = 6, Margin = new Thickness(0, 0, 16, 0), Name = "SizeBox",
         };
         sizeBox.Classes.Add("lcd");   // Version 31: every number box has the one dark LCD look
@@ -247,7 +247,7 @@ public sealed class RadialMenuEditorDialog : Window
         // The number is a box too (TASKS #59, Digital Groceries 18:21): type 0-100 and press Enter or leave the box; Up / Down change it by 1.
         var transparencyBox = new TextBox
         {
-            Width = 52, MinWidth = 0, HorizontalContentAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
+            Width = 62, MinWidth = 0, HorizontalContentAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
             FontWeight = FontWeight.SemiBold, MaxLength = 6, Margin = new Thickness(0, 6, 0, 0), Name = "TransparencyBox",
         };
         transparencyBox.Classes.Add("lcd");

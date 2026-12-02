@@ -296,13 +296,17 @@ public partial class TabletDetailViewModel
         try
         {
             var bindings = WorkingBindings();
-            var openers = new List<(int number, string json)>();
+            var openers = new List<(int number, string json)>();      // every button holding the menu (its JSON also holds the palette)
+            var menuOpeners = new List<int>();                         // V32 2 Dec: the buttons that open the radial menu
             var paletteOpeners = new List<int>();
+            var paletteOnly = new List<int>();                         // V32 2 Dec: palette alone, one press
             for (int i = 0; i < (bindings.PenButtons?.Count ?? 0); i++)
                 if (RadialMenuBinding.Is(bindings.PenButtons![i]))
                 {
                     openers.Add((i + 1, RadialMenuBinding.ReadMenuJson(bindings.PenButtons[i]) ?? ""));
-                    if (RadialMenuBinding.OpensPalette(bindings.PenButtons[i])) paletteOpeners.Add(i + 1);
+                    if (RadialMenuBinding.OpensMenu(bindings.PenButtons[i])) menuOpeners.Add(i + 1);
+                    if (RadialMenuBinding.IsPaletteOnly(bindings.PenButtons[i])) paletteOnly.Add(i + 1);
+                    else if (RadialMenuBinding.OpensPalette(bindings.PenButtons[i])) paletteOpeners.Add(i + 1);
                 }
             SyncMenuSwitches(bindings);   // V30 build 4
 
@@ -312,20 +316,28 @@ public partial class TabletDetailViewModel
             // V29 #180 (Digital Groceries 21 Nov ~12:13: "You can replace the 'By default' text with what opens the menu if the user has chosen
             // something different. By default will stay if the user havent chosen a custom action."): the factory set-up is the
             // radial menu on pen button 2 alone; the colour palette opens with that same button pressed twice.
-            bool factory = openers.Count == 1 && openers[0].number == 2 && paletteOpeners.Count == 1;
-            var numbers = string.Join(", ", openers.Select(o => o.number.ToString(System.Globalization.CultureInfo.InvariantCulture)));
-            var paletteNumbers = string.Join(", ", paletteOpeners.Select(n => n.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+            bool factory = openers.Count == 1 && openers[0].number == 2 && menuOpeners.Count == 1 && paletteOpeners.Count == 1;
+            static string Nums(IEnumerable<int> ns) => string.Join(", ", ns.Select(n => n.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+            var numbers = Nums(menuOpeners);
+            var paletteNumbers = Nums(paletteOpeners);
+            var paletteLines = new List<string>();
+            if (paletteOpeners.Count > 0)
+                paletteLines.Add(Localizer.Te("palette_spot.opens_line", "Colour Palette opens with Pen button {number} double click").Replace("{number}", paletteNumbers, StringComparison.Ordinal));
+            if (paletteOnly.Count > 0)
+                paletteLines.Add(Localizer.Te("palette_spot.opens_line_single", "Colour Palette opens with Pen button {number}").Replace("{number}", Nums(paletteOnly), StringComparison.Ordinal));
             if (openers.Count > 0)
             {
                 _radialOpenerJson = openers[0].json;
                 RadialSpotLine = factory
                     ? Localizer.Te("radial_spot.default_line", "By default Radial Menu opens with Pen Button 2")
-                    : Localizer.Te("radial_spot.opens_line", "Radial Menu opens with Pen Button {number}").Replace("{number}", numbers, StringComparison.Ordinal);
+                    : menuOpeners.Count == 0
+                        ? Localizer.Te("radial_spot.none", "No pen button opens the radial menu")
+                        : Localizer.Te("radial_spot.opens_line", "Radial Menu opens with Pen Button {number}").Replace("{number}", numbers, StringComparison.Ordinal);
                 PaletteSpotLine = factory
                     ? Localizer.Te("palette_spot.default_line", "By default Colour Palette opens with Pen button 2 double click")
-                    : paletteOpeners.Count == 0
+                    : paletteLines.Count == 0
                         ? Localizer.Te("palette_spot.none", "No pen button opens the colour palette")
-                        : Localizer.Te("palette_spot.opens_line", "Colour Palette opens with Pen button {number} double click").Replace("{number}", paletteNumbers, StringComparison.Ordinal);
+                        : string.Join("; ", paletteLines);
             }
             else
             {

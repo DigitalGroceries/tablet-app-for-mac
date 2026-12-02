@@ -29,7 +29,7 @@
                  same value makes native controls (ComboBox, TextBox, CheckBox, …) match. Nav
                  bars and page headers set their own sizes and are unaffected. Change both to
                  retune the whole content scale. -->
-            <sys:Double x:Key="ContentFontSize">13</sys:Double>
+            <sys:Double x:Key="ContentFontSize">15</sys:Double>
             <sys:Double x:Key="ControlContentThemeFontSize">13</sys:Double>
 
             <!-- ===== Zune type ramp ========================================================
@@ -70,12 +70,17 @@
                  the tab menu is already TypePivotSize, so a 44 heading out-types the tab containing it;
                  this steps it back under the tab menu. It happens to equal TypeNavSize today, but it is a
                  separate role: retuning the page menu should not move section headings. -->
-            <sys:Double x:Key="TypeSectionSize">22</sys:Double>   <!-- section headings within a tab -->
-            <sys:Double x:Key="TypeTitleSize">17</sys:Double>     <!-- subpage / body title -->
+            <sys:Double x:Key="TypeSectionSize">18</sys:Double>   <!-- section headings within a tab -->
+            <sys:Double x:Key="TypeTitleSize">18</sys:Double>     <!-- subpage / body title -->
             <!-- V32 (Digital Groceries, 1 Dec 2026: "see in how many places there are generous empty spaces while the font is microscopic"):
-                 detail 11.5 -> 12.5 and caption 10 -> 12, so no reading text is smaller than 12. -->
-            <sys:Double x:Key="TypeDetailSize">12.5</sys:Double>  <!-- incidental detail under a title -->
-            <sys:Double x:Key="TypeCaptionSize">12</sys:Double>   <!-- captions, badges, chips, status text -->
+                 detail 11.5 -> 12.5 and caption 10 -> 12, so no reading text is smaller than 12.
+                 2 Dec 2026 (his rule: "Keep the font sizes the same for all the fonts who will not fit in their current buttons ...
+                 the biggest size font that is used to attract attention ... stays the same ... the rest of the app text should be in
+                 no more than 2 maximum 3 different sizes"): text 15 (ContentFontSize), notes 14 (detail, caption), headings 18
+                 (section, title). Button text keeps ControlContentThemeFontSize 13 (Styles.axaml ":is(Button) TextBlock"); the big
+                 attention sizes (display, tablet name, PRESS A BUTTON TO TEST IT) are unchanged. -->
+            <sys:Double x:Key="TypeDetailSize">14</sys:Double>  <!-- incidental detail under a title -->
+            <sys:Double x:Key="TypeCaptionSize">14</sys:Double>   <!-- captions, badges, chips, status text -->
 
             <!-- The height the top nav row always occupies, switcher or no switcher.
 

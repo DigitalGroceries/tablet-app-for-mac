@@ -48,7 +48,7 @@
             <Setter Property="Template">
                 <ControlTemplate>
                     <StackPanel Spacing="4">
-                        <TextBlock Text="{TemplateBinding Header}" FontSize="13" Margin="2,0,0,0" />
+                        <TextBlock Text="{TemplateBinding Header}" FontSize="15" Margin="2,0,0,0" />
                         <!-- V31 (L7.17): sunk into the page like the tray below (Border.penBasicsInset), with smaller corners -->
                         <Border x:Name="GroupBox" Background="{DynamicResource SunkenPanelBrush}" BorderThickness="0" CornerRadius="10" Padding="13,9"
                                 BoxShadow="{DynamicResource SunkenPanelShadow}">
@@ -125,7 +125,7 @@
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
         <Style Selector="Border.penEndValue > TextBlock">
-            <Setter Property="FontSize" Value="15" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Foreground" Value="{DynamicResource LcdTextBrush}" />
+            <Setter Property="FontSize" Value="15" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Foreground" Value="{DynamicResource LcdGreenTextBrush}" /><!-- V32 2 Dec: "Use the same green colour for the Pen button functions LCD text." -->
             <Setter Property="HorizontalAlignment" Value="Center" /><Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="TextWrapping" Value="Wrap" /><Setter Property="TextAlignment" Value="Center" />
         </Style>
@@ -248,10 +248,12 @@
                     Icon="{StaticResource IconButtonPointer}" Opacity="{Binding CardOpacity}">
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                     <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding Label}" FontWeight="SemiBold"
+                        <!-- V32 (Digital Groceries, 2 Dec 2026: "The ExpressKeys page can take some font size enlargement for the names of the
+                             buttons and what is their assignment."): name 17, assignment 15. -->
+                        <TextBlock x:Name="KeyCardLabel" Text="{Binding Label}" FontWeight="SemiBold" FontSize="17"
                                    Foreground="{DynamicResource TextPrimaryBrush}"
                                    TextWrapping="Wrap" />
-                        <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" IsVisible="{Binding ShowSummary}"
+                        <TextBlock x:Name="KeyCardSummary" Text="{Binding Summary}" TextWrapping="Wrap" IsVisible="{Binding ShowSummary}" FontSize="15"
                                    Foreground="{DynamicResource TextSecondaryBrush}" />
                         <!-- V30 #200 B2: nothing on this key yet - say so, and offer to choose. Digital Groceries 23 Nov (test build 1): grey small links are not seen,
                              so the line is bold yellow (AttentionTextBrush) (Digital Groceries 19:23: 'These warning texts must be in bold yellow') and Choose is a real button. -->
@@ -473,7 +475,7 @@
                  Eraser / Mapping; More = OTA's own tabs (About, Calibration, Filters, JSON). -->
             <Border x:Name="WacomHeaderPane" Classes="wacomPane" Margin="0,6,0,0">
             <Grid x:Name="WacomHeader" ColumnDefinitions="78,20,*,20,26" RowDefinitions="Auto,Auto,Auto" RowSpacing="6" ColumnSpacing="3">
-                <TextBlock x:Name="LblDevice" Grid.Row="0" Text="Device:" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="13" />
+                <TextBlock x:Name="LblDevice" Grid.Row="0" Text="Device:" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="14" />
                 <RepeatButton Grid.Row="0" Grid.Column="1" Classes="wacomArrow" Content="&lt;" Tag="DeviceScroll" Click="OnTileScrollLeft" />
                 <Border Grid.Row="0" Grid.Column="2" Classes="wacomWell">
                     <ScrollViewer x:Name="DeviceScroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
@@ -497,7 +499,7 @@
                             IsEnabled="{Binding CanForgetTablet}"
                             ToolTip.Tip="Forget this tablet and its settings." />
                 </StackPanel>
-                <TextBlock x:Name="LblTool" Grid.Row="1" Text="Tool:" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="13" />
+                <TextBlock x:Name="LblTool" Grid.Row="1" Text="Tool:" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="14" />
                 <RepeatButton Grid.Row="1" Grid.Column="1" Classes="wacomArrow" Content="&lt;" Tag="ToolScroll" Click="OnTileScrollLeft" />
                 <Border Grid.Row="1" Grid.Column="2" Classes="wacomWell">
                     <ScrollViewer x:Name="ToolScroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
@@ -553,7 +555,7 @@
                             IsEnabled="{Binding CanRemovePen}"
                             ToolTip.Tip="Remove the selected pen's settings." />
                 </StackPanel>
-                <TextBlock x:Name="LblApplication" Grid.Row="2" Text="Application:" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="13" />
+                <TextBlock x:Name="LblApplication" Grid.Row="2" Text="Application:" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="14" />
                 <RepeatButton Grid.Row="2" Grid.Column="1" Classes="wacomArrow" Content="&lt;" Tag="ApplicationScroll" Click="OnTileScrollLeft" />
                 <Border Grid.Row="2" Grid.Column="2" Classes="wacomWell">
                     <ScrollViewer x:Name="ApplicationScroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
@@ -762,7 +764,7 @@
                                                 TickPlacement="BottomRight" NotchEvery="11"
                                                 Value="{Binding TouchSpeed}" ValueTextOverride="{Binding TouchSpeedText}"
                                                 Monospace="True" ValueWidth="40" />
-                            <TextBlock x:Name="TouchSpeedHint" Text="{Binding TouchSpeedHint}" TextWrapping="Wrap" FontSize="13"
+                            <TextBlock x:Name="TouchSpeedHint" Text="{Binding TouchSpeedHint}" TextWrapping="Wrap" FontSize="14"
                                        Foreground="{DynamicResource TextMutedBrush}" />
                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,6,0,0">
                                 <TextBlock x:Name="LblScrollMomentum" Text="{Binding ScrollMomentumLabel}"
@@ -773,7 +775,7 @@
                                     <TextBlock Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                                 </StackPanel>
                             </Grid>
-                            <TextBlock x:Name="ScrollMomentumHint" Text="{Binding ScrollMomentumHint}" TextWrapping="Wrap" FontSize="13"
+                            <TextBlock x:Name="ScrollMomentumHint" Text="{Binding ScrollMomentumHint}" TextWrapping="Wrap" FontSize="14"
                                        Foreground="{DynamicResource TextMutedBrush}" />
                         </StackPanel>
                     </StackPanel>
@@ -828,7 +830,7 @@
                                         Value="{Binding ActiveAreaSizePercent}" VerticalAlignment="Center" />
                                 <!-- V29 #140 (Digital Groceries): type the size, 10 to 100 %. -->
                                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
-                                    <TextBox x:Name="MapSizeBox" Classes="lcd" Width="58" MinWidth="0" HorizontalContentAlignment="Right" VerticalAlignment="Center"
+                                    <TextBox x:Name="MapSizeBox" Classes="lcd" Width="70" MinWidth="0" HorizontalContentAlignment="Right" VerticalAlignment="Center"
                                              FontWeight="SemiBold" MaxLength="7" Text="{Binding ActiveAreaSizeInput, UpdateSourceTrigger=LostFocus}"
                                              AutomationProperties.Name="Size value" />
                                     <TextBlock Text="%" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
@@ -1520,7 +1522,10 @@
                                                                 <!-- test build 3 (the owner, 1 Dec 2026): each Function with its slider sunken into its own frame -->
                                                                 <Border x:Name="RingModeBox" Grid.Column="1" Classes="wacomBox"><StackPanel>
                                                                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,2">
-                                                                        <TextBox x:Name="RingModeName" Text="{Binding Name, UpdateSourceTrigger=LostFocus}" FontSize="12" MinHeight="24" Padding="6,2"
+                                                                        <!-- V32 (Digital Groceries, 2 Dec 2026: "the Touch Ring menu to have sunken Function frames ... just like the LCD look on the Pen
+                                                                             buttons functions", "the font inside slightly bigger", "the functions (Rotate, Zoom, Brush size,,,) names should be
+                                                                             with green colour"): the name is a small dark screen (TextBox.lcd) with green 15 pt text. -->
+                                                                        <TextBox x:Name="RingModeName" Classes="lcd ringName" Text="{Binding Name, UpdateSourceTrigger=LostFocus}" FontSize="15" MinHeight="34" Padding="10,4"
                                                                                  Width="{Binding NameBoxWidth}" MinWidth="0" HorizontalAlignment="Left" VerticalContentAlignment="Center"
                                                                                  IsEnabled="{Binding CanEdit}" Watermark="Name"
                                                                                  AutomationProperties.Name="{Binding Title}" />
@@ -1749,22 +1754,22 @@
                                         <Slider x:Name="TipFeelSlider" Classes="compact" Minimum="-0.9" Maximum="0.9" Value="{Binding TipFeel}"
                                         TickFrequency="0.3" TickPlacement="BottomRight" IsEnabled="{Binding CanEditPressure}"
                                         VerticalAlignment="Center" AutomationProperties.Name="Tip Feel" />
-                                        <TextBox x:Name="TipFeelBox" Classes="lcd" Grid.Column="2" Width="48" MinWidth="0" VerticalAlignment="Center"
+                                        <TextBox x:Name="TipFeelBox" Classes="lcd" Grid.Column="2" Width="58" MinWidth="0" VerticalAlignment="Center"
                                         HorizontalContentAlignment="Right" FontWeight="SemiBold" MaxLength="6" IsEnabled="{Binding CanEditPressure}"
                                         Text="{Binding TipFeelInput, UpdateSourceTrigger=LostFocus}"
                                         ToolTip.Tip="1 is the softest, 100 the firmest, 50 the middle."
                                         AutomationProperties.Name="Tip Feel value" />
-                                        <Grid Grid.Row="1" ColumnDefinitions="*,*"><TextBlock x:Name="PenSoft" Text="Soft" FontSize="13" />
-                                        <TextBlock x:Name="PenFirm" Grid.Column="1" Text="Firm" FontSize="13" HorizontalAlignment="Right" /></Grid>
+                                        <Grid Grid.Row="1" ColumnDefinitions="*,*"><TextBlock x:Name="PenSoft" Text="Soft" FontSize="14" />
+                                        <TextBlock x:Name="PenFirm" Grid.Column="1" Text="Firm" FontSize="14" HorizontalAlignment="Right" /></Grid>
                                         </Grid>
                                         <Button x:Name="PenCustomise" Content="Customise…" HorizontalAlignment="Center" MinWidth="110" Click="OnCustomizeFeel"
                                         ToolTip.Tip="Open the pen tip's full pressure curve." />
-                                        <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0"><TextBlock x:Name="LblPenCurrentPressure" Text="Current pressure" FontSize="13" />
-                                        <TextBlock Grid.Column="1" x:Name="LivePressurePercent" Text="{Binding LiveTipPercentText}" FontSize="13" FontWeight="SemiBold"
+                                        <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0"><TextBlock x:Name="LblPenCurrentPressure" Text="Current pressure" FontSize="14" />
+                                        <TextBlock Grid.Column="1" x:Name="LivePressurePercent" Text="{Binding LiveTipPercentText}" FontSize="14" FontWeight="SemiBold"
                                         ToolTip.Tip="{Binding LiveTipInputText}" /></Grid>
                                         <ProgressBar Minimum="0" Maximum="1" Value="{Binding LiveTipPressure, FallbackValue=0, TargetNullValue=0}" Height="10" MinWidth="0" />
-                                        <Grid ColumnDefinitions="*,*"><TextBlock x:Name="LblPenClick" Text="Click" FontSize="13" />
-                                        <TextBlock x:Name="LblPenFull" Grid.Column="1" Text="Full" FontSize="13" HorizontalAlignment="Right" /></Grid>
+                                        <Grid ColumnDefinitions="*,*"><TextBlock x:Name="LblPenClick" Text="Click" FontSize="14" />
+                                        <TextBlock x:Name="LblPenFull" Grid.Column="1" Text="Full" FontSize="14" HorizontalAlignment="Right" /></Grid>
                                     </StackPanel>
                                     <StackPanel x:Name="EraserFeelPanel" Spacing="4" IsVisible="{Binding EraserSettingsShown}">
                                         <!-- V29 #180: the eraser's own curve (Digital Groceries 21 Nov: "1 Can you make them two different setting values?"). -->
@@ -1772,22 +1777,22 @@
                                         <Slider x:Name="EraserFeelSlider" Classes="compact" Minimum="-0.9" Maximum="0.9" Value="{Binding EraserFeel}"
                                         TickFrequency="0.3" TickPlacement="BottomRight" IsEnabled="{Binding CanEditPressure}"
                                         VerticalAlignment="Center" AutomationProperties.Name="Eraser Feel" />
-                                        <TextBox x:Name="EraserFeelBox" Classes="lcd" Grid.Column="2" Width="48" MinWidth="0" VerticalAlignment="Center"
+                                        <TextBox x:Name="EraserFeelBox" Classes="lcd" Grid.Column="2" Width="58" MinWidth="0" VerticalAlignment="Center"
                                         HorizontalContentAlignment="Right" FontWeight="SemiBold" MaxLength="6" IsEnabled="{Binding CanEditPressure}"
                                         Text="{Binding EraserFeelInput, UpdateSourceTrigger=LostFocus}"
                                         ToolTip.Tip="1 is the softest, 100 the firmest, 50 the middle."
                                         AutomationProperties.Name="Eraser Feel value" />
-                                        <Grid Grid.Row="1" ColumnDefinitions="*,*"><TextBlock x:Name="EraserSoft" Text="Soft" FontSize="13" />
-                                        <TextBlock x:Name="EraserFirm" Grid.Column="1" Text="Firm" FontSize="13" HorizontalAlignment="Right" /></Grid>
+                                        <Grid Grid.Row="1" ColumnDefinitions="*,*"><TextBlock x:Name="EraserSoft" Text="Soft" FontSize="14" />
+                                        <TextBlock x:Name="EraserFirm" Grid.Column="1" Text="Firm" FontSize="14" HorizontalAlignment="Right" /></Grid>
                                         </Grid>
                                         <Button x:Name="EraserCustomizeButton" Content="Customise…" HorizontalAlignment="Center" MinWidth="110" Click="OnCustomizeFeel"
                                         ToolTip.Tip="Open the eraser's full pressure curve." />
-                                        <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0"><TextBlock x:Name="LblEraserCurrentPressure" Text="Current pressure" FontSize="13" />
-                                        <TextBlock Grid.Column="1" x:Name="EraserPressurePercent" Text="{Binding LiveEraserPercentText}" FontSize="13" FontWeight="SemiBold"
+                                        <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0"><TextBlock x:Name="LblEraserCurrentPressure" Text="Current pressure" FontSize="14" />
+                                        <TextBlock Grid.Column="1" x:Name="EraserPressurePercent" Text="{Binding LiveEraserPercentText}" FontSize="14" FontWeight="SemiBold"
                                         ToolTip.Tip="{Binding LiveEraserInputText}" /></Grid>
                                         <ProgressBar Minimum="0" Maximum="1" Value="{Binding LiveEraserPressure, FallbackValue=0, TargetNullValue=0}" Height="10" MinWidth="0" />
-                                        <Grid ColumnDefinitions="*,*"><TextBlock x:Name="LblEraserClick" Text="Click" FontSize="13" />
-                                        <TextBlock x:Name="LblEraserFull" Grid.Column="1" Text="Full" FontSize="13" HorizontalAlignment="Right" /></Grid>
+                                        <Grid ColumnDefinitions="*,*"><TextBlock x:Name="LblEraserClick" Text="Click" FontSize="14" />
+                                        <TextBlock x:Name="LblEraserFull" Grid.Column="1" Text="Full" FontSize="14" HorizontalAlignment="Right" /></Grid>
                                     </StackPanel>
                                 </Panel>
                             </Border>
@@ -1802,7 +1807,7 @@
                                             Value="{Binding TipDoubleClickDistance}"
                                             TickFrequency="25" TickPlacement="BottomRight" VerticalAlignment="Center"
                                             AutomationProperties.Name="Double Click Fix" />
-                                    <TextBox x:Name="TipDoubleClickDistanceBox" Classes="lcd" Grid.Column="1" Width="48" MinWidth="0" VerticalAlignment="Center"
+                                    <TextBox x:Name="TipDoubleClickDistanceBox" Classes="lcd" Grid.Column="1" Width="58" MinWidth="0" VerticalAlignment="Center"
                                              HorizontalContentAlignment="Right" FontWeight="SemiBold"
                                              Text="{Binding TipDoubleClickDistance, UpdateSourceTrigger=LostFocus}"
                                              AutomationProperties.Name="Double Click Fix value" />
@@ -1813,7 +1818,7 @@
                                      card's full width (ru/bg 'По умолчанию'/'По подразбиране' then stay readable), and the button's
                                      word shrinks only if it still does not fit. -->
                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6">
-                                    <TextBlock x:Name="PenDoubleClickOff" Text="Off" FontSize="13" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="PenDoubleClickOff" Text="Off" FontSize="14" VerticalAlignment="Center" />
                                     <!-- Digital Groceries 9 Nov: "Default" is a button: one click sets the selected profile to 50. Same
                                          theme Button as the pen buttons' Default (PenSwitchCard penAction), in a compact size
                                          so the Off / Default / Large row keeps its height. -->
@@ -1824,14 +1829,14 @@
                                             AutomationProperties.Name="Default"
                                             ToolTip.Tip="50">
                                         <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
-                                            <TextBlock x:Name="PenDoubleClickDefault" Text="Default" FontSize="13" />
+                                            <TextBlock x:Name="PenDoubleClickDefault" Text="Default" FontSize="14" />
                                         </Viewbox>
                                     </Button>
-                                    <TextBlock x:Name="PenDoubleClickLarge" Grid.Column="2" Text="Large" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="PenDoubleClickLarge" Grid.Column="2" Text="Large" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Center" />
                                 </Grid>
                                 <TextBlock x:Name="PenDoubleClickNote"
                                            Text="How far the pen tip may wobble during a click before it counts as a drag. Off for drawing apps that need every movement."
-                                           FontSize="12" TextWrapping="Wrap"
+                                           FontSize="14" TextWrapping="Wrap"
                                            Foreground="{DynamicResource TextMutedBrush}" />
                             </StackPanel>
                         </HeaderedContentControl>
@@ -1842,14 +1847,14 @@
                                     <Slider x:Name="ManualTipPressureSlider" Classes="compact" Minimum="0" Maximum="1" SmallChange="0.01" LargeChange="0.1"
                                             TickFrequency="0.25" TickPlacement="BottomRight" VerticalAlignment="Center"
                                             Value="{Binding ManualTipPressure}" AutomationProperties.Name="Manual Pen Tip Pressure" />
-                                    <TextBox x:Name="ManualTipPressureBox" Classes="lcd" Grid.Column="1" Width="48" MinWidth="0" VerticalAlignment="Center"
+                                    <TextBox x:Name="ManualTipPressureBox" Classes="lcd" Grid.Column="1" Width="58" MinWidth="0" VerticalAlignment="Center"
                                              HorizontalContentAlignment="Right" Text="{Binding ManualTipPercent, UpdateSourceTrigger=LostFocus}"
                                              AutomationProperties.Name="Manual Pen Tip Pressure (%)" />
                                     <TextBlock Grid.Column="2" Text="%" VerticalAlignment="Center" />
                                 </Grid>
-                                <Grid ColumnDefinitions="*,*"><TextBlock Text="0%" FontSize="13" />
-                                    <TextBlock Grid.Column="1" Text="100%" FontSize="13" HorizontalAlignment="Right" /></Grid>
-                                <TextBlock x:Name="PenManualNote" Text="Used for every stroke while pressure sensitivity is off." FontSize="12" TextWrapping="Wrap"
+                                <Grid ColumnDefinitions="*,*"><TextBlock Text="0%" FontSize="14" />
+                                    <TextBlock Grid.Column="1" Text="100%" FontSize="14" HorizontalAlignment="Right" /></Grid>
+                                <TextBlock x:Name="PenManualNote" Text="Used for every stroke while pressure sensitivity is off." FontSize="14" TextWrapping="Wrap"
                                            Foreground="{DynamicResource TextMutedBrush}" />
                             </StackPanel>
                         </HeaderedContentControl>
@@ -1859,14 +1864,14 @@
                                     <Slider x:Name="ManualEraserPressureSlider" Classes="compact" Minimum="0" Maximum="1" SmallChange="0.01" LargeChange="0.1"
                                             TickFrequency="0.25" TickPlacement="BottomRight" VerticalAlignment="Center"
                                             Value="{Binding ManualEraserPressure}" AutomationProperties.Name="Manual Eraser Pressure" />
-                                    <TextBox x:Name="ManualEraserPressureBox" Classes="lcd" Grid.Column="1" Width="48" MinWidth="0" VerticalAlignment="Center"
+                                    <TextBox x:Name="ManualEraserPressureBox" Classes="lcd" Grid.Column="1" Width="58" MinWidth="0" VerticalAlignment="Center"
                                              HorizontalContentAlignment="Right" Text="{Binding ManualEraserPercent, UpdateSourceTrigger=LostFocus}"
                                              AutomationProperties.Name="Manual Eraser Pressure (%)" />
                                     <TextBlock Grid.Column="2" Text="%" VerticalAlignment="Center" />
                                 </Grid>
-                                <Grid ColumnDefinitions="*,*"><TextBlock Text="0%" FontSize="13" />
-                                    <TextBlock Grid.Column="1" Text="100%" FontSize="13" HorizontalAlignment="Right" /></Grid>
-                                <TextBlock x:Name="LblEraserManualNote" Text="Used for every eraser stroke while pressure sensitivity is off." FontSize="12" TextWrapping="Wrap"
+                                <Grid ColumnDefinitions="*,*"><TextBlock Text="0%" FontSize="14" />
+                                    <TextBlock Grid.Column="1" Text="100%" FontSize="14" HorizontalAlignment="Right" /></Grid>
+                                <TextBlock x:Name="LblEraserManualNote" Text="Used for every eraser stroke while pressure sensitivity is off." FontSize="14" TextWrapping="Wrap"
                                            Foreground="{DynamicResource TextMutedBrush}" />
                             </StackPanel>
                         </HeaderedContentControl>
@@ -2022,7 +2027,7 @@
                             </Grid>
                             </StackPanel>
                             </Viewbox>
-                            <TextBlock x:Name="RadialCentreHint" Text="{Binding RadialPreview.CentreHint}" FontSize="13" TextWrapping="Wrap"
+                            <TextBlock x:Name="RadialCentreHint" Text="{Binding RadialPreview.CentreHint}" FontSize="14" TextWrapping="Wrap"
                                        TextAlignment="Center" HorizontalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}"
                                        IsVisible="{Binding RadialPreview.HasCentreHint}" />
                             <!-- Build 17 (Digital Groceries' list 1, item 8): starts exactly where "Radial Menu Size" starts. -->
@@ -2037,7 +2042,7 @@
                                             TickPlacement="BottomRight" ctrl:SliderNotches.Every="10"
                                             Value="{Binding RadialPreview.Transparency, Mode=TwoWay}" VerticalAlignment="Center"
                                             AutomationProperties.Name="Menu transparency" />
-                                    <TextBox x:Name="RadialTransparencyBox" Classes="lcd" Grid.Column="2" Width="52" MinWidth="0" HorizontalContentAlignment="Right"
+                                    <TextBox x:Name="RadialTransparencyBox" Classes="lcd" Grid.Column="2" Width="62" MinWidth="0" HorizontalContentAlignment="Right"
                                              VerticalAlignment="Center" FontWeight="SemiBold" MaxLength="6"
                                              Text="{Binding RadialPreview.TransparencyInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                              AutomationProperties.Name="Menu transparency value" />
@@ -2048,7 +2053,7 @@
                                     <Slider x:Name="RadialSizeSlider" Classes="stops" Minimum="1" Maximum="10" TickFrequency="1" IsSnapToTickEnabled="True" TickPlacement="BottomRight"
                                             Value="{Binding RadialPreview.SizeStep, Mode=TwoWay}" VerticalAlignment="Center"
                                             AutomationProperties.Name="Menu size" />
-                                    <TextBox x:Name="RadialSizeBox" Classes="lcd" Grid.Column="2" Width="52" MinWidth="0" HorizontalContentAlignment="Right"
+                                    <TextBox x:Name="RadialSizeBox" Classes="lcd" Grid.Column="2" Width="62" MinWidth="0" HorizontalContentAlignment="Right"
                                              VerticalAlignment="Center" FontWeight="SemiBold" MaxLength="6"
                                              Text="{Binding RadialPreview.SizeInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                              AutomationProperties.Name="Menu size value" />
@@ -2093,7 +2098,7 @@
                                     <Slider x:Name="PaletteSizeSlider" Classes="stops" Minimum="1" Maximum="10" TickFrequency="1" IsSnapToTickEnabled="True" TickPlacement="BottomRight"
                                             Value="{Binding RadialPreview.PaletteSizeStep, Mode=TwoWay}" VerticalAlignment="Center"
                                             AutomationProperties.Name="Palette size" />
-                                    <TextBox x:Name="PaletteSizeBox" Classes="lcd" Grid.Column="2" Width="52" MinWidth="0" HorizontalContentAlignment="Right"
+                                    <TextBox x:Name="PaletteSizeBox" Classes="lcd" Grid.Column="2" Width="62" MinWidth="0" HorizontalContentAlignment="Right"
                                              VerticalAlignment="Center" FontWeight="SemiBold" MaxLength="6"
                                              Text="{Binding RadialPreview.PaletteSizeInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                              AutomationProperties.Name="Palette size value" />
@@ -2118,9 +2123,9 @@
                 <Border x:Name="FloatingKeyboardBox" Classes="penBasicsInset" Padding="17">
                     <Grid ColumnDefinitions="*,32,*" RowDefinitions="Auto,Auto,Auto,Auto">
                         <TextBlock x:Name="FloatingKeyboardHeading" Grid.ColumnSpan="3" Text="{Binding KeyboardLook.Heading}"
-                                   FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                   FontSize="18" FontWeight="SemiBold" Margin="0,0,0,6" />
                         <TextBlock x:Name="FloatingKeyboardIntro" Grid.Row="1" Grid.ColumnSpan="3" Text="{Binding KeyboardLook.Intro}"
-                                   TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,12" />
+                                   TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,12" />
                         <!-- Digital Groceries 20 Nov (build 7): "The keyboard should be shown in that menu the way the radial menu is shown on the top
                              part of the app page": the keyboard itself, at its size and transparency, with the Mac's layout. -->
                         <ctrl:KeyboardPreview x:Name="FloatingKeyboardPicture" Grid.Row="2" Grid.ColumnSpan="3" HorizontalAlignment="Center"
@@ -2130,42 +2135,42 @@
                         <StackPanel x:Name="FloatingKeyboardOpens" Grid.Row="3" Spacing="6">
                             <!-- V29 #160 (Digital Groceries 20 Nov ~09:18-09:24): pen button 1 held opens the keyboard (factory) or drags. -->
                             <StackPanel x:Name="KeyboardHoldRow" Spacing="6" IsVisible="{Binding HasPenButton1}" Margin="0,0,0,10">
-                                <TextBlock Text="{Binding HoldCaption}" FontSize="13" />
+                                <TextBlock Text="{Binding HoldCaption}" FontSize="14" />
                                 <ComboBox x:Name="KeyboardHoldBox" ItemsSource="{Binding HoldChoices}" SelectedIndex="{Binding HoldChoice, Mode=TwoWay}"
                                           MinWidth="220" IsEnabled="{Binding CanChooseHold}" AutomationProperties.Name="Holding pen button 1" />
-                                <TextBlock x:Name="KeyboardHoldNote" Text="{Binding HoldNote}" FontSize="13" TextWrapping="Wrap"
+                                <TextBlock x:Name="KeyboardHoldNote" Text="{Binding HoldNote}" FontSize="14" TextWrapping="Wrap"
                                            Foreground="{DynamicResource TextMutedBrush}" IsVisible="{Binding HoldOpensKeyboard}" />
-                                <TextBlock x:Name="KeyboardHoldOther" Text="{Binding HoldOtherNote}" FontSize="13" TextWrapping="Wrap"
+                                <TextBlock x:Name="KeyboardHoldOther" Text="{Binding HoldOtherNote}" FontSize="14" TextWrapping="Wrap"
                                            Foreground="{DynamicResource TextMutedBrush}" IsVisible="{Binding HoldIsOther}" />
                             </StackPanel>
-                            <TextBlock Text="{Binding KeyboardLook.SliceCaption}" FontSize="13" />
+                            <TextBlock Text="{Binding KeyboardLook.SliceCaption}" FontSize="14" />
                             <!-- Digital Groceries 20 Nov (build 7): the 'Put the keyboard there' button was confusing; choosing a slice puts it there. -->
                             <ComboBox x:Name="KeyboardSlotBox" ItemsSource="{Binding KeyboardSlots}" SelectedIndex="{Binding KeyboardSlot, Mode=TwoWay}"
                                       MinWidth="220" IsEnabled="{Binding CanPutKeyboard}" AutomationProperties.Name="Slice for the keyboard" />
-                            <TextBlock x:Name="KeyboardSlotStatus" Text="{Binding KeyboardStatus}" FontSize="13" TextWrapping="Wrap"
+                            <TextBlock x:Name="KeyboardSlotStatus" Text="{Binding KeyboardStatus}" FontSize="14" TextWrapping="Wrap"
                                        Foreground="{DynamicResource TextMutedBrush}"
                                        IsVisible="{Binding KeyboardStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                         </StackPanel>
                         <StackPanel x:Name="FloatingKeyboardLook" Grid.Row="3" Grid.Column="2" Spacing="4">
-                            <TextBlock Text="{Binding KeyboardLook.SizeCaption}" FontSize="13" />
+                            <TextBlock Text="{Binding KeyboardLook.SizeCaption}" FontSize="14" />
                             <Grid x:Name="KeyboardSizeRow" ColumnDefinitions="*,8,52,4,18">
                                 <Slider x:Name="KeyboardSizeSlider" Minimum="60" Maximum="300" TickPlacement="BottomRight" ctrl:SliderNotches.Every="30"
                                         TickFrequency="10" IsSnapToTickEnabled="False" SmallChange="5" LargeChange="20"
                                         Value="{Binding KeyboardLook.Size, Mode=TwoWay}" VerticalAlignment="Center"
                                         AutomationProperties.Name="Keyboard size" />
-                                <TextBox x:Name="KeyboardSizeBox" Classes="lcd" Grid.Column="2" Width="52" MinWidth="0" HorizontalContentAlignment="Right"
+                                <TextBox x:Name="KeyboardSizeBox" Classes="lcd" Grid.Column="2" Width="62" MinWidth="0" HorizontalContentAlignment="Right"
                                          VerticalAlignment="Center" FontWeight="SemiBold" MaxLength="6"
                                          Text="{Binding KeyboardLook.SizeInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                          AutomationProperties.Name="Keyboard size value" />
                                 <TextBlock Grid.Column="4" Text="%" VerticalAlignment="Center" FontWeight="SemiBold" />
                             </Grid>
-                            <TextBlock Text="{Binding KeyboardLook.TransparencyCaption}" FontSize="13" Margin="0,6,0,0" />
+                            <TextBlock Text="{Binding KeyboardLook.TransparencyCaption}" FontSize="14" Margin="0,6,0,0" />
                             <Grid x:Name="KeyboardTransparencyRow" ColumnDefinitions="*,8,52,4,18">
                                 <Slider x:Name="KeyboardTransparencySlider" Minimum="0" Maximum="60" TickFrequency="1" IsSnapToTickEnabled="True"
                                         TickPlacement="BottomRight" ctrl:SliderNotches.Every="10"
                                         Value="{Binding KeyboardLook.Transparency, Mode=TwoWay}" VerticalAlignment="Center"
                                         AutomationProperties.Name="Keyboard transparency" />
-                                <TextBox x:Name="KeyboardTransparencyBox" Classes="lcd" Grid.Column="2" Width="52" MinWidth="0" HorizontalContentAlignment="Right"
+                                <TextBox x:Name="KeyboardTransparencyBox" Classes="lcd" Grid.Column="2" Width="62" MinWidth="0" HorizontalContentAlignment="Right"
                                          VerticalAlignment="Center" FontWeight="SemiBold" MaxLength="6"
                                          Text="{Binding KeyboardLook.TransparencyInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                          AutomationProperties.Name="Keyboard transparency value" />

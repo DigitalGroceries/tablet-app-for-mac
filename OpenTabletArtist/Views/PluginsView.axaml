@@ -54,7 +54,7 @@
                             <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
                                 <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
-                                <TextBlock Text="{Binding Note}" TextWrapping="Wrap" FontSize="13"
+                                <TextBlock Text="{Binding Note}" TextWrapping="Wrap" FontSize="14"
                                            Foreground="{DynamicResource TextSecondaryBrush}"
                                            IsVisible="{Binding Note, Converter={StaticResource NonEmptyToBool}}" />
                                 <TextBlock Text="{Binding Version}"

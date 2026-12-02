@@ -21,6 +21,11 @@ public partial class TabletDetailViewModel
     // on with a button that doesn't open the radial menu gives that button the radial menu too; the dialog says so. Off: the radial
     // menu's buttons go back to what they did before it was switched on here (kept in the app settings), or to their own default;
     // the palette's Off keeps the radial menu and stops the double press opening the palette (the binding's NoPalette).
+    // V32 (Digital Groceries, 2 Dec 2026: "When the On / Off switch for the Radial menu is turned off, it automatically turns Off the Colour
+    // palette switch, so the user cant have just the Colour palette if they want." and "when I turn On the Colour palette button the turned
+    // Off radial menyu switch turns On"): the two switches are now separate. A button can open the colour palette alone (the binding's
+    // NoMenu, one press). Palette On on a button without the radial menu gives it the palette alone; Radial Off on a button that also
+    // opens the palette keeps the palette there (now with one press); Radial On never switches the palette on by itself (NoPalette).
 
     /// <summary>The page asks which pen button opens a menu: the title, a line under it and the choices; returns the index of the
     /// chosen one, or null on Cancel. Set by the view; tests set their own.</summary>
@@ -59,7 +64,7 @@ public partial class TabletDetailViewModel
         _menuSwitchQuiet = true;
         try
         {
-            RadialSwitchOn = pens.Any(RadialMenuBinding.Is);
+            RadialSwitchOn = pens.Any(RadialMenuBinding.OpensMenu);
             PaletteSwitchOn = pens.Any(RadialMenuBinding.OpensPalette);
         }
         finally { _menuSwitchQuiet = false; }
@@ -70,8 +75,10 @@ public partial class TabletDetailViewModel
 
     private IReadOnlyList<string> PenButtonChoices(bool twice)
     {
-        int n = WorkingBindings().PenButtons?.Count ?? 0;
-        return Enumerable.Range(1, n).Select(i => twice
+        var pens = WorkingBindings().PenButtons;
+        int n = pens?.Count ?? 0;
+        // V32 2 Dec: "pressed twice" only where that button opens the radial menu; on any other button one press opens the palette.
+        return Enumerable.Range(1, n).Select(i => twice && RadialMenuBinding.OpensMenu(pens![i - 1])
             ? Localizer.Te("menu_switch.button_twice", "Pen button {number}, pressed twice").Replace("{number}", i.ToString(System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)
             : Localizer.Te("menu_switch.button", "Pen button {number}").Replace("{number}", i.ToString(System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)).ToList();
     }
@@ -129,9 +136,20 @@ public partial class TabletDetailViewModel
                 Localizer.Te("menu_switch.radial_title", "Which pen button opens the radial menu?"),
                 Localizer.Te("menu_switch.radial_body", "Press that button and the radial menu opens where the pen is."), twice: false);
             if (button is not int n) { AppLog.Info("Radial menu switch: cancelled, it stays off."); AfterMenuSwitch(); return; }
-            RememberBefore(n);
-            AppLog.Info($"Radial menu switch: on, with pen button {n}.");
-            await ApplyPenSwitchBindingAsync(PenSwitchKind.PenButton, n, RadialMenuBinding.Make(RadialPreview?.CurrentJson()));
+            var had = WorkingBindings().PenButtons?.ElementAtOrDefault(n - 1);
+            if (RadialMenuBinding.IsPaletteOnly(had))
+            {
+                // the button already opens the palette: now one press opens the radial menu and two presses the palette
+                AppLog.Info($"Radial menu switch: on, with pen button {n} (its colour palette now opens with two presses).");
+                await ApplyPenSwitchBindingAsync(PenSwitchKind.PenButton, n, RadialMenuBinding.WithPalette(had!, true));
+            }
+            else
+            {
+                RememberBefore(n);
+                AppLog.Info($"Radial menu switch: on, with pen button {n} (the colour palette switch is left as it was).");
+                await ApplyPenSwitchBindingAsync(PenSwitchKind.PenButton, n,
+                    RadialMenuBinding.WithPalette(RadialMenuBinding.Make(RadialPreview?.CurrentJson()), false));
+            }
         }
         catch (Exception ex) { AppLog.Warn("Radial menu switch: switching it on failed.", ex); }
         AfterMenuSwitch();
@@ -146,9 +164,16 @@ public partial class TabletDetailViewModel
         {
             if (!CanSwitchMenus) { AfterMenuSwitch(); return; }
             var pens = WorkingBindings().PenButtons;
-            var openers = Enumerable.Range(1, pens?.Count ?? 0).Where(i => RadialMenuBinding.Is(pens![i - 1])).ToList();
+            var openers = Enumerable.Range(1, pens?.Count ?? 0).Where(i => RadialMenuBinding.OpensMenu(pens![i - 1])).ToList();
             foreach (var n in openers)
             {
+                var store = WorkingBindings().PenButtons![n - 1];
+                if (RadialMenuBinding.OpensPalette(store))
+                {
+                    // V32 2 Dec: the palette stays on this button, now with one press
+                    await ApplyPenSwitchBindingAsync(PenSwitchKind.PenButton, n, RadialMenuBinding.PaletteOnly(RadialMenuBinding.ReadMenuJson(store)));
+                    continue;
+                }
                 await ApplyPenSwitchBindingAsync(PenSwitchKind.PenButton, n, BeforeOrDefault(n));
                 AppSettings.Set(PreviousKey(n), "");
             }
@@ -168,18 +193,22 @@ public partial class TabletDetailViewModel
             if (!CanSwitchMenus) { AfterMenuSwitch(); return; }
             var button = await AskButtonAsync(
                 Localizer.Te("menu_switch.palette_title", "Which pen button opens the colour palette?"),
-                Localizer.Te("menu_switch.palette_body", "The colour palette opens when you press that button twice. Pressed once, the same button opens the radial menu."),
+                Localizer.Te("menu_switch.palette_body_v32", "On a button that opens the radial menu, the colour palette opens when you press it twice. On any other button, one press opens the colour palette."),
                 twice: true);
             if (button is not int n) { AppLog.Info("Colour palette switch: cancelled, it stays off."); AfterMenuSwitch(); return; }
             var store = WorkingBindings().PenButtons?.ElementAtOrDefault(n - 1);
-            if (RadialMenuBinding.Is(store))
+            if (RadialMenuBinding.OpensMenu(store))
+            {
                 await ApplyPenSwitchBindingAsync(PenSwitchKind.PenButton, n, RadialMenuBinding.WithPalette(store!, true));
+                AppLog.Info($"Colour palette switch: on, pen button {n} pressed twice.");
+            }
             else
             {
+                // V32 2 Dec: the palette alone on this button - the radial menu switch is left as it was
                 RememberBefore(n);
-                await ApplyPenSwitchBindingAsync(PenSwitchKind.PenButton, n, RadialMenuBinding.Make(RadialPreview?.CurrentJson()));
+                await ApplyPenSwitchBindingAsync(PenSwitchKind.PenButton, n, RadialMenuBinding.PaletteOnly(RadialPreview?.CurrentJson()));
+                AppLog.Info($"Colour palette switch: on, pen button {n} (one press, the colour palette alone).");
             }
-            AppLog.Info($"Colour palette switch: on, pen button {n} pressed twice.");
         }
         catch (Exception ex) { AppLog.Warn("Colour palette switch: switching it on failed.", ex); }
         AfterMenuSwitch();
@@ -195,8 +224,17 @@ public partial class TabletDetailViewModel
             if (!CanSwitchMenus) { AfterMenuSwitch(); return; }
             var pens = WorkingBindings().PenButtons;
             for (int i = 1; i <= (pens?.Count ?? 0); i++)
-                if (RadialMenuBinding.OpensPalette(pens![i - 1]))
-                    await ApplyPenSwitchBindingAsync(PenSwitchKind.PenButton, i, RadialMenuBinding.WithPalette(pens[i - 1]!, false));
+            {
+                var store = WorkingBindings().PenButtons![i - 1];
+                if (RadialMenuBinding.IsPaletteOnly(store))
+                {
+                    // V32 2 Dec: a palette-only button goes back to what it did before
+                    await ApplyPenSwitchBindingAsync(PenSwitchKind.PenButton, i, BeforeOrDefault(i));
+                    AppSettings.Set(PreviousKey(i), "");
+                }
+                else if (RadialMenuBinding.OpensPalette(store))
+                    await ApplyPenSwitchBindingAsync(PenSwitchKind.PenButton, i, RadialMenuBinding.WithPalette(store!, false));
+            }
             AppLog.Info("Colour palette switch: off (pressing the radial menu's button twice no longer opens it).");
         }
         catch (Exception ex) { AppLog.Warn("Colour palette switch: switching it off failed.", ex); }

@@ -76,7 +76,7 @@ public class BuildR4HomeTests
             var line = view.GetVisualDescendants().OfType<TextBlock>()
                 .Single(t => t.Classes.Contains("attentionNotice") && t.Text == issue.Title);
             Assert.True(line.IsEffectivelyVisible);
-            Assert.True(line.FontSize <= 13);
+            Assert.True(line.FontSize <= 14);   // V32 2 Dec: notes are 14 (his three text sizes: 18, 15, 14)
             Assert.Equal(TextTrimming.CharacterEllipsis, line.TextTrimming);   // one line
             Assert.DoesNotContain("Needs attention", Texts(view));
         }

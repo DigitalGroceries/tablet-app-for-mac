@@ -41,6 +41,12 @@ public class RadialMenuBinding : IStateBinding
     [Property("No colour palette"), ToolTip("Pressing this button twice does not open the colour palette.")]
     public bool NoPalette { set; get; }
 
+    /// <summary>V32 (Digital Groceries, 2 Dec 2026: "When the On / Off switch for the Radial menu is turned off, it automatically turns Off the
+    /// Colour palette switch, so the user cant have just the Colour palette"): true = this button opens the colour palette alone, with one
+    /// press, and never the radial menu. False by default, so settings saved before this are unchanged.</summary>
+    [Property("Colour palette only"), ToolTip("One press opens the colour palette; this button never opens the radial menu.")]
+    public bool NoMenu { set; get; }
+
     [Resolved] public IVirtualKeyboard? Keyboard { set; get; }
     [Resolved] public IMouseButtonHandler? Pointer { set; get; }
 
@@ -263,6 +269,19 @@ public static class RadialMenuState
         lock (Gate)
         {
             var now = Environment.TickCount64;
+            if (binding.NoMenu)
+            {
+                // V32 2 Dec 2026: the colour palette alone. One press opens it at the pointer; a press while it is open closes it.
+                // No double press here, and the radial menu (opened by another button) is left as it is.
+                _lastPressAt = long.MinValue / 2;
+                _menuBeforePress = null;
+                _s = PaletteSurface;
+                if (PaletteSurface.Top != null) { CloseLocked("palette button pressed again"); return; }
+                if (File.Exists(OffFlagPath) || CursorProvider() is not { } pp) return;
+                OpenLocked(binding, null, pp.X, pp.Y, beside: true);
+                Log.Write("Radial menu", "Palette-only button: colour palette.", LogLevel.Debug);
+                return;
+            }
             // Digital Groceries 19 Nov: a double press of the SAME button (Grok's review: another button pressed quickly is two single presses).
             bool quick = !binding.NoPalette && now - _lastPressAt <= DoublePressMs && _menuBeforePress is { } first && ReferenceEquals(first.Pressed, binding);
             if (quick)

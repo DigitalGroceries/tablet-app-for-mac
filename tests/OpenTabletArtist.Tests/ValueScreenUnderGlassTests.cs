@@ -36,6 +36,11 @@ public class ValueScreenUnderGlassTests
             var text = ((ISolidColorBrush)Res(step, "LcdTextBrush")).Color;
             Assert.All(stops, s => Assert.True(LightnessService.Contrast(text, s.Color) >= 7.0,
                 $"step {step}: the screen's words must be easy to read on it ({LightnessService.Contrast(text, s.Color):0.0}:1)"));
+            // V32 2 Dec 2026: the values themselves are green (LcdGreenTextBrush). At least 5.5:1 on every part of every screen (the worst,
+            // the glass's top on step 4, is 5.9:1; the usual reading standard is 4.5:1). A brighter green turns mint-white.
+            var green = ((ISolidColorBrush)Res(step, "LcdGreenTextBrush")).Color;
+            Assert.All(stops, s => Assert.True(LightnessService.Contrast(green, s.Color) >= 5.5,
+                $"step {step}: the green values must be easy to read ({LightnessService.Contrast(green, s.Color):0.0}:1)"));
         }
     }
 

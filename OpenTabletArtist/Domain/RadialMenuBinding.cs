@@ -20,6 +20,11 @@ public static class RadialMenuBinding
     public const string MenuProperty = "Menu";
     /// <summary>V30 build 4: the plugin's NoPalette (pressing the button twice does not open the colour palette).</summary>
     public const string NoPaletteProperty = "NoPalette";
+    /// <summary>V32 (Digital Groceries, 2 Dec 2026): the plugin's NoMenu - the button opens the colour palette alone, with one press.</summary>
+    public const string NoMenuProperty = "NoMenu";
+
+    private static bool Flag(PluginSettingStore? store, string property) =>
+        store?.Settings?.FirstOrDefault(s => s.Property == property)?.GetValue<bool>() ?? false;
 
     public static bool Is(PluginSettingStore? store) => store?.Path == BindingTypeName;
 
@@ -38,7 +43,22 @@ public static class RadialMenuBinding
 
     /// <summary>V30 build 4: does pressing this radial-menu button twice open the colour palette? (Yes unless NoPalette is set.)</summary>
     public static bool OpensPalette(PluginSettingStore? store) =>
-        Is(store) && !(store!.Settings?.FirstOrDefault(s => s.Property == NoPaletteProperty)?.GetValue<bool>() ?? false);
+        Is(store) && (IsPaletteOnly(store) || !Flag(store, NoPaletteProperty));
+
+    /// <summary>V32 2 Dec 2026: does this button open the colour palette alone (one press, no radial menu)?</summary>
+    public static bool IsPaletteOnly(PluginSettingStore? store) => Is(store) && Flag(store, NoMenuProperty);
+
+    /// <summary>V32 2 Dec 2026: does this button open the radial menu (a palette-only button does not)?</summary>
+    public static bool OpensMenu(PluginSettingStore? store) => Is(store) && !IsPaletteOnly(store);
+
+    /// <summary>V32 2 Dec 2026: a button that opens the colour palette alone, with one press. The menu JSON rides along because the
+    /// palette's colours and size live in it.</summary>
+    public static PluginSettingStore PaletteOnly(string? menuJson)
+    {
+        var store = Make(menuJson);
+        store.Settings.Add(new PluginSetting(NoMenuProperty, true));
+        return store;
+    }
 
     /// <summary>A copy of a radial-menu binding with the palette on or off (the menu kept).</summary>
     public static PluginSettingStore WithPalette(PluginSettingStore store, bool palette)
