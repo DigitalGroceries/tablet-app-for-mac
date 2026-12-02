@@ -1,0 +1,25 @@
+using System.IO;
+using Xunit;
+
+namespace OpenTabletArtist.Tests;
+
+/// <summary>Release step 9a (Digital Groceries, 2 Dec 2026: "the manual built into the app must be up to date before the app is
+/// packed"): the in-app manual describes each Version 33 change. Every V33 change that users can see adds its line here when it is
+/// built, so the pack (which runs every test) refuses an app whose manual doesn't describe it.</summary>
+public class ManualV33Tests
+{
+    static string Manual()
+    {
+        var d = new DirectoryInfo(System.AppContext.BaseDirectory);
+        while (d != null && !File.Exists(Path.Combine(d.FullName, "OpenTabletArtist", "AppTray.cs"))) d = d.Parent;
+        Assert.NotNull(d);
+        return File.ReadAllText(Path.Combine(d!.FullName, "OpenTabletArtist", "Assets", "manual", "manual.md"));
+    }
+
+    [Theory]
+    [InlineData("#269 green shortcut boxes", "Every shortcut box is a small dark screen with the keys in green")]
+    [InlineData("#271/#272 number circles", "Its number circle on the left is as tall as that screen and level with it")]
+    [InlineData("#273 tab name", "**Dial** on the 2025 Intuos Pro")]
+    public void The_manual_describes_the_change(string task, string words) =>
+        Assert.True(Manual().Contains(words), $"{task}: the in-app manual does not describe it yet (release step 9a)");
+}
