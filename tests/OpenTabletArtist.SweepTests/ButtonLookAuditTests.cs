@@ -116,7 +116,10 @@ public class ButtonLookAuditTests
     {
         using var mac = UiPlatform.PretendMac();   // pages laid out as on Digital Groceries' Mac (the pen cards' Change… / Default)
         Hook();
-        V31ThemeShots.Choose(theme);
+        // V33 #270 (2 Dec 2026): no falling petals while the audit walks the pages. They redrew 30 times a second during every wait,
+        // so the Burgundy and Rose looks took about 9 of the class's 10.5 minutes; without them the class takes 2 minutes. The petals
+        // fall at random places, so they gave no fixed backdrop to measure words against anyway.
+        V31ThemeShots.Choose(theme).PetalsEnabled = false;
         var all = new List<Look>();
         var words = new List<ReadabilityAudit.Word>();
         // V31 (task list L7.23): the mockup's slider on every page, window and menu - a sunken recess with a groove, a handle
@@ -308,7 +311,7 @@ public class ButtonLookAuditTests
                 wordLines.Add("");
             }
         }
-        finally { V31ThemeShots.Choose(ThemeService.Wacom); LightnessService.Set(0); }
+        finally { V31ThemeShots.Choose(ThemeService.Wacom).PetalsEnabled = true; LightnessService.Set(0); }
         Directory.CreateDirectory(Dir);
         File.WriteAllLines(Path.Combine(Dir, "button-looks.md"), lines);
         wordLines.AddRange(low.Distinct().Select(x => "LOW " + x));
