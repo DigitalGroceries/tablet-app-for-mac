@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
@@ -90,8 +91,14 @@ internal static class AddApplicationDialog
             var picked = Pick(paths, MacFrontmostApp.FromAppPath);
             if (picked.Count == 0)
             {
+                // V33 #282: a folder holding several applications isn't guessed; say so and name them.
+                var several = paths.Select(AppsInside).FirstOrDefault(a => a.Count > 1);
                 await Dialogs.ShowMessageAsync(Localizer.T("tablet.app.add_title"),
-                    Localizer.T("tablet.app.browse_invalid"), dialog);
+                    several != null
+                        ? Localizer.Te("tablet.app.browse_several", "That folder holds several applications: {apps}. Choose the one you want.")
+                            .Replace("{apps}", string.Join(", ", several.Select(a => Path.GetFileNameWithoutExtension(a))), StringComparison.Ordinal)
+                        : Localizer.T("tablet.app.browse_invalid"),
+                    dialog);
                 return;
             }
             chosen.AddRange(picked);
@@ -113,8 +120,29 @@ internal static class AddApplicationDialog
 
     /// <summary>Turns picked .app paths into candidates, skipping anything that isn't an app and duplicates.
     /// Pure apart from <paramref name="fromPath"/>; unit-tested.</summary>
-    internal static IReadOnlyList<MacAppCandidate> Pick(IEnumerable<string> paths, Func<string, MacAppCandidate?> fromPath)
-        => Distinct(paths.Select(fromPath).OfType<MacAppCandidate>());
+    internal static IReadOnlyList<MacAppCandidate> Pick(IEnumerable<string> paths, Func<string, MacAppCandidate?> fromPath,
+        Func<string, IReadOnlyList<string>>? appsInside = null)
+        => Distinct(paths.Select(p => fromPath(p) ?? (OnlyAppIn(p, appsInside ?? AppsInside) is { } one ? fromPath(one) : null))
+            .OfType<MacAppCandidate>());
+
+    /// <summary>V33 #282 (Digital Groceries, 2 Dec 2026: he picked the "Adobe Illustrator 2027" folder, not the .app inside it, and got "That
+    /// does not look like a macOS application"): a folder holding exactly one application stands for that application. A folder with
+    /// several is not guessed (see <see cref="AppsInside"/> and the dialog's message).</summary>
+    internal static string? OnlyAppIn(string folder, Func<string, IReadOnlyList<string>> appsInside) =>
+        folder.TrimEnd('/').EndsWith(".app", StringComparison.OrdinalIgnoreCase) ? null
+        : appsInside(folder) is { Count: 1 } apps ? apps[0] : null;
+
+    /// <summary>The applications (.app) directly inside <paramref name="folder"/>, by name.</summary>
+    internal static IReadOnlyList<string> AppsInside(string folder)
+    {
+        try
+        {
+            return Directory.Exists(folder)
+                ? Directory.EnumerateDirectories(folder, "*.app").OrderBy(p => p, StringComparer.OrdinalIgnoreCase).ToList()
+                : Array.Empty<string>();
+        }
+        catch (Exception ex) { AppLog.Warn($"Add application: couldn't look inside {folder}.", ex); return Array.Empty<string>(); }
+    }
 
     /// <summary>One entry per bundle id, first one wins (case-insensitive, like the profile store).</summary>
     internal static IReadOnlyList<MacAppCandidate> Distinct(IEnumerable<MacAppCandidate> candidates)

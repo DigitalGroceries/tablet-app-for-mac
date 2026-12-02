@@ -60,6 +60,27 @@ public class BuildV14Tests
         Assert.Equal(new[] { "Affinity", "Rhino 8" }, picked.Select(c => c.DisplayName));
     }
 
+    /// <summary>V33 #282 (Digital Groceries, 2 Dec 2026): picking the folder an application sits in (Adobe's "Adobe Illustrator 2027" folder)
+    /// adds the one application inside it; a folder with several applications, or none, is not guessed.</summary>
+    [Fact]
+    public void A_folder_with_one_app_stands_for_that_app()
+    {
+        var known = new Dictionary<string, MacAppCandidate>
+        {
+            ["/Applications/Adobe Illustrator 2027/Adobe Illustrator 2027.app"] =
+                new("com.adobe.illustrator", "Adobe Illustrator 2027", "/Applications/Adobe Illustrator 2027/Adobe Illustrator 2027.app"),
+        };
+        var inside = new Dictionary<string, IReadOnlyList<string>>
+        {
+            ["/Applications/Adobe Illustrator 2027"] = new[] { "/Applications/Adobe Illustrator 2027/Adobe Illustrator 2027.app" },
+            ["/Applications/Utilities"] = new[] { "/Applications/Utilities/Terminal.app", "/Applications/Utilities/Disk Utility.app" },
+        };
+        IReadOnlyList<string> Inside(string p) => inside.TryGetValue(p, out var a) ? a : System.Array.Empty<string>();
+        var picked = AddApplicationDialog.Pick(new[] { "/Applications/Adobe Illustrator 2027", "/Applications/Utilities", "/Users/x/Documents" },
+            p => known.TryGetValue(p, out var c) ? c : null, Inside);
+        Assert.Equal(new[] { "Adobe Illustrator 2027" }, picked.Select(c => c.DisplayName));
+    }
+
     [Fact]
     public void PickedApps_WithoutBundleId_AreSkipped()
     {

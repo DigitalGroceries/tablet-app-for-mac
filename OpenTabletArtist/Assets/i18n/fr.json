@@ -198,6 +198,7 @@
   "tablet.tab.dial": "Dial",
   "tablet.dial.n": "Dial {number}",
   "tablet.dial.enable_all": "Dials",
+  "tablet.app.browse_several": "That folder holds several applications: {apps}. Choose the one you want.",
   "home.add_tablet": "Add a new tablet",
   "binding.strip.toggle": "Touch Strip toggle",
   "binding.strip.toggle_left": "Left Touch Strip toggle",

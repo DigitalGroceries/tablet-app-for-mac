@@ -24,6 +24,7 @@ public class ManualV33Tests
     [InlineData("#267 (a) 3D Touch Ring", "the ring, drawn with a raised rim and a sunken groove round a flat middle")]
     [InlineData("#267 / #273 dial and strip pictures", "a **dial** with ridges round its rim")]
     [InlineData("#267 step 5 dial toggle", "the ExpressKey in the middle of the keys next to it switches its modes, as Wacom's **Dial toggle** does")]
+    [InlineData("#282 a folder stands for its app", "you can also choose the folder an app sits in")]
     [InlineData("#279 Add a new tablet", "so you can set up another model, for example one you are going to buy, without unplugging or forgetting the one you have")]
     [InlineData("#278 application icons", "each tile with the app's own icon, as the Finder shows it")]
     [InlineData("#259 ExpressKey Remote", "Wacom's ExpressKey Remote (EKR-100) works through its USB receiver")]

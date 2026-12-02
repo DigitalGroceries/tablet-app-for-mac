@@ -30,6 +30,7 @@ public class SpanishLeftoversTests
         ["tablet.key.n"] = "V33 #267: Wacom key name with its number (ExpressKey), kept in English like tablet.tab.expresskeys",
         ["binding.dial.toggle"] = "V33 #267: Wacom function name (Dial toggle), kept in English until a second reader checks (team rule 7.8)",
         ["binding.dial.text"] = "V33 #267: new sentence, kept in English until a second reader checks a Spanish one (team rule 7.8)",
+        ["tablet.app.browse_several"] = "V33 #282: new sentence, kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["binding.strip.toggle"] = "V33 #273: new text, kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["binding.strip.toggle_left"] = "V33 #273: new text, kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["binding.strip.toggle_right"] = "V33 #273: new text, kept in English until a second reader checks a Spanish one (team rule 7.8)",
