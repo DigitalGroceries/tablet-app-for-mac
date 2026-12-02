@@ -355,6 +355,26 @@ public sealed partial class AppProfileTile : ObservableObject
     /// <summary>V30 build 5: this tile is lit when its table is the one the page shows (see TabletDetailViewModel.IsAllAppSelected).</summary>
     [ObservableProperty] private bool _isSelected;
 
+    private Avalonia.Media.Imaging.Bitmap? _icon;
+    private bool _iconRead;
+    /// <summary>V33 #278: the application's own icon (<see cref="Services.MacAppIcon"/>), or null: then the tile keeps its drawn placeholder.</summary>
+    public Avalonia.Media.Imaging.Bitmap? Icon
+    {
+        get
+        {
+            if (_iconRead) return _icon;
+            _iconRead = true;
+            if (Services.MacAppIcon.Png(BundleId, AppPath) is { Length: > 0 } png)
+            {
+                try { _icon = new Avalonia.Media.Imaging.Bitmap(new System.IO.MemoryStream(png)); }
+                catch (Exception ex) { Services.AppLog.Warn($"Application row: the icon of {BundleId} could not be read.", ex); }
+            }
+            return _icon;
+        }
+    }
+
+    public bool HasIcon => Icon != null;
+
     public static AppProfileTile From(PerAppProfile p) => new()
     {
         BundleId = p.BundleId,

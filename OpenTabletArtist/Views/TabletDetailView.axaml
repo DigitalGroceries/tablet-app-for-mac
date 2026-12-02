@@ -584,7 +584,11 @@
                                                      IsChecked="{Binding IsSelected, Mode=OneWay}"
                                                      ToolTip.Tip="{Binding BundleId}">
                                             <StackPanel Spacing="2">
-                                                <Viewbox Width="34" Height="26">
+                                                <!-- V33 #278 (Digital Groceries, 2 Dec 2026): the application's own icon, as Wacom's driver shows it;
+                                                     the drawn placeholder only when macOS gives none. -->
+                                                <Image x:Name="AppTileIcon" Source="{Binding Icon}" Width="26" Height="26" IsVisible="{Binding HasIcon}"
+                                                       RenderOptions.BitmapInterpolationMode="HighQuality" HorizontalAlignment="Center" />
+                                                <Viewbox Width="34" Height="26" IsVisible="{Binding !HasIcon}">
                                                     <Canvas Width="34" Height="26">
                                                         <Rectangle Canvas.Left="7" Canvas.Top="2" Width="20" Height="22" RadiusX="3" RadiusY="3" Classes="tileIcon" />
                                                         <Rectangle Canvas.Left="11" Canvas.Top="6" Width="12" Height="8" Fill="{DynamicResource WacomTileWellBrush}" Opacity="0.55" />

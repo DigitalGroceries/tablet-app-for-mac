@@ -49,6 +49,19 @@ public static class ObjCSelectors
     public const string IsKeyWindow = "isKeyWindow";
     public const string SetMovable = "setMovable:";
     public const string SetMovableByWindowBackground = "setMovableByWindowBackground:";
+    // V33 #278: each application's own icon on the Application row (MacAppIcon).
+    public const string UrlForApplicationWithBundleIdentifier = "URLForApplicationWithBundleIdentifier:";
+    public const string Path = "path";
+    public const string IconForFile = "iconForFile:";
+    public const string SetSize = "setSize:";
+    public const string CgImageForProposedRect = "CGImageForProposedRect:context:hints:";
+    public const string Alloc = "alloc";
+    public const string InitWithCgImage = "initWithCGImage:";
+    public const string Dictionary = "dictionary";
+    public const string RepresentationUsingType = "representationUsingType:properties:";
+    public const string Length = "length";
+    public const string Bytes = "bytes";
+    public const string Release = "release";
 
     public static IReadOnlyList<string> All { get; } = new[]
     {
@@ -60,6 +73,8 @@ public static class ObjCSelectors
         SetOpaque, SetBackgroundColor, ClearColor,
         CurrentEvent, Type, Timestamp, PerformWindowDragWithEvent, Screens, FirstObject, IsKeyWindow,
         SetMovable, SetMovableByWindowBackground,
+        UrlForApplicationWithBundleIdentifier, Path, IconForFile, SetSize, CgImageForProposedRect, Alloc, InitWithCgImage, Dictionary,
+        RepresentationUsingType, Length, Bytes, Release,
     };
 }
 

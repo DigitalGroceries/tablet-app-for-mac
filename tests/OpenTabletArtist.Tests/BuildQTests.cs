@@ -62,6 +62,8 @@ public class ObjCSelectorTests
             "setOpaque:", "setBackgroundColor:", "clearColor",
             "currentEvent", "type", "timestamp", "performWindowDragWithEvent:", "screens", "firstObject", "isKeyWindow",
             "setMovable:", "setMovableByWindowBackground:",
+            "URLForApplicationWithBundleIdentifier:", "path", "iconForFile:", "setSize:", "CGImageForProposedRect:context:hints:", "alloc",
+            "initWithCGImage:", "dictionary", "representationUsingType:properties:", "length", "bytes", "release",
         };
         Assert.Equal(expected, OpenTabletArtist.Services.ObjCSelectors.All);
         Assert.DoesNotContain("mainApp", OpenTabletArtist.Services.ObjCSelectors.All);
