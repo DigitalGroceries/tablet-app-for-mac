@@ -9,7 +9,7 @@
   ],
   "groups": [
     {
-      "group": "Drawing",
+      "group": "Tools",
       "actions": [
         {
           "name": "Paintbrush",
@@ -65,12 +65,7 @@
           "name": "Eyedropper",
           "keys": "I",
           "official": "Eyedropper Tool: I"
-        }
-      ]
-    },
-    {
-      "group": "Select and move",
-      "actions": [
+        },
         {
           "name": "Selection",
           "keys": "V",

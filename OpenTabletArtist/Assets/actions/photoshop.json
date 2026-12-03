@@ -54,7 +54,7 @@
       ]
     },
     {
-      "group": "Brush",
+      "group": "Tools",
       "actions": [
         {
           "name": "Brush Tool",
@@ -71,41 +71,6 @@
           "keys": "I",
           "official": "Eyedropper Tool (I)"
         },
-        {
-          "name": "Decrease Brush Size",
-          "keys": "LeftBracket",
-          "official": "Decrease Brush Size ([)"
-        },
-        {
-          "name": "Increase Brush Size",
-          "keys": "RightBracket",
-          "official": "Increase Brush Size (])"
-        },
-        {
-          "name": "Decrease Brush Hardness",
-          "keys": "Shift+LeftBracket",
-          "official": "Decrease Brush Hardness ({)"
-        },
-        {
-          "name": "Increase Brush Hardness",
-          "keys": "Shift+RightBracket",
-          "official": "Increase Brush Hardness (})"
-        },
-        {
-          "name": "Default Colors",
-          "keys": "D",
-          "official": "Default Foreground/Background Colors (D)"
-        },
-        {
-          "name": "Switch Colors",
-          "keys": "X",
-          "official": "Switch Foreground/Background Colors (X)"
-        }
-      ]
-    },
-    {
-      "group": "Tools",
-      "actions": [
         {
           "name": "Move Tool",
           "keys": "V",
@@ -175,6 +140,41 @@
           "name": "Quick Mask",
           "keys": "Q",
           "official": "Toggle Standard/Quick Mask Modes (Q)"
+        }
+      ]
+    },
+    {
+      "group": "Brush and colours",
+      "actions": [
+        {
+          "name": "Decrease Brush Size",
+          "keys": "LeftBracket",
+          "official": "Decrease Brush Size ([)"
+        },
+        {
+          "name": "Increase Brush Size",
+          "keys": "RightBracket",
+          "official": "Increase Brush Size (])"
+        },
+        {
+          "name": "Decrease Brush Hardness",
+          "keys": "Shift+LeftBracket",
+          "official": "Decrease Brush Hardness ({)"
+        },
+        {
+          "name": "Increase Brush Hardness",
+          "keys": "Shift+RightBracket",
+          "official": "Increase Brush Hardness (})"
+        },
+        {
+          "name": "Default Colors",
+          "keys": "D",
+          "official": "Default Foreground/Background Colors (D)"
+        },
+        {
+          "name": "Switch Colors",
+          "keys": "X",
+          "official": "Switch Foreground/Background Colors (X)"
         }
       ]
     },

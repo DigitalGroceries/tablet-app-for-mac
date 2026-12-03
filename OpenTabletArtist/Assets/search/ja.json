@@ -80,6 +80,11 @@
     "route": "home"
   },
   {
+    "text": "Tablet App for Mac は無料の、アーティスト向けタブレットアプリです。",
+    "path": "ホーム",
+    "route": "home"
+  },
+  {
     "text": "ブラシ",
     "path": "Scribble",
     "route": "scribble"

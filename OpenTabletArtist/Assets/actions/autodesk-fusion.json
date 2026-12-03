@@ -95,7 +95,12 @@
           "name": "Dimension",
           "keys": "D",
           "official": "Sketch Dimension: D"
-        },
+        }
+      ]
+    },
+    {
+      "group": "Inspect",
+      "actions": [
         {
           "name": "Measure",
           "keys": "I",

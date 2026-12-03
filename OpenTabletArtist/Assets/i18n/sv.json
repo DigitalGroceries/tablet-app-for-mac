@@ -917,5 +917,8 @@
   "backup.import.done_restart": "Settings from {file} are in use. The app restarts now to finish. Your previous settings were backed up first ({backup}).",
   "backup.import.done_reopen": "Settings from {file} are in use. Quit and reopen the app to finish. Your previous settings were backed up first ({backup}).",
   "backup.import.notice": "Settings from {file} were imported. Your previous settings are kept under Automatic backups ({backup}).",
-  "tablet.expresskeys.label_hint": "Type a name in the green box to remember what the button does."
+  "tablet.expresskeys.label_hint": "Type a name in the green box to remember what the button does.",
+  "tablet.key.find": "Search tool or action",
+  "tablet.key.find_hint": "Type what it should do, for example: colour picker",
+  "tablet.key.find_none": "Nothing found. Try other words, or pick from the list in the menu."
 }

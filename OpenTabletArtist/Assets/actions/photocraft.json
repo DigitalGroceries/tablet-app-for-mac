@@ -9,7 +9,7 @@
   ],
   "groups": [
     {
-      "group": "Painting",
+      "group": "Tools",
       "actions": [
         {
           "name": "Brush",
@@ -22,39 +22,9 @@
           "official": "Eraser Tool: E"
         },
         {
-          "name": "Smaller Brush",
-          "keys": "LeftBracket",
-          "official": "Decrease Brush Size: ["
-        },
-        {
-          "name": "Bigger Brush",
-          "keys": "RightBracket",
-          "official": "Increase Brush Size: ]"
-        },
-        {
-          "name": "Softer Brush",
-          "keys": "Shift+LeftBracket",
-          "official": "Decrease Brush Hardness: Shift+["
-        },
-        {
-          "name": "Harder Brush",
-          "keys": "Shift+RightBracket",
-          "official": "Increase Brush Hardness: Shift+]"
-        },
-        {
           "name": "Eyedropper",
           "keys": "I",
           "official": "Eyedropper Tool: I"
-        },
-        {
-          "name": "Default Colors",
-          "keys": "D",
-          "official": "Default Foreground and Background Colors: D"
-        },
-        {
-          "name": "Swap Colors",
-          "keys": "X",
-          "official": "Switch Foreground and Background Colors: X"
         },
         {
           "name": "Clone Stamp",
@@ -80,12 +50,7 @@
           "name": "Gradient",
           "keys": "G",
           "official": "Gradient Tool: G"
-        }
-      ]
-    },
-    {
-      "group": "Tools",
-      "actions": [
+        },
         {
           "name": "Move",
           "keys": "V",
@@ -149,6 +114,41 @@
       ]
     },
     {
+      "group": "Brush and colours",
+      "actions": [
+        {
+          "name": "Smaller Brush",
+          "keys": "LeftBracket",
+          "official": "Decrease Brush Size: ["
+        },
+        {
+          "name": "Bigger Brush",
+          "keys": "RightBracket",
+          "official": "Increase Brush Size: ]"
+        },
+        {
+          "name": "Softer Brush",
+          "keys": "Shift+LeftBracket",
+          "official": "Decrease Brush Hardness: Shift+["
+        },
+        {
+          "name": "Harder Brush",
+          "keys": "Shift+RightBracket",
+          "official": "Increase Brush Hardness: Shift+]"
+        },
+        {
+          "name": "Default Colors",
+          "keys": "D",
+          "official": "Default Foreground and Background Colors: D"
+        },
+        {
+          "name": "Swap Colors",
+          "keys": "X",
+          "official": "Switch Foreground and Background Colors: X"
+        }
+      ]
+    },
+    {
       "group": "View",
       "actions": [
         {
@@ -202,6 +202,16 @@
           "official": "Edit > Free Transform: Cmd+T"
         },
         {
+          "name": "Save",
+          "keys": "Cmd+S",
+          "official": "File > Save: Cmd+S"
+        }
+      ]
+    },
+    {
+      "group": "Select",
+      "actions": [
+        {
           "name": "Select All",
           "keys": "Cmd+A",
           "official": "Select > All: Cmd+A"
@@ -215,7 +225,12 @@
           "name": "Invert Selection",
           "keys": "Cmd+Shift+I",
           "official": "Select > Inverse: Cmd+Shift+I"
-        },
+        }
+      ]
+    },
+    {
+      "group": "Layers",
+      "actions": [
         {
           "name": "New Layer",
           "keys": "Cmd+Shift+N",
@@ -230,11 +245,6 @@
           "name": "Merge Layers",
           "keys": "Cmd+E",
           "official": "Layer > Merge Layers: Cmd+E"
-        },
-        {
-          "name": "Save",
-          "keys": "Cmd+S",
-          "official": "File > Save: Cmd+S"
         }
       ]
     }

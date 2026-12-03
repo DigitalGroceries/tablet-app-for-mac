@@ -48,6 +48,26 @@
       "group": "Tools",
       "actions": [
         {
+          "name": "Paintbrush Tool",
+          "keys": "B",
+          "official": "Paintbrush tool (B)"
+        },
+        {
+          "name": "Blob Brush Tool",
+          "keys": "Shift+B",
+          "official": "Blob Brush tool (Shift + B)"
+        },
+        {
+          "name": "Pencil Tool",
+          "keys": "N",
+          "official": "Pencil tool (N)"
+        },
+        {
+          "name": "Eraser Tool",
+          "keys": "Shift+E",
+          "official": "Eraser tool (Shift + E)"
+        },
+        {
           "name": "Selection Tool",
           "keys": "V",
           "official": "Selection tool (V)"
@@ -175,28 +195,8 @@
       ]
     },
     {
-      "group": "Brush",
+      "group": "Brush and colours",
       "actions": [
-        {
-          "name": "Paintbrush Tool",
-          "keys": "B",
-          "official": "Paintbrush tool (B)"
-        },
-        {
-          "name": "Blob Brush Tool",
-          "keys": "Shift+B",
-          "official": "Blob Brush tool (Shift + B)"
-        },
-        {
-          "name": "Pencil Tool",
-          "keys": "N",
-          "official": "Pencil tool (N)"
-        },
-        {
-          "name": "Eraser Tool",
-          "keys": "Shift+E",
-          "official": "Eraser tool (Shift + E)"
-        },
         {
           "name": "Decrease Brush Size",
           "keys": "LeftBracket",

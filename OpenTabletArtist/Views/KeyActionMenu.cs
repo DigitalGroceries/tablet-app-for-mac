@@ -44,6 +44,8 @@ public static class KeyActionMenu
             top.Items.Add(g);
         }
         menu.Items.Insert(0, top);
-        menu.Items.Insert(1, new Separator { Tag = Tag });
+        // V33 #293 (Digital Groceries 3 Dec 2026, named by him: "Search tool or action"): the search box, first in the menu.
+        menu.Items.Insert(0, KeyActionSearch.FindItem(key, list, menu.Target));
+        menu.Items.Insert(2, new Separator { Tag = Tag });
     }
 }

@@ -80,6 +80,11 @@
     "route": "home"
   },
   {
+    "text": "Tablet App for Mac 是一款免费、面向艺术家的数位板应用。",
+    "path": "主页",
+    "route": "home"
+  },
+  {
     "text": "笔刷",
     "path": "Scribble",
     "route": "scribble"
