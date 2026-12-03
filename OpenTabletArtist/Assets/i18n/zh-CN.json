@@ -926,5 +926,8 @@
   "manual.install_elsewhere": "Installing the app on another Mac? The install steps are in the online version (the button above).",
   "tablet.ring.actions_button": "{app} actions…",
   "tablet.ring.no_pairs": "This application's list has no pairs for a ring",
-  "tablet.ring.single_only": "\"{action}\" is a single action, so a ring mode can't use it: a mode needs a pair, one action for each turning direction. The Centre button can: choose it in \"{app} actions…\" beside Centre button."
+  "tablet.ring.single_only": "\"{action}\" is a single action, so a ring mode can't use it: a mode needs a pair, one action for each turning direction. The Centre button can: choose it in \"{app} actions…\" beside Centre button.",
+  "home.tablets_hint": "Click a tablet to open its settings.",
+  "home.not_found_hint_click": "Not found. Click to see what to try.",
+  "backup.import.not_settings": "\"{file}\" isn't a settings file, so nothing was changed. Drop a .{ext} file to import it."
 }

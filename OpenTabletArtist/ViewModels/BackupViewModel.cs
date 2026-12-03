@@ -138,6 +138,11 @@ public partial class BackupViewModel : ObservableObject
 
     void Say(string text, bool error = false) { StatusIsError = error; Status = text; }
 
+    /// <summary>V33 #307: a file that isn't a settings file was dropped on the window; nothing is changed.</summary>
+    public void NotASettingsFile(string path) =>
+        Say(Localizer.Te("backup.import.not_settings", "\"{file}\" isn't a settings file, so nothing was changed. Drop a .{ext} file to import it.")
+            .Replace("{file}", Path.GetFileName(path)).Replace("{ext}", SettingsBundle.Extension), true);
+
     /// <summary>Called by the view after the save dialog.</summary>
     public void ExportTo(string path)
     {

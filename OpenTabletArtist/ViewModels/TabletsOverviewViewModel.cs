@@ -18,7 +18,12 @@ public partial class TabletsOverviewViewModel : ObservableObject
     [ObservableProperty] private bool _hasTablets;
 
     /// <summary>One row per known tablet, rebuilt by the shell on each data load.</summary>
-    [ObservableProperty] private List<TabletOverviewItemViewModel> _tablets = [];
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(HasSeveralTablets))] private List<TabletOverviewItemViewModel> _tablets = [];
+
+    /// <summary>V33 #306 (Digital Groceries 3 Dec 2026: "Why would anyone knows that they need to double click in order to switch a tablet? If more
+    /// than 1 tablets are added to the app the app needs to display that message under the Your tablets frame explaining the double click."):
+    /// true with two or more tablets listed, which shows the double-click line under the frame.</summary>
+    public bool HasSeveralTablets => Tablets.Count > 1;
 }
 
 /// <summary>One tablet on the overview: detection status + last-seen, navigable to its settings page.
@@ -82,7 +87,7 @@ public partial class TabletOverviewItemViewModel : ObservableObject
 
     /// <summary>#27 (Wacom comparison point 6, Mike Milo #30): a tablet that isn't found says where to look next,
     /// instead of only "Not detected".</summary>
-    public string NotFoundHint => Services.Localizer.Te("home.not_found_hint", "Not found. Double-click to see what to try.");
+    public string NotFoundHint => Services.Localizer.Te("home.not_found_hint_click", "Not found. Click to see what to try.");   // V33 #306: one click
 
     [RelayCommand]
     private void Open() => _navigate();

@@ -505,6 +505,15 @@ public partial class MainViewModel : ObservableObject, IDisposable
         if (Startup.Backup is { } backup) _ = backup.ImportFileAsync(path);
     }
 
+    /// <summary>V33 #307 (Digital Groceries 3 Dec 2026): a file dropped on the window. A settings file is imported as one opened from Finder;
+    /// any other file is not touched, and Settings › System says it isn't a settings file.</summary>
+    public void DropFile(string path)
+    {
+        if (path.EndsWith("." + SettingsBundle.Extension, StringComparison.OrdinalIgnoreCase)) { OpenSettingsFile(path); return; }
+        ShowSettingsBackup();
+        Startup.Backup?.NotASettingsFile(path);
+    }
+
     private void OpenSettingsTab(SettingsTab tab)
     {
         Settings.SelectedTab = tab;

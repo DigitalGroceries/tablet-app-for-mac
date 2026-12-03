@@ -72,11 +72,79 @@ public class V33AddTabletShots
         double Bottom(Visual v) => v.TranslatePoint(new Point(0, v.Bounds.Height), view)!.Value.Y;
         Assert.True(System.Math.Abs(Bottom(mark) - Bottom(box)) < 1.5, $"mark bottom {Bottom(mark)}, tablets frame bottom {Bottom(box)}");
 
+        // V33 #306 (Digital Groceries 3 Dec 2026: "If more than 1 tablets are added to the app the app needs to display that message under the
+        // Your tablets frame explaining the double click."): two tablets, so the line shows, under the frame.
+        var hint = view.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Name == "HomeTabletsHint");
+        Assert.True(hint.IsEffectivelyVisible);
+        Assert.Equal("Click a tablet to open its settings.", hint.Text);
+        Assert.True(Top(hint) >= Bottom(box), $"hint top {Top(hint)}, frame bottom {Bottom(box)}");
+
         adds[0].Command!.Execute(null);
         Assert.Equal(1, added);
         var dir = System.Environment.GetEnvironmentVariable("OTA_SHOTS_DIR") ?? Sweep.ShotsRoot + "/ota-33-shots";
         System.IO.Directory.CreateDirectory(dir);
         w.CaptureRenderedFrame()!.Save(System.IO.Path.Combine(dir, "v33-add-tablet.png"));
+        w.Close();
+    }
+
+    [AvaloniaFact]
+    public async Task With_one_tablet_the_double_click_line_stays_hidden()
+    {
+        _ = new ThemeViewModel();
+        var session = new AppSession(FakeSession.Over(new FakeDaemonTransport(), new MemorySettingsFileStore()), new FakeLifecycle());
+        var health = new HealthService(session, new FakeDeviceData(), new DriverConflictMonitor());
+        var overview = new TabletsOverviewViewModel();
+        var page = new DashboardViewModel(session, new DaemonStatusViewModel(session), new FakeDialogService(),
+            navigateToTablet: (_, _) => { }, health, overview);
+        overview.Tablets = new[] { new TabletOverviewItemViewModel("Wacom PTK-440", true, "Detected", "CONNECTED", () => { }, () => Task.CompletedTask) }.ToList();
+        overview.HasTablets = true;
+        var view = new DashboardView { DataContext = page };
+        var w = new Window { Content = view, Width = 1000, Height = 900 };
+        w.Show();
+        await Settle(w);
+        Assert.False(view.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Name == "HomeTabletsHint").IsEffectivelyVisible);
+        w.Close();
+    }
+
+    /// <summary>V33 #306 (Digital Groceries 3 Dec 2026: "If single click is enough then no explanation will be needed isnt it? Still add the explanation
+    /// text"): one click on a card opens that tablet; a click on the card's Forget button doesn't.</summary>
+    [AvaloniaFact]
+    public async Task One_click_on_a_card_opens_the_tablet_but_its_buttons_keep_their_own_job()
+    {
+        _ = new ThemeViewModel();
+        var session = new AppSession(FakeSession.Over(new FakeDaemonTransport(), new MemorySettingsFileStore()), new FakeLifecycle());
+        var health = new HealthService(session, new FakeDeviceData(), new DriverConflictMonitor());
+        var overview = new TabletsOverviewViewModel();
+        var page = new DashboardViewModel(session, new DaemonStatusViewModel(session), new FakeDialogService(),
+            navigateToTablet: (_, _) => { }, health, overview);
+        int opened440 = 0, opened670 = 0, forgot = 0;
+        overview.Tablets = new[]
+        {
+            new TabletOverviewItemViewModel("Wacom PTK-440", true, "Detected", "CONNECTED", () => opened440++, () => { forgot++; return Task.CompletedTask; }),
+            new TabletOverviewItemViewModel("Wacom PTK-670", false, "Not detected", null, () => opened670++, () => Task.CompletedTask),
+        }.ToList();
+        overview.HasTablets = true;
+        var view = new DashboardView { DataContext = page };
+        var w = new Window { Content = view, Width = 1000, Height = 900 };
+        w.Show();
+        await Settle(w);
+
+        void Click(Visual v)
+        {
+            var p = v.TranslatePoint(new Point(v.Bounds.Width / 2, v.Bounds.Height / 2), w)!.Value;
+            w.MouseDown(p, Avalonia.Input.MouseButton.Left); w.MouseUp(p, Avalonia.Input.MouseButton.Left);
+        }
+        var names = view.GetVisualDescendants().OfType<TextBlock>().Where(t => t.Text == "Wacom PTK-670").ToList();
+        Click(names[0]);
+        await Settle(w);
+        Assert.Equal(1, opened670);
+        Assert.Equal(0, opened440);
+
+        var forget = view.GetVisualDescendants().OfType<Button>().First(b => b.Name == "ForgetTabletButton" && b.IsEffectivelyVisible);
+        Click(forget);
+        await Settle(w);
+        Assert.Equal(0, opened440);                      // the Forget button doesn't open the tablet too
+        Assert.Equal("Not found. Click to see what to try.", overview.Tablets[1].NotFoundHint);
         w.Close();
     }
 }

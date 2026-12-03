@@ -7,6 +7,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using OpenTabletArtist.Domain;
@@ -39,6 +40,11 @@ public partial class MainWindow : Window
         // any later DataContext change. (#320)
         OnDataContextChanged(this, EventArgs.Empty);
         DataContextChanged += OnDataContextChanged;
+        // V33 #307 (Digital Groceries 3 Dec 2026: "import settings file if the settings app is dragged and dropped anywhere over the app"):
+        // a file dropped anywhere on the window is imported as Import… does; anything else gets a line saying it isn't a settings file.
+        DragDrop.SetAllowDrop(this, true);
+        AddHandler(DragDrop.DragOverEvent, OnFileDragOver);
+        AddHandler(DragDrop.DropEvent, OnFileDrop);
         // Version 29: the Setting search box follows the tabs' width (window size, language).
         NavTabs.SizeChanged += (_, _) => FitSearchToTabs();
         // Regaining focus re-pulls settings so an external edit (e.g. the mapping changed in the OTD UX
@@ -549,4 +555,23 @@ public partial class MainWindow : Window
 
     private static string TabSlug(RadioButton tab) =>
         (tab.Content?.ToString() ?? "tab").ToLowerInvariant().Replace(' ', '-');
+
+    /// <summary>V33 #307: the local path of the first file being dragged, or null when it carries no file.</summary>
+    internal static string? DroppedFile(DragEventArgs e) =>
+        e.DataTransfer.TryGetFiles()?.Select(f => f.TryGetLocalPath()).FirstOrDefault(p => !string.IsNullOrEmpty(p));
+
+    private void OnFileDragOver(object? sender, DragEventArgs e)
+    {
+        e.DragEffects = DroppedFile(e) != null ? DragDropEffects.Copy : DragDropEffects.None;
+        e.Handled = true;
+    }
+
+    private void OnFileDrop(object? sender, DragEventArgs e)
+    {
+        if (DroppedFile(e) is not { } path || DataContext is not MainViewModel vm) return;
+        e.Handled = true;
+        AppLog.Info($"A file was dropped on the window: {System.IO.Path.GetFileName(path)}.");
+        vm.DropFile(path);
+    }
+
 }

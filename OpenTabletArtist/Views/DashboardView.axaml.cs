@@ -31,6 +31,7 @@ public partial class DashboardView : UserControl
     {
         Localizer.EnsureLoaded();
         if (LblYourTablets != null) LblYourTablets.Text = Localizer.T("home.your_tablets");
+        if (HomeTabletsHint != null) HomeTabletsHint.Text = Localizer.Te("home.tablets_hint", "Click a tablet to open its settings.");   // V33 #306
         // TASKS #76: the no-tablet state and the copy-settings offer.
         if (LblNoTablets != null) LblNoTablets.Text = Localizer.Te("home.no_tablets", "No tablets connected or remembered");
         if (LblNoTabletsHint != null) LblNoTabletsHint.Text = Localizer.Te("home.no_tablets_hint",
@@ -62,11 +63,15 @@ public partial class DashboardView : UserControl
         e.Handled = true;
     }
 
-    /// <summary>Double-clicking a tablet card opens that tablet's settings — the per-card "edit" button
-    /// was removed in favour of this (#tablet-card-mapping). A double-click on the trash icon is
+    /// <summary>Clicking a tablet card opens that tablet's settings (a double-click until V33 #306) — the per-card "edit" button
+    /// was removed in favour of this (#tablet-card-mapping). A click on one of the card's buttons is
     /// handled by the button itself and won't reach here as a card activation.</summary>
-    private void OnTabletCardDoubleTapped(object? sender, TappedEventArgs e)
+    private void OnTabletCardTapped(object? sender, TappedEventArgs e)
     {
+        // V33 #306: one click opens the tablet (was a double-click). A click on the card's own buttons (Forget, Add a new tablet,
+        // the ExpressKeys line) does only that button's job.
+        if (e.Source is Visual v && (v as Button ?? v.FindAncestorOfType<Button>()) is { } button && button.FindAncestorOfType<OpenTabletArtist.Controls.Entity>() == sender)
+            return;
         if (sender is Control { DataContext: TabletOverviewItemViewModel item } && item.OpenCommand.CanExecute(null))
         {
             item.OpenCommand.Execute(null);

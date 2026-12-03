@@ -43,6 +43,8 @@ public class ManualV33Tests
     [InlineData("#303 ring actions", "one pick sets both directions and names the mode")]
     [InlineData("#304 mode circles open the menu", "A mode's number circle opens the same menu")]
     [InlineData("#303 a mode only takes pairs", "the search says so and points you to the centre button")]
+    [InlineData("#306 click a tablet", "Click a card to open its settings (Version 33: one click; before, a double-click)")]
+    [InlineData("#307 drop a settings file", "drop it anywhere on the app's window (Version 33), and it is imported just as with")]
     [InlineData("#267 switch between two wheels", "a switch above the box has one button for each, for example **Dial 1** and **Dial 2**")]
     public void The_manual_describes_the_change(string task, string words) =>
         Assert.True(Manual().Contains(words), $"{task}: the in-app manual does not describe it yet (release step 9a)");

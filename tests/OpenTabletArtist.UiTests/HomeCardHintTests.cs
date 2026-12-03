@@ -45,13 +45,13 @@ public class HomeCardHintTests
         var w = new Window { Content = view, Width = 1000, Height = 900 };
         w.Show();
         await Settle(w);
-        var card = view.GetVisualDescendants().OfType<Control>().First(c => ToolTip.GetTip(c) is string s && s.StartsWith("Double-click"));
+        var card = view.GetVisualDescendants().OfType<Control>().First(c => ToolTip.GetTip(c) is string s && s.StartsWith("Click to open"));
         Assert.True(ToolTip.GetServiceEnabled(card));
         foreach (var name in new[] { "ForgetTabletButton", "KeysNotSetUpLink" })
         {
             var button = view.GetVisualDescendants().OfType<Button>().First(b => b.Name == name);
             Assert.True(button.GetVisualAncestors().Contains(card), $"{name} is on the card");
-            Assert.False(ToolTip.GetServiceEnabled(button), $"{name} shows the card's double-click hint");
+            Assert.False(ToolTip.GetServiceEnabled(button), $"{name} shows the card's click hint");
         }
         w.Close();
     }
@@ -66,7 +66,7 @@ public class HomeCardHintTests
             if (off) ToolTip.SetServiceEnabled(button, false);
             var card = new Border { Padding = new Thickness(50), Child = button, Background = Avalonia.Media.Brushes.Gray,
                                     HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left };
-            ToolTip.SetTip(card, "Double-click to open this tablet's settings"); ToolTip.SetShowDelay(card, 0);
+            ToolTip.SetTip(card, "Click to open this tablet's settings"); ToolTip.SetShowDelay(card, 0);
             var w = new Window { Width = 500, Height = 200, Content = card }; w.Show();
             await Settle(w);
             w.MouseMove(new Point(480, 10)); await Settle(w);
@@ -99,7 +99,7 @@ public class HomeCardHintTests
         var w = new Window { Content = view, Width = 1000, Height = 900 };
         w.Show();
         for (int i = 0; i < 5; i++) await Settle(w);
-        var card = view.GetVisualDescendants().OfType<Control>().First(c => ToolTip.GetTip(c) is string s && s.StartsWith("Double-click"));
+        var card = view.GetVisualDescendants().OfType<Control>().First(c => ToolTip.GetTip(c) is string s && s.StartsWith("Click to open"));
         ToolTip.SetShowDelay(card, 0);
         var forget = view.GetVisualDescendants().OfType<Button>().First(b => b.Name == "ForgetTabletButton");
         var name = view.GetVisualDescendants().OfType<TextBlock>().First(t => t.Name == "TabletNameText");
