@@ -86,11 +86,13 @@ public class V33KeyNameShots
             Assert.True(titles[1].Flyout!.IsOpen);
             w.CaptureRenderedFrame()!.Save($"{Dir}/v33-key-menu.png");
             titles[1].Flyout!.Hide();
-            // V33 #287: the menu starts with "Logic Pro actions"; picking "Fast Forward" sets key 3's shortcut and label.
+            // V33 #287: the menu holds "Logic Pro actions"; picking "Fast Forward" sets key 3's shortcut and label.
             titles[2].Flyout!.ShowAt(titles[2]);
             for (int i = 0; i < 4; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
             var menu3 = (MenuFlyout)titles[2].Flyout!;
-            var actions = Assert.IsType<MenuItem>(menu3.Items[0]);
+            // V33 #293: "Search tool or action" comes first, then "Logic Pro actions".
+            Assert.Equal("Search tool or action", Assert.IsType<MenuItem>(menu3.Items[0]).Header);
+            var actions = Assert.IsType<MenuItem>(menu3.Items[1]);
             Assert.Equal("Logic Pro actions", actions.Header);
             actions.IsSubMenuOpen = true;
             var transport = actions.Items.OfType<MenuItem>().First(m => (string?)m.Header == "Transport");
