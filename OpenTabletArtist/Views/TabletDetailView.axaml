@@ -1266,14 +1266,15 @@
                      row's "…" close to the label it belongs to. -->
                 <!-- Build N.1: Wacom-like layout — an original drawn tablet edge on the left with a key per row and a
                      line from each key to its row (no Wacom artwork). The key lights while held on the tablet. -->
-                <!-- TASKS #212: "Set up my buttons" (the step-by-step mapping) on the left, Default on the right. -->
-                <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,8" IsVisible="{Binding ShowAuxControls}">
+                <!-- TASKS #212: "Set up my buttons" (the step-by-step mapping); V33 (Digital Groceries 2 Dec 2026: "Move this 'Default' button next to the
+                     'Set up my buttons' button"): Default sits right beside it. -->
+                <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,8" IsVisible="{Binding ShowAuxControls}">
                     <Button x:Name="SetUpButtonsButton" Content="Set up my buttons" Command="{Binding SetUpMyButtonsCommand}"
                             ToolTip.Tip="Show the app where each key sits on your tablet, one key at a time. The keys are then listed in that order." />
-                    <Button x:Name="KeysDefaultButton" Grid.Column="2" Content="Default"
+                    <Button x:Name="KeysDefaultButton" Content="Default"
                             Click="OnKeysDefault" IsEnabled="{Binding AuxButtonsEnabled}"
                             ToolTip.Tip="Clear every ExpressKey action (no action). Asks first." />
-                </Grid>
+                </StackPanel>
                 <Border x:Name="ExpressKeysBox" Classes="wacomBox" Grid.IsSharedSizeScope="True" IsVisible="{Binding !NoAuxButtons}" Width="600" HorizontalAlignment="Left">
                 <StackPanel>
                 <!-- V33 (Digital Groceries 2 Dec 2026: "add a helpful text ... saying 'Click a button to chose what it does'" - "that helpful text should
