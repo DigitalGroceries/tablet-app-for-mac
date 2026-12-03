@@ -96,6 +96,12 @@ public sealed class RadialSlice
     [JsonPropertyName("app")] [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? App { get; set; }
     [JsonPropertyName("submenu")] [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public RadialMenuDef? Submenu { get; set; }
 
+    /// <summary>V33 #305 (Digital Groceries 3 Dec 2026: "The radial menu needs to have the same options to get assigned program specific commands
+    /// (Logic, Reaper and so on) like the expresskeys"; with #170's ONE menu kept, decided after Grok's review): what this slice does in
+    /// particular applications, by application key (<see cref="RadialMenuJson.ForApp"/>). The slice itself is what it does everywhere else.
+    /// Only top-level slices have it. The driver gets each application's menu already resolved, so it never reads this.</summary>
+    [JsonPropertyName("perApp")] [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public Dictionary<string, RadialSlice>? PerApp { get; set; }
+
     /// <summary>True when tapping it does something (an empty slice just closes the menu).</summary>
     [JsonIgnore]
     public bool IsSet => Action switch
@@ -111,6 +117,7 @@ public sealed class RadialSlice
     public RadialSlice Clone() => new()
     {
         Label = Label, Action = Action, Keys = Keys, Click = Click, App = App, Submenu = Submenu?.Clone(),
+        PerApp = PerApp?.ToDictionary(p => p.Key, p => p.Value.Clone()),
     };
 }
 
@@ -173,6 +180,7 @@ public static class RadialMenuJson
                 Click = action == RadialActions.Click ? s.Click?.Trim() : null,
                 App = action == RadialActions.Open ? s.App?.Trim() : null,
                 Submenu = action == RadialActions.Submenu ? Normalize(s.Submenu ?? new RadialMenuDef(), depth + 1) : null,
+                PerApp = depth == 1 ? NormalizePerApp(s.PerApp) : null,
             });
         }
         return new RadialMenuDef
@@ -184,6 +192,64 @@ public static class RadialMenuJson
             PaletteColours = ColourPalette.CleanColours(def?.PaletteColours),
         };
     }
+
+    /// <summary>V33 #305: each application's slice tidied like a top-level slice (it may open a submenu), with no PerApp of its own.</summary>
+    private static Dictionary<string, RadialSlice>? NormalizePerApp(Dictionary<string, RadialSlice>? perApp)
+    {
+        if (perApp == null || perApp.Count == 0) return null;
+        var result = new Dictionary<string, RadialSlice>(StringComparer.Ordinal);
+        foreach (var (key, slice) in perApp)
+        {
+            if (string.IsNullOrWhiteSpace(key) || slice == null) continue;
+            var one = Normalize(new RadialMenuDef { Slices = new List<RadialSlice> { slice } }, 1).Slices[0];
+            one.PerApp = null;
+            result[key.Trim()] = one;
+        }
+        return result.Count == 0 ? null : result;
+    }
+
+    /// <summary>V33 #305: the menu as application <paramref name="appKey"/> has it: each slice that has its own action for that application
+    /// takes it; every other slice is the one shared slice. Null <paramref name="appKey"/>: the shared slices (All). The result has no PerApp.</summary>
+    public static RadialMenuDef ForApp(RadialMenuDef menu, string? appKey)
+    {
+        var copy = Normalize(menu).Clone();
+        for (int i = 0; i < copy.Slices.Count; i++)
+        {
+            var s = copy.Slices[i];
+            if (appKey != null && s.PerApp != null && s.PerApp.TryGetValue(appKey, out var own)) copy.Slices[i] = own.Clone();
+            copy.Slices[i].PerApp = null;
+        }
+        return copy;
+    }
+
+    public static string ForApp(string? json, string? appKey) => Serialize(ForApp(Parse(json), appKey));
+
+    /// <summary>V33 #305: the shared menu <paramref name="full"/> after the menu was edited as application <paramref name="appKey"/> has it
+    /// (<paramref name="edited"/>, from <see cref="ForApp(RadialMenuDef, string?)"/>). Size, transparency and palette are the one menu's, so they
+    /// change for every application. A slice that differs from the shared slice becomes that application's own; one that matches it
+    /// again loses its own. Other applications' slices are kept.</summary>
+    public static RadialMenuDef MergeForApp(RadialMenuDef full, string appKey, RadialMenuDef edited)
+    {
+        var result = Normalize(full).Clone();
+        var mine = Normalize(edited);
+        result.Size = mine.Size;
+        result.Transparency = mine.Transparency;
+        result.PaletteSize = mine.PaletteSize;
+        result.PaletteColours = mine.PaletteColours == null ? null : new Dictionary<string, string>(mine.PaletteColours);
+        for (int i = 0; i < result.Slices.Count; i++)
+        {
+            var shared = result.Slices[i];
+            var plain = shared.Clone(); plain.PerApp = null;
+            var want = mine.Slices[i].Clone(); want.PerApp = null;
+            var perApp = shared.PerApp ?? new Dictionary<string, RadialSlice>(StringComparer.Ordinal);
+            if (SliceJson(want) == SliceJson(plain)) perApp.Remove(appKey);
+            else perApp[appKey] = want;
+            shared.PerApp = perApp.Count == 0 ? null : perApp;
+        }
+        return result;
+    }
+
+    private static string SliceJson(RadialSlice s) => JsonSerializer.Serialize(s, Options);
 
     private static readonly System.Collections.Generic.HashSet<int> _loggedLargeSizes = new();
 

@@ -222,7 +222,8 @@ public partial class ButtonBinding : ObservableObject
     private async Task Edit()
     {
         if (_editBinding == null || !CanEdit) return;
-        var result = await _editBinding(_applied, Label);
+        AuxBinding? result;
+        using (BindingEditorContext.AppActionsScope(Actions)) result = await _editBinding(_applied, Label);   // V33 #305: its radial menu's slices
         if (result is not { } binding) return; // cancelled
         if (binding == _applied) return;        // no change
         var before = _applied;

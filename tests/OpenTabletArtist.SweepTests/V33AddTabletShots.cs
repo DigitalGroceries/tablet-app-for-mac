@@ -147,4 +147,39 @@ public class V33AddTabletShots
         Assert.Equal("Not found. Click to see what to try.", overview.Tablets[1].NotFoundHint);
         w.Close();
     }
+
+    /// <summary>V33 #309 (Digital Groceries 3 Dec 2026: "Make the selected tablet name font in Yellow when sellected."): the tablet the Tablet page
+    /// is on has its name in the attention yellow; the other doesn't. Output: v33-selected-tablet.png.</summary>
+    [AvaloniaFact]
+    public async Task The_selected_tablet_name_is_yellow()
+    {
+        _ = new ThemeViewModel();
+        var session = new AppSession(FakeSession.Over(new FakeDaemonTransport(), new MemorySettingsFileStore()), new FakeLifecycle());
+        var health = new HealthService(session, new FakeDeviceData(), new DriverConflictMonitor());
+        var overview = new TabletsOverviewViewModel();
+        var page = new DashboardViewModel(session, new DaemonStatusViewModel(session), new FakeDialogService(),
+            navigateToTablet: (_, _) => { }, health, overview);
+        overview.Tablets = new[]
+        {
+            new TabletOverviewItemViewModel("Wacom PTK-440", true, "Detected", "CONNECTED", () => { }, () => Task.CompletedTask),
+            new TabletOverviewItemViewModel("Wacom PTH-460", false, "Not detected", null, () => { }, () => Task.CompletedTask),
+        }.ToList();
+        overview.HasTablets = true;
+        overview.Tablets[1].IsSelected = true;
+        var view = new DashboardView { DataContext = page };
+        var w = new Window { Content = view, Width = 1000, Height = 900 };
+        w.Show();
+        await Settle(w);
+        var names = view.GetVisualDescendants().OfType<TextBlock>().Where(t => t.Name == "TabletNameText").ToList();
+        Assert.Equal(2, names.Count);
+        Assert.False(names[0].Classes.Contains("selected"));
+        Assert.True(names[1].Classes.Contains("selected"));
+        var yellow = (Avalonia.Media.ISolidColorBrush)Application.Current!.FindResource("AttentionTextBrush")!;
+        Assert.Equal(yellow.Color, ((Avalonia.Media.ISolidColorBrush)names[1].Foreground!).Color);
+        Assert.NotEqual(yellow.Color, ((Avalonia.Media.ISolidColorBrush)names[0].Foreground!).Color);
+        var dir = System.Environment.GetEnvironmentVariable("OTA_SHOTS_DIR") ?? Sweep.ShotsRoot + "/ota-33-shots";
+        System.IO.Directory.CreateDirectory(dir);
+        w.CaptureRenderedFrame()!.Save(System.IO.Path.Combine(dir, "v33-selected-tablet.png"));
+        w.Close();
+    }
 }

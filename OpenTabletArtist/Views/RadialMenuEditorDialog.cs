@@ -55,9 +55,10 @@ public sealed class RadialMenuEditorDialog : Window
         ShowAsync(owner, menuJson, title, null, -1);
 
     /// <summary>As above, opened on slice <paramref name="slice"/> of the ring reached by <paramref name="path"/>.</summary>
-    public static async Task<string?> ShowAsync(Window owner, string menuJson, string title, System.Collections.Generic.IReadOnlyList<int>? path, int slice)
+    public static async Task<string?> ShowAsync(Window owner, string menuJson, string title, System.Collections.Generic.IReadOnlyList<int>? path, int slice,
+        OpenTabletArtist.Domain.AppActionList? actions = null)
     {
-        var vm = new RadialMenuEditorViewModel(menuJson, title);
+        var vm = new RadialMenuEditorViewModel(menuJson, title, actions);
         if (slice >= 0) vm.GoTo(path ?? Array.Empty<int>(), slice);
         var dialog = new RadialMenuEditorDialog(vm);
         vm.PickKeystroke = initial => BindingEditorDialog.ShowAsync(owner, initial, vm.Heading + " · " + vm.SliceCaption);
@@ -153,6 +154,21 @@ public sealed class RadialMenuEditorDialog : Window
         var action = new ComboBox { ItemsSource = vm.ActionNames, MinWidth = 280 };
         action[!Avalonia.Controls.Primitives.SelectingItemsControl.SelectedIndexProperty] = new Binding(nameof(vm.ActionIndex)) { Mode = BindingMode.TwoWay };
         right.Children.Add(action);
+
+        // V33 #305 (Digital Groceries 3 Dec 2026: the radial menu gets "program specific commands (Logic, Reaper and so on) like the expresskeys"):
+        // the application's actions and "Search tool or action", as on an ExpressKey; one pick sets the slice's keystroke and name.
+        var appActions = new Button
+        {
+            Name = "RadialSliceActionsButton", Content = vm.ActionsButtonText, Padding = new Thickness(12, 6), Margin = new Thickness(0, 6, 0, 0),
+            IsVisible = vm.HasActions, HorizontalAlignment = HorizontalAlignment.Left,
+        };
+        appActions.Click += (_, _) => RingActionMenu.OpenSingles(appActions, vm.Actions!, vm.ChooseActionAsync);
+        right.Children.Add(appActions);
+        // V33 #305: this application's own slice can go back to the shared one.
+        var useAll = new Button { Name = "RadialSliceUseAllButton", Content = vm.UseAllLabel, Command = vm.UseAllCommand, Padding = new Thickness(12, 6),
+            Margin = new Thickness(0, 6, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };
+        useAll[!Visual.IsVisibleProperty] = new Binding(nameof(vm.IsOwnSlice));
+        right.Children.Add(useAll);
 
         // Keystroke
         var keysRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, Margin = new Thickness(0, 6, 0, 0) };

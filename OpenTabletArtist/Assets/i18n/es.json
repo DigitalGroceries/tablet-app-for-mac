@@ -677,6 +677,7 @@
   "radial.transparency": "Transparencia del menú",
   "radial.transparency_solid": "Sólido",
   "radial.transparency_clear": "Transparente",
+  "radial.use_all": "Usar la acción de Todas",
   "radial_spot.heading": "Ajustes del menú radial",
   "radial_spot.opens_with": "Se abre con: {buttons}",
   "radial_spot.none": "Ningún botón del lápiz abre el menú radial",
@@ -927,7 +928,15 @@
   "tablet.ring.actions_button": "{app} actions…",
   "tablet.ring.no_pairs": "This application's list has no pairs for a ring",
   "tablet.ring.single_only": "\"{action}\" is a single action, so a ring mode can't use it: a mode needs a pair, one action for each turning direction. The Centre button can: choose it in \"{app} actions…\" beside Centre button.",
+  "tablet.key.edit": "Editar…",
+  "tablet.key.clear": "Borrar",
+  "tablet.ring.centre_menu": "Editar o borrar…",
+  "tablet.ring.centre_name_keys": "Escribe un nombre para el botón central. Return lo guarda, Escape devuelve el anterior.",
   "home.tablets_hint": "Haz clic en una tableta para abrir sus ajustes.",
   "home.not_found_hint_click": "No encontrada. Haz clic para ver qué probar.",
-  "backup.import.not_settings": "\"{file}\" isn't a settings file, so nothing was changed. Drop a .{ext} file to import it."
+  "backup.import.not_settings": "\"{file}\" isn't a settings file, so nothing was changed. Drop a .{ext} file to import it.",
+  "backup.import.similar_title": "¿Usar estos ajustes para tu tableta?",
+  "backup.import.similar_text": "Este archivo tiene ajustes para {source}, que tiene los mismos botones y el mismo Touch Ring que tu {target}. ¿Usar también sus botones, su Touch Ring y los botones del lápiz para tu {target}? Su área y la sensación del lápiz no cambian.",
+  "backup.import.similar_yes": "Usarlos",
+  "backup.import.similar_no": "No, importar tal cual"
 }

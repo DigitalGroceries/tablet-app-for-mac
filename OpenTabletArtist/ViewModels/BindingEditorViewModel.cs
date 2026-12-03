@@ -534,6 +534,23 @@ public static class BindingEditorContext
         public void Dispose() => _sharedMenu.Value = before;
     }
 
+    private static readonly System.Threading.AsyncLocal<AppActionList?> _appActions = new();
+    /// <summary>V33 #305: the editor was opened for a control in an application's table, so a radial menu edited from it offers that
+    /// application's actions on each slice. Null: All (no application).</summary>
+    public static AppActionList? AppActions => _appActions.Value;
+
+    public static IDisposable AppActionsScope(AppActionList? actions)
+    {
+        var before = _appActions.Value;
+        _appActions.Value = actions;
+        return new RestoreActions(before);
+    }
+
+    private sealed class RestoreActions(AppActionList? before) : IDisposable
+    {
+        public void Dispose() => _appActions.Value = before;
+    }
+
     private static readonly System.Threading.AsyncLocal<AuxBinding?> _wheelToggle = new();
     /// <summary>V33 #267 step 5 / #273: the editor was opened for the key that toggles a dial's or strip's modes, so the Dial (or Touch Strip)
     /// tab offers that toggle (<see cref="AuxBinding.DialToggle"/> / <see cref="AuxBinding.StripToggle"/>). Null: not such a key.</summary>

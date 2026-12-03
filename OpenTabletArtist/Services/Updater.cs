@@ -260,7 +260,9 @@ public static class Updater
     /// Pure (text only), unit-tested and run in a test against a fake app.</summary>
     public static string SwapScript(int appPid) =>
         $"while kill -0 {appPid} 2>/dev/null; do sleep 0.5; done; " +
-        "for d in $3; do case \"$(ps -p \"$d\" -o command= 2>/dev/null)\" in *OpenTabletDriver*) kill \"$d\" 2>/dev/null;; esac; done; " +
+        // -ww: the whole command line. Without it macOS ps may cut it to the window width (79 characters with no window), and
+        // "/Applications/Tablet App for Mac.app/Contents/MacOS/Daemon/OpenTabletDriver.Daemon" is longer than that.
+        "for d in $3; do case \"$(ps -ww -p \"$d\" -o command= 2>/dev/null)\" in *OpenTabletDriver*) kill \"$d\" 2>/dev/null;; esac; done; " +
         "[ -n \"$3\" ] && sleep 1; " +
         "mv \"$0\" \"$2/old.app\" && mv \"$1\" \"$0\" && open \"$0\" || { [ -d \"$0\" ] || mv \"$2/old.app\" \"$0\"; open \"$0\"; }";
 

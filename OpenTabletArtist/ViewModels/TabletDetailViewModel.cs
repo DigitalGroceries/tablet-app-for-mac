@@ -2415,6 +2415,9 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
             {
                 CentreName = dialKey is int dk && dk >= 0 ? Localizer.Tf("tablet.key.n", ("number", dk + 1)) : null,   // V33 #267
                 Actions = AppActions.For(SelectedAppBundleId),   // V33 #303
+                // V33 #303, rest: the centre button's own name, kept with the ExpressKeys' names of the table on screen.
+                CentreCustomName = KeyNameStore.Load(KeyNameStore.ScopeOf(AuxKeyOffScope())).GetValueOrDefault(KeyNameStore.RingCentreKey(wi)),
+                ApplyCentreName = canEdit ? n => SetAuxKeyNameAsync(KeyNameStore.RingCentreKey(wi), n) : null,
                 DialClickDegrees = (dials || strips) && TabletAboutInfo.From(_deviceData!.TabletsWithRemembered, TabletName)?.WheelStepCount is int dc and > 0
                     ? 360.0 / dc : null,
                 // V33 #273: a strip's mode key is chosen from every ExpressKey, each with what it does now.

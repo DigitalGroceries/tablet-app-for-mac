@@ -42,6 +42,9 @@ public sealed class PerAppBindingRuntime : IDisposable
     /// <summary>Bundle id whose bindings are currently on the daemon, or null for All.</summary>
     public string? AppliedBundleId => _appliedBundleId;
 
+    /// <summary>V33 #305: the tablet whose settings are on the daemon now.</summary>
+    public string? AppliedTablet => _appliedTablet;
+
     /// <summary>Version 14: the extra pen whose settings are on the daemon, or null for the main pen.</summary>
     public string? AppliedPenKey => _appliedPenKey;
 
@@ -246,6 +249,12 @@ public sealed class PerAppBindingRuntime : IDisposable
             {
                 bindings = PerAppBindingStore.CloneBindings(bindings);
                 RadialMenuShare.Unify(bindings, oneMenu);
+            }
+            // V33 #305: the one menu, with the slices this application has its own action for.
+            if (bundleId is not null && RadialMenuShare.AppKey(bundleId) is { } appKey)
+            {
+                var mine = PerAppBindingStore.CloneBindings(bindings);
+                if (RadialMenuShare.ResolveForApp(mine, appKey) > 0) bindings = mine;
             }
 
             profile.BindingSettings = bindings;

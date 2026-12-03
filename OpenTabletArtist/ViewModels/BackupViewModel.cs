@@ -54,10 +54,21 @@ public partial class BackupViewModel : ObservableObject
     internal Func<bool>? RestartOverride { get; set; }
 
     /// <summary>Read <paramref name="path"/> and apply it at once. Nothing to change = says so and changes nothing.</summary>
+    /// <summary>V33 #308: asks "Use the settings of (file's tablet) for your (chosen tablet)?" (set by the shell); true = yes.</summary>
+    public Func<string, string, Task<bool>>? AskUseSimilar { get; set; }
+
     public async Task ImportFileAsync(string path)
     {
         PreviewFile(path);
         if (_pending == null) return;                 // the file couldn't be read; PreviewFile said why
+        // V33 #308: the file has a tablet with the same buttons and ring as the one chosen in the app: offer to use its setup for it.
+        if (AskUseSimilar != null && _tabletName() is { } target && SettingsBundle.SimilarTabletIn(_pending, target) is { } source
+            && await AskUseSimilar(source, target))
+        {
+            _pending = SettingsBundle.Retarget(_pending, source, target);
+            PreviewHasChanges = SettingsBundle.Preview(_pending).HasChanges;
+            AppLog.Info($"Import: {source}'s button setup from the file is used for {target} too (#308).");
+        }
         if (!PreviewHasChanges)
         {
             _pending = null;

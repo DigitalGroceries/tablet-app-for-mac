@@ -58,6 +58,9 @@ public static class KeyNameStore
         return clean;
     }
 
+    /// <summary>V33 #303: the Touch Ring centre button's name is kept with the ExpressKeys' names under this number (above any key).</summary>
+    public static int RingCentreKey(int wheelIndex) => 100 + wheelIndex;
+
     /// <summary>A new application starts with All's keys, so it starts with All's names too.</summary>
     public static void CopyScope(string fromScopeKey, string toScopeKey)
     {

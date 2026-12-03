@@ -476,6 +476,76 @@ public static class SettingsBundle
         return safety;
     }
 
+    // ── V33 #308 (Digital Groceries 3 Dec 2026: he imported his PTK-440 file while his app showed the PTH-460, Agent K's tablet, and nothing
+    //    changed for the PTH-460; "y" to: when the chosen tablet has the same buttons and ring as a tablet in the file, offer to use them). ──
+
+    /// <summary>V33 #308: the tablet in <paramref name="b"/> whose ExpressKeys and wheels match <paramref name="target"/>'s on this Mac
+    /// (same number of each), when it is another model and its button setup differs from what the file has for
+    /// <paramref name="target"/>; null when there is none, or this Mac has no settings for <paramref name="target"/>.</summary>
+    public static string? SimilarTabletIn(Bundle b, string? target)
+    {
+        if (string.IsNullOrWhiteSpace(target) || !b.Files.TryGetValue("otd-settings.json", out var text)) return null;
+        if (LocalProfile(target) is not { } local) return null;
+        var want = Layout(local);
+        if (want.Keys + want.Wheels == 0) return null;
+        JArray? incoming;
+        try { incoming = JToken.Parse(text)["Profiles"] as JArray; } catch (JsonException) { return null; }
+        if (incoming == null) return null;
+        var sameInFile = incoming.OfType<JObject>().FirstOrDefault(p => (string?)p["Tablet"] == target);
+        foreach (var prof in incoming.OfType<JObject>())
+        {
+            var name = (string?)prof["Tablet"];
+            if (string.IsNullOrEmpty(name) || name == target || Layout(prof) != want) continue;
+            if (sameInFile != null && JToken.DeepEquals(sameInFile["BindingSettings"], prof["BindingSettings"])) continue;
+            return name;
+        }
+        return null;
+    }
+
+    /// <summary>The ExpressKeys and wheels a profile has (its AuxButtons and WheelBindings lists).</summary>
+    internal static (int Keys, int Wheels) Layout(JToken profile) =>
+        ((profile["BindingSettings"]?["AuxButtons"] as JArray)?.Count ?? 0, (profile["BindingSettings"]?["WheelBindings"] as JArray)?.Count ?? 0);
+
+    /// <summary>This Mac's driver profile for <paramref name="tablet"/>, or null.</summary>
+    internal static JObject? LocalProfile(string tablet) =>
+        TryReadJson(Path.Combine(OtdDataDir(), "settings.json"), out var cur) && cur?["Profiles"] is JArray list
+            ? list.OfType<JObject>().FirstOrDefault(p => (string?)p["Tablet"] == tablet)
+            : null;
+
+    /// <summary>V33 #308: <paramref name="b"/> with <paramref name="source"/>'s button setup given to <paramref name="target"/> as well:
+    /// the driver profile of <paramref name="target"/> is this Mac's own, with the file's BindingSettings of <paramref name="source"/>
+    /// (pen buttons, ExpressKeys, Touch Ring); its area, pressure curve and other filters stay this tablet's own, because they depend on
+    /// the model. The app's own per-tablet settings (Touch Ring modes, key labels, per-application and per-pen tables, the radial menu)
+    /// are copied from <paramref name="source"/>'s names to <paramref name="target"/>'s. Everything else in the file is unchanged.</summary>
+    public static Bundle Retarget(Bundle b, string source, string target)
+    {
+        var copy = new Bundle { Manifest = (JObject)b.Manifest.DeepClone() };
+        foreach (var (k, v) in b.Files) copy.Files[k] = v;
+        if (copy.Files.TryGetValue("otd-settings.json", out var otdText) && JToken.Parse(otdText) is JObject otd
+            && otd["Profiles"] is JArray profiles
+            && profiles.OfType<JObject>().FirstOrDefault(p => (string?)p["Tablet"] == source) is { } from)
+        {
+            var mine = LocalProfile(target)?.DeepClone() as JObject ?? (JObject)from.DeepClone();
+            mine["Tablet"] = target;
+            mine["BindingSettings"] = from["BindingSettings"]?.DeepClone();
+            foreach (var old in profiles.OfType<JObject>().Where(p => (string?)p["Tablet"] == target).ToList()) old.Remove();
+            profiles.Add(mine);
+            copy.Files["otd-settings.json"] = otd.ToString(Formatting.Indented);
+        }
+        if (copy.Files.TryGetValue("app-settings.json", out var appText) && JToken.Parse(appText) is JObject app)
+        {
+            foreach (var prop in app.Properties().ToList())
+            {
+                var parts = prop.Name.Split(':');
+                if (!parts.Contains(source)) continue;
+                var key = string.Join(":", parts.Select(x => x == source ? target : x));
+                app[key] = prop.Value.DeepClone();
+            }
+            copy.Files["app-settings.json"] = app.ToString(Formatting.Indented);
+        }
+        return copy;
+    }
+
     /// <summary>A portable file has serials replaced by "[removed]"; put this Mac's own back. Item 19 (#26): inside
     /// a profile the serial comes from the local profile for the SAME tablet (matched by name), never from the
     /// profile at the same position, so a reordered file can't swap serials; no matching tablet = no serial.</summary>

@@ -1537,12 +1537,16 @@
                                                               SelectedIndex="{Binding RingModes.CentreIndex}" MinWidth="220"
                                                               IsEnabled="{Binding RingModes.CanEdit}" AutomationProperties.Name="Centre button" />
                                                     <!-- V33 #303: the action's name in green, like an ExpressKey's label. -->
-                                                    <TextBox x:Name="RingCentreActionName" Classes="lcd ringName" Text="{Binding RingModes.CentreActionName, Mode=OneWay}"
-                                                             IsReadOnly="True" Focusable="False" FontSize="15" MinHeight="34" Padding="10,4" MinWidth="0"
-                                                             VerticalContentAlignment="Center" IsVisible="{Binding RingModes.HasCentreActionName, FallbackValue=False}" />
+                                                    <!-- V33 #303, rest: the centre button's own name, typed in, as an ExpressKey's (an action picked names it). -->
+                                                    <TextBox x:Name="RingCentreActionName" Classes="lcd ringName"
+                                                             Text="{Binding RingModes.CentreNameText, UpdateSourceTrigger=LostFocus}"
+                                                             Watermark="{Binding RingModes.CentreNameHint}" MaxLength="{Binding RingModes.CentreNameMaxLength}"
+                                                             FontSize="15" MinHeight="34" Padding="10,4" Width="230" MinWidth="0" AcceptsReturn="False"
+                                                             VerticalContentAlignment="Center" IsVisible="{Binding RingModes.ShowCentreName, FallbackValue=False}"
+                                                             ToolTip.Tip="{Binding RingModes.CentreNameTip}" AutomationProperties.Name="Centre button name" />
                                                     <!-- V33 #303: the centre button can do one of the application's actions, as an ExpressKey can. -->
-                                                    <Button x:Name="RingCentreActionsButton" Content="{Binding RingModes.ActionsButtonText}"
-                                                            IsVisible="{Binding RingModes.HasActions, FallbackValue=False}" VerticalAlignment="Center"
+                                                    <Button x:Name="RingCentreActionsButton" Content="{Binding RingModes.CentreMenuButtonText}"
+                                                            IsVisible="{Binding RingModes.HasCentreMenu, FallbackValue=False}" VerticalAlignment="Center"
                                                             Click="OnRingCentreActionsClick" />
                                                 </StackPanel>
                                                 <ctrl:KeyCaptureBox x:Name="RingCentreKeys" Width="220" HorizontalAlignment="Left"

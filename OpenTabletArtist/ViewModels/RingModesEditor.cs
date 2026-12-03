@@ -18,6 +18,7 @@ public partial class RingModesEditor : ObservableObject
 {
     private readonly Func<IReadOnlyList<RingMode>, Task>? _changed;
     private readonly Func<RingCentre, IReadOnlyList<RingMode>, Task<bool>>? _setCentre;
+    private readonly Func<AuxBinding, string, Task<AuxBinding?>>? _editBinding;
     private RingCentre _centre;
     private bool _centreWantsKeys;
 
@@ -38,6 +39,7 @@ public partial class RingModesEditor : ObservableObject
         CanEdit = canEdit && hasRingButton;
         _changed = changed;
         _setCentre = setCentre;
+        _editBinding = editBinding;
         _centre = centre ?? RingCentre.Next;
         IsOn = isOn;
         Rows = modes.Take(RingModeBinding.MaxModes)
@@ -242,12 +244,82 @@ public partial class RingModesEditor : ObservableObject
         ? _actions.All.FirstOrDefault(a => a.Combo == b.Combo)?.Name : null;
     public bool HasCentreActionName => CentreActionName != null;
 
-    /// <summary>The centre button does one of the application's actions (its shortcut), like an ExpressKey.</summary>
-    public Task ChooseCentreActionAsync(AppAction action)
+    /// <summary>The centre button does one of the application's actions (its shortcut), like an ExpressKey; it is named after it.</summary>
+    public async Task ChooseCentreActionAsync(AppAction action)
     {
         _centreWantsKeys = true;
         AppLog.Info($"Touch Ring: centre button set to {_actions?.App} action '{action.Name}' ({AuxKeyBinding.DescribeCombo(action.Combo)}).");
-        return SetCentreAsync(new RingCentre(false, new AuxBinding(AuxKind.Keyboard, action.Combo, AuxKeyBinding.None, AuxKeyBinding.None)));
+        await SetCentreNameAsync(action.Name);
+        await SetCentreAsync(new RingCentre(false, new AuxBinding(AuxKind.Keyboard, action.Combo, AuxKeyBinding.None, AuxKeyBinding.None)));
+    }
+
+    // ── V33 #303, rest (Digital Groceries 3 Dec 2026: the ring "should have the same functionality as the ExpressKeys"; "You decide"):
+    //    the centre button's menu has Edit… (the full editor, every tab, as an ExpressKey's) and Clear, and the button has its own
+    //    name typed into a small screen beside it, kept like an ExpressKey's name (KeyNameStore). ──
+
+    private string? _centreName;
+
+    /// <summary>The user's own name for the centre button, as kept (set by the page when it builds the editor).</summary>
+    public string? CentreCustomName { get => _centreName; init => _centreName = KeyNameStore.Clean(value); }
+
+    /// <summary>Keeps the centre button's name (null removes it) and returns the name kept; null = names can't be kept here.</summary>
+    public Func<string?, Task<string?>>? ApplyCentreName { get; init; }
+
+    /// <summary>The name box is shown: a ring's own centre button (a dial's centre is an ExpressKey, named on its own card).</summary>
+    public bool ShowCentreName => ApplyCentreName != null && !IsStrip && CentreName == null && HasRingButton;
+
+    /// <summary>The name box's text: the user's name, else the application action's name, else empty ("Custom label" dimmed).</summary>
+    public string CentreNameText
+    {
+        get => _centreName ?? CentreActionName ?? "";
+        set
+        {
+            var clean = KeyNameStore.Clean(value);
+            if (clean == _centreName || (clean != null && _centreName == null && clean == CentreActionName)) return;
+            _ = SetCentreNameAsync(clean);
+        }
+    }
+
+    public string CentreNameHint => Localizer.Te("tablet.key.name_hint", "Custom label");
+    public string CentreNameTip => Localizer.Te("tablet.ring.centre_name_keys",
+        "Type a name for the Centre button. Return keeps it, Escape puts the old one back.");
+    public int CentreNameMaxLength => KeyNameStore.MaxLength;
+
+    /// <summary>Keep <paramref name="name"/> as the centre button's name (null or blank removes it).</summary>
+    public async Task SetCentreNameAsync(string? name)
+    {
+        var kept = KeyNameStore.Clean(name);
+        if (ApplyCentreName != null) kept = await ApplyCentreName(kept);
+        _centreName = kept;
+        OnPropertyChanged(nameof(CentreNameText));
+        OnPropertyChanged(nameof(CentreCustomName));
+    }
+
+    /// <summary>The centre button's menu button is shown: its "{App} actions…" list, or Edit… and Clear alone.</summary>
+    public bool HasCentreMenu => CanEdit && ShowCentreMenu && (_actions != null || _editBinding != null);
+    public string CentreMenuButtonText => _actions != null ? ActionsButtonText : Localizer.Te("tablet.ring.centre_menu", "Edit or clear…");
+    public bool CanEditCentre => CanEdit && _editBinding != null;
+
+    /// <summary>Edit…: the centre button in the full editor, as an ExpressKey (keys, mouse, scroll, radial menu…).</summary>
+    public async Task EditCentreAsync()
+    {
+        if (!CanEditCentre) return;
+        var now = _centre.NextMode || _centre.Other != null ? AuxBinding.Unbound : _centre.Binding;
+        var edited = await _editBinding!(now, CentreLabel);
+        if (edited == null) return;   // cancelled
+        _centreWantsKeys = edited.Kind == AuxKind.Keyboard && edited.IsBound;
+        AppLog.Info($"Touch Ring: centre button edited to {AuxKeyBinding.Describe(edited)}.");
+        await SetCentreAsync(edited.IsBound ? new RingCentre(false, edited) : RingCentre.Nothing);
+    }
+
+    /// <summary>Clear: the centre button does nothing and loses its name, as an ExpressKey's Clear.</summary>
+    public async Task ClearCentreAsync()
+    {
+        if (!CanEdit) return;
+        _centreWantsKeys = false;
+        AppLog.Info("Touch Ring: centre button cleared.");
+        await SetCentreNameAsync(null);
+        await SetCentreAsync(RingCentre.Nothing);
     }
 
     /// <summary>The centre button switches modes (otherwise only mode 1 is used).</summary>
@@ -327,7 +399,7 @@ public partial class RingModesEditor : ObservableObject
     {
         foreach (var n in new[] { nameof(CentreIndex), nameof(ShowCentreKeys), nameof(CentreKeysText), nameof(CentreOther),
                      nameof(HasCentreOther), nameof(SwitchesModes), nameof(Centre), nameof(Summary),
-                     nameof(CentreActionName), nameof(HasCentreActionName) })
+                     nameof(CentreActionName), nameof(HasCentreActionName), nameof(CentreNameText) })
             OnPropertyChanged(n);
         UpdateReach();
     }
@@ -470,6 +542,18 @@ public partial class RingModeRow : ObservableObject
         SetQuietly(() => Name = pair.Name);
         NotifyFunction();
         AppLog.Info($"Touch Ring mode {Number}: set to '{pair.Name}' ({pair.Clockwise.Name} / {pair.Anticlockwise.Name}).");
+        _ = _changed();
+    }
+    /// <summary>V33 #303, rest: Clear, as an ExpressKey's: the mode does nothing when turned (no keys) and loses its name.</summary>
+    public void Clear()
+    {
+        if (!CanEdit) return;
+        SetQuietly(() => Action = RingAction.Keys);
+        SetKeys(AuxCombo.Unbound, AuxCombo.Unbound);
+        SetQuietly(() => Name = "");
+        NotifyFunction();
+        NotifyEnabled();
+        AppLog.Info($"Touch Ring mode {Number}: cleared.");
         _ = _changed();
     }
     public bool CanEdit { get; }

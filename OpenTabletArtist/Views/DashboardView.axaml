@@ -66,7 +66,21 @@
                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                                 <StackPanel Grid.Column="0" MinWidth="0" VerticalAlignment="Center">
                                     <StackPanel Orientation="Horizontal" Spacing="14">
-                                        <TextBlock x:Name="TabletNameText" Text="{Binding Name}" FontWeight="SemiBold" FontSize="30" VerticalAlignment="Center" />
+                                        <!-- V33 #309 (Digital Groceries 3 Dec 2026: "on the Home page there is no visual indicator which tablet has been selected as they both
+                                             look the same. Make the selected tablet name font in Yellow when sellected."): the tablet the Tablet page shows
+                                             has its name in the app's attention yellow (dark looks: yellow text; light looks: dark text on a yellow band,
+                                             like the ExpressKeys hint, so it stays readable). -->
+                                        <TextBlock x:Name="TabletNameText" Text="{Binding Name}" FontWeight="SemiBold" FontSize="30" VerticalAlignment="Center"
+                                                   Classes.selected="{Binding IsSelected}">
+                                            <TextBlock.Styles>
+                                                <Style Selector="TextBlock.selected">
+                                                    <Setter Property="Foreground" Value="{DynamicResource AttentionTextBrush}" />
+                                                    <Setter Property="Background" Value="{DynamicResource AttentionFillBrush}" />
+                                                    <Setter Property="Padding" Value="4,0" />
+                                                    <Setter Property="Margin" Value="-4,0,0,0" />
+                                                </Style>
+                                            </TextBlock.Styles>
+                                        </TextBlock>
                                         <!-- Detection status as the same link / link-off icon the tablet
                                              dropdown uses (#593: both neutral — the link vs link-off icon,
                                              not color, shows state); the old "Detected"/"Not detected" word

@@ -81,6 +81,29 @@ public static class RadialMenuShare
         return n;
     }
 
+    /// <summary>V33 #305: the application key a radial menu slice's own action is kept under for <paramref name="bundleId"/> (its action list's
+    /// first bundle id), or null when the app has no action list (no slice can have an action of its own there).</summary>
+    public static string? AppKey(string? bundleId) => AppActions.For(bundleId)?.BundleIds.FirstOrDefault();
+
+    /// <summary>V33 #305: give every radial-menu binding in <paramref name="bindings"/> (a copy going to the driver) the menu as application
+    /// <paramref name="appKey"/> has it. Returns how many changed.</summary>
+    public static int ResolveForApp(BindingSettings? bindings, string appKey)
+    {
+        int n = 0;
+        foreach (var store in PenScrollBinding.AllBindings(bindings))
+        {
+            if (!RadialMenuBinding.Is(store)) continue;
+            var json = Canonical(RadialMenuBinding.ReadMenuJson(store));
+            var mine = RadialMenuJson.ForApp(json, appKey);
+            if (mine == json) continue;
+            var old = store!.Settings.FirstOrDefault(s => s.Property == RadialMenuBinding.MenuProperty);
+            if (old != null) store.Settings.Remove(old);
+            store.Settings.Add(new PluginSetting(RadialMenuBinding.MenuProperty, mine));
+            n++;
+        }
+        return n;
+    }
+
     /// <summary>The tablet's one menu: All's (<paramref name="all"/>), else the one remembered, else the first
     /// application's or pen's. Null when no table of this tablet has a radial-menu button.</summary>
     public static string? Current(string tablet, BindingSettings? all)

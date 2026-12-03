@@ -74,7 +74,8 @@ public partial class BindingEditorDialog : Window
     {
         var vm = new BindingEditorViewModel(initial, title);
         var dialog = new BindingEditorDialog(vm);
-        vm.EditRadialMenu = json => RadialMenuEditorDialog.ShowAsync(owner, json, title);
+        var actions = BindingEditorContext.AppActions;   // V33 #305: read now; the dialog's clicks don't carry the scope
+        vm.EditRadialMenu = json => RadialMenuEditorDialog.ShowAsync(owner, json, title, null, -1, actions);
         await OpenTabletArtist.Helpers.InWindowSheet.ShowDialogAsync(dialog, owner);
         return await dialog._resultTcs.Task;
     }

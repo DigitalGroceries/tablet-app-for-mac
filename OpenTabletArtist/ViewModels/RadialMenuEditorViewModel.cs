@@ -37,9 +37,70 @@ public partial class RadialMenuEditorViewModel : ObservableObject
     /// <summary>Opens a file picker for an app; set by the dialog. Returns the .app path or null.</summary>
     public Func<Task<string?>>? PickApp { get; set; }
 
-    public RadialMenuEditorViewModel(string? menuJson, string title)
+    /// <summary>V33 #305 (Digital Groceries 3 Dec 2026: "The radial menu needs to have the same options to get assigned program specific commands
+    /// (Logic, Reaper and so on) like the expresskeys."): the actions of the application whose table this menu belongs to; null for All
+    /// (no application chosen), which hides the "{App} actions…" button, as on an ExpressKey.</summary>
+    public AppActionList? Actions { get; }
+    public bool HasActions => Actions != null;
+
+    /// <summary>V33 #305: the application whose slices are edited (<see cref="RadialMenuJson.ForApp(RadialMenuDef, string?)"/>), or null for All.
+    /// The editor then shows that application's menu and Save keeps only what differs from the one shared menu.</summary>
+    public string? AppKey { get; }
+    private readonly RadialMenuDef? _full;
+
+    /// <summary>The application key of an action list (its first bundle id), the key a slice's own action is kept under.</summary>
+    public static string? KeyFor(AppActionList? actions) => actions?.BundleIds.FirstOrDefault();
+
+    /// <summary>V33 #305: the slice shown is this application's own (not the shared slice), so "Use the All action" is offered.</summary>
+    public bool IsOwnSlice => _full != null && AppKey != null && _path.Count == 0
+        && _full.Slices[Math.Clamp(SelectedSlice, 0, RadialMenuDef.SliceCount - 1)] is { } shared
+        && !SameSlice(Slice, shared);
+    public string UseAllLabel => Localizer.Te("radial.use_all", "Use the All action");
+
+    private static bool SameSlice(RadialSlice a, RadialSlice b)
+    {
+        var x = a.Clone(); x.PerApp = null;
+        var y = b.Clone(); y.PerApp = null;
+        return RadialMenuJson.Serialize(new RadialMenuDef { Slices = new List<RadialSlice> { x } })
+            == RadialMenuJson.Serialize(new RadialMenuDef { Slices = new List<RadialSlice> { y } });
+    }
+
+    /// <summary>V33 #305: this application's slice goes back to the shared one.</summary>
+    [RelayCommand]
+    private void UseAll()
+    {
+        if (_full == null || _path.Count > 0) return;
+        var shared = _full.Slices[SelectedSlice].Clone(); shared.PerApp = null;
+        _top.Slices[SelectedSlice] = shared;
+        LoadSlice();
+        Refresh();
+    }
+    public string ActionsButtonText => Actions == null ? "" : Localizer.Te("tablet.ring.actions_button", "{app} actions…").Replace("{app}", Actions.App);
+
+    /// <summary>V33 #305: the slice does <paramref name="a"/>: its keystroke, and its name (as an ExpressKey's label takes the action's name).</summary>
+    public Task ChooseActionAsync(AppAction a)
+    {
+        var s = Slice;
+        s.Action = RadialActions.Keys;
+        s.Keys = AuxKeyBinding.FormatKeys(a.Combo);
+        s.Label = a.Name;
+        AppLog.Info($"Radial menu: slice {SelectedSlice + 1} set to {Actions?.App} action {a.Name}.");
+        LoadSlice();
+        Refresh();
+        return Task.CompletedTask;
+    }
+
+    public RadialMenuEditorViewModel(string? menuJson, string title, AppActionList? actions = null)
     {
         _top = string.IsNullOrWhiteSpace(menuJson) ? RadialMenuDefaults.Create(Localizer.Te) : RadialMenuJson.Parse(menuJson);
+        Actions = actions;
+        AppKey = KeyFor(actions);
+        if (AppKey != null)
+        {
+            // V33 #305: edit this application's menu; the one shared menu is kept to merge into on Save.
+            _full = _top;
+            _top = RadialMenuJson.ForApp(_full, AppKey);
+        }
         Title = title;
         _size = _top.Size;
         _sizeInput = RadialMenuDef.StepForSize(_size).ToString(System.Globalization.CultureInfo.InvariantCulture);
@@ -54,7 +115,9 @@ public partial class RadialMenuEditorViewModel : ObservableObject
     public string Heading => Localizer.Te("radial.title", "Radial menu");
     public string HelpText => Localizer.Te("radial.editor_help",
         "Click a slice to choose what it does. Slices you leave empty close the menu when tapped.");
-    public string SliceCaption => Localizer.Tf("radial.slice", ("n", SelectedSlice + 1));
+    public string SliceCaption => Actions == null
+        ? Localizer.Tf("radial.slice", ("n", SelectedSlice + 1))
+        : Localizer.Tf("radial.slice", ("n", SelectedSlice + 1)) + " · " + Actions.App;   // V33 #305: "Slice 1 · Logic Pro"
     public string LabelCaption => Localizer.Te("radial.label", "Name");
     public string ActionCaption => Localizer.Te("radial.action", "What it does");
     public IReadOnlyList<string> ActionNames { get; } = new[]
@@ -398,6 +461,7 @@ public partial class RadialMenuEditorViewModel : ObservableObject
 
     private void Refresh()
     {
+        OnPropertyChanged(nameof(IsOwnSlice));   // V33 #305
         var level = Level;
         Labels = level.Slices.Select(s => s.Label).ToList();
         SetFlags = level.Slices.Select(s => s.IsSet).ToList();
@@ -499,7 +563,8 @@ public partial class RadialMenuEditorViewModel : ObservableObject
     private void ClearSlice()
     {
         var level = Level;
-        level.Slices[SelectedSlice] = new RadialSlice();
+        // V33 #305: clearing the shared slice keeps what it does in particular applications.
+        level.Slices[SelectedSlice] = new RadialSlice { PerApp = level.Slices[SelectedSlice].PerApp };
         LoadSlice();
         Refresh();
     }
@@ -507,7 +572,8 @@ public partial class RadialMenuEditorViewModel : ObservableObject
     [RelayCommand]
     private void Reset()
     {
-        _top = RadialMenuDefaults.Create(Localizer.Te);
+        // V33 #305: for an application, "Reset menu" gives it the shared slices again; for All, the factory menu.
+        _top = _full != null ? RadialMenuJson.ForApp(_full, null) : RadialMenuDefaults.Create(Localizer.Te);
         _path.Clear();
         Size = _top.Size;
         Transparency = _top.Transparency;
@@ -521,15 +587,19 @@ public partial class RadialMenuEditorViewModel : ObservableObject
     {
         _top.Size = Math.Clamp(Size, RadialMenuDef.MinSize, RadialMenuDef.MaxSize);
         _top.Transparency = Math.Clamp(Transparency, RadialMenuDef.MinTransparency, RadialMenuDef.MaxTransparency);
-        return RadialMenuJson.Serialize(_top);
+        return Whole();
     }
+
+    /// <summary>The menu to keep: for an application, the shared menu with this application's slices merged in (V33 #305).</summary>
+    private string Whole() =>
+        RadialMenuJson.Serialize(_full != null && AppKey != null ? RadialMenuJson.MergeForApp(_full, AppKey, _top) : _top);
 
     [RelayCommand]
     private void Save()
     {
         _top.Size = Size;
         _top.Transparency = Transparency;
-        Result = RadialMenuJson.Serialize(_top);
+        Result = Whole();
         CloseRequested?.Invoke();
     }
 

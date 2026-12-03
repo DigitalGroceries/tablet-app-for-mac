@@ -50,6 +50,9 @@ public partial class TabletOverviewItemViewModel : ObservableObject
 
     private readonly Action _openExpressKeys;
 
+    /// <summary>V33 #309 (Digital Groceries 3 Dec 2026): this is the tablet the Tablet page shows, so Home shows its name in yellow.</summary>
+    [ObservableProperty] private bool _isSelected;
+
     /// <summary>V30 #200 B2 (Digital Groceries 23 Nov 2026; team vote: do this first): how many ExpressKeys do nothing yet (not counting
     /// keys the user turned Off). Home's card says so, with a link to the ExpressKeys page.</summary>
     public int KeysNotSetUp { get; }

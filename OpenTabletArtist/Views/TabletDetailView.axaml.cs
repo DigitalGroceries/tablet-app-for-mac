@@ -51,11 +51,16 @@ public partial class TabletDetailView : UserControl, ITabbedContent
     {
         InputElement.KeyDownEvent.AddClassHandler<TextBox>((box, e) =>
         {
-            if (box.Name != "KeyNameBox" || (e.Key != Key.Enter && e.Key != Key.Return && e.Key != Key.Escape)) return;
+            if ((box.Name != "KeyNameBox" && box.Name != "RingCentreActionName") || (e.Key != Key.Enter && e.Key != Key.Return && e.Key != Key.Escape)) return;
             if (box.DataContext is ButtonBinding key)
             {
                 if (e.Key == Key.Escape) box.Text = key.NameText;
                 else key.NameText = box.Text ?? "";
+            }
+            else if (box.DataContext is WheelEditor { RingModes: { } ring })   // V33 #303, rest: the centre button's name
+            {
+                if (e.Key == Key.Escape) box.Text = ring.CentreNameText;
+                else ring.CentreNameText = box.Text ?? "";
             }
             TopLevel.GetTopLevel(box)?.Focus();
             e.Handled = true;
@@ -471,7 +476,8 @@ public partial class TabletDetailView : UserControl, ITabbedContent
             var vm = Vm;
             if (vm == null) { AppLog.Warn("Radial menu settings: the page has no view model, so the editor wasn't opened."); return; }
             if (TopLevel.GetTopLevel(this) is not Window owner) { AppLog.Warn("Radial menu settings: no window to open the editor in."); return; }
-            await vm.EditRadialMenuAsync(json => RadialMenuEditorDialog.ShowAsync(owner, json, Localizer.Te("radial.title", "Radial menu")));
+            await vm.EditRadialMenuAsync(json => RadialMenuEditorDialog.ShowAsync(owner, json, Localizer.Te("radial.title", "Radial menu"), null, -1,
+                OpenTabletArtist.Domain.AppActions.For(vm.SelectedAppBundleId)));   // V33 #305: this application's actions on each slice
         }
         catch (Exception ex) { AppLog.Warn("Radial menu settings: opening the radial menu editor failed.", ex); }
     }

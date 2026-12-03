@@ -677,6 +677,7 @@
   "radial.transparency": "Прозрачност на менюто",
   "radial.transparency_solid": "Плътно",
   "radial.transparency_clear": "Прозрачно",
+  "radial.use_all": "Use the All action",
   "radial_spot.heading": "Настройки на радиалното меню",
   "radial_spot.opens_with": "Отваря се с: {buttons}",
   "radial_spot.none": "Никой бутон на писалката не отваря радиалното меню",
@@ -927,7 +928,15 @@
   "tablet.ring.actions_button": "{app} actions…",
   "tablet.ring.no_pairs": "This application's list has no pairs for a ring",
   "tablet.ring.single_only": "\"{action}\" is a single action, so a ring mode can't use it: a mode needs a pair, one action for each turning direction. The Centre button can: choose it in \"{app} actions…\" beside Centre button.",
+  "tablet.key.edit": "Edit…",
+  "tablet.key.clear": "Clear",
+  "tablet.ring.centre_menu": "Edit or clear…",
+  "tablet.ring.centre_name_keys": "Type a name for the Centre button. Return keeps it, Escape puts the old one back.",
   "home.tablets_hint": "Click a tablet to open its settings.",
   "home.not_found_hint_click": "Not found. Click to see what to try.",
-  "backup.import.not_settings": "\"{file}\" isn't a settings file, so nothing was changed. Drop a .{ext} file to import it."
+  "backup.import.not_settings": "\"{file}\" isn't a settings file, so nothing was changed. Drop a .{ext} file to import it.",
+  "backup.import.similar_title": "Use these settings for your tablet?",
+  "backup.import.similar_text": "This file has settings for {source}, which has the same buttons and Touch Ring as your {target}. Use its buttons, Touch Ring and pen buttons for your {target} too? Its area and pen feel stay as they are.",
+  "backup.import.similar_yes": "Use them",
+  "backup.import.similar_no": "No, import as it is"
 }

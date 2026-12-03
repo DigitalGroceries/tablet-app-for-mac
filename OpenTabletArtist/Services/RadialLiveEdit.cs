@@ -21,6 +21,15 @@ public static class RadialLiveEdit
         var window = AppMenu.Window;
         var vm = window?.DataContext as MainViewModel;
         var current = RadialMenuJson.Serialize(RadialMenuJson.Parse(menuJson));
+        // V33 #305: with an application's table on the driver, the open menu is that application's version of the one menu. Edits are
+        // made to the one menu (its tables hold it), and the open menu gets the application's version back.
+        var runtime = PerAppBindingRuntime.Shared;
+        var appKey = runtime?.OverlayLive == true ? RadialMenuShare.AppKey(runtime.AppliedBundleId) : null;
+        if (appKey != null && runtime?.AppliedTablet is { } liveTablet
+            && RadialMenuShare.Current(liveTablet, PerAppBindingRuntime.StashedAllBindings(liveTablet)) is { } whole
+            && RadialMenuJson.ForApp(whole, appKey) == current)
+            current = whole;
+        else appKey = null;
         string? result = null;
         bool wentForward = false;
         try
@@ -63,8 +72,9 @@ public static class RadialLiveEdit
                 AppLog.Info($"Radial menu: opening the slice editor on slice {request.Slice + 1}.");
                 window.BringToFront("radial menu edit", byUser: true);
                 wentForward = true;
+                // V33 #305: the menu on the driver is the table of the application in front (or All), so its slices get that application's actions.
                 result = await RadialMenuEditorDialog.ShowAsync(window, current, Localizer.Te("radial.title", "Radial menu"),
-                    request.Path, request.Slice);
+                    request.Path, request.Slice, appKey != null ? AppActions.For(runtime!.AppliedBundleId) : null);
             }
             if (result == null || RadialMenuJson.Serialize(RadialMenuJson.Parse(result)) == current)
             {
@@ -88,7 +98,9 @@ public static class RadialLiveEdit
         {
             if (wentForward) MacDesktop.GiveFocusBack();   // back to the drawing app; the menu is still up
             // V29 #154: the palette has its own window and command file; its requests are answered there.
-            RadialMenuOverlay.SendCommandTo(request.Kind.StartsWith("palette", StringComparison.Ordinal), RadialMenuCommand.MenuChanged, menu: result ?? current);
+            var shown = result ?? current;
+            if (appKey != null) shown = RadialMenuJson.ForApp(shown, appKey);   // V33 #305: the application's version
+            RadialMenuOverlay.SendCommandTo(request.Kind.StartsWith("palette", StringComparison.Ordinal), RadialMenuCommand.MenuChanged, menu: shown);
         }
     }
 }

@@ -16,7 +16,8 @@ namespace OpenTabletArtist.Views;
 /// </summary>
 public static class RingActionMenu
 {
-    internal const string ModeSearchName = "RingModeSearch", CentreSearchName = "RingCentreSearch";
+    internal const string ModeSearchName = "RingModeSearch", CentreSearchName = "RingCentreSearch", SinglesSearchName = "RadialSliceSearch",
+        ModeClearName = "RingModeClear", CentreEditName = "RingCentreEdit", CentreClearName = "RingCentreClear";
 
     /// <summary>The menu opened last (tests).</summary>
     internal static MenuFlyout? LastOpened { get; private set; }
@@ -27,6 +28,10 @@ public static class RingActionMenu
     public static MenuFlyout OpenMode(Button button, RingModeRow row) => Show(button, m => FillMode(m, row, button));
 
     public static MenuFlyout OpenCentre(Button button, RingModesEditor editor) => Show(button, m => FillCentre(m, editor, button));
+
+    /// <summary>V33 #305: the same menu of single actions for anything that takes one (a radial menu slice).</summary>
+    public static MenuFlyout OpenSingles(Button button, AppActionList list, Func<AppAction, Task> pick) =>
+        Show(button, m => FillSingles(m, list, pick, button, SinglesSearchName));
 
     private static MenuFlyout Show(Button button, Action<MenuFlyout> fill)
     {
@@ -71,6 +76,11 @@ public static class RingActionMenu
         }
         if (pairs.Groups.Count == 0)
             menu.Items.Add(new MenuItem { Header = Localizer.Te("tablet.ring.no_pairs", "This application's list has no pairs for a ring"), IsEnabled = false });
+        // V33 #303, rest: Clear, as on an ExpressKey's menu.
+        menu.Items.Add(new Separator());
+        var clear = new MenuItem { Header = Localizer.Te("tablet.key.clear", "Clear"), Name = ModeClearName };
+        clear.Click += (_, _) => row.Clear();
+        menu.Items.Add(clear);
     }
 
     /// <summary>V33 #303 (Digital Groceries 3 Dec 2026, on "Stop" finding nothing in a mode: "if the Stop command exist anywhere in Logic let
@@ -88,9 +98,38 @@ public static class RingActionMenu
     public static void FillCentre(MenuFlyout menu, RingModesEditor editor, Control? anchor = null)
     {
         menu.Items.Clear();
-        if (editor.Actions is not { } list || !editor.CanEdit) return;
-        var find = KeyActionSearch.FindItem(list, editor.ChooseCentreActionAsync, anchor ?? menu.Target);
-        find.Name = CentreSearchName;
+        if (!editor.CanEdit) return;
+        if (editor.Actions is { } list)
+        {
+            FillSingles(menu, list, editor.ChooseCentreActionAsync, anchor, CentreSearchName);
+            menu.Items.Add(new Separator());
+        }
+        // V33 #303, rest: Edit… (the full editor) and Clear, as on an ExpressKey's menu.
+        if (editor.CanEditCentre)
+        {
+            var edit = new MenuItem { Header = Localizer.Te("tablet.key.edit", "Edit…"), Name = CentreEditName };
+            edit.Click += async (_, _) =>
+            {
+                try { await editor.EditCentreAsync(); }
+                catch (Exception ex) { AppLog.Warn("Couldn't edit the Touch Ring centre button.", ex); }
+            };
+            menu.Items.Add(edit);
+        }
+        var clear = new MenuItem { Header = Localizer.Te("tablet.key.clear", "Clear"), Name = CentreClearName };
+        clear.Click += async (_, _) =>
+        {
+            try { await editor.ClearCentreAsync(); }
+            catch (Exception ex) { AppLog.Warn("Couldn't clear the Touch Ring centre button.", ex); }
+        };
+        menu.Items.Add(clear);
+    }
+
+    /// <summary>Search, then the application's single actions by group; a pick calls <paramref name="pick"/>.</summary>
+    public static void FillSingles(MenuFlyout menu, AppActionList list, Func<AppAction, Task> pick, Control? anchor, string searchName)
+    {
+        menu.Items.Clear();
+        var find = KeyActionSearch.FindItem(list, pick, anchor ?? menu.Target);
+        find.Name = searchName;
         menu.Items.Add(find);
         menu.Items.Add(new Separator());
         foreach (var (group, actions) in list.Groups)
@@ -102,8 +141,8 @@ public static class RingActionMenu
                 ToolTip.SetTip(item, a.Official);
                 item.Click += async (_, _) =>
                 {
-                    try { await editor.ChooseCentreActionAsync(a); }
-                    catch (Exception ex) { AppLog.Warn($"Couldn't set the centre button to {a.Name}.", ex); }
+                    try { await pick(a); }
+                    catch (Exception ex) { AppLog.Warn($"Couldn't set {list.App} action {a.Name}.", ex); }
                 };
                 g.Items.Add(item);
             }

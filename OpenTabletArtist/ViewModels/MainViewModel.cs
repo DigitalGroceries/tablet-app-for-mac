@@ -379,6 +379,13 @@ public partial class MainViewModel : ObservableObject, IDisposable
         Diagnostics.ConflictLabels = () => _conflicts.Drivers.Select(d => d.Name).ToList();
         Diagnostics.DaemonVersion = () => _session.DaemonVersion;
         Startup.Backup.Diagnostics = Diagnostics;
+        // V33 #308: offer a file's settings to the chosen tablet when it has the same buttons and ring.
+        Startup.Backup.AskUseSimilar = (source, target) => _dialogs.ShowConfirmAsync(
+            Localizer.Te("backup.import.similar_title", "Use these settings for your tablet?"),
+            Localizer.Te("backup.import.similar_text",
+                    "This file has settings for {source}, which has the same buttons and Touch Ring as your {target}. Use its buttons, Touch Ring and pen buttons for your {target} too? Its area and pen feel stay as they are.")
+                .Replace("{source}", source).Replace("{target}", target),
+            Localizer.Te("backup.import.similar_yes", "Use them"), Localizer.Te("backup.import.similar_no", "No, import as it is"));
         Troubleshooting = new TroubleshootingViewModel(_session, Diagnostics,
             () => _conflicts.Drivers.Select(d => d.Name).ToList());
         Settings = new SettingsViewModel(Startup, Hotkeys, Theme, Shortcut, DesktopEntry, DriverCleanup,
@@ -396,6 +403,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
         // TASKS #76: set a tablet up before it is plugged in, from the no-tablet page and from Home.
         TabletPage.ChooseTabletCommand = ChooseTabletCommand;
         Dashboard.ChooseTabletCommand = ChooseTabletCommand;
+        // V33 #309: Home's yellow name follows the tablet the Tablet page is on.
+        TabletPage.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(TabletPageViewModel.SelectedTablet)) MarkSelectedTablet(); };
 
         // The whole top-level nav as one ordered list (Zune Phase 0.2). Presets live in
         // SETTINGS tabs (#571). Selection is synced in OnCurrentPageChanged. TABLET's page carries a
@@ -739,6 +748,14 @@ public partial class MainViewModel : ObservableObject, IDisposable
         catch (Exception ex) { AppLog.Debug("Home: couldn't count the ExpressKeys that are not set up.", ex); return 0; }
     }
 
+    /// <summary>V33 #309: Home shows which tablet the Tablet page is on (its name in yellow).</summary>
+    internal void MarkSelectedTablet()
+    {
+        var shown = TabletPage.SelectedTablet?.Name;
+        foreach (var t in TabletsOverview.Tablets)
+            t.IsSelected = shown != null && string.Equals(t.Name, shown, StringComparison.OrdinalIgnoreCase);
+    }
+
     private void RebuildTablets()
     {
         var ordered = _session.Profiles
@@ -771,6 +788,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
             })
             .ToList();
         TabletsOverview.HasTablets = ordered.Count > 0;
+        MarkSelectedTablet();   // V33 #309
 
         // Refresh the TABLET + PEN pages' switcher + default selection (first detected / last-used, #542).
         // Runs after the prune so a reselection resolves a fresh (surviving) detail VM.
