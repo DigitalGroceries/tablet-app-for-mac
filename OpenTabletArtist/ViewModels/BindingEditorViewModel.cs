@@ -159,7 +159,15 @@ public partial class BindingEditorViewModel : ObservableObject
                 Shift = initial.Combo.Shift;
                 Alt = initial.Combo.Alt;
                 Cmd = initial.Combo.Cmd;
-                SelectKey(initial.Combo.IsBound ? initial.Combo.Key : null);
+                // V33 #290: a modifier held on its own (Shift, Control, Option, Command) shows as that modifier's switch, no key.
+                switch (ModifierOf(initial.Combo.IsBound ? initial.Combo.Key : null))
+                {
+                    case "Ctrl": Ctrl = true; SelectKey(null); break;
+                    case "Shift": Shift = true; SelectKey(null); break;
+                    case "Alt": Alt = true; SelectKey(null); break;
+                    case "Cmd": Cmd = true; SelectKey(null); break;
+                    default: SelectKey(initial.Combo.IsBound ? initial.Combo.Key : null); break;
+                }
                 break;
             case AuxKind.Mouse:
                 SelectedTabIndex = MouseTab;
@@ -206,7 +214,9 @@ public partial class BindingEditorViewModel : ObservableObject
     /// <summary>Save is enabled only when the active tab has a complete selection.</summary>
     public bool CanSave => SelectedTabIndex switch
     {
-        KeyboardTab => SelectedKeyOption != null,
+        // V33 #290 (user Michael, GitHub #135, 3 Dec 2026: "there is no way to just add Shift, same with Ctrl or Alt"): a modifier on
+        // its own is a complete choice too; the driver holds it down while the button is held (as the factory Shift key does).
+        KeyboardTab => SelectedKeyOption != null || Ctrl || Shift || Alt || Cmd,
         MouseTab => !string.IsNullOrEmpty(SelectedMouseButton),
         ScrollTab => !string.IsNullOrEmpty(SelectedScroll),
         MediaTab => !string.IsNullOrEmpty(SelectedMediaKey),
@@ -273,7 +283,7 @@ public partial class BindingEditorViewModel : ObservableObject
     {
         Result = SelectedTabIndex switch
         {
-            KeyboardTab => new AuxBinding(AuxKind.Keyboard, new AuxCombo(Ctrl, Shift, Alt, SelectedKeyOption!.Value, Cmd),
+            KeyboardTab => new AuxBinding(AuxKind.Keyboard, SelectedKeyOption is { } k ? new AuxCombo(Ctrl, Shift, Alt, k.Value, Cmd) : ModifiersOnly(),
                                           AuxKeyBinding.None, AuxKeyBinding.None),
             MouseTab => new AuxBinding(AuxKind.Mouse, AuxCombo.Unbound, SelectedMouseButton!, AuxKeyBinding.None),
             ScrollTab => new AuxBinding(AuxKind.Scroll, AuxCombo.Unbound, AuxKeyBinding.None, SelectedScroll!,
@@ -341,16 +351,40 @@ public partial class BindingEditorViewModel : ObservableObject
         }
     }
 
+    /// <summary>V33 #290: which modifier switch a stored key is, when the key is a modifier on its own ("Shift" → "Shift",
+    /// "Application" → "Cmd"); null for any other key.</summary>
+    internal static string? ModifierOf(string? key) => key switch
+    {
+        "Control" or "LeftControl" or "RightControl" => "Ctrl",
+        "Shift" or "LeftShift" or "RightShift" => "Shift",
+        "Alt" or "LeftAlt" or "RightAlt" => "Alt",
+        "Application" or "LeftApplication" or "RightApplication" => "Cmd",
+        _ => null,
+    };
+
+    /// <summary>V33 #290: the switched-on modifiers with no other key: the last of Control, Shift, Option, Command is the key and the
+    /// others hold with it ("Shift" alone is the driver's own Shift key, as on the factory settings).</summary>
+    private AuxCombo ModifiersOnly()
+    {
+        var on = new List<string>();
+        if (Ctrl) on.Add("Control");
+        if (Shift) on.Add("Shift");
+        if (Alt) on.Add("Alt");
+        if (Cmd) on.Add("Application");
+        var key = on[^1];
+        return new AuxCombo(Ctrl && key != "Control", Shift && key != "Shift", Alt && key != "Alt", key, Cmd && key != "Application");
+    }
+
     private void SelectKey(string? value)
     {
         SelectedKeyOption = value == null ? null : KeyOptions.FirstOrDefault(o => o.Value == value);
         foreach (var cap in _keyCaps.Values) cap.IsSelected = cap.Value == value;
     }
 
-    partial void OnCtrlChanged(bool value) { SyncModifierCaps(); UpdateCombo(); }
-    partial void OnShiftChanged(bool value) { SyncModifierCaps(); UpdateCombo(); }
-    partial void OnAltChanged(bool value) { SyncModifierCaps(); UpdateCombo(); }
-    partial void OnCmdChanged(bool value) { SyncModifierCaps(); UpdateCombo(); }
+    partial void OnCtrlChanged(bool value) { SyncModifierCaps(); UpdateCombo(); SaveCommand.NotifyCanExecuteChanged(); }
+    partial void OnShiftChanged(bool value) { SyncModifierCaps(); UpdateCombo(); SaveCommand.NotifyCanExecuteChanged(); }
+    partial void OnAltChanged(bool value) { SyncModifierCaps(); UpdateCombo(); SaveCommand.NotifyCanExecuteChanged(); }
+    partial void OnCmdChanged(bool value) { SyncModifierCaps(); UpdateCombo(); SaveCommand.NotifyCanExecuteChanged(); }
 
     private void SyncModifierCaps()
     {
