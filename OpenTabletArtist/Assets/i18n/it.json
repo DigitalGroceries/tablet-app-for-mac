@@ -911,5 +911,6 @@
   "tablet.key.name_hint": "Custom label",
   "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back.",
   "tablet.key.menu_tip": "Click to change, clear or turn off this key",
-  "tablet.expresskeys.frame_hint": "Click a button to choose what it does"
+  "tablet.expresskeys.frame_hint": "Click a button to choose what it does",
+  "tablet.key.actions": "{app} actions"
 }

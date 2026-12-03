@@ -325,7 +325,7 @@ public static class AuxKeyBinding
     /// <summary>What the Alt modifier is called on this platform (Option on a Mac keyboard).</summary>
     public static string AltLabel => OperatingSystem.IsMacOS() ? "Option" : "Alt";
 
-    private static string DescribeCombo(AuxCombo c)
+    public static string DescribeCombo(AuxCombo c)
     {
         // macOS: Apple's own notation, modifiers in Apple's order (Control, Option, Shift, Command) then the
         // key, e.g. ⌘Z for Undo and ⇧⌘Z for Redo — what Mac menus show.

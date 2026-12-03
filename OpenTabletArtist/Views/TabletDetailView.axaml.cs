@@ -28,6 +28,12 @@ public partial class TabletDetailView : UserControl, ITabbedContent
 {
     private Screens? _screens;
 
+    // V33 #287: a key's menu starts with the chosen application's actions.
+    private void OnKeyMenuOpening(object? sender, EventArgs e)
+    {
+        if (sender is MenuFlyout menu && menu.Target?.DataContext is ButtonBinding key) KeyActionMenu.Fill(menu, key);
+    }
+
     // V33 #286: the key's label screen: Return keeps the name (the box gives up the typing, which saves it), Escape puts the old one back.
     static TabletDetailView()
     {

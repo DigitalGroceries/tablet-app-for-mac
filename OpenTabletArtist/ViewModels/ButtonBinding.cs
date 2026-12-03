@@ -23,8 +23,9 @@ public partial class ButtonBinding : ObservableObject
         bool canEdit, Func<int, AuxBinding, Task>? applyBinding, string? label = null,
         Func<AuxBinding, string, Task<AuxBinding?>>? editBinding = null,
         bool? keyOn = null, bool allButtonsOn = true, Func<int, bool, Task>? applyKeyOn = null,
-        string? customName = null, Func<int, string?, Task<string?>>? applyName = null)
+        string? customName = null, Func<int, string?, Task<string?>>? applyName = null, AppActionList? actions = null)
     {
+        Actions = actions;
         _customName = KeyNameStore.Clean(customName);
         _applyName = applyName;
         _keyOn = keyOn ?? true;
@@ -122,6 +123,21 @@ public partial class ButtonBinding : ObservableObject
     /// <summary>What a screen reader says for the box: "Button 1 label".</summary>
     public string NameBoxName => $"{Label} – {NameHint}";
     public int NameMaxLength => KeyNameStore.MaxLength;
+
+    /// <summary>V33 #287: the action list of the application this key's table is for (null on All, or for an application without one).</summary>
+    public AppActionList? Actions { get; }
+
+    /// <summary>The key's menu heading for the list: "Logic Pro actions".</summary>
+    public string ActionsHeader => Actions == null ? "" : Localizer.Te("tablet.key.actions", "{app} actions").Replace("{app}", Actions.App);
+
+    /// <summary>V33 #287: pick a ready-made action: the key gets its default shortcut and its name in one go.</summary>
+    public async Task ChooseActionAsync(AppAction action)
+    {
+        if (!CanEdit) return;
+        // The name first: setting the shortcut can rebuild the page's key rows, and the new rows read the names as they are kept.
+        await SetNameAsync(action.Name);
+        await SetKeys(action.Combo);
+    }
 
     /// <summary>V33: the key's number, icon and name open its menu (the "•••" is gone).</summary>
     public string KeyMenuTip => Localizer.Te("tablet.key.menu_tip", "Click to change, clear or turn off this key");

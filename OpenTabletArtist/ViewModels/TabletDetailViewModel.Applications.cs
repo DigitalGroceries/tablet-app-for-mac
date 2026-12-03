@@ -210,7 +210,8 @@ public partial class TabletDetailViewModel
                 allButtonsOn: AuxButtonsEnabled,
                 applyKeyOn: SetAuxKeyOnAsync,
                 customName: names.GetValueOrDefault(i + 1),
-                applyName: SetAuxKeyNameAsync));
+                applyName: SetAuxKeyNameAsync,
+                actions: AppActions.For(SelectedAppBundleId)));   // V33 #287
         }
         AuxButtons = newAuxButtons;
         AuxButtonsInPlace = KeysInPlace(newAuxButtons, KeyOrderStore.Load(_profile.Tablet),

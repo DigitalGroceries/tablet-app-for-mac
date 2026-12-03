@@ -271,7 +271,7 @@
                         <Button x:Name="KeyCardMenuButton" Theme="{StaticResource LinkButton}" HorizontalAlignment="Left"
                                 ToolTip.Tip="{Binding KeyMenuTip}" AutomationProperties.Name="{Binding Label}">
                             <Button.Flyout>
-                            <MenuFlyout>
+                            <MenuFlyout Opening="OnKeyMenuOpening">
                                 <MenuItem Header="Edit…" Command="{Binding EditCommand}" />
                                 <MenuItem Header="Clear" Command="{Binding ClearCommand}" />
                                 <!-- TASKS #28: this key's own On/Off. Greyed, with a tooltip, while All buttons is Off. -->
@@ -290,8 +290,13 @@
                                     <TextBlock x:Name="KeyCardLabel" Text="{Binding Label}" FontWeight="SemiBold" FontSize="17"
                                                Foreground="{DynamicResource TextPrimaryBrush}"
                                                TextWrapping="Wrap" />
-                                    <TextBlock x:Name="KeyCardSummary" Text="{Binding Summary}" TextWrapping="Wrap" IsVisible="{Binding ShowSummary}" FontSize="15"
-                                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    <!-- V33 (Digital Groceries 2 Dec 2026: "Make the Space, R, Enter, C, K and Menu +Z in that mockup yellow"): the shortcut is
+                                         in the attention yellow of the hint above (yellow on dark looks; dark ink on a yellow highlight on light ones). -->
+                                    <Border Background="{DynamicResource AttentionFillBrush}" CornerRadius="4" Padding="4,0" Margin="-4,0,0,0"
+                                            HorizontalAlignment="Left" IsVisible="{Binding ShowSummary}">
+                                        <TextBlock x:Name="KeyCardSummary" Text="{Binding Summary}" TextWrapping="Wrap" FontSize="15" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource AttentionTextBrush}" />
+                                    </Border>
                                 </StackPanel>
                             </Grid>
                         </Button>
@@ -1291,7 +1296,7 @@
                                     <Button x:Name="KeyNubMenuButton" Theme="{StaticResource LinkButton}" HorizontalAlignment="Center" VerticalAlignment="Center"
                                             ToolTip.Tip="{Binding KeyMenuTip}" AutomationProperties.Name="{Binding Label}">
                                         <Button.Flyout>
-                                        <MenuFlyout>
+                                        <MenuFlyout Opening="OnKeyMenuOpening">
                                 <MenuItem Header="Edit…" Command="{Binding EditCommand}" />
                                 <MenuItem Header="Clear" Command="{Binding ClearCommand}" />
                                 <!-- TASKS #28: this key's own On/Off. Greyed, with a tooltip, while All buttons is Off. -->

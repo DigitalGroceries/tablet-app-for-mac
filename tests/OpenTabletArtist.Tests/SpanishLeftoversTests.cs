@@ -32,6 +32,7 @@ public class SpanishLeftoversTests
         ["binding.dial.text"] = "V33 #267: new sentence, kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["tablet.key.name_hint"] = "V33 #286: new key-name text, kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["tablet.expresskeys.frame_hint"] = "V33: new hint, kept in English until a second reader checks a Spanish one (team rule 7.8)",
+        ["tablet.key.actions"] = "V33 #287: new menu heading, kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["tablet.key.menu_tip"] = "V33: new key-menu tip, kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["tablet.key.name_keys"] = "V33 #286: new key-name text, kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["tablet.app.browse_several"] = "V33 #282: new sentence, kept in English until a second reader checks a Spanish one (team rule 7.8)",

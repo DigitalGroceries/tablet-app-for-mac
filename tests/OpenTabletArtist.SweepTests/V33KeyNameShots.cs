@@ -80,6 +80,24 @@ public class V33KeyNameShots
             Assert.True(titles[1].Flyout!.IsOpen);
             w.CaptureRenderedFrame()!.Save($"{Dir}/v33-key-menu.png");
             titles[1].Flyout!.Hide();
+            // V33 #287: the menu starts with "Logic Pro actions"; picking "Fast Forward" sets key 3's shortcut and label.
+            titles[2].Flyout!.ShowAt(titles[2]);
+            for (int i = 0; i < 4; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+            var menu3 = (MenuFlyout)titles[2].Flyout!;
+            var actions = Assert.IsType<MenuItem>(menu3.Items[0]);
+            Assert.Equal("Logic Pro actions", actions.Header);
+            actions.IsSubMenuOpen = true;
+            var transport = actions.Items.OfType<MenuItem>().First(m => (string?)m.Header == "Transport");
+            transport.IsSubMenuOpen = true;
+            for (int i = 0; i < 6; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+            w.CaptureRenderedFrame()!.Save($"{Dir}/v33-key-actions.png");
+            var ff = transport.Items.OfType<MenuItem>().First(m => m.Tag is AppAction a && a.Name == "Fast Forward");
+            ff.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(MenuItem.ClickEvent));
+            for (int i = 0; i < 6; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); await Task.Delay(10); }
+            Assert.Equal("Fast Forward", ed.AuxButtons[2].CustomName);
+            var stored = AuxKeyBinding.ReadBinding(PerAppBindingStore.Find(tablet, Logic)!.Bindings.AuxButtons[2])!;
+            Assert.Equal(new AuxCombo(false, true, false, "Period"), stored.Combo);   // what the driver gets: Shift + .
+            menu3.Hide();
             nubs[2].Flyout!.ShowAt(nubs[2]);
             Dispatcher.UIThread.RunJobs();
             Assert.True(nubs[2].Flyout!.IsOpen);
