@@ -119,6 +119,11 @@
             </StackPanel>
             <!-- V32 (Digital Groceries, 1 Dec 2026: "This font at the bottom is way too small to read. Enlarge it to match the font above it."): the same size and colour as the update line above it. -->
             <TextBlock x:Name="AboutLine" TextWrapping="Wrap" Margin="0,6,0,0" TextAlignment="Right"
-                       Text="{Binding AboutLineText}" />
+                       Text="{Binding AboutBlurb}" />
+            <!-- V33 (Digital Groceries, 3 Dec 2026: "Change the Home page text describing the current app version to font colour green."):
+                 the version line, on its own line under the sentence (V32), is in the green of Home's CONNECTED and Donation. -->
+            <TextBlock x:Name="AboutVersionLine" TextWrapping="NoWrap" TextAlignment="Right" HorizontalAlignment="Right"
+                       FontSize="{Binding #AboutLine.FontSize}" Foreground="{DynamicResource ConnectedTextBrush}"
+                       Text="{Binding AppVersionSentence}" />
     </StackPanel>
 </UserControl>

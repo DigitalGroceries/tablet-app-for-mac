@@ -37,4 +37,24 @@ public class AboutLineSizeTests
         Assert.Equal(vm.AboutBlurb.TrimEnd(), lines[0]);
         Assert.Equal(vm.AppVersionSentence, lines[1]);
     }
+
+    /// <summary>V33 (Digital Groceries, 3 Dec 2026: "Change the Home page text describing the current app version to font colour
+    /// green."): the version line is green (Home's CONNECTED green), the same size as the sentence above it, on its own line.</summary>
+    [AvaloniaFact]
+    public void The_version_line_is_green()
+    {
+        var vm = new AboutViewModel();
+        var view = new AboutView { DataContext = vm };
+        var w = new Window { Content = view, Width = 1000, Height = 700 };
+        w.Show();
+        for (int i = 0; i < 4; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+        var about = view.FindControl<TextBlock>("AboutLine")!;
+        var version = view.FindControl<TextBlock>("AboutVersionLine")!;
+        Assert.Equal(vm.AppVersionSentence, version.Text);
+        Assert.Equal(vm.AboutBlurb, about.Text);
+        Assert.Equal(about.FontSize, version.FontSize);
+        Assert.True(view.TryFindResource("ConnectedTextBrush", view.ActualThemeVariant, out var green));
+        Assert.Equal(green?.ToString(), version.Foreground?.ToString());
+        w.Close();
+    }
 }
