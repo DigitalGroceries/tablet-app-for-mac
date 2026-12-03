@@ -65,12 +65,12 @@
     "route": "home"
   },
   {
-    "text": "立即检查更新",
+    "text": "早期版本",
     "path": "主页",
     "route": "home"
   },
   {
-    "text": "早期版本",
+    "text": "立即检查更新",
     "path": "主页",
     "route": "home"
   },

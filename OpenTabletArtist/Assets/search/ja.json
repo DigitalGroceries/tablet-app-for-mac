@@ -65,12 +65,12 @@
     "route": "home"
   },
   {
-    "text": "今すぐ更新を確認",
+    "text": "以前のバージョン",
     "path": "ホーム",
     "route": "home"
   },
   {
-    "text": "以前のバージョン",
+    "text": "今すぐ更新を確認",
     "path": "ホーム",
     "route": "home"
   },

@@ -101,10 +101,6 @@
                         CommandParameter="{Binding SupportUrl}" AutomationProperties.Name="{Binding DonationLabel}">
                     <TextBlock x:Name="DonationText" Text="{Binding DonationLabel}" Foreground="{DynamicResource ConnectedTextBrush}" />
                 </Button>
-                <WrapPanel x:Name="UpdateNowRow" ItemSpacing="8" LineSpacing="8" ItemsAlignment="End" HorizontalAlignment="Right">
-                    <Button x:Name="CheckForUpdatesButton" Content="{Binding CheckUpdatesLabel}" Command="{Binding CheckForUpdatesCommand}" />
-                    <Button x:Name="UpdateNowButton" Content="{Binding UpdateNowLabel}" IsVisible="{Binding UpdateReady}" Command="{Binding UpdateNowCommand}" />
-                </WrapPanel>
                 <!-- Version 14: the choice between stable and BETA (not tested yet), and back to stable from a BETA.
                      Version 15: "Earlier versions…" is always there, so any version (stable or BETA) can go back. -->
                 <WrapPanel x:Name="UpdateChoicesRow" ItemSpacing="8" LineSpacing="8" ItemsAlignment="End" HorizontalAlignment="Right">
@@ -112,8 +108,14 @@
                     <Button x:Name="TryBetaButton" Content="{Binding TryBetaLabel}" IsVisible="{Binding BetaOfferReady}" Command="{Binding TryBetaCommand}" />
                     <Button x:Name="GoBackButton" Content="{Binding GoBackLabel}" ToolTip.Tip="{Binding GoBackTip}" IsVisible="{Binding GoBackReady}" Command="{Binding GoBackCommand}" />
                 </WrapPanel>
-                <TextBlock x:Name="UpdateStatusText" Text="{Binding UpdateStatus}" HorizontalAlignment="Right" TextWrapping="Wrap" />
+                <!-- V33 (Digital Groceries 2 Dec 2026): "'Check for updates' button moves under the button 'Earlier versions...'" and
+                     "'Update automatically' moves above 'You have the latest version'". -->
+                <WrapPanel x:Name="UpdateNowRow" ItemSpacing="8" LineSpacing="8" ItemsAlignment="End" HorizontalAlignment="Right">
+                    <Button x:Name="CheckForUpdatesButton" Content="{Binding CheckUpdatesLabel}" Command="{Binding CheckForUpdatesCommand}" />
+                    <Button x:Name="UpdateNowButton" Content="{Binding UpdateNowLabel}" IsVisible="{Binding UpdateReady}" Command="{Binding UpdateNowCommand}" />
+                </WrapPanel>
                 <CheckBox x:Name="UpdateAutomaticallyBox" Content="{Binding UpdateAutomaticallyLabel}" IsChecked="{Binding UpdateAutomatically}" HorizontalAlignment="Right" />
+                <TextBlock x:Name="UpdateStatusText" Text="{Binding UpdateStatus}" HorizontalAlignment="Right" TextWrapping="Wrap" />
             </StackPanel>
             <!-- V32 (Digital Groceries, 1 Dec 2026: "This font at the bottom is way too small to read. Enlarge it to match the font above it."): the same size and colour as the update line above it. -->
             <TextBlock x:Name="AboutLine" TextWrapping="Wrap" Margin="0,6,0,0" TextAlignment="Right"

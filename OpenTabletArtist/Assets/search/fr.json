@@ -60,12 +60,12 @@
     "route": "home"
   },
   {
-    "text": "Rechercher des mises à jour maintenant",
+    "text": "Versions précédentes",
     "path": "Accueil",
     "route": "home"
   },
   {
-    "text": "Versions précédentes",
+    "text": "Rechercher des mises à jour maintenant",
     "path": "Accueil",
     "route": "home"
   },

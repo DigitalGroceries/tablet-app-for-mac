@@ -60,12 +60,12 @@
     "route": "home"
   },
   {
-    "text": "Buscar actualizaciones ahora",
+    "text": "Versiones anteriores",
     "path": "Inicio",
     "route": "home"
   },
   {
-    "text": "Versiones anteriores",
+    "text": "Buscar actualizaciones ahora",
     "path": "Inicio",
     "route": "home"
   },

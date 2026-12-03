@@ -60,12 +60,12 @@
     "route": "home"
   },
   {
-    "text": "Sök efter uppdateringar nu",
+    "text": "Tidigare versioner",
     "path": "Hem",
     "route": "home"
   },
   {
-    "text": "Tidigare versioner",
+    "text": "Sök efter uppdateringar nu",
     "path": "Hem",
     "route": "home"
   },

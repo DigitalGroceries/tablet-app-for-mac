@@ -60,12 +60,12 @@
     "route": "home"
   },
   {
-    "text": "Verifica aggiornamenti ora",
+    "text": "Versioni precedenti",
     "path": "Home",
     "route": "home"
   },
   {
-    "text": "Versioni precedenti",
+    "text": "Verifica aggiornamenti ora",
     "path": "Home",
     "route": "home"
   },
