@@ -189,3 +189,59 @@ jobs:
               echo "::error::Changed C# files don't match .editorconfig. Run: dotnet format OpenTabletArtist.slnx --include <files>"
               exit 1
             }
+
+  # Digital Groceries, 3 Dec 2026 ("What about running all these checks on my mac instead on the github mac?", then "So much more
+  # simple and faster!"; Grok's review agreed with the fence): the same Mac checks on the owner's own Mac, through GitHub's runner
+  # program under a separate standard Mac user (Team/Tools/mac-runner/install-tablet-checks.sh). Only our own pushes run here:
+  # a proposal from outside the team never does (pull_request isn't listed below, and GitHub holds every outside contributor's
+  # workflow until one of us approves it, a setting switched on 3 Dec). GitHub's own Mac (build-test above) still runs as the
+  # backup for when this Mac is asleep or off; either Mac job passing is a green Mac check (release step 11).
+  mac-local:
+    if: github.event_name == 'push' && github.repository == 'DigitalGroceries/tablet-app-for-mac'
+    runs-on: [ self-hosted, macOS, ARM64, tabletci ]
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout (with OpenTabletDriver submodule)
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          clean: true
+
+      - name: Set up .NET (daemon targets net8.0, app targets net10.0)
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Build
+        run: caffeinate -i dotnet build OpenTabletArtist.slnx -c Debug
+
+      - name: Library tests
+        run: caffeinate -i dotnet test tests/OtdInterop.Tests/OtdInterop.Tests.csproj -c Debug --no-build
+
+      - name: Health library tests
+        run: caffeinate -i dotnet test tests/OtdHealth.Tests/OtdHealth.Tests.csproj -c Debug --no-build
+
+      - name: Health collector and analyzer tests
+        run: caffeinate -i dotnet test tests/OtdHealth.Collector.Tests/OtdHealth.Collector.Tests.csproj -c Debug --no-build
+
+      - name: Test
+        run: caffeinate -i dotnet test tests/OpenTabletArtist.Tests/OpenTabletArtist.Tests.csproj -c Debug --no-build
+
+      - name: UI smoke tests
+        run: caffeinate -i dotnet test tests/OpenTabletArtist.UiTests/OpenTabletArtist.UiTests.csproj -c Debug --no-build
+
+      - name: Driver tests (macOS, without the Linux-only tests)
+        working-directory: external/OpenTabletDriver
+        run: caffeinate -i dotnet test OpenTabletDriver.Tests/OpenTabletDriver.Tests.csproj -c Debug --filter "FullyQualifiedName!~_OnLinux"
+
+      # caffeinate -i (Grok's review): the Mac doesn't fall asleep in the middle of a step; it may sleep again afterwards.
+      - name: Clear the work folder (this Mac is not wiped after a job, unlike GitHub's)
+        if: always()
+        shell: bash
+        run: |
+          git clean -ffdx -q || true
+          git submodule foreach --recursive git clean -ffdx -q || true
