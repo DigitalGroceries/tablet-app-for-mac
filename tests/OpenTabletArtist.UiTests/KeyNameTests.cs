@@ -39,9 +39,7 @@ public class KeyNameTests
     {
         var card = vm.AuxButtons[key - 1];
         Assert.True(card.ShowNameItem);
-        card.StartNamingCommand.Execute(null);
-        card.NameDraft = name;
-        await card.SaveNameCommand.ExecuteAsync(null);
+        card.NameText = name;
         for (int i = 0; i < 5; i++) { Dispatcher.UIThread.RunJobs(); await Task.Delay(10, TestContext.Current.CancellationToken); }
     }
 
@@ -53,16 +51,14 @@ public class KeyNameTests
         var vm = Editor(s);
         vm.SelectedAppBundleId = Logic;
         await Name(vm, 1, "Play / Stop");
-        Assert.Equal("Play / Stop", vm.AuxButtons[0].Label);
-        Assert.StartsWith("Button 1 · ", vm.AuxButtons[0].SummaryLine);
-
-        vm.SelectedAppBundleId = null;                     // All has no names
+        Assert.Equal("Play / Stop", vm.AuxButtons[0].CustomName);
         Assert.Equal("Button 1", vm.AuxButtons[0].Label);
 
+        vm.SelectedAppBundleId = null;                     // All has no names
         var again = Editor(s);
         again.SelectedAppBundleId = Logic;
-        Assert.Equal("Play / Stop", again.AuxButtons[0].Label);
-        Assert.Equal("Button 2", again.AuxButtons[1].Label);
+        Assert.Equal("Play / Stop", again.AuxButtons[0].CustomName);
+        Assert.Null(again.AuxButtons[1].CustomName);
 
         // naming never touches what the driver gets
         Assert.Equal(new[] { "Space", "R", "Enter" },
@@ -76,6 +72,6 @@ public class KeyNameTests
         await Name(vm, 3, "Go to Beginning");
         await vm.AddApplicationAsync(new MacAppCandidate(Logic, "Logic Pro", ""));
         Assert.Equal(Logic, vm.SelectedAppBundleId);
-        Assert.Equal("Go to Beginning", vm.AuxButtons[2].Label);
+        Assert.Equal("Go to Beginning", vm.AuxButtons[2].CustomName);
     }
 }

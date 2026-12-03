@@ -43,11 +43,9 @@ public partial class ButtonBinding : ObservableObject
         {
             OnPropertyChanged(nameof(Label));
             OnPropertyChanged(nameof(SummaryLine));
-            OnPropertyChanged(nameof(NameMenuHeader));
-            OnPropertyChanged(nameof(RemoveNameHeader));
             OnPropertyChanged(nameof(NameHint));
-            OnPropertyChanged(nameof(NameSaveText));
-            OnPropertyChanged(nameof(NameCancelText));
+            OnPropertyChanged(nameof(NameKeysTip));
+            OnPropertyChanged(nameof(NameBoxName));
             OnPropertyChanged(nameof(KeyToggleHeader));
             OnPropertyChanged(nameof(KeyToggleTip));
             OnPropertyChanged(nameof(NotSetUpText));
@@ -92,7 +90,7 @@ public partial class ButtonBinding : ObservableObject
     public int Index { get; }
     private readonly string? _label;
     /// <summary>Row title. Defaults to localised "Button N"; wheel rows pass a custom label (the direction).</summary>
-    public string Label => _label ?? _customName ?? ButtonLabel(Place);
+    public string Label => _label ?? ButtonLabel(Place);
 
     // ── V33 #286: the user's own name for this key ("Play / Stop"), kept per table (KeyNameStore) ──
     private string? _customName;
@@ -102,46 +100,27 @@ public partial class ButtonBinding : ObservableObject
     public string? CustomName => _customName;
     public bool HasCustomName => _customName != null;
 
-    /// <summary>The line under the title: the shortcut, with "Button N · " in front once the key has its own name,
-    /// so the number is still there to find the key on the tablet.</summary>
-    public string SummaryLine => HasCustomName && _label == null ? $"{ButtonLabel(Place)} · {Summary}" : Summary;
+    public string SummaryLine => Summary;
 
-    /// <summary>The "•••" menu offers naming on ExpressKeys cards (not on the ring's direction rows).</summary>
-    public bool ShowNameItem => ShowKeyToggle && CanEdit && _applyName != null;
-    public bool ShowRemoveName => ShowNameItem && HasCustomName;
-    public string NameMenuHeader => HasCustomName
-        ? Localizer.Te("tablet.key.rename", "Rename this key…")
-        : Localizer.Te("tablet.key.name", "Name this key…");
-    public string RemoveNameHeader => Localizer.Te("tablet.key.name_remove", "Remove the name");
-    public string NameHint => Localizer.Te("tablet.key.name_hint", "A name for this key, e.g. Play / Stop");
-    public string NameSaveText => Localizer.Te("tablet.key.name_save", "Save");
-    public string NameCancelText => Localizer.Te("tablet.key.name_cancel", "Cancel");
+    /// <summary>V33 #286: ExpressKeys cards have the name screen (the ring's direction rows don't).</summary>
+    public bool ShowNameItem => ShowKeyToggle && _applyName != null;
+
+    /// <summary>The name screen's text: the name, or empty (it then shows "Custom label" dimmed). Setting it keeps the name.</summary>
+    public string NameText
+    {
+        get => _customName ?? "";
+        set
+        {
+            if (KeyNameStore.Clean(value) == _customName) return;
+            _ = SetNameAsync(value);
+        }
+    }
+
+    public string NameHint => Localizer.Te("tablet.key.name_hint", "Custom label");
+    public string NameKeysTip => Localizer.Te("tablet.key.name_keys", "Type a name for this key. Return keeps it, Escape puts the old one back.");
+    /// <summary>What a screen reader says for the box: "Button 1 label".</summary>
+    public string NameBoxName => $"{Label} – {NameHint}";
     public int NameMaxLength => KeyNameStore.MaxLength;
-
-    /// <summary>The name box is open under the title.</summary>
-    [ObservableProperty] private bool _isNaming;
-    [ObservableProperty] private string _nameDraft = "";
-
-    [RelayCommand]
-    private void StartNaming()
-    {
-        if (!ShowNameItem) return;
-        NameDraft = _customName ?? "";
-        IsNaming = true;
-    }
-
-    [RelayCommand]
-    private void CancelNaming() => IsNaming = false;
-
-    [RelayCommand]
-    private async Task SaveName()
-    {
-        IsNaming = false;
-        await SetNameAsync(NameDraft);
-    }
-
-    [RelayCommand]
-    private async Task RemoveName() => await SetNameAsync(null);
 
     /// <summary>Keep <paramref name="name"/> (null or blank removes it) and show it.</summary>
     public async Task SetNameAsync(string? name)
@@ -150,9 +129,7 @@ public partial class ButtonBinding : ObservableObject
         if (_applyName != null) kept = await _applyName(Index, kept);
         if (kept == _customName) return;
         _customName = kept;
-        OnPropertyChanged(nameof(CustomName)); OnPropertyChanged(nameof(HasCustomName));
-        OnPropertyChanged(nameof(Label)); OnPropertyChanged(nameof(SummaryLine));
-        OnPropertyChanged(nameof(ShowRemoveName)); OnPropertyChanged(nameof(NameMenuHeader));
+        OnPropertyChanged(nameof(CustomName)); OnPropertyChanged(nameof(HasCustomName)); OnPropertyChanged(nameof(NameText));
     }
 
     // ── TASKS #212: where the key sits ──

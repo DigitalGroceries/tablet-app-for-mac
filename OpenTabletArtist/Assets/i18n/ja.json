@@ -908,10 +908,6 @@
   "keymap.page_tip": "タブレットの各ボタンの位置を 1 つずつアプリに教えます。その後、ボタンはその順番で並びます。",
   "report.key_order": "タブレットのボタンの位置を追加する（「ボタンを設定」から）",
   "report.key_order.help": "このタブレットの機種をみんなのために正しく描くのに役立ちます。機種名とボタン番号だけで、あなたに関する情報は含みません。",
-  "tablet.key.name": "Name this key…",
-  "tablet.key.rename": "Rename this key…",
-  "tablet.key.name_remove": "Remove the name",
-  "tablet.key.name_hint": "A name for this key, e.g. Play / Stop",
-  "tablet.key.name_save": "Save",
-  "tablet.key.name_cancel": "Cancel"
+  "tablet.key.name_hint": "Custom label",
+  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back."
 }

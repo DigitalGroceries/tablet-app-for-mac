@@ -28,21 +28,20 @@ public partial class TabletDetailView : UserControl, ITabbedContent
 {
     private Screens? _screens;
 
-    // V33 #286: the key name box takes the typing as soon as it opens, with the old name selected.
+    // V33 #286: the key's label screen: Return keeps the name (the box gives up the typing, which saves it), Escape puts the old one back.
     static TabletDetailView()
     {
-        Visual.IsVisibleProperty.Changed.AddClassHandler<StackPanel>((panel, _) =>
+        InputElement.KeyDownEvent.AddClassHandler<TextBox>((box, e) =>
         {
-            if (panel.Name != "KeyNameEditor" || !panel.IsVisible) return;
-            Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+            if (box.Name != "KeyNameBox" || (e.Key != Key.Enter && e.Key != Key.Return && e.Key != Key.Escape)) return;
+            if (box.DataContext is ButtonBinding key)
             {
-                if (panel.GetVisualDescendants().OfType<TextBox>().FirstOrDefault() is { } box)
-                {
-                    box.Focus();
-                    box.SelectAll();
-                }
-            }, Avalonia.Threading.DispatcherPriority.Input);
-        });
+                if (e.Key == Key.Escape) box.Text = key.NameText;
+                else key.NameText = box.Text ?? "";
+            }
+            TopLevel.GetTopLevel(box)?.Focus();
+            e.Handled = true;
+        }, RoutingStrategies.Tunnel);
     }
 
     public TabletDetailView()

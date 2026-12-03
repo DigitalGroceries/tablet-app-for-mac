@@ -250,31 +250,29 @@
         <DataTemplate x:Key="ButtonBindingCard">
             <ctrl:Entity Classes="expressCard" Classes.pressed="{Binding IsPressed}"
                     Icon="{StaticResource IconButtonPointer}" Opacity="{Binding CardOpacity}">
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                    <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="KeyCardTitle" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <!-- V33 #286 (Digital Groceries 2 Dec 2026: a custom label "reminding the user what this button do"; it "needs to be in a sunken LCD
+                         style and as close as possible to the Button text and not so close to the 3 dots"; empty, it reads "Custom label"): the
+                         key's own name is a small dark screen right after the title, like the Touch Ring's mode names, typed straight into it.
+                         Return or clicking away keeps it, Escape puts the old one back, an empty box removes it. The boxes line up from row to row. -->
+                    <TextBox Grid.Column="1" x:Name="KeyNameBox" Classes="lcd ringName" Text="{Binding NameText, UpdateSourceTrigger=LostFocus}"
+                             Watermark="{Binding NameHint}" MaxLength="{Binding NameMaxLength}" FontSize="15" MinHeight="34" Padding="10,4"
+                             Width="230" MinWidth="0" HorizontalAlignment="Left" VerticalAlignment="Center" VerticalContentAlignment="Center"
+                             Margin="8,0,0,0" AcceptsReturn="False" IsVisible="{Binding ShowNameItem}"
+                             ToolTip.Tip="{Binding NameKeysTip}" AutomationProperties.Name="{Binding NameBoxName}" />
+                    <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center" MaxWidth="300">
                         <!-- V32 (Digital Groceries, 2 Dec 2026: "The ExpressKeys page can take some font size enlargement for the names of the
                              buttons and what is their assignment."): name 17, assignment 15. -->
                         <TextBlock x:Name="KeyCardLabel" Text="{Binding Label}" FontWeight="SemiBold" FontSize="17"
                                    Foreground="{DynamicResource TextPrimaryBrush}"
                                    TextWrapping="Wrap" />
-                        <TextBlock x:Name="KeyCardSummary" Text="{Binding SummaryLine}" TextWrapping="Wrap" IsVisible="{Binding ShowSummary}" FontSize="15"
+                        <TextBlock x:Name="KeyCardSummary" Text="{Binding Summary}" TextWrapping="Wrap" IsVisible="{Binding ShowSummary}" FontSize="15"
                                    Foreground="{DynamicResource TextSecondaryBrush}" />
-                        <!-- V33 #286 (Digital Groceries 2 Dec 2026: "a custom label reminding the user what this button do"): the name box, opened
-                             from the "•••" menu. Return saves, Escape cancels; blank + Save removes the name. -->
-                        <StackPanel x:Name="KeyNameEditor" Orientation="Vertical" Spacing="6" Margin="0,6,0,2" IsVisible="{Binding IsNaming}">
-                            <TextBox x:Name="KeyNameBox" Text="{Binding NameDraft}" Watermark="{Binding NameHint}" MaxLength="{Binding NameMaxLength}"
-                                     MinWidth="240" HorizontalAlignment="Left" AcceptsReturn="False"
-                                     AutomationProperties.Name="{Binding NameHint}">
-                                <TextBox.KeyBindings>
-                                    <KeyBinding Gesture="Enter" Command="{Binding SaveNameCommand}" />
-                                    <KeyBinding Gesture="Escape" Command="{Binding CancelNamingCommand}" />
-                                </TextBox.KeyBindings>
-                            </TextBox>
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <Button x:Name="KeyNameSave" Content="{Binding NameSaveText}" Command="{Binding SaveNameCommand}" Padding="14,4" />
-                                <Button x:Name="KeyNameCancel" Content="{Binding NameCancelText}" Command="{Binding CancelNamingCommand}" Padding="14,4" />
-                            </StackPanel>
-                        </StackPanel>
                         <!-- V30 #200 B2: nothing on this key yet - say so, and offer to choose. Digital Groceries 23 Nov (test build 1): grey small links are not seen,
                              so the line is bold yellow (AttentionTextBrush) (Digital Groceries 19:23: 'These warning texts must be in bold yellow') and Choose is a real button. -->
                         <StackPanel Orientation="Vertical" Spacing="6" Margin="0,4,0,0" IsVisible="{Binding IsNotSetUp}">
@@ -303,7 +301,7 @@
                          the editor and pressing Clear in there. Clear greys out when nothing is mapped.
                          Command bindings, not Click handlers: both commands live on the row's own
                          DataContext, which a flyout inherits. -->
-                    <ctrl:IconButton Grid.Column="1" Icon="{StaticResource IconDotsHorizontal}"
+                    <ctrl:IconButton Grid.Column="2" Icon="{StaticResource IconDotsHorizontal}"
                                      VerticalAlignment="Center"
                                      ToolTip.Tip="More options for this action"
                                      AutomationProperties.Name="More actions">
@@ -311,9 +309,6 @@
                             <MenuFlyout>
                                 <MenuItem Header="Edit…" Command="{Binding EditCommand}" />
                                 <MenuItem Header="Clear" Command="{Binding ClearCommand}" />
-                                <!-- V33 #286: the key's own name. -->
-                                <MenuItem Header="{Binding NameMenuHeader}" Command="{Binding StartNamingCommand}" IsVisible="{Binding ShowNameItem}" />
-                                <MenuItem Header="{Binding RemoveNameHeader}" Command="{Binding RemoveNameCommand}" IsVisible="{Binding ShowRemoveName}" />
                                 <!-- TASKS #28: this key's own On/Off. Greyed, with a tooltip, while All buttons is Off. -->
                                 <MenuItem Header="{Binding KeyToggleHeader}" Command="{Binding ToggleKeyCommand}"
                                           IsVisible="{Binding ShowKeyToggle}"
@@ -1273,7 +1268,7 @@
                             Click="OnKeysDefault" IsEnabled="{Binding AuxButtonsEnabled}"
                             ToolTip.Tip="Clear every ExpressKey action (no action). Asks first." />
                 </Grid>
-                <Border x:Name="ExpressKeysBox" Classes="wacomBox" IsVisible="{Binding !NoAuxButtons}" Width="600" HorizontalAlignment="Left">
+                <Border x:Name="ExpressKeysBox" Classes="wacomBox" Grid.IsSharedSizeScope="True" IsVisible="{Binding !NoAuxButtons}" Width="600" HorizontalAlignment="Left">
                 <Grid x:Name="ExpressKeysDiagram" Width="574" HorizontalAlignment="Left">
                     <Border Width="64" HorizontalAlignment="Left" CornerRadius="14,0,0,14" BorderThickness="2,2,0,2"
                             BorderBrush="{DynamicResource TextMutedBrush}" Background="{DynamicResource GlassBgBrush}" />

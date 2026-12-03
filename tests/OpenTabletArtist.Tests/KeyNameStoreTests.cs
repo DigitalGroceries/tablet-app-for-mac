@@ -78,43 +78,35 @@ public class KeyNameStoreTests
     }
 
     [Fact]
-    public async Task ANamedKey_ShowsItsName_WithTheNumberAndShortcutUnderIt()
+    public async Task TypingInTheLabelScreen_KeepsTheName_AndAnEmptyBoxRemovesIt()
     {
         string? saved = "unset";
         var key = new ButtonBinding(1, new AuxBinding(AuxKind.Keyboard, new AuxCombo(false, false, false, "Space"), AuxKeyBinding.None, AuxKeyBinding.None),
             false, "", canEdit: true, applyBinding: (_, _) => Task.CompletedTask, keyOn: true,
             applyName: (_, n) => { saved = n; return Task.FromResult(n); });
-        Assert.Equal("Button 1", key.Label);
         Assert.True(key.ShowNameItem);
-        Assert.False(key.ShowRemoveName);
+        Assert.Equal("", key.NameText);
+        Assert.Equal("Custom label", key.NameHint);           // what the empty screen shows
 
-        key.StartNamingCommand.Execute(null);
-        Assert.True(key.IsNaming);
-        key.NameDraft = "Play / Stop";
-        await key.SaveNameCommand.ExecuteAsync(null);
-
-        Assert.False(key.IsNaming);
+        key.NameText = "  Play / Stop ";
+        await Task.Yield();
         Assert.Equal("Play / Stop", saved);
-        Assert.Equal("Play / Stop", key.Label);
-        Assert.Equal("Button 1 · " + key.Summary, key.SummaryLine);
-        Assert.True(key.ShowRemoveName);
-
-        await key.RemoveNameCommand.ExecuteAsync(null);
-        Assert.Null(saved);
-        Assert.Equal("Button 1", key.Label);
+        Assert.Equal("Play / Stop", key.NameText);
+        Assert.Equal("Button 1", key.Label);                  // the title and shortcut line stay as they are
         Assert.Equal(key.Summary, key.SummaryLine);
+
+        key.NameText = "";
+        await Task.Yield();
+        Assert.Null(saved);
+        Assert.Null(key.CustomName);
     }
 
     [Fact]
-    public void CancelKeepsTheOldName()
+    public void AStoredName_ShowsInTheScreen()
     {
         var key = new ButtonBinding(2, AuxBinding.Unbound, false, "", canEdit: true, applyBinding: (_, _) => Task.CompletedTask, keyOn: true,
             customName: "Record", applyName: (_, n) => Task.FromResult(n));
-        key.StartNamingCommand.Execute(null);
-        Assert.Equal("Record", key.NameDraft);
-        key.NameDraft = "something else";
-        key.CancelNamingCommand.Execute(null);
-        Assert.Equal("Record", key.Label);
+        Assert.Equal("Record", key.NameText);
     }
 
     [Fact]

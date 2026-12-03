@@ -908,10 +908,6 @@
   "keymap.page_tip": "Mostra all'app dove si trova ogni pulsante della tavoletta, un pulsante alla volta. Poi i pulsanti sono elencati in quell'ordine.",
   "report.key_order": "Aggiungi dove si trovano i pulsanti della mia tavoletta (da \"Imposta i miei pulsanti\")",
   "report.key_order.help": "Ci aiuta a disegnare bene questo modello di tavoletta per tutti. Contiene il nome del modello e i numeri dei pulsanti, niente su di te.",
-  "tablet.key.name": "Name this key…",
-  "tablet.key.rename": "Rename this key…",
-  "tablet.key.name_remove": "Remove the name",
-  "tablet.key.name_hint": "A name for this key, e.g. Play / Stop",
-  "tablet.key.name_save": "Save",
-  "tablet.key.name_cancel": "Cancel"
+  "tablet.key.name_hint": "Custom label",
+  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back."
 }

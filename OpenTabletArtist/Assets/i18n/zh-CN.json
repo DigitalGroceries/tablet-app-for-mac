@@ -908,10 +908,6 @@
   "keymap.page_tip": "逐个按键告诉应用数位板上每个按键的位置。之后按键会按这个顺序排列。",
   "report.key_order": "添加我的数位板按键位置（来自“设置我的按键”）",
   "report.key_order.help": "这有助于我们为所有人正确绘制这款数位板。其中只有型号名称和按键编号，不含任何关于你的信息。",
-  "tablet.key.name": "Name this key…",
-  "tablet.key.rename": "Rename this key…",
-  "tablet.key.name_remove": "Remove the name",
-  "tablet.key.name_hint": "A name for this key, e.g. Play / Stop",
-  "tablet.key.name_save": "Save",
-  "tablet.key.name_cancel": "Cancel"
+  "tablet.key.name_hint": "Custom label",
+  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back."
 }

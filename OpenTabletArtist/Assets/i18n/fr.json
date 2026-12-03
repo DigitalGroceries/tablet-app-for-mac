@@ -908,10 +908,6 @@
   "keymap.page_tip": "Montrez à l'app où se trouve chaque bouton de votre tablette, un bouton à la fois. Les boutons sont ensuite listés dans cet ordre.",
   "report.key_order": "Ajouter où se trouvent les boutons de ma tablette (depuis « Configurer mes boutons »)",
   "report.key_order.help": "Cela nous aide à dessiner correctement ce modèle de tablette pour tout le monde. Il contient le nom du modèle et des numéros de boutons, rien sur vous.",
-  "tablet.key.name": "Name this key…",
-  "tablet.key.rename": "Rename this key…",
-  "tablet.key.name_remove": "Remove the name",
-  "tablet.key.name_hint": "A name for this key, e.g. Play / Stop",
-  "tablet.key.name_save": "Save",
-  "tablet.key.name_cancel": "Cancel"
+  "tablet.key.name_hint": "Custom label",
+  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back."
 }

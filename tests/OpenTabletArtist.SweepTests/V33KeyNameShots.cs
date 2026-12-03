@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
@@ -50,14 +51,16 @@ public class V33KeyNameShots
             for (int i = 0; i < 6; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
             Directory.CreateDirectory(Dir);
             w.CaptureRenderedFrame()!.Save($"{Dir}/v33-key-names.png");
-            Assert.Equal("Play / Stop", ed.AuxButtons[0].Label);
-            Assert.Contains(view.GetVisualDescendants().OfType<TextBlock>(), t => t.Name == "KeyCardLabel" && t.Text == "Play / Stop" && t.IsEffectivelyVisible);
+            Assert.Equal("Play / Stop", ed.AuxButtons[0].CustomName);
+            Assert.Contains(view.GetVisualDescendants().OfType<TextBlock>(), t => t.Name == "KeyCardLabel" && t.Text == "Button 1" && t.IsEffectivelyVisible);
 
-            ed.AuxButtons[5].StartNamingCommand.Execute(null);
-            for (int i = 0; i < 6; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
-            var box = view.GetVisualDescendants().OfType<TextBox>().Single(t => t.Name == "KeyNameBox" && t.IsEffectivelyVisible);
-            Assert.True(box.IsFocused);
-            box.Text = "Undo";
+            var boxes = view.GetVisualDescendants().OfType<TextBox>().Where(t => t.Name == "KeyNameBox" && t.IsEffectivelyVisible).ToList();
+            Assert.Equal(ed.AuxButtons.Count, boxes.Count);
+            Assert.Equal("Play / Stop", boxes[0].Text);
+            Assert.Equal("Custom label", boxes[5].Watermark);
+            Assert.Single(boxes.Select(x => Math.Round(x.TranslatePoint(new Avalonia.Point(0, 0), view)!.Value.X)).Distinct());   // the screens line up
+            boxes[5].Focus();
+            boxes[5].Text = "Undo";
             for (int i = 0; i < 3; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
             w.CaptureRenderedFrame()!.Save($"{Dir}/v33-key-name-box.png");
             w.Close();
