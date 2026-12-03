@@ -165,7 +165,7 @@ public sealed class PerAppBindingRuntime : IDisposable
         catch (Exception ex) { AppLog.Warn("Pen: couldn't read the pen file.", ex); }
     }
 
-    private async Task ApplyTargetAsync(string? bundleId, string? penKey)
+    internal async Task ApplyTargetAsync(string? bundleId, string? penKey)
     {
         if (_busy) return;
         _busy = true;

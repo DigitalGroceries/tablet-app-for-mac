@@ -365,7 +365,10 @@ public partial class TabletDetailViewModel
             // the palette window, the sliders) until a switch is turned on - that is the menu the switch puts in.
             if (RadialPreview != null && openers.Count == 0 && table == _spotTable) return;
             _spotTable = table;
-            RadialPreview = new RadialMenuEditorViewModel(_radialOpenerJson, Localizer.Te("radial.title", "Radial menu"));
+            // V33 #305, build 10 (Digital Groceries 3 Dec 2026: "The radial menu graphic on the Pen page isnt reflecting the actual popup radial
+            // menu settings and it doesnt change when I change to another application with different radial menu functions saved."): the
+            // picture shows the menu as the chosen application gets it (its own slices); what it saves is still the one shared menu.
+            RadialPreview = new RadialMenuEditorViewModel(_radialOpenerJson, Localizer.Te("radial.title", "Radial menu"), AppActions.For(SelectedAppBundleId));
         }
         catch (Exception ex)
         {
@@ -401,7 +404,7 @@ public partial class TabletDetailViewModel
                 RefreshRadialSpot();
                 return false;
             }
-            RadialPreview = new RadialMenuEditorViewModel(result, Localizer.Te("radial.title", "Radial menu"));
+            RadialPreview = new RadialMenuEditorViewModel(result, Localizer.Te("radial.title", "Radial menu"), AppActions.For(SelectedAppBundleId));
             AppLog.Info("Colour palette settings: colours changed; nothing opens the radial menu yet, so they go in when its switch is turned on.");
             return true;
         }

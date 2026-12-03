@@ -62,7 +62,12 @@ public static class InWindowSheet
     public static void ShowBar(string text, string stopLabel, Action stop)
     {
         var mw = Main();
-        if (mw?.FindControl<Panel>(HostName)?.Parent is not Panel root) return;
+        if (mw == null) return;
+        // V33 build 11: under the tabs at the top (Digital Groceries: "Put the recording button on the top where the rest of the big buttons
+        // are?"), so it never covers a button; at the bottom only in a window without that place.
+        var top = mw.FindControl<Panel>("RecordingBarHost");
+        Panel? root = top ?? mw.FindControl<Panel>(HostName)?.Parent as Panel;
+        if (root == null) return;
         if (_bar == null)
         {
             _barText = new TextBlock { Text = text, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap, MaxWidth = 420 }.Fg("TextPrimaryBrush");
@@ -80,6 +85,16 @@ public static class InWindowSheet
             root.Children.Add(_bar);
         }
         else if (_barText != null) _barText.Text = text;
+        if (top != null) { _bar.HorizontalAlignment = HorizontalAlignment.Left; _bar.VerticalAlignment = VerticalAlignment.Top; _bar.Margin = default; }
+        else _bar.Margin = new Thickness(0, 0, 0, BarBottom(mw));   // above the footer's buttons (Save, Revert…), never on them
+    }
+
+    /// <summary>The recording bar's distance from the window's bottom: above the footer (Save, Revert…) when it is shown.</summary>
+    internal static double BarBottom(Window mw)
+    {
+        var footer = Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(mw)
+            .OfType<OpenTabletArtist.Views.SettingsFooterView>().FirstOrDefault(f => f.IsEffectivelyVisible);
+        return footer == null ? 16 : footer.Bounds.Height + 12;
     }
 
     public static void HideBar()

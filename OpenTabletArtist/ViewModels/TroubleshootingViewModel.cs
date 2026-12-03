@@ -72,7 +72,7 @@ public partial class TroubleshootingViewModel : ObservableObject
             var path = await Task.Run(() =>
                 DiagnosticBundle.Create(DiagnosticBundle.DefaultFolder(), devices, conflicts, version));
             DiagnosticFilePath = path;
-            DiagnosticStatus = Localizer.Te("diag.zip.done", "Saved to:");
+            DiagnosticStatus = Localizer.Te("diag.zip.done", "Diagnostic file saved on your Desktop:");
         }
         catch (Exception ex)
         {

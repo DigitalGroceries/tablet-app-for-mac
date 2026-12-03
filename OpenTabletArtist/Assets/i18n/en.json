@@ -498,7 +498,7 @@
   "diag.zip.description": "Makes one zip with a summary, the app and driver logs, your settings, the connected tablets and your mice and keyboards (name, IDs, connection and driver), for a GitHub issue. Serial numbers, Bluetooth addresses and your user name are removed.",
   "diag.zip.button": "Create diagnostic file",
   "diag.zip.working": "Creating…",
-  "diag.zip.done": "Saved to:",
+  "diag.zip.done": "Diagnostic file saved on your Desktop:",
   "diag.zip.failed": "Couldn't create the diagnostic file: {error}",
   "diag.report.title": "Send diagnostic report to the team?",
   "diag.report.text": "The report has serial numbers and your user name removed. Send opens a new GitHub issue with the details filled in and shows the file in Finder: drag it into the issue and press Create. Cancel keeps the file on your Desktop and sends nothing.",
