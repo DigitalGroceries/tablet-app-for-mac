@@ -29,7 +29,11 @@ public static class KeyActionSearch
     internal const string NothingName = "ActionSearchNothing";
 
     /// <summary>The menu item that opens the search box beside <paramref name="anchor"/>.</summary>
-    public static MenuItem FindItem(ButtonBinding key, AppActionList list, Control? anchor)
+    public static MenuItem FindItem(ButtonBinding key, AppActionList list, Control? anchor) =>
+        FindItem(list, key.ChooseActionAsync, anchor);
+
+    /// <summary>V33 #303: the same item for anything that takes an action (a ring mode's pair, the centre button).</summary>
+    public static MenuItem FindItem(AppActionList list, Func<AppAction, System.Threading.Tasks.Task> pick, Control? anchor)
     {
         var item = new MenuItem
         {
@@ -41,22 +45,26 @@ public static class KeyActionSearch
         {
             if (anchor == null) return;
             // Open after the menu has closed, so the box keeps the keyboard.
-            Dispatcher.UIThread.Post(() => Open(key, list, anchor), DispatcherPriority.Background);
+            Dispatcher.UIThread.Post(() => Open(list, pick, anchor), DispatcherPriority.Background);
         };
         return item;
     }
 
     /// <summary>Shows the search box beside the key. Returns the flyout (tests).</summary>
-    public static Flyout Open(ButtonBinding key, AppActionList list, Control anchor)
+    public static Flyout Open(ButtonBinding key, AppActionList list, Control anchor) => Open(list, key.ChooseActionAsync, anchor);
+
+    public static Flyout Open(AppActionList list, Func<AppAction, System.Threading.Tasks.Task> pick, Control anchor)
     {
         var flyout = new Flyout { Placement = PlacementMode.BottomEdgeAlignedLeft, ShowMode = FlyoutShowMode.Standard };
-        flyout.Content = Build(key, list, () => flyout.Hide());
+        flyout.Content = Build(list, pick, () => flyout.Hide());
         flyout.ShowAt(anchor);
         return flyout;
     }
 
     /// <summary>The box and its list (no flyout), so tests can drive it.</summary>
-    public static Control Build(ButtonBinding key, AppActionList list, Action close)
+    public static Control Build(ButtonBinding key, AppActionList list, Action close) => Build(list, key.ChooseActionAsync, close);
+
+    public static Control Build(AppActionList list, Func<AppAction, System.Threading.Tasks.Task> pick, Action close)
     {
         var box = new TextBox
         {
@@ -81,7 +89,7 @@ public static class KeyActionSearch
         async void Pick(AppAction a)
         {
             close();
-            try { await key.ChooseActionAsync(a); }
+            try { await pick(a); }
             catch (Exception ex) { AppLog.Warn($"Couldn't set {list.App} action {a.Name}.", ex); }
         }
 

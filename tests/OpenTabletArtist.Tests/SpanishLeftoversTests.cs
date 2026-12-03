@@ -38,6 +38,8 @@ public class SpanishLeftoversTests
         ["tablet.app.menu_remove"] = "V33 #297: new right-click item, kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["tablet.app.menu_add"] = "V33 #298: new right-click item, kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["manual.install_elsewhere"] = "V33: new manual line, kept in English until a second reader checks a Spanish one (team rule 7.8)",
+        ["tablet.ring.actions_button"] = "V33 #303: new button, kept in English until a second reader checks a Spanish one (team rule 7.8)",
+        ["tablet.ring.no_pairs"] = "V33 #303: new menu line, kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["tablet.key.actions"] = "V33 #287: new menu heading, kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["backup.import.same"] = "V33 #285: new import text, kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["backup.import.done_restart"] = "V33 #285: new import text, kept in English until a second reader checks a Spanish one (team rule 7.8)",

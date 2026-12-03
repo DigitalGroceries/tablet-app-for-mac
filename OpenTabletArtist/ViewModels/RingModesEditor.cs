@@ -224,6 +224,32 @@ public partial class RingModesEditor : ObservableObject
     /// <summary>What the centre button does now.</summary>
     public RingCentre Centre => _centre;
 
+    // ---- V33 #303 (Digital Groceries 3 Dec 2026: "The Touch Ring Centre Toggle button and the Touch ring should have the same functionality
+    // as the ExpressKeys so any app can be easily setup the same way.") ---------------------------------------------------------------
+    private AppActionList? _actions;
+    /// <summary>The application's action list (chosen in the Application row), or null: then there is no actions menu.</summary>
+    public AppActionList? Actions
+    {
+        get => _actions;
+        init { _actions = value; foreach (var r in Rows) r.Actions = value; }
+    }
+    public bool HasActions => _actions != null && CanEdit;
+    /// <summary>"Photoshop actions…": opens the menu with "Search tool or action" and the application's actions.</summary>
+    public string ActionsButtonText => _actions == null ? "" : Localizer.Te("tablet.ring.actions_button", "{app} actions…").Replace("{app}", _actions.App);
+    /// <summary>V33 #303: the name of the application's action the centre button does ("Undo"), shown in green beside it like an
+    /// ExpressKey's label; null when it does something else.</summary>
+    public string? CentreActionName => _actions != null && _centre is { NextMode: false, Other: null, Binding: { Kind: AuxKind.Keyboard } b } && b.Combo.IsBound
+        ? _actions.All.FirstOrDefault(a => a.Combo == b.Combo)?.Name : null;
+    public bool HasCentreActionName => CentreActionName != null;
+
+    /// <summary>The centre button does one of the application's actions (its shortcut), like an ExpressKey.</summary>
+    public Task ChooseCentreActionAsync(AppAction action)
+    {
+        _centreWantsKeys = true;
+        AppLog.Info($"Touch Ring: centre button set to {_actions?.App} action '{action.Name}' ({AuxKeyBinding.DescribeCombo(action.Combo)}).");
+        return SetCentreAsync(new RingCentre(false, new AuxBinding(AuxKind.Keyboard, action.Combo, AuxKeyBinding.None, AuxKeyBinding.None)));
+    }
+
     /// <summary>The centre button switches modes (otherwise only mode 1 is used).</summary>
     public bool SwitchesModes => _centre.NextMode;
 
@@ -300,7 +326,8 @@ public partial class RingModesEditor : ObservableObject
     private void NotifyCentre()
     {
         foreach (var n in new[] { nameof(CentreIndex), nameof(ShowCentreKeys), nameof(CentreKeysText), nameof(CentreOther),
-                     nameof(HasCentreOther), nameof(SwitchesModes), nameof(Centre), nameof(Summary) })
+                     nameof(HasCentreOther), nameof(SwitchesModes), nameof(Centre), nameof(Summary),
+                     nameof(CentreActionName), nameof(HasCentreActionName) })
             OnPropertyChanged(n);
         UpdateReach();
     }
@@ -426,6 +453,25 @@ public partial class RingModeRow : ObservableObject
 
     public int Number { get; }
     public string Title => $"Mode {Number}";
+
+    /// <summary>V33 #303: the application's actions for this mode's menu (set by the editor).</summary>
+    public AppActionList? Actions { get; set; }
+    public bool HasActions => Actions != null && CanEdit;
+    public string ActionsButtonText => Actions == null ? "" : Localizer.Te("tablet.ring.actions_button", "{app} actions…").Replace("{app}", Actions.App);
+
+    /// <summary>V33 #303: one pick sets both directions (clockwise = the "more, in, next" action) and names the mode after the pair
+    /// ("Brush Size"); a mode set to Do nothing comes back on.</summary>
+    public void ChoosePair(ActionPair pair)
+    {
+        if (!CanEdit) return;
+        if (!Enabled) { SetQuietly(() => Enabled = true); NotifyEnabled(); }
+        SetQuietly(() => Action = RingAction.Keys);
+        SetKeys(pair.Clockwise.Combo, pair.Anticlockwise.Combo);
+        SetQuietly(() => Name = pair.Name);
+        NotifyFunction();
+        AppLog.Info($"Touch Ring mode {Number}: set to '{pair.Name}' ({pair.Clockwise.Name} / {pair.Anticlockwise.Name}).");
+        _ = _changed();
+    }
     public bool CanEdit { get; }
 
     [ObservableProperty] private string _name = "";

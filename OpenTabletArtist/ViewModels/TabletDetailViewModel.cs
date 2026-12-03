@@ -2414,6 +2414,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
                 strip: strips)
             {
                 CentreName = dialKey is int dk && dk >= 0 ? Localizer.Tf("tablet.key.n", ("number", dk + 1)) : null,   // V33 #267
+                Actions = AppActions.For(SelectedAppBundleId),   // V33 #303
                 DialClickDegrees = (dials || strips) && TabletAboutInfo.From(_deviceData!.TabletsWithRemembered, TabletName)?.WheelStepCount is int dc and > 0
                     ? 360.0 / dc : null,
                 // V33 #273: a strip's mode key is chosen from every ExpressKey, each with what it does now.

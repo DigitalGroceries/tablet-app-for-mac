@@ -30,6 +30,17 @@ public partial class TabletDetailView : UserControl, ITabbedContent
     private Screens? _screens;
 
     // V33 #287: a key's menu starts with the chosen application's actions.
+    // V33 #303: a ring mode's and the centre button's "{App} actions…" menus.
+    private void OnRingModeMenuOpening(object? sender, EventArgs e)
+    {
+        if (sender is MenuFlyout menu && menu.Target?.DataContext is RingModeRow row) RingActionMenu.FillMode(menu, row);
+    }
+
+    private void OnRingCentreMenuOpening(object? sender, EventArgs e)
+    {
+        if (sender is MenuFlyout menu && menu.Target?.DataContext is WheelEditor { RingModes: { } editor }) RingActionMenu.FillCentre(menu, editor);
+    }
+
     private void OnKeyMenuOpening(object? sender, EventArgs e)
     {
         if (sender is MenuFlyout menu && menu.Target?.DataContext is ButtonBinding key) KeyActionMenu.Fill(menu, key);

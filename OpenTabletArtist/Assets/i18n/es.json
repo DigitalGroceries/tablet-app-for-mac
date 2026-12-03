@@ -923,5 +923,7 @@
   "tablet.key.find_none": "Nothing found. Try other words, or pick from the list in the menu.",
   "tablet.app.menu_remove": "Remove {name} from the list",
   "tablet.app.menu_add": "Add an application…",
-  "manual.install_elsewhere": "Installing the app on another Mac? The install steps are in the online version (the button above)."
+  "manual.install_elsewhere": "Installing the app on another Mac? The install steps are in the online version (the button above).",
+  "tablet.ring.actions_button": "{app} actions…",
+  "tablet.ring.no_pairs": "This application's list has no pairs for a ring"
 }

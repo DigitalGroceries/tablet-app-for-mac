@@ -103,6 +103,10 @@ public partial class DashboardView : UserControl
         else
             top = Bounds.Height - mark.Height;
         top = System.Math.Max(0, top);
-        if (System.Math.Abs(mark.Margin.Top - top) > 0.5) mark.Margin = new Avalonia.Thickness(0, top, mark.Margin.Right, 0);
+        // A render shift, not a margin: a margin made the page measure again, which moved the frame and the mark again
+        // ("Infinite layout loop detected" in the picture tests, 3 Dec 2026). A render shift never changes the layout.
+        if (mark.RenderTransform is not Avalonia.Media.TranslateTransform shift)
+            mark.RenderTransform = shift = new Avalonia.Media.TranslateTransform();
+        if (System.Math.Abs(shift.Y - top) > 0.5) shift.Y = top;
     }
 }
