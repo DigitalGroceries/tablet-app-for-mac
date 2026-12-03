@@ -496,7 +496,7 @@ public static class SettingsBundle
         {
             var name = (string?)prof["Tablet"];
             if (string.IsNullOrEmpty(name) || name == target || Layout(prof) != want) continue;
-            if (sameInFile != null && JToken.DeepEquals(sameInFile["BindingSettings"], prof["BindingSettings"])) continue;
+            if (sameInFile != null && JToken.DeepEquals(sameInFile[BindingsKey], prof[BindingsKey])) continue;
             return name;
         }
         return null;
@@ -504,7 +504,12 @@ public static class SettingsBundle
 
     /// <summary>The ExpressKeys and wheels a profile has (its AuxButtons and WheelBindings lists).</summary>
     internal static (int Keys, int Wheels) Layout(JToken profile) =>
-        ((profile["BindingSettings"]?["AuxButtons"] as JArray)?.Count ?? 0, (profile["BindingSettings"]?["WheelBindings"] as JArray)?.Count ?? 0);
+        ((profile[BindingsKey]?["AuxButtons"] as JArray)?.Count ?? 0, (profile[BindingsKey]?["WheelBindings"] as JArray)?.Count ?? 0);
+
+    /// <summary>Build 10 fix (Digital Groceries' diagnostics 3 Dec 2026 21:55: "Import: no tablet in the file with the same buttons and ring as
+    /// Wacom PTH-460"): the driver's settings.json names a profile's bindings "Bindings" (OpenTabletDriver's Profile.BindingSettings has
+    /// [JsonProperty("Bindings")]); builds 9 and 10 looked for "BindingSettings", found no keys on either tablet, so never offered.</summary>
+    internal const string BindingsKey = "Bindings";
 
     /// <summary>This Mac's driver profile for <paramref name="tablet"/>, or null.</summary>
     internal static JObject? LocalProfile(string tablet) =>
@@ -514,7 +519,7 @@ public static class SettingsBundle
 
     /// <summary>V33 #308: <paramref name="b"/> with <paramref name="source"/>'s button setup given to <paramref name="target"/> as well:
     /// the driver profile of <paramref name="target"/> is this Mac's own, with the file's BindingSettings of <paramref name="source"/>
-    /// (pen buttons, ExpressKeys, Touch Ring); its area, pressure curve and other filters stay this tablet's own, because they depend on
+    /// (pen buttons, ExpressKeys, Touch Ring; the profile's "Bindings"); its area, pressure curve and other filters stay this tablet's own, because they depend on
     /// the model. The app's own per-tablet settings (Touch Ring modes, key labels, per-application and per-pen tables, the radial menu)
     /// are copied from <paramref name="source"/>'s names to <paramref name="target"/>'s. Everything else in the file is unchanged.</summary>
     public static Bundle Retarget(Bundle b, string source, string target)
@@ -527,7 +532,7 @@ public static class SettingsBundle
         {
             var mine = LocalProfile(target)?.DeepClone() as JObject ?? (JObject)from.DeepClone();
             mine["Tablet"] = target;
-            mine["BindingSettings"] = from["BindingSettings"]?.DeepClone();
+            mine[BindingsKey] = from[BindingsKey]?.DeepClone();
             foreach (var old in profiles.OfType<JObject>().Where(p => (string?)p["Tablet"] == target).ToList()) old.Remove();
             profiles.Add(mine);
             copy.Files["otd-settings.json"] = otd.ToString(Formatting.Indented);

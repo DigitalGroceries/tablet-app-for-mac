@@ -498,7 +498,7 @@
   "diag.zip.description": "Crea un zip con un resumen, los registros de la app y del controlador, tus ajustes, las tabletas conectadas y tus ratones y teclados (nombre, ID, conexión y controlador), para un issue de GitHub. Los números de serie, las direcciones Bluetooth y tu nombre de usuario se eliminan.",
   "diag.zip.button": "Crear archivo de diagnóstico",
   "diag.zip.working": "Creando…",
-  "diag.zip.done": "Guardado en:",
+  "diag.zip.done": "Archivo de diagnóstico guardado en tu escritorio:",
   "diag.zip.failed": "No se pudo crear el archivo de diagnóstico: {error}",
   "diag.report.title": "¿Enviar el informe de diagnóstico al equipo?",
   "diag.report.text": "Al informe se le quitan los números de serie y tu nombre de usuario. «Enviar» abre un nuevo issue de GitHub con los detalles rellenados y muestra el archivo en Finder: arrástralo al issue y pulsa Create. «Cancelar» deja el archivo en tu Escritorio y no envía nada.",

@@ -75,4 +75,26 @@ public class RadialSliceActionsTests
         Assert.Same(logic, seen);
         Assert.Null(BindingEditorContext.AppActions);   // the scope ends with the editor
     }
+
+    /// <summary>Build 10 (Digital Groceries 3 Dec 2026: the Pen page's radial menu picture "doesnt change when I change to another application with
+    /// different radial menu functions saved"): built for an application, the picture shows that application's own slices, and what it
+    /// would save is still the whole shared menu, unchanged.</summary>
+    [AvaloniaFact]
+    public void The_picture_for_an_application_shows_its_own_slices_and_keeps_the_shared_menu()
+    {
+        _ = new ThemeViewModel();
+        var logic = AppActions.For("com.apple.logic10")!;
+        var key = RadialMenuEditorViewModel.KeyFor(logic)!;
+        var menu = RadialMenuDefaults.Create(OpenTabletArtist.Services.Localizer.Te);
+        var allLabel = menu.Slices[0].Label;
+        menu.Slices[0].PerApp = new System.Collections.Generic.Dictionary<string, RadialSlice> { [key] = new RadialSlice { Label = "Play / Stop" } };
+        var json = RadialMenuJson.Serialize(menu);
+
+        var forLogic = new RadialMenuEditorViewModel(json, "Radial menu", logic);
+        Assert.Equal("Play / Stop", forLogic.SliceLabel);
+        Assert.Equal(RadialMenuJson.Serialize(RadialMenuJson.Parse(json)), RadialMenuJson.Serialize(RadialMenuJson.Parse(forLogic.CurrentJson())));
+
+        var forAll = new RadialMenuEditorViewModel(json, "Radial menu");
+        Assert.Equal(allLabel, forAll.SliceLabel);
+    }
 }

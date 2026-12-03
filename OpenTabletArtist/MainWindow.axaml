@@ -96,6 +96,9 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+                <!-- V33 build 11 (Digital Groceries 3 Dec 2026: the recording bar covered the footer's buttons; "Put the recording button on the
+                     top where the rest of the big buttons are?"): while a problem is being recorded, its bar sits here, under the tabs. -->
+                <Panel x:Name="RecordingBarHost" HorizontalAlignment="Left" Margin="0,4,0,2" />
                 <Panel x:Name="SettingSearchRow" IsVisible="{Binding ShowHomeLinks}" HorizontalAlignment="Left" Margin="0,6,0,4">
                     <views:SettingSearchBox x:Name="SettingSearchHost" DataContext="{Binding Search}" HorizontalAlignment="Stretch" />
                 </Panel>

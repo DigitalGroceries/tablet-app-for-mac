@@ -101,6 +101,8 @@ public class ReportRecordTests
             var bar = InWindowSheet.Bar;
             Assert.NotNull(bar);
             Assert.True(bar!.IsVisible);
+            // Build 11 (Digital Groceries 3 Dec 2026: it covered the footer's buttons): the bar sits under the tabs at the top.
+            Assert.Equal("RecordingBarHost", (bar.Parent as Control)?.Name);
             d.Emit();
             Dispatcher.UIThread.RunJobs();
             Assert.Contains(bar.GetVisualDescendants().OfType<TextBlock>(), t => t.Text == "Recording… messages from the tablet so far: 1");

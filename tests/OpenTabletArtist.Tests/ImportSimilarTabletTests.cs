@@ -39,7 +39,7 @@ public class ImportSimilarTabletTests : IDisposable
         ["Tablet"] = tablet,
         ["OutputMode"] = new JObject { ["Area"] = area },
         ["Filters"] = new JArray(new JObject { ["Curve"] = curve }),
-        ["BindingSettings"] = new JObject
+        ["Bindings"] = new JObject
         {
             ["AuxButtons"] = new JArray(Enumerable.Range(1, keys).Select(i => set ? (JToken)new JObject { ["Key"] = $"K{i}" } : JValue.CreateNull())),
             ["WheelBindings"] = new JArray(Enumerable.Range(1, wheels).Select(_ => new JObject { ["Mode"] = set ? "Rotate" : "" })),
@@ -93,7 +93,7 @@ public class ImportSimilarTabletTests : IDisposable
         Assert.Single(profiles.Where(p => (string?)p["Tablet"] == "Wacom PTH-460"));
         var pth = profiles.Single(p => (string?)p["Tablet"] == "Wacom PTH-460");
         var ptk = profiles.Single(p => (string?)p["Tablet"] == "Wacom PTK-440");
-        Assert.True(JToken.DeepEquals(ptk["BindingSettings"], pth["BindingSettings"]));
+        Assert.True(JToken.DeepEquals(ptk["Bindings"], pth["Bindings"]));
         Assert.Equal("PTH area", (string?)pth["OutputMode"]!["Area"]);          // this Mac's own, not the file's or the PTK's
         Assert.Equal("PTH curve", (string?)pth["Filters"]![0]!["Curve"]);
         var app = JObject.Parse(r.Files["app-settings.json"]);
@@ -122,6 +122,6 @@ public class ImportSimilarTabletTests : IDisposable
         await vm.OfferSimilarAsync();
         Assert.Equal(("Wacom PTK-440", "Wacom PTH-460"), asked);
         var pth = ((JArray)JObject.Parse(vm.Pending!.Files["otd-settings.json"])["Profiles"]!).Single(p => (string?)p["Tablet"] == "Wacom PTH-460");
-        Assert.Equal("K1", (string?)pth["BindingSettings"]!["AuxButtons"]![0]!["Key"]);
+        Assert.Equal("K1", (string?)pth["Bindings"]!["AuxButtons"]![0]!["Key"]);
     }
 }

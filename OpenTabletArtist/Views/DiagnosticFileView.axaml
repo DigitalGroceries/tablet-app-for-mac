@@ -13,7 +13,8 @@
                     <Button Content="{Binding RevealLabel}" Command="{Binding RevealDiagnosticFileCommand}"
                             IsVisible="{Binding HasDiagnosticFile}" />
                 </StackPanel>
-                <TextBlock Text="{Binding DiagnosticStatus}" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                <!-- V33 build 11 (Digital Groceries 3 Dec 2026: "It never told me it makes a file?"): the line says where, in the attention colour. -->
+                <TextBlock x:Name="DiagnosticStatusText" Text="{Binding DiagnosticStatus}" Foreground="{DynamicResource AttentionTextBrush}" FontWeight="SemiBold" TextWrapping="Wrap" />
                 <SelectableTextBlock Text="{Binding DiagnosticFilePath}" IsVisible="{Binding HasDiagnosticFile}"
                                      FontFamily="{DynamicResource MonoFontFamily}" TextWrapping="Wrap"
                                      Foreground="{DynamicResource TextSecondaryBrush}" />

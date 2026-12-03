@@ -64,7 +64,7 @@ public partial class DiagnosticsViewModel : ObservableObject, IDisposable
             var (devices, conflicts, version) = ReportInputs();
             var path = await Task.Run(() => DiagnosticBundle.Create(DiagnosticBundle.DefaultFolder(), devices, conflicts, version));
             DiagnosticFilePath = path;
-            DiagnosticStatus = Localizer.Te("diag.zip.done", "Saved to:");
+            DiagnosticStatus = Localizer.Te("diag.zip.done", "Diagnostic file saved on your Desktop:");
             _lastDevices = devices; _lastVersion = version;
             ReportSummary = $"App {SettingsBundle.AppVersion} · " + (devices.Count == 0 ? "no tablet" : string.Join(", ", devices));
             IsReportOpen = true;
@@ -120,7 +120,7 @@ public partial class DiagnosticsViewModel : ObservableObject, IDisposable
     private void CancelReport()
     {
         IsReportOpen = false;
-        DiagnosticStatus = Localizer.Te("diag.zip.done", "Saved to:");
+        DiagnosticStatus = Localizer.Te("diag.zip.done", "Diagnostic file saved on your Desktop:");
     }
 
     [RelayCommand]
