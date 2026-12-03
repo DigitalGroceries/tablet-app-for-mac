@@ -1,0 +1,378 @@
+{
+  "app": "Illustrator",
+  "bundleIds": [
+    "com.adobe.illustrator"
+  ],
+  "checked": "2026-12-03",
+  "sources": [
+    "https://helpx.adobe.com/illustrator/desktop/get-started/preferences-and-settings/default-keyboard-shortcuts-for-illustrator.html (Default keyboard shortcuts for Illustrator, macOS column, updated 13 Nov 2026)",
+    "Team/Tablet App for Mac/Illustrator Defaults.txt (Illustrator 2027 itself: Edit > Keyboard Shortcuts, set Illustrator Defaults, Export Text; every key here checked against it, 3 Dec 2026)"
+  ],
+  "groups": [
+    {
+      "group": "Edit",
+      "actions": [
+        {
+          "name": "Undo",
+          "keys": "Cmd+Z",
+          "official": "Undo (Command + Z)"
+        },
+        {
+          "name": "Redo",
+          "keys": "Shift+Cmd+Z",
+          "official": "Redo (Shift + Command + Z)"
+        },
+        {
+          "name": "Paste in Front",
+          "keys": "Cmd+F",
+          "official": "Paste in Front (Command + F)"
+        },
+        {
+          "name": "Paste at Back",
+          "keys": "Cmd+B",
+          "official": "Paste at Back (Command + B)"
+        },
+        {
+          "name": "Paste in Place",
+          "keys": "Shift+Cmd+V",
+          "official": "Paste in Place (Shift + Command + V)"
+        },
+        {
+          "name": "Transform Again",
+          "keys": "Cmd+D",
+          "official": "Reapply a transformation to an object (Command + D)"
+        }
+      ]
+    },
+    {
+      "group": "Tools",
+      "actions": [
+        {
+          "name": "Selection Tool",
+          "keys": "V",
+          "official": "Selection tool (V)"
+        },
+        {
+          "name": "Direct Selection Tool",
+          "keys": "A",
+          "official": "Direct Selection tool (A)"
+        },
+        {
+          "name": "Pen Tool",
+          "keys": "P",
+          "official": "Pen tool (P)"
+        },
+        {
+          "name": "Curvature Tool",
+          "keys": "Shift+Grave",
+          "official": "Curvature tool (Shift + `)"
+        },
+        {
+          "name": "Add Anchor Point Tool",
+          "keys": "Equal",
+          "official": "Add Anchor Point tool (+, the = key)"
+        },
+        {
+          "name": "Delete Anchor Point Tool",
+          "keys": "Minus",
+          "official": "Delete Anchor Point tool (-)"
+        },
+        {
+          "name": "Anchor Point Tool",
+          "keys": "Shift+C",
+          "official": "Anchor Point tool (Shift + C)"
+        },
+        {
+          "name": "Type Tool",
+          "keys": "T",
+          "official": "Type tool (T)"
+        },
+        {
+          "name": "Line Segment Tool",
+          "keys": "Backslash",
+          "official": "Line Segment tool (\\)"
+        },
+        {
+          "name": "Rectangle Tool",
+          "keys": "M",
+          "official": "Rectangle tool (M)"
+        },
+        {
+          "name": "Ellipse Tool",
+          "keys": "L",
+          "official": "Ellipse tool (L)"
+        },
+        {
+          "name": "Shaper Tool",
+          "keys": "Shift+N",
+          "official": "Shaper tool (Shift + N)"
+        },
+        {
+          "name": "Shape Builder Tool",
+          "keys": "Shift+M",
+          "official": "Shape Builder tool (Shift + M)"
+        },
+        {
+          "name": "Rotate Tool",
+          "keys": "R",
+          "official": "Rotate tool (R)"
+        },
+        {
+          "name": "Reflect Tool",
+          "keys": "O",
+          "official": "Reflect tool (O)"
+        },
+        {
+          "name": "Scale Tool",
+          "keys": "S",
+          "official": "Scale tool (S)"
+        },
+        {
+          "name": "Width Tool",
+          "keys": "Shift+W",
+          "official": "Width tool (Shift + W)"
+        },
+        {
+          "name": "Free Transform Tool",
+          "keys": "E",
+          "official": "Free Transform tool (E)"
+        },
+        {
+          "name": "Gradient Tool",
+          "keys": "G",
+          "official": "Gradient tool (G)"
+        },
+        {
+          "name": "Eyedropper Tool",
+          "keys": "I",
+          "official": "Eyedropper tool (I)"
+        },
+        {
+          "name": "Scissors Tool",
+          "keys": "C",
+          "official": "Scissors tool (C)"
+        },
+        {
+          "name": "Artboard Tool",
+          "keys": "Shift+O",
+          "official": "Artboard tool (Shift + O)"
+        },
+        {
+          "name": "Rotate View Tool",
+          "keys": "Shift+H",
+          "official": "Rotate View Tool (Shift+H)"
+        },
+        {
+          "name": "Hand Tool",
+          "keys": "H",
+          "official": "Hand tool (H)"
+        },
+        {
+          "name": "Zoom Tool",
+          "keys": "Z",
+          "official": "Zoom tool (Z)"
+        }
+      ]
+    },
+    {
+      "group": "Brush",
+      "actions": [
+        {
+          "name": "Paintbrush Tool",
+          "keys": "B",
+          "official": "Paintbrush tool (B)"
+        },
+        {
+          "name": "Blob Brush Tool",
+          "keys": "Shift+B",
+          "official": "Blob Brush tool (Shift + B)"
+        },
+        {
+          "name": "Pencil Tool",
+          "keys": "N",
+          "official": "Pencil tool (N)"
+        },
+        {
+          "name": "Eraser Tool",
+          "keys": "Shift+E",
+          "official": "Eraser tool (Shift + E)"
+        },
+        {
+          "name": "Decrease Brush Size",
+          "keys": "LeftBracket",
+          "official": "Decrease the Blob Brush ([)"
+        },
+        {
+          "name": "Increase Brush Size",
+          "keys": "RightBracket",
+          "official": "Increase the Blob Brush size (])"
+        },
+        {
+          "name": "Toggle Fill / Stroke",
+          "keys": "X",
+          "official": "Toggle between fill and stroke (X)"
+        },
+        {
+          "name": "Default Fill and Stroke",
+          "keys": "D",
+          "official": "Set the default fill and stroke (D)"
+        },
+        {
+          "name": "Swap Fill and Stroke",
+          "keys": "Shift+X",
+          "official": "Swap the fill and stroke (Shift + X)"
+        }
+      ]
+    },
+    {
+      "group": "Objects",
+      "actions": [
+        {
+          "name": "Group",
+          "keys": "Cmd+G",
+          "official": "Group the selected artwork (Command + G)"
+        },
+        {
+          "name": "Ungroup",
+          "keys": "Shift+Cmd+G",
+          "official": "Ungroup the selected artwork (Shift + Command + G)"
+        },
+        {
+          "name": "Lock",
+          "keys": "Cmd+D2",
+          "official": "Lock the selected artwork (Command + 2)"
+        },
+        {
+          "name": "Unlock All",
+          "keys": "Alt+Cmd+D2",
+          "official": "Unlock all locked artwork (Option + Command + 2)"
+        },
+        {
+          "name": "Hide",
+          "keys": "Cmd+D3",
+          "official": "Hide the selected artwork (Command + 3)"
+        },
+        {
+          "name": "Show All",
+          "keys": "Alt+Cmd+D3",
+          "official": "Show all hidden artworks (Option + Command + 3)"
+        },
+        {
+          "name": "Bring to Front",
+          "keys": "Shift+Cmd+RightBracket",
+          "official": "Bring the selection to the front (Shift + Command + ])"
+        },
+        {
+          "name": "Bring Forward",
+          "keys": "Cmd+RightBracket",
+          "official": "Bring the selection forward (Command + ])"
+        },
+        {
+          "name": "Send Backward",
+          "keys": "Cmd+LeftBracket",
+          "official": "Bring the selection backward (Command + [)"
+        },
+        {
+          "name": "Send to Back",
+          "keys": "Shift+Cmd+LeftBracket",
+          "official": "Send the selection to the back (Shift + Command + [)"
+        },
+        {
+          "name": "Join",
+          "keys": "Cmd+J",
+          "official": "Join two or more paths (Command + J)"
+        },
+        {
+          "name": "Make Compound Path",
+          "keys": "Cmd+D8",
+          "official": "Create a compound path (Command + 8)"
+        }
+      ]
+    },
+    {
+      "group": "Select",
+      "actions": [
+        {
+          "name": "Select All",
+          "keys": "Cmd+A",
+          "official": "Select all artwork (Command + A)"
+        },
+        {
+          "name": "Deselect",
+          "keys": "Shift+Cmd+A",
+          "official": "Deselect all artwork (Shift + Command + A)"
+        },
+        {
+          "name": "Reselect",
+          "keys": "Cmd+D6",
+          "official": "Reselect all artwork (Command + 6)"
+        }
+      ]
+    },
+    {
+      "group": "View",
+      "actions": [
+        {
+          "name": "Screen Modes",
+          "keys": "F",
+          "official": "Switch screen modes (F)"
+        },
+        {
+          "name": "Zoom In",
+          "keys": "Cmd+Equal",
+          "official": "Zoom In (Cmd+=)"
+        },
+        {
+          "name": "Zoom Out",
+          "keys": "Cmd+Minus",
+          "official": "Zoom out (Command + -)"
+        },
+        {
+          "name": "Actual Size",
+          "keys": "Cmd+D1",
+          "official": "View artwork at 100% (Command + 1)"
+        },
+        {
+          "name": "Fit All Artboards",
+          "keys": "Alt+Cmd+D0",
+          "official": "Fit all artboards in the window (Command + Option + 0)"
+        },
+        {
+          "name": "Outline / Preview",
+          "keys": "Cmd+Y",
+          "official": "Toggle between Outline and GPU Preview (Command + Y)"
+        },
+        {
+          "name": "Smart Guides",
+          "keys": "Cmd+U",
+          "official": "Show or hide Smart Guides (Command + U)"
+        },
+        {
+          "name": "Guides",
+          "keys": "Cmd+Semicolon",
+          "official": "Show or hide guides (Command + ;)"
+        },
+        {
+          "name": "Show / Hide Panels",
+          "keys": "Tab",
+          "official": "Show/Hide All Palettes (Tab)"
+        }
+      ]
+    },
+    {
+      "group": "File",
+      "actions": [
+        {
+          "name": "Save",
+          "keys": "Cmd+S",
+          "official": "Save the document (Command + S)"
+        },
+        {
+          "name": "Save As...",
+          "keys": "Shift+Cmd+S",
+          "official": "Open the Save As dialog box (Shift + Command + S)"
+        }
+      ]
+    }
+  ]
+}

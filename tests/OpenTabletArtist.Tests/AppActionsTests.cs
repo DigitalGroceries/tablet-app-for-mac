@@ -29,7 +29,8 @@ public class AppActionsTests
             Assert.False(string.IsNullOrWhiteSpace(list.App));
             Assert.NotEmpty(list.BundleIds);
             Assert.NotEmpty(list.Sources);
-            Assert.All(list.Sources, s => Assert.Contains("http", s));
+            // a web page, or an application's own exported list kept in the team's Tablet folder (Digital Groceries, 3 Dec 2026)
+            Assert.All(list.Sources, s => Assert.True(s.Contains("http") || s.StartsWith("Team/Tablet App for Mac/"), s));
             Assert.All(list.All, a => Assert.Contains(a.Combo.Key, mac));
             Assert.All(list.All, a => Assert.False(string.IsNullOrWhiteSpace(a.Official)));
             // one shortcut per action in a list; and names are unique, so a key name says one thing
@@ -61,6 +62,10 @@ public class AppActionsTests
     [InlineData("com.steinberg.cubase15", "Record", "Multiply", false, false, false, false)]
     [InlineData("com.steinberg.cubase15", "Rewind", "Subtract", false, false, false, false)]
     [InlineData("com.steinberg.cubase15", "Fast Forward", "Add", false, true, false, false)]
+    [InlineData("com.adobe.Photoshop", "Increase Brush Hardness", "RightBracket", false, true, false, false)]
+    [InlineData("com.adobe.Photoshop", "Toggle Last State", "Z", false, false, true, true)]
+    [InlineData("com.adobe.illustrator", "Unlock All", "D2", false, false, true, true)]
+    [InlineData("com.adobe.illustrator", "Line Segment Tool", "Backslash", false, false, false, false)]
     public void DawLists_UseTheirManualsDefaultKeys_WithCmdForCtrlOnAMac(string app, string name, string key, bool ctrl, bool shift, bool alt, bool cmd)
     {
         var a = AppActions.For(app)!.All.Single(x => x.Name == name);

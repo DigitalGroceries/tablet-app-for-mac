@@ -1,0 +1,322 @@
+{
+  "app": "Photoshop",
+  "bundleIds": [
+    "com.adobe.Photoshop"
+  ],
+  "checked": "2026-12-03",
+  "sources": [
+    "Team/Tablet App for Mac/Photoshop Defaults.htm (Photoshop 2025 itself: Edit > Keyboard Shortcuts, set Photoshop Defaults, Summarize, Mac, 3 Dec 2026)"
+  ],
+  "groups": [
+    {
+      "group": "Edit",
+      "actions": [
+        {
+          "name": "Undo",
+          "keys": "Cmd+Z",
+          "official": "Undo (Cmd+Z)"
+        },
+        {
+          "name": "Redo",
+          "keys": "Shift+Cmd+Z",
+          "official": "Redo (Shift+Cmd+Z)"
+        },
+        {
+          "name": "Toggle Last State",
+          "keys": "Alt+Cmd+Z",
+          "official": "Toggle Last State (Opt+Cmd+Z)"
+        },
+        {
+          "name": "Copy Merged",
+          "keys": "Shift+Cmd+C",
+          "official": "Copy Merged (Shift+Cmd+C)"
+        },
+        {
+          "name": "Paste in Place",
+          "keys": "Shift+Cmd+V",
+          "official": "Paste in Place (Shift+Cmd+V)"
+        },
+        {
+          "name": "Free Transform",
+          "keys": "Cmd+T",
+          "official": "Free Transform (Cmd+T)"
+        },
+        {
+          "name": "Fill...",
+          "keys": "Shift+F5",
+          "official": "Fill... (Shift+F5)"
+        },
+        {
+          "name": "Fade...",
+          "keys": "Shift+Cmd+F",
+          "official": "Fade... (Shift+Cmd+F)"
+        }
+      ]
+    },
+    {
+      "group": "Brush",
+      "actions": [
+        {
+          "name": "Brush Tool",
+          "keys": "B",
+          "official": "Brush Tool (B)"
+        },
+        {
+          "name": "Eraser Tool",
+          "keys": "E",
+          "official": "Eraser Tool (E)"
+        },
+        {
+          "name": "Eyedropper Tool",
+          "keys": "I",
+          "official": "Eyedropper Tool (I)"
+        },
+        {
+          "name": "Decrease Brush Size",
+          "keys": "LeftBracket",
+          "official": "Decrease Brush Size ([)"
+        },
+        {
+          "name": "Increase Brush Size",
+          "keys": "RightBracket",
+          "official": "Increase Brush Size (])"
+        },
+        {
+          "name": "Decrease Brush Hardness",
+          "keys": "Shift+LeftBracket",
+          "official": "Decrease Brush Hardness ({)"
+        },
+        {
+          "name": "Increase Brush Hardness",
+          "keys": "Shift+RightBracket",
+          "official": "Increase Brush Hardness (})"
+        },
+        {
+          "name": "Default Colors",
+          "keys": "D",
+          "official": "Default Foreground/Background Colors (D)"
+        },
+        {
+          "name": "Switch Colors",
+          "keys": "X",
+          "official": "Switch Foreground/Background Colors (X)"
+        }
+      ]
+    },
+    {
+      "group": "Tools",
+      "actions": [
+        {
+          "name": "Move Tool",
+          "keys": "V",
+          "official": "Move Tool (V)"
+        },
+        {
+          "name": "Lasso Tool",
+          "keys": "L",
+          "official": "Lasso Tool (L)"
+        },
+        {
+          "name": "Quick Selection Tool",
+          "keys": "W",
+          "official": "Quick Selection Tool (W)"
+        },
+        {
+          "name": "Crop Tool",
+          "keys": "C",
+          "official": "Crop Tool (C)"
+        },
+        {
+          "name": "Clone Stamp Tool",
+          "keys": "S",
+          "official": "Clone Stamp Tool (S)"
+        },
+        {
+          "name": "Spot Healing Brush Tool",
+          "keys": "J",
+          "official": "Spot Healing Brush Tool (J)"
+        },
+        {
+          "name": "Gradient Tool",
+          "keys": "G",
+          "official": "Gradient Tool (G)"
+        },
+        {
+          "name": "Dodge Tool",
+          "keys": "O",
+          "official": "Dodge Tool (O)"
+        },
+        {
+          "name": "Type Tool",
+          "keys": "T",
+          "official": "Horizontal Type Tool (T)"
+        },
+        {
+          "name": "Pen Tool",
+          "keys": "P",
+          "official": "Pen Tool (P)"
+        },
+        {
+          "name": "Hand Tool",
+          "keys": "H",
+          "official": "Hand Tool (H)"
+        },
+        {
+          "name": "Rotate View Tool",
+          "keys": "R",
+          "official": "Rotate View Tool (R)"
+        },
+        {
+          "name": "Zoom Tool",
+          "keys": "Z",
+          "official": "Zoom Tool (Z)"
+        },
+        {
+          "name": "Quick Mask",
+          "keys": "Q",
+          "official": "Toggle Standard/Quick Mask Modes (Q)"
+        }
+      ]
+    },
+    {
+      "group": "Layers",
+      "actions": [
+        {
+          "name": "New Layer",
+          "keys": "Shift+Cmd+N",
+          "official": "Layer... (Shift+Cmd+N)"
+        },
+        {
+          "name": "Layer Via Copy",
+          "keys": "Cmd+J",
+          "official": "Layer Via Copy (Cmd+J)"
+        },
+        {
+          "name": "Group Layers",
+          "keys": "Cmd+G",
+          "official": "Group Layers (Cmd+G)"
+        },
+        {
+          "name": "Ungroup Layers",
+          "keys": "Shift+Cmd+G",
+          "official": "Ungroup Layers (Shift+Cmd+G)"
+        },
+        {
+          "name": "Clipping Mask",
+          "keys": "Alt+Cmd+G",
+          "official": "Create/Release Clipping Mask (Opt+Cmd+G)"
+        },
+        {
+          "name": "Merge Layers",
+          "keys": "Cmd+E",
+          "official": "Merge Layers (Cmd+E)"
+        },
+        {
+          "name": "Merge Visible",
+          "keys": "Shift+Cmd+E",
+          "official": "Merge Visible (Shift+Cmd+E)"
+        }
+      ]
+    },
+    {
+      "group": "Select",
+      "actions": [
+        {
+          "name": "Select All",
+          "keys": "Cmd+A",
+          "official": "All (Cmd+A)"
+        },
+        {
+          "name": "Deselect",
+          "keys": "Cmd+D",
+          "official": "Deselect (Cmd+D)"
+        },
+        {
+          "name": "Reselect",
+          "keys": "Shift+Cmd+D",
+          "official": "Reselect (Shift+Cmd+D)"
+        },
+        {
+          "name": "Inverse",
+          "keys": "Shift+Cmd+I",
+          "official": "Inverse (Shift+Cmd+I)"
+        },
+        {
+          "name": "Select and Mask...",
+          "keys": "Alt+Cmd+R",
+          "official": "Select and Mask... (Opt+Cmd+R)"
+        }
+      ]
+    },
+    {
+      "group": "Adjust",
+      "actions": [
+        {
+          "name": "Levels...",
+          "keys": "Cmd+L",
+          "official": "Levels... (Cmd+L)"
+        },
+        {
+          "name": "Curves...",
+          "keys": "Cmd+M",
+          "official": "Curves... (Cmd+M)"
+        },
+        {
+          "name": "Hue/Saturation...",
+          "keys": "Cmd+U",
+          "official": "Hue/Saturation... (Cmd+U)"
+        },
+        {
+          "name": "Invert",
+          "keys": "Cmd+I",
+          "official": "Invert (Cmd+I)"
+        }
+      ]
+    },
+    {
+      "group": "View",
+      "actions": [
+        {
+          "name": "Zoom Out",
+          "keys": "Cmd+Minus",
+          "official": "Zoom Out (Cmd+-)"
+        },
+        {
+          "name": "Fit on Screen",
+          "keys": "Cmd+D0",
+          "official": "Fit on Screen (Cmd+0)"
+        },
+        {
+          "name": "100%",
+          "keys": "Cmd+D1",
+          "official": "100% (Cmd+1)"
+        },
+        {
+          "name": "Rulers",
+          "keys": "Cmd+R",
+          "official": "Rulers (Cmd+R)"
+        },
+        {
+          "name": "Screen Modes",
+          "keys": "F",
+          "official": "Toggle Screen Modes (F)"
+        }
+      ]
+    },
+    {
+      "group": "File",
+      "actions": [
+        {
+          "name": "Save",
+          "keys": "Cmd+S",
+          "official": "Save (Cmd+S)"
+        },
+        {
+          "name": "Save As...",
+          "keys": "Shift+Cmd+S",
+          "official": "Save As... (Shift+Cmd+S)"
+        }
+      ]
+    }
+  ]
+}
