@@ -255,18 +255,37 @@ public partial class TabletDetailViewModel
     private async Task RemoveSelectedAppAsync()
     {
         if (string.IsNullOrEmpty(SelectedAppBundleId)) return;
+        await RemoveAppAsync(SelectedAppBundleId!);
+    }
+
+    /// <summary>V33 #297 (Digital Groceries 3 Dec 2026: "right click an application icon and delete / remove the app from the list"):
+    /// removes any application in the row, after asking, whether or not it is the selected one. The − button uses it for the selected
+    /// one. <paramref name="ask"/> false is for tests.</summary>
+    public async Task<bool> RemoveAppAsync(string bundleId, bool ask = true)
+    {
+        if (string.IsNullOrEmpty(bundleId)) return false;
         var tablet = _profile.Tablet ?? "";
-        var name = AppProfiles.FirstOrDefault(a => a.BundleId == SelectedAppBundleId)?.DisplayName
-                   ?? SelectedAppBundleId;
-        if (!await OpenTabletArtist.Helpers.Dialogs.ShowConfirmAsync(
+        var name = AppProfiles.FirstOrDefault(a => a.BundleId == bundleId)?.DisplayName ?? bundleId;
+        if (ask && !await OpenTabletArtist.Helpers.Dialogs.ShowConfirmAsync(
                 Localizer.T("tablet.app.remove_title"),
                 Localizer.T("tablet.app.remove_body").Replace("{name}", name)))
-            return;
-        PerAppBindingStore.Remove(tablet, SelectedAppBundleId!);
-        AuxKeyOffStore.Save(AuxKeyOffStore.ScopeKey(tablet, appBundleId: SelectedAppBundleId), new());
-        SelectedAppBundleId = null;
+            return false;
+        PerAppBindingStore.Remove(tablet, bundleId);
+        AuxKeyOffStore.Save(AuxKeyOffStore.ScopeKey(tablet, appBundleId: bundleId), new());
+        if (string.Equals(SelectedAppBundleId, bundleId, StringComparison.OrdinalIgnoreCase)) SelectedAppBundleId = null;
         LoadAppProfiles();
         PerAppBindingRuntime.Shared?.Kick();
+        return true;
+    }
+
+    /// <summary>V33 #296 (Digital Groceries 3 Dec 2026: "rearrange the order of the applications by dragging the icons to where they
+    /// want them"): puts the application at <paramref name="toIndex"/> in the row and keeps that order (it is saved with the
+    /// settings, so it also goes into exported settings files). The selection stays as it was.</summary>
+    public bool MoveApp(string bundleId, int toIndex)
+    {
+        if (!PerAppBindingStore.Move(_profile.Tablet ?? "", bundleId, toIndex)) return false;
+        LoadAppProfiles();
+        return true;
     }
 
     /// <summary>Write a binding change either to All (OTD profile) or to the selected app's store. V29 #170: a radial
@@ -360,6 +379,12 @@ public sealed partial class AppProfileTile : ObservableObject
     public string AppPath { get; init; } = "";
     /// <summary>V30 build 5: this tile is lit when its table is the one the page shows (see TabletDetailViewModel.IsAllAppSelected).</summary>
     [ObservableProperty] private bool _isSelected;
+
+    /// <summary>V33 #297: the tile's right-click item, "Remove Photoshop from the list".</summary>
+    public string RemoveMenuText => Services.Localizer.Te("tablet.app.menu_remove", "Remove {name} from the list").Replace("{name}", DisplayName);
+    /// <summary>V33 #298: the right-click item that adds an application (on a tile and on the empty part of the row).</summary>
+    public string AddMenuText => AddMenuLabel;
+    public static string AddMenuLabel => Services.Localizer.Te("tablet.app.menu_add", "Add an application…");
 
     private Avalonia.Media.Imaging.Bitmap? _icon;
     private bool _iconRead;

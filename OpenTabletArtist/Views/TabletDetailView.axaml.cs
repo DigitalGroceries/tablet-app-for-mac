@@ -12,6 +12,7 @@ using Avalonia.Interactivity;
 using Avalonia.Platform;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
+using Avalonia.Threading;
 using OpenTabletArtist.Controls;
 using OpenTabletArtist.Services;
 using OpenTabletArtist.ViewModels;
@@ -63,6 +64,8 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         SyncToolChips();
         ApplyLanguage();
         HookRadialSliders();
+        HookAppDrag();   // V33 #296
+        AppRowAddItem.Header = AppProfileTile.AddMenuLabel;   // V33 #298
         // Digital Groceries 9 Nov: About ExpressKeys beside the key list when there is room, under it when there is not.
         ExpressKeysPage.SizeChanged += (_, e) => LayoutExpressKeysPage(e.NewSize.Width);
         // V33: beside the keys, About starts level with the top of the keys' frame.
@@ -474,6 +477,7 @@ public partial class TabletDetailView : UserControl, ITabbedContent
 
     private void OnAppProfileTile(object? s, RoutedEventArgs e)
     {
+        if (_appDragJustEnded) { _appDragJustEnded = false; return; }   // V33 #296: the drop is not a click
         if (s is Control { Tag: string bundleId })
             Vm?.SelectAppProfileCommand.Execute(bundleId);
     }
@@ -489,6 +493,94 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         foreach (var app in chosen)
             await Vm.AddApplicationAsync(app);
         ApplyLanguage();
+    }
+
+    // V33 #297: right-click an application's tile › Remove {name} from the list (asks first, like −).
+    private async void OnAppTileRemove(object? s, RoutedEventArgs e)
+    {
+        if (Vm is null || s is not Control { Tag: string bundleId }) return;
+        await Vm.RemoveAppAsync(bundleId);
+        ApplyLanguage();
+    }
+
+    // ── V33 #296 (Digital Groceries 3 Dec 2026: "rearrange the order of the applications by dragging the icons to where they want
+    // them in the list of applications"): press a tile and move the pointer more than a few points: the tile follows along the
+    // row (the others make room) and stays where it is let go; the new order is saved. A press without moving is a normal click.
+    const double AppDragStart = 8;
+    Point? _appDragFrom;
+    AppProfileTile? _appDragTile;
+    bool _appDragging, _appDragJustEnded;
+
+    void HookAppDrag()
+    {
+        const RoutingStrategies both = RoutingStrategies.Tunnel | RoutingStrategies.Bubble;
+        AppTilesHost.AddHandler(PointerPressedEvent, OnAppDragPressed, both, handledEventsToo: true);
+        AppTilesHost.AddHandler(PointerMovedEvent, OnAppDragMoved, both, handledEventsToo: true);
+        AppTilesHost.AddHandler(PointerReleasedEvent, OnAppDragReleased, both, handledEventsToo: true);
+        AppTilesHost.AddHandler(PointerCaptureLostEvent, (_, _) => EndAppDrag(save: _appDragging), both, handledEventsToo: true);
+    }
+
+    void OnAppDragPressed(object? s, PointerPressedEventArgs e)
+    {
+        if (!e.GetCurrentPoint(AppTilesHost).Properties.IsLeftButtonPressed) return;
+        _appDragTile = (e.Source as Visual)?.GetSelfAndVisualAncestors().OfType<Control>()
+            .Select(c => c.DataContext).OfType<AppProfileTile>().FirstOrDefault();
+        _appDragFrom = _appDragTile == null ? null : e.GetPosition(AppTilesHost);
+        _appDragging = false;
+    }
+
+    void OnAppDragMoved(object? s, PointerEventArgs e)
+    {
+        if (_appDragTile is not { } tile || _appDragFrom is not { } from || Vm is null) return;
+        var at = e.GetPosition(AppTilesHost);
+        if (!_appDragging)
+        {
+            if (Math.Abs(at.X - from.X) < AppDragStart && Math.Abs(at.Y - from.Y) < AppDragStart) return;
+            _appDragging = true;
+            e.Pointer.Capture(AppTilesHost);
+            AppTilesHost.Cursor = new Cursor(StandardCursorType.SizeWestEast);
+        }
+        var list = Vm.AppProfiles;
+        var now = list.IndexOf(tile);
+        var to = AppDropIndex(at.X, tile);
+        if (now >= 0 && to != now) list.Move(now, to);
+        e.Handled = true;
+    }
+
+    void OnAppDragReleased(object? s, PointerReleasedEventArgs e)
+    {
+        if (!_appDragging) { _appDragTile = null; _appDragFrom = null; return; }
+        e.Handled = true;
+        e.Pointer.Capture(null);
+        EndAppDrag(save: true);
+    }
+
+    void EndAppDrag(bool save)
+    {
+        var tile = _appDragTile;
+        var was = _appDragging;
+        _appDragTile = null; _appDragFrom = null; _appDragging = false;
+        AppTilesHost.Cursor = null;
+        if (!was || tile == null || Vm is null) return;
+        _appDragJustEnded = true;
+        Dispatcher.UIThread.Post(() => _appDragJustEnded = false, DispatcherPriority.Background);
+        if (save) Vm.MoveApp(tile.BundleId, Vm.AppProfiles.IndexOf(tile));
+    }
+
+    /// <summary>Where the dragged tile goes for a pointer at <paramref name="x"/> (in the row): after every other tile whose middle is
+    /// left of the pointer.</summary>
+    internal int AppDropIndex(double x, AppProfileTile dragged)
+    {
+        if (Vm is null) return 0;
+        int index = 0;
+        for (int i = 0; i < Vm.AppProfiles.Count; i++)
+        {
+            if (ReferenceEquals(Vm.AppProfiles[i], dragged)) continue;
+            if (AppTilesHost.ContainerFromIndex(i) is not Control c) continue;
+            var mid = c.TranslatePoint(new Point(c.Bounds.Width / 2, 0), AppTilesHost);
+            if (mid is { } m && m.X < x) index++;
+        }
+        return index;
     }
 
     private async void OnAppRemove(object? s, RoutedEventArgs e)

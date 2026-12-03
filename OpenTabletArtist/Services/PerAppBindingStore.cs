@@ -71,6 +71,23 @@ public static class PerAppBindingStore
         return true;
     }
 
+    /// <summary>V33 #296 (Digital Groceries 3 Dec 2026: "rearrange the order of the applications by dragging the icons"): puts the
+    /// application at <paramref name="toIndex"/> in the row (clamped); the row shows the list in this order. False when not listed or
+    /// already there.</summary>
+    public static bool Move(string tablet, string bundleId, int toIndex)
+    {
+        var list = List(tablet).ToList();
+        var from = list.FindIndex(p => string.Equals(p.BundleId, bundleId, StringComparison.OrdinalIgnoreCase));
+        if (from < 0) return false;
+        toIndex = Math.Clamp(toIndex, 0, list.Count - 1);
+        if (toIndex == from) return false;
+        var item = list[from];
+        list.RemoveAt(from);
+        list.Insert(toIndex, item);
+        Save(tablet, list);
+        return true;
+    }
+
     public static void SaveBindings(string tablet, string bundleId, BindingSettings bindings)
     {
         var list = List(tablet).ToList();

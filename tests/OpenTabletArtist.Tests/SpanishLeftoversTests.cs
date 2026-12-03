@@ -35,6 +35,8 @@ public class SpanishLeftoversTests
         ["tablet.key.find"] = "V33 #293: his own words for the menu item (3 Dec 2026), kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["tablet.key.find_hint"] = "V33 #293: new hint, kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["tablet.key.find_none"] = "V33 #293: new hint, kept in English until a second reader checks a Spanish one (team rule 7.8)",
+        ["tablet.app.menu_remove"] = "V33 #297: new right-click item, kept in English until a second reader checks a Spanish one (team rule 7.8)",
+        ["tablet.app.menu_add"] = "V33 #298: new right-click item, kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["tablet.key.actions"] = "V33 #287: new menu heading, kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["backup.import.same"] = "V33 #285: new import text, kept in English until a second reader checks a Spanish one (team rule 7.8)",
         ["backup.import.done_restart"] = "V33 #285: new import text, kept in English until a second reader checks a Spanish one (team rule 7.8)",

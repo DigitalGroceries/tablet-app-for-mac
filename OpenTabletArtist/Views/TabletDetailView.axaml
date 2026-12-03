@@ -591,7 +591,14 @@
                 </StackPanel>
                 <TextBlock x:Name="LblApplication" Grid.Row="2" Text="Application:" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="14" />
                 <RepeatButton Grid.Row="2" Grid.Column="1" Classes="wacomArrow" Content="&lt;" Tag="ApplicationScroll" Click="OnTileScrollLeft" />
-                <Border Grid.Row="2" Grid.Column="2" Classes="wacomWell">
+                <!-- V33 #298 (Digital Groceries 3 Dec 2026: "right click an empty space in the application icons row and add a new app to
+                     the list"): the row's own right-click menu; an application's tile has its own menu (#297) on top. -->
+                <Border Grid.Row="2" Grid.Column="2" Classes="wacomWell" x:Name="ApplicationWell" Background="Transparent">
+                    <Border.ContextMenu>
+                        <ContextMenu x:Name="AppRowMenu">
+                            <MenuItem x:Name="AppRowAddItem" Header="Add an application…" Click="OnAppAdd" />
+                        </ContextMenu>
+                    </Border.ContextMenu>
                     <ScrollViewer x:Name="ApplicationScroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
                         <StackPanel Orientation="Horizontal" Spacing="4" Margin="4,3">
                             <RadioButton x:Name="AppAllTile" GroupName="WacomApp" Theme="{StaticResource WacomTile}" IsChecked="{Binding IsAllAppSelected, Mode=OneWay}"
@@ -613,6 +620,14 @@
                                                      Tag="{Binding BundleId}" Click="OnAppProfileTile"
                                                      IsChecked="{Binding IsSelected, Mode=OneWay}"
                                                      ToolTip.Tip="{Binding BundleId}">
+                                            <!-- V33 #297 (Digital Groceries 3 Dec 2026: "right click an application icon and delete / remove the app
+                                                 from the list"); #298: adding is here too. #296: a tile is dragged to a new place (code-behind). -->
+                                            <RadioButton.ContextMenu>
+                                                <ContextMenu>
+                                                    <MenuItem Header="{Binding RemoveMenuText}" Tag="{Binding BundleId}" Click="OnAppTileRemove" />
+                                                    <MenuItem Header="{Binding AddMenuText}" Click="OnAppAdd" />
+                                                </ContextMenu>
+                                            </RadioButton.ContextMenu>
                                             <StackPanel Spacing="2">
                                                 <!-- V33 #278 (Digital Groceries, 2 Dec 2026): the application's own icon, as Wacom's driver shows it;
                                                      the drawn placeholder only when macOS gives none. -->
