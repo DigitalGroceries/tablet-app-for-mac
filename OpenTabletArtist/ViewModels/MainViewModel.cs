@@ -498,11 +498,11 @@ public partial class MainViewModel : ObservableObject, IDisposable
     /// <summary>The backup card (Settings › System).</summary>
     public BackupViewModel? Backup => Startup.Backup;
 
-    /// <summary>A .tabletsettings file opened from Finder: go to Settings › System and show its preview.</summary>
+    /// <summary>A .tabletsettings file opened from Finder: go to Settings › System and apply it at once (V33 #285).</summary>
     public void OpenSettingsFile(string path)
     {
         ShowSettingsBackup();
-        Startup.Backup?.PreviewFile(path);
+        if (Startup.Backup is { } backup) _ = backup.ImportFileAsync(path);
     }
 
     private void OpenSettingsTab(SettingsTab tab)

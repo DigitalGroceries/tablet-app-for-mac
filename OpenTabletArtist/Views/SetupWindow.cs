@@ -227,7 +227,7 @@ public sealed class SetupWindow : Window
 
     /// <summary>Relaunches this app cleanly: a small helper waits for us to quit normally, then reopens the
     /// bundle. Only this app quits; nothing else is touched.</summary>
-    static void Restart()
+    internal static void Restart()
     {
         var exe = Environment.ProcessPath ?? "";
         var i = exe.IndexOf(".app/", StringComparison.Ordinal);

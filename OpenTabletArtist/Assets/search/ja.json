@@ -705,12 +705,22 @@
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
   },
   {
-    "text": "キーの番号または名前をクリックして、そのキーの動作を選びます：キーボードショートカット、マウスクリック、スクロール。",
+    "text": "キーの番号または名前をクリックして、そのキーの動作を選びます。",
     "path": "タブレット › ファンクション › ExpressKeys",
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
   },
   {
     "text": "タブレットのキーを押すと、どの行のキーかがわかります。",
+    "path": "タブレット › ファンクション › ExpressKeys",
+    "route": "tablet/ToolFunctionsButton/ButtonsTab"
+  },
+  {
+    "text": "キーを1つだけオフにするには、そのキーの番号または名前をクリックして「オフにする」を選びます。",
+    "path": "タブレット › ファンクション › ExpressKeys",
+    "route": "tablet/ToolFunctionsButton/ButtonsTab"
+  },
+  {
+    "text": "アプリケーションごとに別の設定にもできます：上の「アプリケーション」の行で選んでください。",
     "path": "タブレット › ファンクション › ExpressKeys",
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
   },

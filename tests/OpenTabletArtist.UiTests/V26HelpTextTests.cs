@@ -46,12 +46,14 @@ public class V26HelpTextTests
         var about = view.FindControl<Control>("AboutExpressKeys")!;
         Assert.True(about.IsEffectivelyVisible);
         var texts = about.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible).Select(t => t.Text).ToList();
-        Assert.Contains("ExpressKeys are the buttons on your tablet (not the ones on your pen).", texts);
-        Assert.Contains("Click a key's number or name to choose what it does: a keyboard shortcut, a mouse click or scrolling.", texts);
-        Assert.Contains("Press a key on your tablet to see which row it is.", texts);
-        Assert.Contains("Use the All buttons switch to stop every key working, for example if your hand keeps pressing one by accident. Your settings are kept, and the keys work again when you turn it back On.", texts);
-        Assert.Contains("To turn off just one key, click its number or name and choose Turn off. A key works only when All buttons and the key are both On.", texts);
-        Assert.Contains("Your key settings are saved for this tablet. Each application can have its own: pick it in the Application row above.", texts);
+        Assert.Contains("ExpressKeys are the buttons on your tablet, not the ones on your pen.", texts);
+        Assert.Contains("Click a button's number or name to choose what it does.", texts);
+        Assert.Contains("Type a name in the green box to remember what the button does.", texts);
+        Assert.Contains("Press a button on your tablet to see which row it is.", texts);
+        Assert.Contains("The All buttons switch turns every button off, for example if your hand keeps pressing one by accident. Your settings are kept, and the buttons work again when you turn it back On.", texts);
+        Assert.Contains("To turn off just one button, click its number or name and choose Turn off.", texts);
+        Assert.Contains("Each application can have its own settings: pick it in the Application row above.", texts);
+        Assert.DoesNotContain(texts, t => t != null && t.Contains("•••"));
         w.Close();
     }
 
@@ -64,14 +66,15 @@ public class V26HelpTextTests
         var lp = list.TranslatePoint(new Point(0, 0), w)!.Value;
         var ap = about.TranslatePoint(new Point(0, 0), w)!.Value;
         Assert.True(ap.X >= lp.X + list.Bounds.Width, $"About at x={ap.X}, list ends at {lp.X + list.Bounds.Width}");
-        Assert.True(System.Math.Abs(ap.Y - lp.Y) < 2, "About starts level with the list");
-        Assert.True(about.Bounds.Width > 330, $"About is {about.Bounds.Width} wide");
-        Assert.True(about.Bounds.Width <= 520.5, "line length stays readable");
+        var frame = view.FindControl<Control>("ExpressKeysBox")!.TranslatePoint(new Point(0, 0), w)!.Value;
+        Assert.True(System.Math.Abs(ap.Y - frame.Y) < 2, $"About starts level with the keys' frame ({ap.Y} / {frame.Y})");
+        Assert.True(about.Bounds.Width >= 300, $"About is {about.Bounds.Width} wide");
+        Assert.True(about.Bounds.Width <= 600.5, "never wider than the key list");
         w.Close();
     }
 
     [AvaloniaFact]
-    public void AboutExpressKeys_GoesUnderTheList_WhenTheWindowIsNarrow()
+    public void AboutExpressKeys_GoesUnderTheList_OnlyWhenTheWindowIsVeryNarrow()
     {
         var (view, w) = OpenKeys(800);
         var list = view.FindControl<Control>("ExpressKeysList")!;
@@ -81,11 +84,12 @@ public class V26HelpTextTests
         Assert.True(ap.Y >= lp.Y + list.Bounds.Height, "About under the list");
         Assert.True(System.Math.Abs(ap.X - lp.X) < 2, "aligned with the list");
         Assert.True(about.Bounds.Width > 400, $"About is {about.Bounds.Width} wide");
-        // and back beside it when the window grows again
-        w.Width = 1300; Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); Dispatcher.UIThread.RunJobs(); w.UpdateLayout();
+        // and back beside it when the window grows again, as wide as the key list once there is room (V33)
+        w.Width = 1400; Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); Dispatcher.UIThread.RunJobs(); w.UpdateLayout();
         ap = about.TranslatePoint(new Point(0, 0), w)!.Value;
         lp = list.TranslatePoint(new Point(0, 0), w)!.Value;
         Assert.True(ap.X >= lp.X + list.Bounds.Width);
+        Assert.Equal(list.Bounds.Width, about.Bounds.Width, 1);
         w.Close();
     }
 

@@ -51,6 +51,12 @@ public class V33KeyNameShots
             for (int i = 0; i < 6; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
             Directory.CreateDirectory(Dir);
             w.CaptureRenderedFrame()!.Save($"{Dir}/v33-key-names.png");
+            // V33: About ExpressKeys beside the keys, as wide as the key list when there is room (Digital Groceries' window: about 1450 wide).
+            w.Width = 1450;
+            for (int i = 0; i < 6; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+            w.CaptureRenderedFrame()!.Save($"{Dir}/v33-keys-about.png");
+            w.Width = 1100;
+            for (int i = 0; i < 6; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
             Assert.Equal("Play / Stop", ed.AuxButtons[0].CustomName);
             Assert.Contains(view.GetVisualDescendants().OfType<TextBlock>(), t => t.Name == "KeyCardLabel" && t.Text == "Button 1" && t.IsEffectivelyVisible);
 

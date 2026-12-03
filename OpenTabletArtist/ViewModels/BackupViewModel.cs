@@ -40,6 +40,59 @@ public partial class BackupViewModel : ObservableObject
         _reloadDriver = reloadDriver;
         _resolveUnsaved = resolveUnsaved;
         RefreshAutoBackups();
+        ShowImportNotice();
+    }
+
+    // ── V33 #285 (Digital Groceries 2 Dec 2026: "make these settings files to be applied by default with no need of clicking an extra apply
+    //    button when the settings file is imported"): Import… and opening a file from Finder apply it at once (the automatic backup is made
+    //    first, as always), then the app restarts itself to finish. The automatic backups' Preview… still shows the changes first. ──
+
+    /// <summary>App-settings key for the note shown after the restart ("backup." keys are this Mac's own: never exported or imported).</summary>
+    internal const string LastImportKey = "backup.lastImport";
+
+    /// <summary>Tests: stands in for <see cref="AppRelaunch.Request"/>.</summary>
+    internal Func<bool>? RestartOverride { get; set; }
+
+    /// <summary>Read <paramref name="path"/> and apply it at once. Nothing to change = says so and changes nothing.</summary>
+    public async Task ImportFileAsync(string path)
+    {
+        PreviewFile(path);
+        if (_pending == null) return;                 // the file couldn't be read; PreviewFile said why
+        if (!PreviewHasChanges)
+        {
+            _pending = null;
+            HasPreview = false;
+            Say(L("backup.import.same", "This file matches your current settings. Nothing was changed."));
+            return;
+        }
+        var file = Path.GetFileName(path);
+        var safety = await ApplyPendingAsync();
+        if (safety == null) return;                   // cancelled or failed; already said
+        var backup = Path.GetFileName(safety);
+        try { AppSettings.Set(LastImportKey, Newtonsoft.Json.JsonConvert.SerializeObject(new[] { file, backup })); }
+        catch (Exception ex) { AppLog.Warn("Couldn't keep the import note.", ex); }
+        var restarting = RestartOverride != null ? RestartOverride() : AppRelaunch.Request();
+        Say((restarting
+                ? Localizer.Te("backup.import.done_restart", "Settings from {file} are in use. The app restarts now to finish. Your previous settings were backed up first ({backup}).")
+                : Localizer.Te("backup.import.done_reopen", "Settings from {file} are in use. Quit and reopen the app to finish. Your previous settings were backed up first ({backup})."))
+            .Replace("{file}", file).Replace("{backup}", backup));
+    }
+
+    /// <summary>After the restart: say once which file was imported and where the previous settings are.</summary>
+    internal void ShowImportNotice()
+    {
+        string? raw;
+        try { raw = AppSettings.Get(LastImportKey); } catch { return; }
+        if (string.IsNullOrWhiteSpace(raw)) return;
+        try
+        {
+            var parts = Newtonsoft.Json.JsonConvert.DeserializeObject<string[]>(raw);
+            if (parts is { Length: 2 })
+                Say(Localizer.Te("backup.import.notice", "Settings from {file} were imported. Your previous settings are kept under Automatic backups ({backup}).")
+                    .Replace("{file}", parts[0]).Replace("{backup}", parts[1]));
+        }
+        catch (Exception ex) { AppLog.Warn("Couldn't read the import note.", ex); }
+        try { AppSettings.Remove(LastImportKey); } catch { }
     }
 
     /// <summary>The diagnostic-file card shown under the backup (set by the shell).</summary>
@@ -166,15 +219,18 @@ public partial class BackupViewModel : ObservableObject
     };
 
     [RelayCommand]
-    private async Task ApplyImport()
+    private async Task ApplyImport() => await ApplyPendingAsync();
+
+    /// <summary>Apply the file waiting in <see cref="Pending"/>. Returns the safety backup's path, or null when nothing was imported.</summary>
+    private async Task<string?> ApplyPendingAsync()
     {
-        if (_pending == null) return;
+        if (_pending == null) return null;
         // Item 15 (#26): unsaved edits are dealt with first. Otherwise the restart below asks about them after
         // the import was written, and Save put the old settings back over the imported ones.
         if (_resolveUnsaved != null && !await _resolveUnsaved())
         {
             Say(L("backup.import.cancelled", "Import cancelled. Nothing was changed."));
-            return;
+            return null;
         }
         try
         {
@@ -187,6 +243,7 @@ public partial class BackupViewModel : ObservableObject
                 "Settings imported. Your previous settings were backed up first ({file}). Quit and reopen the app to finish.")
                 .Replace("{file}", Path.GetFileName(safety)));
             ActionConfirmation.Show("confirm.settings_imported", "Settings imported");
+            return safety;
         }
         catch (IOException ex)
         {
@@ -201,6 +258,7 @@ public partial class BackupViewModel : ObservableObject
             AppLog.Warn("Settings import failed.", ex);
             Say(Localizer.Te("backup.import.failed", "Couldn't read this file: {error}").Replace("{error}", ex.Message), true);
         }
+        return null;
     }
 
     [RelayCommand]

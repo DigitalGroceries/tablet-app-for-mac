@@ -40,6 +40,6 @@ public static class BackupPickers
         });
         var path = files.FirstOrDefault()?.TryGetLocalPath();
         if (string.IsNullOrWhiteSpace(path)) return;
-        vm.PreviewFile(path);
+        await vm.ImportFileAsync(path);   // V33 #285: applied at once
     }
 }

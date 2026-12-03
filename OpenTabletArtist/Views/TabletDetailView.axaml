@@ -1329,7 +1329,7 @@
 
             <!-- What express keys are, for anyone who opened this tab unsure. Hidden when the tablet has
                  none: explaining keys you do not have is noise. Digital Groceries 9 Nov: plain, short sentences. -->
-            <StackPanel x:Name="AboutExpressKeys" Grid.Column="1" MaxWidth="520" HorizontalAlignment="Left"
+            <StackPanel x:Name="AboutExpressKeys" Grid.Column="1" Width="600" HorizontalAlignment="Left"
                         VerticalAlignment="Top" IsVisible="{Binding !NoAuxButtons}">
                 <Border x:Name="AboutExpressKeysBox" Classes="wacomBox"><StackPanel>
                 <!-- test build 2 (S2): a bold heading like the Pen page's, not the thin display style -->
@@ -1338,19 +1338,21 @@
                            TextWrapping="Wrap" Margin="0,0,0,8" Opacity="0.85" />
                 <StackPanel Spacing="10">
                     <TextBlock x:Name="LblExpressKeysBody" TextWrapping="Wrap"
-                               Text="ExpressKeys are the buttons on your tablet (not the ones on your pen)." />
+                               Text="ExpressKeys are the buttons on your tablet, not the ones on your pen." />
                     <TextBlock x:Name="LblExpressKeysChoose" TextWrapping="Wrap"
-                               Text="Click a key's number or name to choose what it does: a keyboard shortcut, a mouse click or scrolling." />
+                               Text="Click a button's number or name to choose what it does." />
+                    <TextBlock x:Name="LblExpressKeysLabel" TextWrapping="Wrap"
+                               Text="Type a name in the green box to remember what the button does." />
                     <!-- The live highlight is the answer to "which key is Button 3?", and nothing on the
                          tab said it was there. Saying so is the cheapest version of that fix. -->
                     <TextBlock x:Name="LblExpressKeysPress" TextWrapping="Wrap"
-                               Text="Press a key on your tablet to see which row it is." />
+                               Text="Press a button on your tablet to see which row it is." />
                     <TextBlock x:Name="LblExpressKeysEnableNote" TextWrapping="Wrap"
-                               Text="Use the All buttons switch to stop every key working, for example if your hand keeps pressing one by accident. Your settings are kept, and the keys work again when you turn it back On." />
+                               Text="The All buttons switch turns every button off, for example if your hand keeps pressing one by accident. Your settings are kept, and the buttons work again when you turn it back On." />
                     <TextBlock x:Name="LblExpressKeysKeyNote" TextWrapping="Wrap"
-                               Text="To turn off just one key, click its number or name and choose Turn off. A key works only when All buttons and the key are both On." />
+                               Text="To turn off just one button, click its number or name and choose Turn off." />
                     <TextBlock x:Name="LblExpressKeysPerApp" TextWrapping="Wrap"
-                               Text="Your key settings are saved for this tablet. Each application can have its own: pick it in the Application row above." />
+                               Text="Each application can have its own settings: pick it in the Application row above." />
                 </StackPanel>
                 </StackPanel></Border>
             </StackPanel>

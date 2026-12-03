@@ -65,6 +65,8 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         HookRadialSliders();
         // Digital Groceries 9 Nov: About ExpressKeys beside the key list when there is room, under it when there is not.
         ExpressKeysPage.SizeChanged += (_, e) => LayoutExpressKeysPage(e.NewSize.Width);
+        // V33: beside the keys, About starts level with the top of the keys' frame.
+        ExpressKeysList.LayoutUpdated += (_, _) => AlignAboutWithKeysFrame();
         // Touch ring: About sits over the top right of the page; keep the ring table below it, however many
         // lines the About text wraps to in the chosen language.
         WheelsPage.LayoutUpdated += (_, _) => KeepRingTableClearOfAbout();
@@ -74,18 +76,27 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         DetachedFromLogicalTree += (_, _) => Localizer.LanguageChanged -= ApplyLanguage;
     }
 
-    /// <summary>The key list is 600 wide; About needs about 300 beside it (plus the 40 gutter) to read well.</summary>
-    internal const double ExpressKeysSideBySideWidth = 600 + 40 + 300;
+    /// <summary>V33 (Digital Groceries 2 Dec 2026: "Make the default frame width size as big as the ExpressKeys menu frame width", and "Not
+    /// under because if tablet has 12 keys you wouldnt even see it"): About ExpressKeys sits beside the key list, 600 wide like it when the
+    /// page has room, narrower when it hasn't (never under 300). Only a page too narrow even for that puts it under the list.</summary>
+    internal const double ExpressKeysListWidth = 600, ExpressKeysGutter = 40, AboutExpressKeysMinWidth = 300;
+    internal const double ExpressKeysSideBySideWidth = ExpressKeysListWidth + ExpressKeysGutter + AboutExpressKeysMinWidth;
 
-    /// <summary>Digital Groceries 9 Nov: put About ExpressKeys to the right of the key list (filling the page up to a readable
-    /// line length), or under the list at the list's width when the page is too narrow for both.</summary>
     internal void LayoutExpressKeysPage(double width)
     {
         var beside = width >= ExpressKeysSideBySideWidth;
         Grid.SetRow(AboutExpressKeys, beside ? 0 : 1);
         Grid.SetColumn(AboutExpressKeys, beside ? 1 : 0);
         Grid.SetColumnSpan(AboutExpressKeys, beside ? 1 : 2);
-        AboutExpressKeys.MaxWidth = beside ? 520 : 600;
+        AboutExpressKeys.MaxWidth = double.PositiveInfinity;
+        AboutExpressKeys.Width = beside ? Math.Min(ExpressKeysListWidth, width - ExpressKeysListWidth - ExpressKeysGutter) : ExpressKeysListWidth;
+    }
+
+    void AlignAboutWithKeysFrame()
+    {
+        var beside = Grid.GetRow(AboutExpressKeys) == 0;
+        var top = beside && ExpressKeysBox.IsVisible && ExpressKeysBox.TranslatePoint(new Point(0, 0), ExpressKeysList) is { } at ? at.Y : 0;
+        if (Math.Abs(AboutExpressKeys.Margin.Top - top) > 0.5) AboutExpressKeys.Margin = new Thickness(0, top, 0, 0);
     }
 
     /// <summary>Digital Groceries 9 Nov: the Touch ring table (Toggle | Function | Speed) spans the full page width, under the
@@ -252,13 +263,14 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         if (LblEnableButtons != null) LblEnableButtons.Text = Localizer.Te("tablet.expresskeys.enable", "All buttons");
         if (LblExpressKeysBody != null) LblExpressKeysBody.Text = Localizer.T("tablet.expresskeys.body");
         if (LblExpressKeysPress != null) LblExpressKeysPress.Text = Localizer.T("tablet.expresskeys.press_hint");
+        if (LblExpressKeysLabel != null) LblExpressKeysLabel.Text = Localizer.Te("tablet.expresskeys.label_hint", "Type a name in the green box to remember what the button does.");
         if (LblExpressKeysEnableNote != null) LblExpressKeysEnableNote.Text = Localizer.T("tablet.expresskeys.enable_note");
         if (LblExpressKeysChoose != null) LblExpressKeysChoose.Text = Localizer.Te("tablet.expresskeys.choose_hint",
-            "Click ••• next to a key to choose what it does: a keyboard shortcut, a mouse click or scrolling.");
+            "Click a button's number or name to choose what it does.");
         if (LblExpressKeysPerApp != null) LblExpressKeysPerApp.Text = Localizer.Te("tablet.expresskeys.per_app",
-            "Your key settings are saved for this tablet. Each application can have its own: pick it in the Application row above.");
+            "Each application can have its own settings: pick it in the Application row above.");
         if (LblExpressKeysKeyNote != null) LblExpressKeysKeyNote.Text = Localizer.Te("tablet.expresskeys.key_note",
-            "To turn off just one key, click ••• next to it and choose Turn off. A key works only when All buttons and the key are both On.");
+            "To turn off just one button, click its number or name and choose Turn off.");
         // LblRingAboutEnable is bound to the view model's WheelAboutEnableText (one ring or several).
         if (KeysDefaultButton != null) KeysDefaultButton.Content = Localizer.T("tablet.pen.default");
         if (SetUpButtonsButton != null)

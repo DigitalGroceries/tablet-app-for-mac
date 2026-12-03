@@ -32,6 +32,8 @@ public partial class App : Application
         ThemeService.ApplySaved();
         // Version 8: load UI language before any window/tray strings are built.
         Localizer.EnsureLoaded();
+        // V33 #285: an imported settings file finishes with a quick restart of the app.
+        Services.AppRelaunch.Hook = Views.SetupWindow.Restart;
         // Version 15: an update leaves the old driver running; stop it before the session connects.
         Services.StaleDriverGuard.StopIfStale();
 
