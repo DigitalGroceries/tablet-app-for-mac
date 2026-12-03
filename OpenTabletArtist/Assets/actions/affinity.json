@@ -1,0 +1,113 @@
+{
+  "app": "Affinity",
+  "bundleIds": [
+    "com.canva.affinity"
+  ],
+  "checked": "2026-12-03",
+  "sources": [
+    "https://www.affinity.studio/help/workspace-shortcuts-editing/ (Keyboard shortcuts for general editing, Mac)",
+    "https://www.affinity.studio/help/workspace-shortcuts-workspace/ (Keyboard shortcuts for the workspace, Mac)"
+  ],
+  "groups": [
+    {
+      "group": "Edit",
+      "actions": [
+        {
+          "name": "Undo",
+          "keys": "Cmd+Z",
+          "official": "Undo: ⌘Z"
+        },
+        {
+          "name": "Redo",
+          "keys": "Cmd+Shift+Z",
+          "official": "Redo: ⇧⌘Z"
+        },
+        {
+          "name": "Select All",
+          "keys": "Cmd+A",
+          "official": "Select All: ⌘A"
+        },
+        {
+          "name": "Deselect",
+          "keys": "Cmd+D",
+          "official": "Deselect: ⌘D"
+        },
+        {
+          "name": "Duplicate",
+          "keys": "Cmd+J",
+          "official": "Duplicate: ⌘J"
+        },
+        {
+          "name": "Group",
+          "keys": "Cmd+G",
+          "official": "Group: ⌘G"
+        },
+        {
+          "name": "Ungroup",
+          "keys": "Cmd+Shift+G",
+          "official": "Ungroup: ⇧⌘G"
+        },
+        {
+          "name": "Swap Fill and Stroke",
+          "keys": "Shift+X",
+          "official": "Swap stroke/fill: ⇧X"
+        },
+        {
+          "name": "Save",
+          "keys": "Cmd+S",
+          "official": "Save: ⌘S"
+        }
+      ]
+    },
+    {
+      "group": "View",
+      "actions": [
+        {
+          "name": "Zoom Out",
+          "keys": "Cmd+Minus",
+          "official": "Zoom Out: ⌘-"
+        },
+        {
+          "name": "Zoom to Fit",
+          "keys": "Cmd+D0",
+          "official": "Zoom to Fit: ⌘0"
+        },
+        {
+          "name": "Zoom 100%",
+          "keys": "Cmd+D1",
+          "official": "Zoom 100%: ⌘1"
+        },
+        {
+          "name": "Show / Hide Panels",
+          "keys": "Tab",
+          "official": "Toggle UI: ⇥"
+        },
+        {
+          "name": "Snapping on/off",
+          "keys": "Semicolon",
+          "official": "Toggle Snapping: ;"
+        }
+      ]
+    },
+    {
+      "group": "Studios",
+      "actions": [
+        {
+          "name": "Vector Studio",
+          "keys": "F1",
+          "official": "Vector Studio: F1"
+        },
+        {
+          "name": "Pixel Studio",
+          "keys": "F2",
+          "official": "Pixel Studio: F2"
+        },
+        {
+          "name": "Layout Studio",
+          "keys": "F3",
+          "official": "Layout Studio: F3"
+        }
+      ]
+    }
+  ]
+}

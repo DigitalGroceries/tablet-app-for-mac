@@ -1,0 +1,77 @@
+{
+  "app": "Rhino 8",
+  "bundleIds": [
+    "com.mcneel.rhinoceros.8"
+  ],
+  "checked": "2026-12-03",
+  "sources": [
+    "https://docs.mcneel.com/rhino/8mac/help/en-us/user_interface/shortcuts.htm (Rhino 8 for Mac, Keyboard and mouse shortcuts; view keys only - its other defaults are not listed there)"
+  ],
+  "groups": [
+    {
+      "group": "View",
+      "actions": [
+        {
+          "name": "Zoom In",
+          "keys": "PageUp",
+          "official": "PageUp: zoom in"
+        },
+        {
+          "name": "Zoom Out",
+          "keys": "PageDown",
+          "official": "PageDn: zoom out"
+        },
+        {
+          "name": "Rotate View Left",
+          "keys": "Left",
+          "official": "Arrow keys: rotate perspective views"
+        },
+        {
+          "name": "Rotate View Right",
+          "keys": "Right",
+          "official": "Arrow keys: rotate perspective views"
+        },
+        {
+          "name": "Rotate View Up",
+          "keys": "Up",
+          "official": "Arrow keys: rotate perspective views"
+        },
+        {
+          "name": "Rotate View Down",
+          "keys": "Down",
+          "official": "Arrow keys: rotate perspective views"
+        },
+        {
+          "name": "Pan Left",
+          "keys": "Shift+Left",
+          "official": "Shift + arrow keys: pan parallel views"
+        },
+        {
+          "name": "Pan Right",
+          "keys": "Shift+Right",
+          "official": "Shift + arrow keys: pan parallel views"
+        },
+        {
+          "name": "Pan Up",
+          "keys": "Shift+Up",
+          "official": "Shift + arrow keys: pan parallel views"
+        },
+        {
+          "name": "Pan Down",
+          "keys": "Shift+Down",
+          "official": "Shift + arrow keys: pan parallel views"
+        },
+        {
+          "name": "Dolly In",
+          "keys": "Cmd+PageUp",
+          "official": "Ctrl (Cmd) + PageUp: pan perspective views in"
+        },
+        {
+          "name": "Dolly Out",
+          "keys": "Cmd+PageDown",
+          "official": "Ctrl (Cmd) + PageDn: pan perspective views out"
+        }
+      ]
+    }
+  ]
+}

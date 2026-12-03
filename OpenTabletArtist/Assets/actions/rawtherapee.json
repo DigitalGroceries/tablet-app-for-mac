@@ -1,0 +1,97 @@
+{
+  "app": "RawTherapee",
+  "bundleIds": [
+    "com.rawtherapee.RawTherapee"
+  ],
+  "checked": "2026-12-03",
+  "sources": [
+    "https://rawpedia.rawtherapee.com/Keyboard_Shortcuts (Editor shortcuts; keys with Ctrl are left out because the page does not say what a Mac uses)"
+  ],
+  "groups": [
+    {
+      "group": "View",
+      "actions": [
+        {
+          "name": "Zoom In",
+          "keys": "Equal",
+          "official": "Zoom in: + or ="
+        },
+        {
+          "name": "Zoom Out",
+          "keys": "Minus",
+          "official": "Zoom out: - or _"
+        },
+        {
+          "name": "Zoom 100%",
+          "keys": "Z",
+          "official": "Zoom to 100%: z"
+        },
+        {
+          "name": "Zoom to Crop",
+          "keys": "F",
+          "official": "Zoom to crop: f"
+        },
+        {
+          "name": "Before / After",
+          "keys": "Shift+B",
+          "official": "Before/After view: Shift+b"
+        },
+        {
+          "name": "Left Panel",
+          "keys": "L",
+          "official": "Toggle left panel: l"
+        },
+        {
+          "name": "All Panels",
+          "keys": "M",
+          "official": "Toggle all panels: m"
+        },
+        {
+          "name": "Full Screen",
+          "keys": "F11",
+          "official": "Toggle full screen: F11"
+        }
+      ]
+    },
+    {
+      "group": "Tools",
+      "actions": [
+        {
+          "name": "Crop",
+          "keys": "C",
+          "official": "Crop tool: c"
+        },
+        {
+          "name": "White Balance Picker",
+          "keys": "W",
+          "official": "Spot white balance pipette: w"
+        },
+        {
+          "name": "Hand",
+          "keys": "H",
+          "official": "Hand/cross tool: h"
+        },
+        {
+          "name": "Straighten",
+          "keys": "S",
+          "official": "Straight line (Rotate tool): s"
+        }
+      ]
+    },
+    {
+      "group": "Images",
+      "actions": [
+        {
+          "name": "Previous Image",
+          "keys": "F3",
+          "official": "Previous image: F3"
+        },
+        {
+          "name": "Next Image",
+          "keys": "F4",
+          "official": "Next image: F4"
+        }
+      ]
+    }
+  ]
+}

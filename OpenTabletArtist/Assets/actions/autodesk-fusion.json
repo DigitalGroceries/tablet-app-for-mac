@@ -1,0 +1,157 @@
+{
+  "app": "Autodesk Fusion",
+  "bundleIds": [
+    "com.autodesk.dls.streamer.scriptapp.Autodesk-Fusion"
+  ],
+  "checked": "2026-12-03",
+  "sources": [
+    "https://help.autodesk.com/cloudhelp/ENU/Fusion-GetStarted/files/GUID-F0491540-0324-470A-B651-2238D0EFAC30.htm (Fusion keyboard shortcuts reference, macOS column)"
+  ],
+  "groups": [
+    {
+      "group": "Design",
+      "actions": [
+        {
+          "name": "Extrude",
+          "keys": "E",
+          "official": "Extrude: E"
+        },
+        {
+          "name": "Hole",
+          "keys": "H",
+          "official": "Hole: H"
+        },
+        {
+          "name": "Press Pull",
+          "keys": "Q",
+          "official": "Press Pull: Q"
+        },
+        {
+          "name": "Fillet",
+          "keys": "F",
+          "official": "Model Fillet: F"
+        },
+        {
+          "name": "Move",
+          "keys": "M",
+          "official": "Move: M"
+        },
+        {
+          "name": "Toggle Visibility",
+          "keys": "V",
+          "official": "Toggle Visibility: V"
+        },
+        {
+          "name": "Joint",
+          "keys": "J",
+          "official": "Joint: J"
+        },
+        {
+          "name": "Appearance",
+          "keys": "A",
+          "official": "Appearance: A"
+        }
+      ]
+    },
+    {
+      "group": "Sketch",
+      "actions": [
+        {
+          "name": "Line",
+          "keys": "L",
+          "official": "Line: L"
+        },
+        {
+          "name": "Rectangle",
+          "keys": "R",
+          "official": "2-point Rectangle: R"
+        },
+        {
+          "name": "Circle",
+          "keys": "C",
+          "official": "Center Diameter Circle: C"
+        },
+        {
+          "name": "Trim",
+          "keys": "T",
+          "official": "Trim: T"
+        },
+        {
+          "name": "Offset",
+          "keys": "O",
+          "official": "Offset: O"
+        },
+        {
+          "name": "Project",
+          "keys": "P",
+          "official": "Project: P"
+        },
+        {
+          "name": "Construction",
+          "keys": "X",
+          "official": "Normal/Construction: X"
+        },
+        {
+          "name": "Dimension",
+          "keys": "D",
+          "official": "Sketch Dimension: D"
+        },
+        {
+          "name": "Measure",
+          "keys": "I",
+          "official": "Measure: I"
+        }
+      ]
+    },
+    {
+      "group": "Select",
+      "actions": [
+        {
+          "name": "Window Selection",
+          "keys": "D1",
+          "official": "Window Selection: 1"
+        },
+        {
+          "name": "Freeform Selection",
+          "keys": "D2",
+          "official": "Freeform Selection: 2"
+        },
+        {
+          "name": "Paint Selection",
+          "keys": "D3",
+          "official": "Paint Selection: 3"
+        }
+      ]
+    },
+    {
+      "group": "Edit and view",
+      "actions": [
+        {
+          "name": "Undo",
+          "keys": "Cmd+Z",
+          "official": "Undo: Command+Z"
+        },
+        {
+          "name": "Redo",
+          "keys": "Cmd+Shift+Z",
+          "official": "Redo: Command+Shift+Z"
+        },
+        {
+          "name": "Save",
+          "keys": "Cmd+S",
+          "official": "Save (Version): Command+S"
+        },
+        {
+          "name": "Browser",
+          "keys": "Cmd+Alt+B",
+          "official": "Show/Hide Browser: Option+Command+B"
+        },
+        {
+          "name": "ViewCube",
+          "keys": "Cmd+Alt+V",
+          "official": "Show/Hide ViewCube: Option+Command+V"
+        }
+      ]
+    }
+  ]
+}

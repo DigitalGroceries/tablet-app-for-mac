@@ -1,0 +1,242 @@
+{
+  "app": "PhotoCraft",
+  "bundleIds": [
+    "ai.storyteller.photocraft"
+  ],
+  "checked": "2026-12-03",
+  "sources": [
+    "https://github.com/storytold/photocraft (the app's own code, read 3 Dec 2026: crates/ui-egui/src/menu_catalog.rs, crates/ui-egui/src/panels/tool_commands.rs, crates/engine-paint/src/cmd/brush_key_cmds.rs, edit.undo/redo, tools.defaultColors/swapColors)"
+  ],
+  "groups": [
+    {
+      "group": "Painting",
+      "actions": [
+        {
+          "name": "Brush",
+          "keys": "B",
+          "official": "Brush Tool: B"
+        },
+        {
+          "name": "Eraser",
+          "keys": "E",
+          "official": "Eraser Tool: E"
+        },
+        {
+          "name": "Smaller Brush",
+          "keys": "LeftBracket",
+          "official": "Decrease Brush Size: ["
+        },
+        {
+          "name": "Bigger Brush",
+          "keys": "RightBracket",
+          "official": "Increase Brush Size: ]"
+        },
+        {
+          "name": "Softer Brush",
+          "keys": "Shift+LeftBracket",
+          "official": "Decrease Brush Hardness: Shift+["
+        },
+        {
+          "name": "Harder Brush",
+          "keys": "Shift+RightBracket",
+          "official": "Increase Brush Hardness: Shift+]"
+        },
+        {
+          "name": "Eyedropper",
+          "keys": "I",
+          "official": "Eyedropper Tool: I"
+        },
+        {
+          "name": "Default Colors",
+          "keys": "D",
+          "official": "Default Foreground and Background Colors: D"
+        },
+        {
+          "name": "Swap Colors",
+          "keys": "X",
+          "official": "Switch Foreground and Background Colors: X"
+        },
+        {
+          "name": "Clone Stamp",
+          "keys": "S",
+          "official": "Clone Stamp Tool: S"
+        },
+        {
+          "name": "Healing",
+          "keys": "J",
+          "official": "Spot Healing / Healing tools: J"
+        },
+        {
+          "name": "History Brush",
+          "keys": "Y",
+          "official": "History Brush Tool: Y"
+        },
+        {
+          "name": "Dodge / Burn",
+          "keys": "O",
+          "official": "Dodge Tool: O"
+        },
+        {
+          "name": "Gradient",
+          "keys": "G",
+          "official": "Gradient Tool: G"
+        }
+      ]
+    },
+    {
+      "group": "Tools",
+      "actions": [
+        {
+          "name": "Move",
+          "keys": "V",
+          "official": "Move Tool: V"
+        },
+        {
+          "name": "Marquee",
+          "keys": "M",
+          "official": "Rectangular Marquee Tool: M"
+        },
+        {
+          "name": "Lasso",
+          "keys": "L",
+          "official": "Lasso Tool: L"
+        },
+        {
+          "name": "Magic Wand",
+          "keys": "W",
+          "official": "Magic Wand Tool: W"
+        },
+        {
+          "name": "Crop",
+          "keys": "C",
+          "official": "Crop Tool: C"
+        },
+        {
+          "name": "Type",
+          "keys": "T",
+          "official": "Horizontal Type Tool: T"
+        },
+        {
+          "name": "Pen",
+          "keys": "P",
+          "official": "Pen Tool: P"
+        },
+        {
+          "name": "Shapes",
+          "keys": "U",
+          "official": "Rectangle Tool: U"
+        },
+        {
+          "name": "Hand",
+          "keys": "H",
+          "official": "Hand Tool: H"
+        },
+        {
+          "name": "Rotate View",
+          "keys": "R",
+          "official": "Rotate View Tool: R"
+        },
+        {
+          "name": "Zoom Tool",
+          "keys": "Z",
+          "official": "Zoom Tool: Z"
+        },
+        {
+          "name": "Quick Mask",
+          "keys": "Q",
+          "official": "Edit in Quick Mask Mode: Q"
+        }
+      ]
+    },
+    {
+      "group": "View",
+      "actions": [
+        {
+          "name": "Zoom In",
+          "keys": "Cmd+Equal",
+          "official": "View > Zoom In: Cmd+="
+        },
+        {
+          "name": "Zoom Out",
+          "keys": "Cmd+Minus",
+          "official": "View > Zoom Out: Cmd+-"
+        },
+        {
+          "name": "Fit on Screen",
+          "keys": "Cmd+D0",
+          "official": "View > Fit on Screen: Cmd+0"
+        },
+        {
+          "name": "100%",
+          "keys": "Cmd+D1",
+          "official": "View > 100%: Cmd+1"
+        },
+        {
+          "name": "Layers Panel",
+          "keys": "F7",
+          "official": "Window > Layers: F7"
+        }
+      ]
+    },
+    {
+      "group": "Edit",
+      "actions": [
+        {
+          "name": "Undo",
+          "keys": "Cmd+Z",
+          "official": "Edit > Undo: Cmd+Z"
+        },
+        {
+          "name": "Redo",
+          "keys": "Cmd+Shift+Z",
+          "official": "Edit > Redo: Cmd+Shift+Z"
+        },
+        {
+          "name": "Toggle Last State",
+          "keys": "Cmd+Alt+Z",
+          "official": "Edit > Toggle Last State: Cmd+Alt+Z"
+        },
+        {
+          "name": "Free Transform",
+          "keys": "Cmd+T",
+          "official": "Edit > Free Transform: Cmd+T"
+        },
+        {
+          "name": "Select All",
+          "keys": "Cmd+A",
+          "official": "Select > All: Cmd+A"
+        },
+        {
+          "name": "Deselect",
+          "keys": "Cmd+D",
+          "official": "Select > Deselect: Cmd+D"
+        },
+        {
+          "name": "Invert Selection",
+          "keys": "Cmd+Shift+I",
+          "official": "Select > Inverse: Cmd+Shift+I"
+        },
+        {
+          "name": "New Layer",
+          "keys": "Cmd+Shift+N",
+          "official": "Layer > New > Layer: Cmd+Shift+N"
+        },
+        {
+          "name": "Layer via Copy",
+          "keys": "Cmd+J",
+          "official": "Layer > New > Layer Via Copy: Cmd+J"
+        },
+        {
+          "name": "Merge Layers",
+          "keys": "Cmd+E",
+          "official": "Layer > Merge Layers: Cmd+E"
+        },
+        {
+          "name": "Save",
+          "keys": "Cmd+S",
+          "official": "File > Save: Cmd+S"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "app": "VectorCraft",
+  "bundleIds": [
+    "ai.storyteller.vectorcraft"
+  ],
+  "checked": "2026-12-03",
+  "sources": [
+    "https://github.com/storytold/vectorcraft (the app's own code, read 3 Dec 2026: crates/tools/src/catalog.rs tool keys, crates/ui-egui/src/menus/ui_commands.rs, engine edit.undo/redo and select.none)"
+  ],
+  "groups": [
+    {
+      "group": "Drawing",
+      "actions": [
+        {
+          "name": "Paintbrush",
+          "keys": "B",
+          "official": "Paintbrush Tool: B"
+        },
+        {
+          "name": "Blob Brush",
+          "keys": "Shift+B",
+          "official": "Blob Brush Tool: Shift+B"
+        },
+        {
+          "name": "Pencil",
+          "keys": "N",
+          "official": "Pencil Tool: N"
+        },
+        {
+          "name": "Eraser",
+          "keys": "Shift+E",
+          "official": "Eraser Tool: Shift+E"
+        },
+        {
+          "name": "Pen",
+          "keys": "P",
+          "official": "Pen Tool: P"
+        },
+        {
+          "name": "Shape Builder",
+          "keys": "Shift+M",
+          "official": "Shape Builder Tool: Shift+M"
+        },
+        {
+          "name": "Rectangle",
+          "keys": "M",
+          "official": "Rectangle Tool: M"
+        },
+        {
+          "name": "Ellipse",
+          "keys": "L",
+          "official": "Ellipse Tool: L"
+        },
+        {
+          "name": "Type",
+          "keys": "T",
+          "official": "Type Tool: T"
+        },
+        {
+          "name": "Gradient",
+          "keys": "G",
+          "official": "Gradient Tool: G"
+        },
+        {
+          "name": "Eyedropper",
+          "keys": "I",
+          "official": "Eyedropper Tool: I"
+        }
+      ]
+    },
+    {
+      "group": "Select and move",
+      "actions": [
+        {
+          "name": "Selection",
+          "keys": "V",
+          "official": "Selection Tool: V"
+        },
+        {
+          "name": "Direct Selection",
+          "keys": "A",
+          "official": "Direct Selection Tool: A"
+        },
+        {
+          "name": "Rotate",
+          "keys": "R",
+          "official": "Rotate Tool: R"
+        },
+        {
+          "name": "Scale",
+          "keys": "S",
+          "official": "Scale Tool: S"
+        },
+        {
+          "name": "Hand",
+          "keys": "H",
+          "official": "Hand Tool: H"
+        },
+        {
+          "name": "Rotate View",
+          "keys": "Shift+H",
+          "official": "Rotate View Tool: Shift+H"
+        },
+        {
+          "name": "Zoom Tool",
+          "keys": "Z",
+          "official": "Zoom Tool: Z"
+        }
+      ]
+    },
+    {
+      "group": "View",
+      "actions": [
+        {
+          "name": "Zoom In",
+          "keys": "Cmd+Equal",
+          "official": "View > Zoom In: Cmd+="
+        },
+        {
+          "name": "Zoom Out",
+          "keys": "Cmd+Minus",
+          "official": "View > Zoom Out: Cmd+-"
+        },
+        {
+          "name": "Fit Artboard",
+          "keys": "Cmd+D0",
+          "official": "View > Fit Artboard in Window: Cmd+0"
+        },
+        {
+          "name": "Actual Size",
+          "keys": "Cmd+D1",
+          "official": "View > Actual Size: Cmd+1"
+        },
+        {
+          "name": "Reset Rotate View",
+          "keys": "Cmd+Shift+D1",
+          "official": "View > Reset Rotate View: Cmd+Shift+1"
+        },
+        {
+          "name": "Outline",
+          "keys": "Cmd+Y",
+          "official": "View > Outline: Cmd+Y"
+        },
+        {
+          "name": "Smart Guides",
+          "keys": "Cmd+U",
+          "official": "View > Smart Guides: Cmd+U"
+        },
+        {
+          "name": "Show / Hide Panels",
+          "keys": "Tab",
+          "official": "Window > Panels: Tab"
+        }
+      ]
+    },
+    {
+      "group": "Edit",
+      "actions": [
+        {
+          "name": "Undo",
+          "keys": "Cmd+Z",
+          "official": "Edit > Undo: Cmd+Z"
+        },
+        {
+          "name": "Redo",
+          "keys": "Cmd+Shift+Z",
+          "official": "Edit > Redo: Cmd+Shift+Z"
+        },
+        {
+          "name": "Deselect",
+          "keys": "Cmd+Shift+A",
+          "official": "Select > Deselect: Cmd+Shift+A"
+        },
+        {
+          "name": "Save",
+          "keys": "Cmd+S",
+          "official": "File > Save: Cmd+S"
+        }
+      ]
+    }
+  ]
+}
