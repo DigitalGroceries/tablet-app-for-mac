@@ -47,6 +47,8 @@ public class V33LayoutMovesTests
         var friend = view.FindControl<TextBlock>("RecommendLabelText")!;
         Assert.False(string.IsNullOrEmpty(check.Text));
         Assert.Equal(friend.Foreground?.ToString(), check.Foreground?.ToString());
+        Assert.Equal(view.FindControl<Button>("RecommendButton")!.Background?.ToString(),
+            view.FindControl<Button>("CheckForUpdatesButton")!.Background?.ToString());   // and its fill, so it reads in every look
         w.Close();
     }
 }
