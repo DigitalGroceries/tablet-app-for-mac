@@ -932,7 +932,7 @@
   "tablet.key.clear": "Clear",
   "tablet.ring.centre_menu": "Edit or clear…",
   "tablet.ring.centre_name_keys": "Type a name for the Centre button. Return keeps it, Escape puts the old one back.",
-  "home.tablets_hint": "Click a tablet to open its settings.",
+  "home.tablets_hint": "Click a tablet to choose it, double-click to open its settings.",
   "home.not_found_hint_click": "Not found. Click to see what to try.",
   "backup.import.not_settings": "\"{file}\" isn't a settings file, so nothing was changed. Drop a .{ext} file to import it.",
   "backup.import.similar_title": "Use these settings for your tablet?",

@@ -67,6 +67,6 @@ public class NotDetectedHelpTests
     public void HomeCard_HasTheHint_ForATabletThatIsNotFound()
     {
         var item = new TabletOverviewItemViewModel("Wacom DTK-2200", false, "Not detected", null, () => { }, () => Task.CompletedTask);
-        Assert.Contains("Click to see what to try", item.NotFoundHint);   // V33 #306: one click
+        Assert.Contains("Double-click to see what to try", item.NotFoundHint);   // V33 build 10: a double-click opens it
     }
 }

@@ -31,7 +31,7 @@ public partial class DashboardView : UserControl
     {
         Localizer.EnsureLoaded();
         if (LblYourTablets != null) LblYourTablets.Text = Localizer.T("home.your_tablets");
-        if (HomeTabletsHint != null) HomeTabletsHint.Text = Localizer.Te("home.tablets_hint", "Click a tablet to open its settings.");   // V33 #306
+        if (HomeTabletsHint != null) HomeTabletsHint.Text = Localizer.Te("home.tablets_hint", "Click a tablet to choose it, double-click to open its settings.");   // V33 #306, build 10
         // TASKS #76: the no-tablet state and the copy-settings offer.
         if (LblNoTablets != null) LblNoTablets.Text = Localizer.Te("home.no_tablets", "No tablets connected or remembered");
         if (LblNoTabletsHint != null) LblNoTabletsHint.Text = Localizer.Te("home.no_tablets_hint",
@@ -68,16 +68,30 @@ public partial class DashboardView : UserControl
     /// handled by the button itself and won't reach here as a card activation.</summary>
     private void OnTabletCardTapped(object? sender, TappedEventArgs e)
     {
-        // V33 #306: one click opens the tablet (was a double-click). A click on the card's own buttons (Forget, Add a new tablet,
-        // the ExpressKeys line) does only that button's job.
-        if (e.Source is Visual v && (v as Button ?? v.FindAncestorOfType<Button>()) is { } button && button.FindAncestorOfType<OpenTabletArtist.Controls.Entity>() == sender)
-            return;
+        // V33 #306, changed after Digital Groceries' build 9 test (3 Dec 2026: one click "switches to the tablet pen page which is not
+        // what I want"): one click chooses the tablet and Home stays, its name turning yellow (#309); a double-click opens its settings.
+        // A click on the card's own buttons (Forget, Add a new tablet, the ExpressKeys line) does only that button's job.
+        if (OnCardButton(sender, e)) return;
+        if (sender is Control { DataContext: TabletOverviewItemViewModel item } && item.ChooseCommand.CanExecute(null))
+        {
+            item.ChooseCommand.Execute(null);
+            e.Handled = true;
+        }
+    }
+
+    private void OnTabletCardDoubleTapped(object? sender, TappedEventArgs e)
+    {
+        if (OnCardButton(sender, e)) return;
         if (sender is Control { DataContext: TabletOverviewItemViewModel item } && item.OpenCommand.CanExecute(null))
         {
             item.OpenCommand.Execute(null);
             e.Handled = true;
         }
     }
+
+    private static bool OnCardButton(object? sender, TappedEventArgs e) =>
+        e.Source is Visual v && (v as Button ?? v.FindAncestorOfType<Button>()) is { } button
+        && button.FindAncestorOfType<OpenTabletArtist.Controls.Entity>() == sender;
 
     // V32 build 3 (Digital Groceries' screenshot, 1 Dec 2026): the card's "Double-click to open this tablet's settings" hint was
     // already open when the pen reached the red Forget button (the pen always crosses the card first), so it stayed. Over the

@@ -45,7 +45,7 @@ public class HomeCardHintTests
         var w = new Window { Content = view, Width = 1000, Height = 900 };
         w.Show();
         await Settle(w);
-        var card = view.GetVisualDescendants().OfType<Control>().First(c => ToolTip.GetTip(c) is string s && s.StartsWith("Click to open"));
+        var card = view.GetVisualDescendants().OfType<Control>().First(c => ToolTip.GetTip(c) is string s && s.StartsWith("Click to choose"));
         Assert.True(ToolTip.GetServiceEnabled(card));
         foreach (var name in new[] { "ForgetTabletButton", "KeysNotSetUpLink" })
         {
@@ -66,7 +66,7 @@ public class HomeCardHintTests
             if (off) ToolTip.SetServiceEnabled(button, false);
             var card = new Border { Padding = new Thickness(50), Child = button, Background = Avalonia.Media.Brushes.Gray,
                                     HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left };
-            ToolTip.SetTip(card, "Click to open this tablet's settings"); ToolTip.SetShowDelay(card, 0);
+            ToolTip.SetTip(card, "Click to choose this tablet, double-click to open its settings"); ToolTip.SetShowDelay(card, 0);
             var w = new Window { Width = 500, Height = 200, Content = card }; w.Show();
             await Settle(w);
             w.MouseMove(new Point(480, 10)); await Settle(w);
@@ -99,7 +99,7 @@ public class HomeCardHintTests
         var w = new Window { Content = view, Width = 1000, Height = 900 };
         w.Show();
         for (int i = 0; i < 5; i++) await Settle(w);
-        var card = view.GetVisualDescendants().OfType<Control>().First(c => ToolTip.GetTip(c) is string s && s.StartsWith("Click to open"));
+        var card = view.GetVisualDescendants().OfType<Control>().First(c => ToolTip.GetTip(c) is string s && s.StartsWith("Click to choose"));
         ToolTip.SetShowDelay(card, 0);
         var forget = view.GetVisualDescendants().OfType<Button>().First(b => b.Name == "ForgetTabletButton");
         var name = view.GetVisualDescendants().OfType<TextBlock>().First(t => t.Name == "TabletNameText");

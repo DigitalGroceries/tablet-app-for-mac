@@ -57,18 +57,33 @@ public partial class BackupViewModel : ObservableObject
     /// <summary>V33 #308: asks "Use the settings of (file's tablet) for your (chosen tablet)?" (set by the shell); true = yes.</summary>
     public Func<string, string, Task<bool>>? AskUseSimilar { get; set; }
 
+    /// <summary>V33 #308, build 9 fix (Digital Groceries 3 Dec 2026: "Importing settings file still doesnt work on the Agent Ks model and does
+    /// the same as before"): the tablet the app is showing (Home's yellow name, the Tablet page), which may be a tablet that isn't plugged
+    /// in. Build 9 asked the driver's active tablet, which is always a connected one, so with only his PTK-440 plugged in the question
+    /// never came for Agent K's PTH-460. Set by the shell; null = the active tablet.</summary>
+    public Func<string?>? ChosenTablet { get; set; }
+
+    /// <summary>V33 #308: the file has a tablet with the same buttons and ring as the chosen one: offer to use its setup for it.</summary>
+    internal async Task OfferSimilarAsync()
+    {
+        if (_pending == null || AskUseSimilar == null) return;
+        var target = ChosenTablet?.Invoke() ?? _tabletName();
+        if (string.IsNullOrEmpty(target)) return;
+        var source = SettingsBundle.SimilarTabletIn(_pending, target);
+        AppLog.Info(source == null
+            ? $"Import: no tablet in the file with the same buttons and ring as {target}, or none needed (#308)."
+            : $"Import: {source} in the file has the same buttons and ring as {target}; asking (#308).");
+        if (source == null || !await AskUseSimilar(source, target)) return;
+        _pending = SettingsBundle.Retarget(_pending, source, target);
+        PreviewHasChanges = SettingsBundle.Preview(_pending).HasChanges;
+        AppLog.Info($"Import: {source}'s button setup from the file is used for {target} too (#308).");
+    }
+
     public async Task ImportFileAsync(string path)
     {
         PreviewFile(path);
         if (_pending == null) return;                 // the file couldn't be read; PreviewFile said why
-        // V33 #308: the file has a tablet with the same buttons and ring as the one chosen in the app: offer to use its setup for it.
-        if (AskUseSimilar != null && _tabletName() is { } target && SettingsBundle.SimilarTabletIn(_pending, target) is { } source
-            && await AskUseSimilar(source, target))
-        {
-            _pending = SettingsBundle.Retarget(_pending, source, target);
-            PreviewHasChanges = SettingsBundle.Preview(_pending).HasChanges;
-            AppLog.Info($"Import: {source}'s button setup from the file is used for {target} too (#308).");
-        }
+        await OfferSimilarAsync();
         if (!PreviewHasChanges)
         {
             _pending = null;

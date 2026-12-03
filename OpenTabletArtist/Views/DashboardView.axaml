@@ -61,8 +61,8 @@
                              same page, and Forget is its own button on the card.) -->
                         <!-- V33 #306 (Digital Groceries 3 Dec 2026: "If single click is enough then no explanation will be needed isnt it? Still add the
                              explanation text"): one click on the card opens the tablet; a click on one of its buttons does only that button's job. -->
-                        <c:Entity Tapped="OnTabletCardTapped" Padding="0,14" Cursor="Hand"
-                                  ToolTip.Tip="Click to open this tablet's settings">
+                        <c:Entity Tapped="OnTabletCardTapped" DoubleTapped="OnTabletCardDoubleTapped" Padding="0,14" Cursor="Hand"
+                                  ToolTip.Tip="Click to choose this tablet, double-click to open its settings">
                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                                 <StackPanel Grid.Column="0" MinWidth="0" VerticalAlignment="Center">
                                     <StackPanel Orientation="Horizontal" Spacing="14">

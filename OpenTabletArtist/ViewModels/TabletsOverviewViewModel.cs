@@ -35,9 +35,10 @@ public partial class TabletOverviewItemViewModel : ObservableObject
 
     public TabletOverviewItemViewModel(string name, bool isDetected, string statusText,
         string? statusDetail, Action navigate, Func<Task> forget, int keysNotSetUp = 0, Action? openExpressKeys = null,
-        Func<Task>? addTablet = null)
+        Func<Task>? addTablet = null, Action? choose = null)
     {
         _addTablet = addTablet;
+        _choose = choose;
         Name = name;
         IsDetected = isDetected;
         StatusText = statusText;
@@ -90,10 +91,18 @@ public partial class TabletOverviewItemViewModel : ObservableObject
 
     /// <summary>#27 (Wacom comparison point 6, Mike Milo #30): a tablet that isn't found says where to look next,
     /// instead of only "Not detected".</summary>
-    public string NotFoundHint => Services.Localizer.Te("home.not_found_hint_click", "Not found. Click to see what to try.");   // V33 #306: one click
+    // V33: one click chooses the tablet, a double-click opens it (Digital Groceries' build 9 test), so the double-click wording is back.
+    public string NotFoundHint => Services.Localizer.Te("home.not_found_hint", "Not found. Double-click to see what to try.");
 
     [RelayCommand]
     private void Open() => _navigate();
+
+    // V33 build 9 test (Digital Groceries 3 Dec 2026: "When I click to change a tablet it changes it but it switches to the tablet pen page
+    // which is not what I want."): one click chooses the tablet and Home stays (its name turns yellow, #309); a double-click opens its settings.
+    private readonly Action? _choose;
+
+    [RelayCommand]
+    private void Choose() { if (_choose != null) _choose(); else _navigate(); }
 
     /// <summary>Forget this tablet — remove its saved profile from the settings.</summary>
     [RelayCommand]

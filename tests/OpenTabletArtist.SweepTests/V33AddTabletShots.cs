@@ -76,7 +76,7 @@ public class V33AddTabletShots
         // Your tablets frame explaining the double click."): two tablets, so the line shows, under the frame.
         var hint = view.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Name == "HomeTabletsHint");
         Assert.True(hint.IsEffectivelyVisible);
-        Assert.Equal("Click a tablet to open its settings.", hint.Text);
+        Assert.Equal("Click a tablet to choose it, double-click to open its settings.", hint.Text);
         Assert.True(Top(hint) >= Bottom(box), $"hint top {Top(hint)}, frame bottom {Bottom(box)}");
 
         adds[0].Command!.Execute(null);
@@ -106,10 +106,10 @@ public class V33AddTabletShots
         w.Close();
     }
 
-    /// <summary>V33 #306 (Digital Groceries 3 Dec 2026: "If single click is enough then no explanation will be needed isnt it? Still add the explanation
-    /// text"): one click on a card opens that tablet; a click on the card's Forget button doesn't.</summary>
+    /// <summary>V33 #306, changed after Digital Groceries' build 9 test (3 Dec 2026: one click "switches to the tablet pen page which is not
+    /// what I want"): one click on a card chooses that tablet and Home stays; a double-click opens it; the card's Forget button does neither.</summary>
     [AvaloniaFact]
-    public async Task One_click_on_a_card_opens_the_tablet_but_its_buttons_keep_their_own_job()
+    public async Task One_click_chooses_a_tablet_and_a_double_click_opens_it_but_its_buttons_keep_their_own_job()
     {
         _ = new ThemeViewModel();
         var session = new AppSession(FakeSession.Over(new FakeDaemonTransport(), new MemorySettingsFileStore()), new FakeLifecycle());
@@ -117,11 +117,11 @@ public class V33AddTabletShots
         var overview = new TabletsOverviewViewModel();
         var page = new DashboardViewModel(session, new DaemonStatusViewModel(session), new FakeDialogService(),
             navigateToTablet: (_, _) => { }, health, overview);
-        int opened440 = 0, opened670 = 0, forgot = 0;
+        int opened440 = 0, opened670 = 0, chose670 = 0, forgot = 0;
         overview.Tablets = new[]
         {
-            new TabletOverviewItemViewModel("Wacom PTK-440", true, "Detected", "CONNECTED", () => opened440++, () => { forgot++; return Task.CompletedTask; }),
-            new TabletOverviewItemViewModel("Wacom PTK-670", false, "Not detected", null, () => opened670++, () => Task.CompletedTask),
+            new TabletOverviewItemViewModel("Wacom PTK-440", true, "Detected", "CONNECTED", () => opened440++, () => { forgot++; return Task.CompletedTask; }, choose: () => { }),
+            new TabletOverviewItemViewModel("Wacom PTK-670", false, "Not detected", null, () => opened670++, () => Task.CompletedTask, choose: () => chose670++),
         }.ToList();
         overview.HasTablets = true;
         var view = new DashboardView { DataContext = page };
@@ -129,22 +129,29 @@ public class V33AddTabletShots
         w.Show();
         await Settle(w);
 
-        void Click(Visual v)
+        void Click(Visual v, int count = 1)
         {
             var p = v.TranslatePoint(new Point(v.Bounds.Width / 2, v.Bounds.Height / 2), w)!.Value;
-            w.MouseDown(p, Avalonia.Input.MouseButton.Left); w.MouseUp(p, Avalonia.Input.MouseButton.Left);
+            for (int i = 0; i < count; i++)
+            {
+                w.MouseDown(p, Avalonia.Input.MouseButton.Left);
+                w.MouseUp(p, Avalonia.Input.MouseButton.Left);
+            }
         }
         var names = view.GetVisualDescendants().OfType<TextBlock>().Where(t => t.Text == "Wacom PTK-670").ToList();
         Click(names[0]);
         await Settle(w);
-        Assert.Equal(1, opened670);
-        Assert.Equal(0, opened440);
+        Assert.Equal(1, chose670);
+        Assert.Equal(0, opened670);                      // one click: chosen, Home stays
+        Click(names[0], 2);
+        await Settle(w);
+        Assert.Equal(1, opened670);                      // a double-click opens it
 
         var forget = view.GetVisualDescendants().OfType<Button>().First(b => b.Name == "ForgetTabletButton" && b.IsEffectivelyVisible);
         Click(forget);
         await Settle(w);
         Assert.Equal(0, opened440);                      // the Forget button doesn't open the tablet too
-        Assert.Equal("Not found. Click to see what to try.", overview.Tablets[1].NotFoundHint);
+        Assert.Equal("Not found. Double-click to see what to try.", overview.Tablets[1].NotFoundHint);
         w.Close();
     }
 

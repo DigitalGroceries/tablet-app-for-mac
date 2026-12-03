@@ -379,7 +379,9 @@ public partial class MainViewModel : ObservableObject, IDisposable
         Diagnostics.ConflictLabels = () => _conflicts.Drivers.Select(d => d.Name).ToList();
         Diagnostics.DaemonVersion = () => _session.DaemonVersion;
         Startup.Backup.Diagnostics = Diagnostics;
-        // V33 #308: offer a file's settings to the chosen tablet when it has the same buttons and ring.
+        // V33 #308: offer a file's settings to the chosen tablet when it has the same buttons and ring. The chosen tablet is the one
+        // the app shows (it may not be plugged in), not the driver's active one (always a connected tablet).
+        Startup.Backup.ChosenTablet = () => TabletPage.SelectedTablet?.Name ?? _session.ActiveTabletName;
         Startup.Backup.AskUseSimilar = (source, target) => _dialogs.ShowConfirmAsync(
             Localizer.Te("backup.import.similar_title", "Use these settings for your tablet?"),
             Localizer.Te("backup.import.similar_text",
@@ -784,7 +786,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
                     KeysNotSetUp(p.Profile),
                     () => NavigateToTabletByName(tablet, TabletDetailTab.ExpressKeys),
                     // V33 #279: "Add a new tablet" once, on the first card (the same for every tablet, so not repeated).
-                    addTablet: index == 0 ? () => ChooseTabletCommand.ExecuteAsync(null) : null);
+                    addTablet: index == 0 ? () => ChooseTabletCommand.ExecuteAsync(null) : null,
+                    choose: () => TabletPage.Select(tablet));   // V33: one click chooses it, Home stays
             })
             .ToList();
         TabletsOverview.HasTablets = ordered.Count > 0;

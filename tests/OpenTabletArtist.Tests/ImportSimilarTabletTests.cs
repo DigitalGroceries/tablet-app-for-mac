@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
 using OpenTabletArtist.Services;
 using Xunit;
@@ -102,5 +103,25 @@ public class ImportSimilarTabletTests : IDisposable
         Assert.Equal("dark", (string?)app["Theme"]);
         Assert.Contains("RingModes:Wacom PTK-440:0", b.Files["app-settings.json"]);      // the original file is untouched
         Assert.DoesNotContain("Wacom PTH-460:0", b.Files["app-settings.json"]);
+    }
+
+    /// <summary>Build 9 fix (Digital Groceries 3 Dec 2026: "still doesnt work on the Agent Ks model and does the same as before"): only his
+    /// PTK-440 is plugged in, so the driver's active tablet is the PTK-440; the question must be about the tablet the app shows.</summary>
+    [Fact]
+    public async Task The_question_is_about_the_tablet_the_app_shows_not_the_plugged_in_one()
+    {
+        var b = FileFromAnotherMac(Profile("Wacom PTK-440", 6, 1, set: true, "PTK area", "PTK curve"),
+                                   Profile("Wacom PTH-460", 6, 1, set: false, "PTH area in file", "PTH curve in file"));
+        var vm = new OpenTabletArtist.ViewModels.BackupViewModel(() => "Wacom PTK-440", null, null)
+        {
+            ChosenTablet = () => "Wacom PTH-460",
+        };
+        (string Source, string Target)? asked = null;
+        vm.AskUseSimilar = (src, tgt) => { asked = (src, tgt); return Task.FromResult(true); };
+        vm.Pending = b;
+        await vm.OfferSimilarAsync();
+        Assert.Equal(("Wacom PTK-440", "Wacom PTH-460"), asked);
+        var pth = ((JArray)JObject.Parse(vm.Pending!.Files["otd-settings.json"])["Profiles"]!).Single(p => (string?)p["Tablet"] == "Wacom PTH-460");
+        Assert.Equal("K1", (string?)pth["BindingSettings"]!["AuxButtons"]![0]!["Key"]);
     }
 }

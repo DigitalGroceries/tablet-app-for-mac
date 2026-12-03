@@ -932,7 +932,7 @@
   "tablet.key.clear": "Borrar",
   "tablet.ring.centre_menu": "Editar o borrar…",
   "tablet.ring.centre_name_keys": "Escribe un nombre para el botón central. Return lo guarda, Escape devuelve el anterior.",
-  "home.tablets_hint": "Haz clic en una tableta para abrir sus ajustes.",
+  "home.tablets_hint": "Haz clic en una tableta para elegirla; doble clic para abrir sus ajustes.",
   "home.not_found_hint_click": "No encontrada. Haz clic para ver qué probar.",
   "backup.import.not_settings": "\"{file}\" isn't a settings file, so nothing was changed. Drop a .{ext} file to import it.",
   "backup.import.similar_title": "¿Usar estos ajustes para tu tableta?",
