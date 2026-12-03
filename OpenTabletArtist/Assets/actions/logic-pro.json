@@ -1,0 +1,64 @@
+{
+  "app": "Logic Pro",
+  "bundleIds": [ "com.apple.logic10" ],
+  "checked": "2026-12-02",
+  "sources": [
+    "https://support.apple.com/guide/logicpro/lgcp02bf31b6/mac (Key commands for Global Commands in Logic Pro for Mac, U.S. default preset)",
+    "https://support.apple.com/guide/logicpro/lgcp1dbd67ab/mac (Undo and redo edits in Logic Pro for Mac)",
+    "https://support.apple.com/guide/logicpro/lgcpc79f5bcd/mac (Zoom tracks in Logic Pro: Zoom Focused Track, Control-Z)"
+  ],
+  "groups": [
+    { "group": "Transport", "actions": [
+      { "name": "Play / Stop", "keys": "Space", "official": "Play or Stop" },
+      { "name": "Record", "keys": "R", "official": "Record" },
+      { "name": "Go to Beginning", "keys": "Enter", "official": "Go to Beginning (Return)" },
+      { "name": "Rewind one bar", "keys": "Comma", "official": "Rewind" },
+      { "name": "Forward one bar", "keys": "Period", "official": "Forward" },
+      { "name": "Fast Rewind", "keys": "Shift+Comma", "official": "Fast Rewind" },
+      { "name": "Fast Forward", "keys": "Shift+Period", "official": "Fast Forward" },
+      { "name": "Play from Selection", "keys": "Shift+Space", "official": "Play from Selection" },
+      { "name": "Go to Left Locator", "keys": "Ctrl+Shift+Comma", "official": "Go to Left Locator" },
+      { "name": "Go to Right Locator", "keys": "Ctrl+Shift+Period", "official": "Go to Right Locator" },
+      { "name": "Go to Position…", "keys": "Slash", "official": "Go to Position" },
+      { "name": "Discard Recording", "keys": "Cmd+Period", "official": "Discard Recording and Return to Last Play Position" }
+    ]},
+    { "group": "Cycle and click", "actions": [
+      { "name": "Cycle on/off", "keys": "C", "official": "Toggle Cycle Mode" },
+      { "name": "Cycle the selection", "keys": "U", "official": "Set Rounded Locators/Loop by Regions/Events/Marquee and Enable Cycle/Loop" },
+      { "name": "Metronome on/off", "keys": "K", "official": "Toggle Metronome Click" },
+      { "name": "Count-in on/off", "keys": "Shift+K", "official": "Toggle Count-in" },
+      { "name": "Autopunch on/off", "keys": "Ctrl+Alt+Cmd+P", "official": "Toggle Autopunch Mode" }
+    ]},
+    { "group": "Markers", "actions": [
+      { "name": "Create Marker", "keys": "Alt+Quote", "official": "Create Marker" },
+      { "name": "Previous Marker", "keys": "Alt+Comma", "official": "Go to Previous Marker and Set Locators" },
+      { "name": "Next Marker", "keys": "Alt+Period", "official": "Go to Next Marker and Set Locators" }
+    ]},
+    { "group": "Tracks", "actions": [
+      { "name": "Previous Track", "keys": "Up", "official": "Select Previous Track" },
+      { "name": "Next Track", "keys": "Down", "official": "Select Next Track" },
+      { "name": "Mute Track", "keys": "M", "official": "Toggle Channel Strip Mute" },
+      { "name": "Solo Track", "keys": "S", "official": "Toggle Channel Strip Solo" },
+      { "name": "Input Monitoring", "keys": "Ctrl+I", "official": "Toggle Channel Strip Input Monitoring" },
+      { "name": "Zoom Focused Track", "keys": "Ctrl+Z", "official": "View > Zoom Focused Track" },
+      { "name": "Next Patch", "keys": "RightBracket", "official": "Next Patch, Plug-in Setting or Sampler Instrument" },
+      { "name": "Previous Patch", "keys": "LeftBracket", "official": "Previous Patch, Plug-in Setting or Sampler Instrument" }
+    ]},
+    { "group": "Edit", "actions": [
+      { "name": "Undo", "keys": "Cmd+Z", "official": "Edit > Undo" },
+      { "name": "Redo", "keys": "Shift+Cmd+Z", "official": "Edit > Redo" },
+      { "name": "Undo History", "keys": "Alt+Cmd+Z", "official": "Edit > Undo History" },
+      { "name": "Save", "keys": "Cmd+S", "official": "Save" }
+    ]},
+    { "group": "Windows", "actions": [
+      { "name": "Mixer", "keys": "X", "official": "Show/Hide Mixer" },
+      { "name": "Smart Controls", "keys": "Y", "official": "Show/Hide Smart Controls" },
+      { "name": "Piano Roll", "keys": "P", "official": "Show/Hide Piano Roll" },
+      { "name": "Score Editor", "keys": "N", "official": "Show/Hide Score Editor" },
+      { "name": "Browser", "keys": "B", "official": "Show/Hide Browser" },
+      { "name": "Audio File Editor", "keys": "W", "official": "Show/Hide Audio File Editor" },
+      { "name": "Plug-in Windows", "keys": "V", "official": "Show/Hide All Plug-in Windows" },
+      { "name": "Play Surface", "keys": "Cmd+K", "official": "Show/Hide Play Surface" }
+    ]}
+  ]
+}

@@ -429,6 +429,9 @@ public static class AuxKeyBinding
     /// Falls back to a curated subset if OTD's list is unavailable (tests / non-desktop).</summary>
     public static IReadOnlyList<KeyOption> Options { get; } = BuildOptions();
 
+    /// <summary>V33 #287: a key name this platform's keyboard can press (the action lists use these names).</summary>
+    public static bool IsKnownKey(string? key) => !string.IsNullOrEmpty(key) && Options.Any(o => o.Value == key);
+
     private static IReadOnlyList<KeyOption> BuildOptions()
     {
         try

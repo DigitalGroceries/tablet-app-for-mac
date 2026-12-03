@@ -1,0 +1,73 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using OpenTabletArtist.Domain;
+using Xunit;
+
+namespace OpenTabletArtist.Tests;
+
+/// <summary>V33 #287: the built-in action lists ("Play / Stop" = Space in Logic Pro).</summary>
+public class AppActionsTests
+{
+    /// <summary>The key names macOS can press: the Mac keyboard's own table in the driver (read here because the tests run on Linux).</summary>
+    static HashSet<string> MacKeys()
+    {
+        var t = typeof(OpenTabletDriver.Desktop.Binding.KeyBinding).Assembly
+            .GetType("OpenTabletDriver.Desktop.Interop.Input.Keyboard.MacOSVirtualKeyboard")!;
+        var map = (System.Collections.IDictionary)t.GetField("EtoKeysymToVK", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null)!;
+        return map.Keys.Cast<string>().ToHashSet();
+    }
+
+    [Fact]
+    public void EveryListLoads_WithSources_AndEveryKeyExistsOnAMac()
+    {
+        Assert.NotEmpty(AppActions.All);
+        var mac = MacKeys();
+        foreach (var list in AppActions.All)
+        {
+            Assert.False(string.IsNullOrWhiteSpace(list.App));
+            Assert.NotEmpty(list.BundleIds);
+            Assert.NotEmpty(list.Sources);
+            Assert.All(list.Sources, s => Assert.Contains("http", s));
+            Assert.All(list.All, a => Assert.Contains(a.Combo.Key, mac));
+            Assert.All(list.All, a => Assert.False(string.IsNullOrWhiteSpace(a.Official)));
+            // one shortcut per action in a list; and names are unique, so a key name says one thing
+            Assert.Equal(list.All.Count(), list.All.Select(a => a.Name).Distinct().Count());
+            Assert.Equal(list.All.Count(), list.All.Select(a => a.Combo).Distinct().Count());
+            Assert.All(list.All, a => Assert.True(a.Name.Length <= OpenTabletArtist.Services.KeyNameStore.MaxLength));
+        }
+        // no bundle id in two lists
+        var ids = AppActions.All.SelectMany(l => l.BundleIds).ToList();
+        Assert.Equal(ids.Count, ids.Distinct(StringComparer.OrdinalIgnoreCase).Count());
+    }
+
+    [Theory]
+    [InlineData("Play / Stop", "Space", false, false, false, false)]
+    [InlineData("Go to Beginning", "Enter", false, false, false, false)]
+    [InlineData("Redo", "Z", false, true, false, true)]
+    [InlineData("Go to Left Locator", "Comma", true, true, false, false)]
+    [InlineData("Create Marker", "Quote", false, false, true, false)]
+    [InlineData("Metronome on/off", "K", false, false, false, false)]
+    public void LogicPro_UsesApplesDefaultKeys(string name, string key, bool ctrl, bool shift, bool alt, bool cmd)
+    {
+        var a = AppActions.For("com.apple.logic10")!.All.Single(x => x.Name == name);
+        Assert.Equal(new AuxCombo(ctrl, shift, alt, key, cmd), a.Combo);
+    }
+
+    [Fact]
+    public void ListsAreFoundByBundleId_IgnoringCase()
+    {
+        Assert.Equal("Logic Pro", AppActions.For("COM.APPLE.LOGIC10")!.App);
+        Assert.Null(AppActions.For("com.example.none"));
+        Assert.Null(AppActions.For(null));
+    }
+
+    [Theory]
+    [InlineData("Shift+Cmd+Z", true)]
+    [InlineData("Ctrl+Alt+Cmd+P", true)]
+    [InlineData("Hyper+Z", false)]
+    [InlineData("Cmd+NoSuchKey", false)]
+    [InlineData("", false)]
+    public void Keys_Parse(string keys, bool ok) => Assert.Equal(ok, AppActions.ParseKeys(keys) != null);
+}

@@ -47,6 +47,8 @@
 
   <ItemGroup>
     <AvaloniaResource Include="Assets/**" Exclude="Assets/macos/**" />
+    <!-- V33 #287: each application's action list, read with plain .NET so the logic tests can read it too. -->
+    <EmbeddedResource Include="Assets/actions/*.json" LogicalName="actions/%(Filename)%(Extension)" />
     <!-- R17: icon-v2 Mac icon, copied next to the binary so the installer can drop it into Contents/Resources. -->
     <None Include="Assets/macos/**" Link="%(RecursiveDir)%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
