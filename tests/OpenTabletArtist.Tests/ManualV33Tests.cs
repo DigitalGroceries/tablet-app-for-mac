@@ -41,6 +41,8 @@ public class ManualV33Tests
     [InlineData("first line names the version (Digital Groceries 3 Dec)", "App version 33. British English.")]
     [InlineData("#296-#298 Application row", "**drag** an application's tile along the row to put it where you want it")]
     [InlineData("#303 ring actions", "one pick sets both directions and names the mode")]
+    [InlineData("#304 mode circles open the menu", "A mode's number circle opens the same menu")]
+    [InlineData("#303 a mode only takes pairs", "the search says so and points you to the centre button")]
     [InlineData("#267 switch between two wheels", "a switch above the box has one button for each, for example **Dial 1** and **Dial 2**")]
     public void The_manual_describes_the_change(string task, string words) =>
         Assert.True(Manual().Contains(words), $"{task}: the in-app manual does not describe it yet (release step 9a)");

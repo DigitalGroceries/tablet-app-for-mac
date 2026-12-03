@@ -925,5 +925,6 @@
   "tablet.app.menu_add": "Add an application…",
   "manual.install_elsewhere": "Installing the app on another Mac? The install steps are in the online version (the button above).",
   "tablet.ring.actions_button": "{app} actions…",
-  "tablet.ring.no_pairs": "This application's list has no pairs for a ring"
+  "tablet.ring.no_pairs": "This application's list has no pairs for a ring",
+  "tablet.ring.single_only": "\"{action}\" is a single action, so a ring mode can't use it: a mode needs a pair, one action for each turning direction. The Centre button can: choose it in \"{app} actions…\" beside Centre button."
 }

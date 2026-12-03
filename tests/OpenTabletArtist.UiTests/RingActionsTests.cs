@@ -1,3 +1,4 @@
+using Avalonia.LogicalTree;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -92,5 +93,49 @@ public class RingActionsTests
         var e = new RingModesEditor(0, RingModeBinding.Defaults, true, true, true, null, null, _ => Task.CompletedTask);
         Assert.False(e.HasActions);
         Assert.False(e.Rows[0].HasActions);
+    }
+
+    /// <summary>Digital Groceries' build 6 pictures: a mode's search listed "Marker (⌥.)", "Track (Down)", "Patch (])", half of each pair.
+    /// Each line now names both halves and both keys, in the search list and in the menu.</summary>
+    [AvaloniaFact]
+    public void A_pair_is_listed_with_both_halves_and_both_keys()
+    {
+        var list = AppActions.For("com.apple.logic10")!;
+        var marker = ActionPairs.For(list).Single(p => p.Clockwise.Name == "Next Marker");
+        var label = ActionPairs.Label(marker);
+        Assert.StartsWith("Next Marker / Previous Marker   (", label);
+        Assert.Contains(" / ", label[label.IndexOf('(')..]);
+
+        var e = new RingModesEditor(0, RingModeBinding.Defaults, true, true, true, null, null, _ => Task.CompletedTask,
+            setCentre: (_, _) => Task.FromResult(true)) { Actions = list };
+        var menu = new MenuFlyout();
+        RingActionMenu.FillMode(menu, e.Rows[0]);
+        var headers = menu.Items.OfType<MenuItem>().SelectMany(g => g.Items.OfType<MenuItem>()).Select(i => (string)i.Header!).ToList();
+        Assert.Contains(label, headers);
+
+        var pairs = ActionPairs.AsList(list);
+        var panel = KeyActionSearch.Build(pairs, _ => Task.CompletedTask, () => { },
+            x => ActionPairs.FromEntry(list, x) is { } p ? ActionPairs.Label(p) : x.Name, q => RingActionMenu.SingleOnly(q, list));
+        var w = new Window { Content = panel, Width = 600, Height = 600 };
+        w.Show();
+        var box = panel.GetLogicalDescendants().OfType<TextBox>().Single();
+        box.Text = "marker";
+        for (int i = 0; i < 6; i++) { Avalonia.Threading.Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+        var lines = panel.GetLogicalDescendants().OfType<TextBlock>().Select(t => t.Text ?? "").ToList();
+        Assert.Contains(label, lines);
+        Assert.DoesNotContain(lines, t => t.StartsWith("Marker   ("));
+
+        // Digital Groceries 3 Dec 2026: "if the Stop command exist anywhere in Logic let the app show text explaining" why a mode can't have it.
+        box.Text = "Stop";
+        for (int i = 0; i < 6; i++) { Avalonia.Threading.Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+        var none = panel.GetLogicalDescendants().OfType<TextBlock>().Single(t => t.Name == KeyActionSearch.NothingName);
+        Assert.True(none.IsVisible);
+        Assert.Equal("\"Play / Stop\" is a single action, so a ring mode can't use it: a mode needs a pair, one action for each turning direction. The Centre button can: choose it in \"Logic Pro actions…\" beside Centre button.", none.Text);
+
+        // Words the application has nowhere keep the usual line.
+        box.Text = "zzzzqq";
+        for (int i = 0; i < 6; i++) { Avalonia.Threading.Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+        Assert.StartsWith("Nothing found.", none.Text);
+        w.Close();
     }
 }

@@ -47,7 +47,8 @@ public static class RingActionMenu
             if (ActionPairs.FromEntry(list, entry) is { } pair) row.ChoosePair(pair);
             return Task.CompletedTask;
         }
-        var find = KeyActionSearch.FindItem(pairs, Pick, anchor ?? menu.Target);
+        var find = KeyActionSearch.FindItem(pairs, Pick, anchor ?? menu.Target,
+            e => ActionPairs.FromEntry(list, e) is { } p ? ActionPairs.Label(p) : e.Name, q => SingleOnly(q, list));
         find.Name = ModeSearchName;
         menu.Items.Add(find);
         menu.Items.Add(new Separator());
@@ -59,7 +60,7 @@ public static class RingActionMenu
                 var pair = ActionPairs.FromEntry(list, e)!;
                 var item = new MenuItem
                 {
-                    Header = $"{pair.Name}   ({AuxKeyBinding.DescribeCombo(pair.Clockwise.Combo)} / {AuxKeyBinding.DescribeCombo(pair.Anticlockwise.Combo)})",
+                    Header = ActionPairs.Label(pair),
                     Tag = pair,
                 };
                 ToolTip.SetTip(item, e.Official);
@@ -70,6 +71,18 @@ public static class RingActionMenu
         }
         if (pairs.Groups.Count == 0)
             menu.Items.Add(new MenuItem { Header = Localizer.Te("tablet.ring.no_pairs", "This application's list has no pairs for a ring"), IsEnabled = false });
+    }
+
+    /// <summary>V33 #303 (Digital Groceries 3 Dec 2026, on "Stop" finding nothing in a mode: "if the Stop command exist anywhere in Logic let
+    /// the app show text explaining" it): when the words find no pair but do find a single action, the search says why it isn't
+    /// there and where it can go. Null when the app has no such action either (the usual "Nothing found").</summary>
+    internal static string? SingleOnly(string query, AppActionList list)
+    {
+        var single = ActionSearch.Find(query, list);
+        if (single.Count == 0) return null;
+        return Localizer.Te("tablet.ring.single_only",
+                "\"{action}\" is a single action, so a ring mode can't use it: a mode needs a pair, one action for each turning direction. The Centre button can: choose it in \"{app} actions…\" beside Centre button.")
+            .Replace("{action}", single[0].Name).Replace("{app}", list.App);
     }
 
     public static void FillCentre(MenuFlyout menu, RingModesEditor editor, Control? anchor = null)

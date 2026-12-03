@@ -33,7 +33,8 @@ public static class KeyActionSearch
         FindItem(list, key.ChooseActionAsync, anchor);
 
     /// <summary>V33 #303: the same item for anything that takes an action (a ring mode's pair, the centre button).</summary>
-    public static MenuItem FindItem(AppActionList list, Func<AppAction, System.Threading.Tasks.Task> pick, Control? anchor)
+    public static MenuItem FindItem(AppActionList list, Func<AppAction, System.Threading.Tasks.Task> pick, Control? anchor, Func<AppAction, string>? label = null,
+        Func<string, string?>? explainNone = null)
     {
         var item = new MenuItem
         {
@@ -45,7 +46,7 @@ public static class KeyActionSearch
         {
             if (anchor == null) return;
             // Open after the menu has closed, so the box keeps the keyboard.
-            Dispatcher.UIThread.Post(() => Open(list, pick, anchor), DispatcherPriority.Background);
+            Dispatcher.UIThread.Post(() => Open(list, pick, anchor, label, explainNone), DispatcherPriority.Background);
         };
         return item;
     }
@@ -53,10 +54,11 @@ public static class KeyActionSearch
     /// <summary>Shows the search box beside the key. Returns the flyout (tests).</summary>
     public static Flyout Open(ButtonBinding key, AppActionList list, Control anchor) => Open(list, key.ChooseActionAsync, anchor);
 
-    public static Flyout Open(AppActionList list, Func<AppAction, System.Threading.Tasks.Task> pick, Control anchor)
+    public static Flyout Open(AppActionList list, Func<AppAction, System.Threading.Tasks.Task> pick, Control anchor, Func<AppAction, string>? label = null,
+        Func<string, string?>? explainNone = null)
     {
         var flyout = new Flyout { Placement = PlacementMode.BottomEdgeAlignedLeft, ShowMode = FlyoutShowMode.Standard };
-        flyout.Content = Build(list, pick, () => flyout.Hide());
+        flyout.Content = Build(list, pick, () => flyout.Hide(), label, explainNone);
         flyout.ShowAt(anchor);
         return flyout;
     }
@@ -64,7 +66,11 @@ public static class KeyActionSearch
     /// <summary>The box and its list (no flyout), so tests can drive it.</summary>
     public static Control Build(ButtonBinding key, AppActionList list, Action close) => Build(list, key.ChooseActionAsync, close);
 
-    public static Control Build(AppActionList list, Func<AppAction, System.Threading.Tasks.Task> pick, Action close)
+    /// <param name="label">V33 #303 (Digital Groceries' build 6 pictures: "Marker (⌥.)", "Track (Down)"): a ring pair's line names both halves and both keys.</param>
+    /// <param name="explainNone">V33 #303 (Digital Groceries 3 Dec: when "Stop" exists in the app but not as a pair, say why instead of
+    /// "Nothing found"): the words shown when nothing is found, or null for the usual line.</param>
+    public static Control Build(AppActionList list, Func<AppAction, System.Threading.Tasks.Task> pick, Action close, Func<AppAction, string>? label = null,
+        Func<string, string?>? explainNone = null)
     {
         var box = new TextBox
         {
@@ -98,12 +104,15 @@ public static class KeyActionSearch
             results.Children.Clear();
             var found = ActionSearch.Find(box.Text, list);
             nothing.IsVisible = !string.IsNullOrWhiteSpace(box.Text) && found.Count == 0;
+            if (nothing.IsVisible)
+                nothing.Text = explainNone?.Invoke(box.Text!)
+                               ?? Localizer.Te("tablet.key.find_none", "Nothing found. Try other words, or pick from the list in the menu.");
             foreach (var a in found)
             {
                 var line = new StackPanel { Spacing = 1 };
                 line.Children.Add(new TextBlock
                 {
-                    Text = $"{a.Name}   ({AuxKeyBinding.DescribeCombo(a.Combo)})",
+                    Text = label?.Invoke(a) ?? $"{a.Name}   ({AuxKeyBinding.DescribeCombo(a.Combo)})",
                     FontWeight = FontWeight.SemiBold,
                 });
                 line.Children.Add(new TextBlock

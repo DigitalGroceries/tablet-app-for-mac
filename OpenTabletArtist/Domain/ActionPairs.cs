@@ -69,6 +69,11 @@ public static class ActionPairs
     static AppAction Entry(ActionPair p) =>
         new(p.Group, p.Name, p.Clockwise.Combo, $"{p.Clockwise.Name} / {p.Anticlockwise.Name} ({p.Clockwise.Official} / {p.Anticlockwise.Official})");
 
+    /// <summary>V33 #303 (Digital Groceries' build 6 pictures showed "Marker (⌥.)" and "Track (Down)", half of each pair): the line a pair
+    /// is listed under, with both halves and both keys: "Next Marker / Previous Marker   (⌥. / ⌥,)".</summary>
+    public static string Label(ActionPair p) =>
+        $"{p.Clockwise.Name} / {p.Anticlockwise.Name}   ({AuxKeyBinding.DescribeCombo(p.Clockwise.Combo)} / {AuxKeyBinding.DescribeCombo(p.Anticlockwise.Combo)})";
+
     public static ActionPair? FromEntry(AppActionList list, AppAction entry) =>
         For(list).FirstOrDefault(p => p.Group == entry.Group && p.Name == entry.Name && p.Clockwise.Combo == entry.Combo);
 
