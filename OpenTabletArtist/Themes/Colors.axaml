@@ -64,6 +64,7 @@
     <SolidColorBrush x:Key="SunkenTrayBrush" Color="#262626" />
     <SolidColorBrush x:Key="InsetBoxBrush" Color="#343434" />
     <SolidColorBrush x:Key="LcdTextBrush" Color="#E4E4E4" />
+    <SolidColorBrush x:Key="LcdPanelTextBrush" Color="#E4E4E4" />
     <SolidColorBrush x:Key="LcdGreenTextBrush" Color="#50E88A" />
     <LinearGradientBrush x:Key="PenEmbossEdgeBrush" StartPoint="0%,50%" EndPoint="100%,50%">
         <GradientStop Offset="0" Color="#979797" /><GradientStop Offset="0.3" Color="#979797" />

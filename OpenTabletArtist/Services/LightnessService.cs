@@ -590,6 +590,9 @@ public static class LightnessService
             ("BgBaseBrush", p.Base), ("BgElevatedBrush", p.Elevated), ("BgSurfaceBrush", p.Surface),
             ("GlassBgBrush", p.Surface), ("GlassBgHoverBrush", p.ControlHover), ("GlassBorderBrush", p.Border),
             ("TextPrimaryBrush", p.Text), ("TextSecondaryBrush", p.TextSecondary), ("TextMutedBrush", p.TextMuted),
+            // V33 (Digital Groceries 2 Dec 2026: About ExpressKeys gets "the default LCD screen look without bevels" but keeps its text colour):
+            // the screen is dark in every look, so on the dark looks the words keep the page's text colour, on the light ones the screens' light text.
+            ("LcdPanelTextBrush", p.Dark ? p.Text : G(0xE4)),
             ("DividerBrush", p.Divider), ("TextInverseBrush", p.OnAccent), ("WarningTextBrush", WarningText(step)), ("AttentionTextBrush", AttentionText(step)),
             ("AttentionFillBrush", AttentionFill(step)), ("SwitchOnFillBrush", SwitchOnFill(step)), ("ConnectedTextBrush", ConnectedText(step)),
             ("PenBasicsInsetBrush", PenBasicsInset(step)), ("PenBasicsInsetBorderBrush", PenBasicsInsetBorder(step)),

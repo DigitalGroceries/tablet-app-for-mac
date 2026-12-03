@@ -59,6 +59,16 @@
             </Setter>
         </Style>
         <!-- V29 #180 (Digital Groceries' Pen page mockup, 21 Nov): the pieces of the merged Pen page. -->
+        <!-- V33 (Digital Groceries 2 Dec 2026: "The About ExpressKeys frame should get the default LCD screen look without bevels on the 4 sides, but keep
+             the text colour the way it is now"): the flat dark screen of the value boxes (TextBox.lcd), with its soft inner shade, round corners. -->
+        <Style Selector="Border.lcdPanel">
+            <Setter Property="Background" Value="{DynamicResource InsetBoxBrush}" />
+            <Setter Property="BorderThickness" Value="0" /><Setter Property="CornerRadius" Value="10" /><Setter Property="Padding" Value="14,11" />
+            <Setter Property="BoxShadow" Value="{DynamicResource InsetBoxShadow}" />
+        </Style>
+        <Style Selector="Border.lcdPanel TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource LcdPanelTextBrush}" />
+        </Style>
         <Style Selector="Border.wacomBox">
             <Setter Property="Background" Value="{DynamicResource SunkenPanelBrush}" />
             <Setter Property="BorderThickness" Value="0" /><Setter Property="CornerRadius" Value="10" /><Setter Property="Padding" Value="13,9" />
@@ -1247,8 +1257,12 @@
                      back — a few pixels from a toggle whose whole point is that it is reversible. Every
                      row already carries Clear in its own "…", which is the same thing at a pace you can
                      stop halfway through. -->
-                <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,0,10"
-                            HorizontalAlignment="Left" IsVisible="{Binding ShowAuxControls}">
+                <!-- V33 (Digital Groceries 2 Dec 2026: "Move both buttons on the right side of the Off On switch"): one line, the switch then the two buttons. -->
+                <!-- "Basically put them where the old Default button was so you can move the entire frame up": the switch on the left, the two buttons at
+                     the right edge of the key frame, one line, so the frame starts right under it. -->
+                <Grid ColumnDefinitions="Auto,*,Auto" Width="600" HorizontalAlignment="Left" Margin="0,0,0,12" IsVisible="{Binding ShowAuxControls}">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center"
+                            HorizontalAlignment="Left">
                     <TextBlock x:Name="LblEnableButtons" Text="All buttons" VerticalAlignment="Center"
                                Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,6,0" />
                     <!-- TASKS #28: "All buttons", with Off on the switch's left and On on its right. -->
@@ -1260,6 +1274,14 @@
                     <TextBlock x:Name="LblButtonsOn" Text="On" VerticalAlignment="Center"
                                Foreground="{DynamicResource TextSecondaryBrush}" />
                 </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <Button x:Name="SetUpButtonsButton" Content="Set up my buttons" Command="{Binding SetUpMyButtonsCommand}"
+                            ToolTip.Tip="Show the app where each key sits on your tablet, one key at a time. The keys are then listed in that order." />
+                    <Button x:Name="KeysDefaultButton" Content="Default"
+                            Click="OnKeysDefault" IsEnabled="{Binding AuxButtonsEnabled}"
+                            ToolTip.Tip="Clear every ExpressKey action (no action). Asks first." />
+                </StackPanel>
+                </Grid>
 
                 <!-- Two columns of cards so a dozen keys stay on one screen; the shared card template
                      supplies the vertical gap between rows, the wrapper the gutter. Half of 600 keeps a
@@ -1268,13 +1290,6 @@
                      line from each key to its row (no Wacom artwork). The key lights while held on the tablet. -->
                 <!-- TASKS #212: "Set up my buttons" (the step-by-step mapping); V33 (Digital Groceries 2 Dec 2026: "Move this 'Default' button next to the
                      'Set up my buttons' button"): Default sits right beside it. -->
-                <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,8" IsVisible="{Binding ShowAuxControls}">
-                    <Button x:Name="SetUpButtonsButton" Content="Set up my buttons" Command="{Binding SetUpMyButtonsCommand}"
-                            ToolTip.Tip="Show the app where each key sits on your tablet, one key at a time. The keys are then listed in that order." />
-                    <Button x:Name="KeysDefaultButton" Content="Default"
-                            Click="OnKeysDefault" IsEnabled="{Binding AuxButtonsEnabled}"
-                            ToolTip.Tip="Clear every ExpressKey action (no action). Asks first." />
-                </StackPanel>
                 <Border x:Name="ExpressKeysBox" Classes="wacomBox" Grid.IsSharedSizeScope="True" IsVisible="{Binding !NoAuxButtons}" Width="600" HorizontalAlignment="Left">
                 <StackPanel>
                 <!-- V33 (Digital Groceries 2 Dec 2026: "add a helpful text ... saying 'Click a button to chose what it does'" - "that helpful text should
@@ -1332,7 +1347,7 @@
                  none: explaining keys you do not have is noise. Digital Groceries 9 Nov: plain, short sentences. -->
             <StackPanel x:Name="AboutExpressKeys" Grid.Column="1" Width="600" HorizontalAlignment="Left"
                         VerticalAlignment="Top" IsVisible="{Binding !NoAuxButtons}">
-                <Border x:Name="AboutExpressKeysBox" Classes="wacomBox"><StackPanel>
+                <Border x:Name="AboutExpressKeysBox" Classes="lcdPanel"><StackPanel>
                 <!-- test build 2 (S2): a bold heading like the Pen page's, not the thin display style -->
                 <TextBlock x:Name="LblAboutExpressKeys" Text="About ExpressKeys" FontSize="15" FontWeight="Bold" Margin="0,0,0,8" />
                 <TextBlock x:Name="LblPerAppBindingsNote" IsVisible="{Binding ShowPerAppBindingsOnlyNote}"
