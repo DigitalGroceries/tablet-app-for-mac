@@ -368,8 +368,20 @@ public static class SettingsBundle
                 : JToken.DeepEquals(JToken.Parse(c), Rewrite(JToken.Parse(text), s => FromPortablePath(s, home))) ? "same" : "changed";
             changes.Add(new SettingsChange(area, item, kind));
         }
-        DateTime.TryParse((string?)b.Manifest["created"], null, System.Globalization.DateTimeStyles.RoundtripKind, out var created);
-        return new SettingsPreview((string?)b.Manifest["appVersion"] ?? "?", created.ToLocalTime(), changes);
+        return new SettingsPreview((string?)b.Manifest["appVersion"] ?? "?", CreatedOf(b.Manifest).ToLocalTime(), changes);
+    }
+
+    /// <summary>V33 #283 (2 Dec 2026: a file made on 2 December showed "12 Feb 2026"): when the file was made.
+    /// JObject.Parse already turns the ISO text into a date; casting that back to a string gave month-first text,
+    /// which day-first Macs (Irish, British) then read with day and month swapped. Use the date as it was read,
+    /// and read any plain text without the Mac's own date order.</summary>
+    internal static DateTime CreatedOf(JObject manifest)
+    {
+        var t = manifest["created"];
+        if (t is { Type: JTokenType.Date }) return t.Value<DateTime>();
+        DateTime.TryParse((string?)t, System.Globalization.CultureInfo.InvariantCulture,
+            System.Globalization.DateTimeStyles.RoundtripKind, out var created);
+        return created;
     }
 
     static JToken Normalise(JToken t)
