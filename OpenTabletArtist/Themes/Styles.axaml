@@ -1522,6 +1522,12 @@
         <Setter Property="Foreground" Value="{DynamicResource LcdGreenTextBrush}" />
         <Setter Property="CaretBrush" Value="{DynamicResource LcdGreenTextBrush}" />
     </Style>
+    <!-- V33 (3 Dec 2026): the empty key-label screens say "Custom label" in a dimmer green, light enough to read on the dark screen in
+         every look (the theme's own grey hint was 1.6:1 in Light and Rose; the sweep needs 3:1). -->
+    <Style Selector="TextBox.lcd /template/ TextBlock#PART_Placeholder">
+        <Setter Property="Foreground" Value="{DynamicResource LcdHintTextBrush}" />
+        <Setter Property="Opacity" Value="1" />
+    </Style>
     <Style Selector="TextBox.lcd /template/ Border#PART_BorderElement, TextBox.lcd:pointerover /template/ Border#PART_BorderElement, TextBox.lcd:focus /template/ Border#PART_BorderElement, TextBox.lcd:disabled /template/ Border#PART_BorderElement">
         <Setter Property="Background" Value="{DynamicResource InsetBoxBrush}" />
         <Setter Property="BorderThickness" Value="0" />

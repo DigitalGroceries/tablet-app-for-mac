@@ -518,7 +518,8 @@ public static class LightnessService
                 ? "inset 1 1 5 1 #D0000000, 0.8 0.8 0 0 #30E4E4E4"
                 : "inset 1 1 5 1 #D0000000, 0.8 0.8 0 0 #C0E4E4E4")),
             ("LcdTextBrush", B(G(0xE4))),
-            ("LcdGreenTextBrush", new SolidColorBrush(Color.FromRgb(0x50, 0xE8, 0x8A))),   // V32 2 Dec: Touch Ring mode names, green on the dark screens
+            ("LcdGreenTextBrush", new SolidColorBrush(Color.FromRgb(0x50, 0xE8, 0x8A))),
+            ("LcdHintTextBrush", new SolidColorBrush(Color.FromRgb(0x3F, 0xA8, 0x66))),   // V33 3 Dec: "Custom label" hint, dimmer green   // V32 2 Dec: Touch Ring mode names, green on the dark screens
             // the pen's outline (measured again on the mockup after Grok's check, 26 Nov 2026): light all round on the dark
             // looks - brightest on the left (#979797 on #343434), quieter on the right (#666666) - over a soft dark shadow
             ("PenEmbossEdgeBrush", Across((d ? G(pane + 0x63) : G(0xE4), 0), (d ? G(pane + 0x63) : G(0xE4), 0.3),
