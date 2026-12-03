@@ -453,13 +453,18 @@ public sealed class AppTray : IDisposable
 
     /// <summary>Version 7 test 3: used by setup's "Restart the app". Our daemon must stop too, or it keeps the
     /// old permission state and the pen still can't move the pointer after the restart.</summary>
-    public void QuitAndStopDaemon() => Quit(stopDaemon: true);
+    /// V33 (Digital Groceries 3 Dec 2026, after an import: "After the 'Settings imported' message it gives the card 'Quit Tablet App
+    /// for Mac?'"): a restart the app starts by itself (import, setup) doesn't ask "Quit?" - the app comes straight back.
+    public void QuitAndStopDaemon() => Quit(stopDaemon: true, ask: false);
 
-    private async void Quit(bool stopDaemon = false)
+    private async void Quit(bool stopDaemon = false, bool ask = true)
     {
         // A dialog needs a visible owner; the window may be hidden in the menu bar, so show it first.
-        _window.BringToFront("quit");
-        if (!await Helpers.Dialogs.ShowConfirmAsync(Localizer.T("tray.quit_title"), Localizer.T("tray.quit_warning") + " " + Localizer.T("tray.quit_now"), _window)) return;
+        if (ask)
+        {
+            _window.BringToFront("quit");
+            if (!await Helpers.Dialogs.ShowConfirmAsync(Localizer.T("tray.quit_title"), Localizer.T("tray.quit_warning") + " " + Localizer.T("tray.quit_now"), _window)) return;
+        }
         if (_onQuitAsync is not null && !await _onQuitAsync()) return;
         _window.AllowCloseForQuit();
 
