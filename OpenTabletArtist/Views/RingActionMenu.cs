@@ -18,7 +18,26 @@ public static class RingActionMenu
 {
     internal const string ModeSearchName = "RingModeSearch", CentreSearchName = "RingCentreSearch";
 
-    public static void FillMode(MenuFlyout menu, RingModeRow row)
+    /// <summary>The menu opened last (tests).</summary>
+    internal static MenuFlyout? LastOpened { get; private set; }
+
+    // Build 5 fix (Digital Groceries' test, 3 Dec 2026: "When clicked the button shows a hairline thin something next to it on the left but
+    // no menu"): a MenuFlyout that is empty when it first opens keeps a 2-pixel presenter even when its Opening event fills it (the
+    // ExpressKey menu never hit this: Edit… and Clear are always in it). So each click builds a new menu, full, and only then shows it.
+    public static MenuFlyout OpenMode(Button button, RingModeRow row) => Show(button, m => FillMode(m, row, button));
+
+    public static MenuFlyout OpenCentre(Button button, RingModesEditor editor) => Show(button, m => FillCentre(m, editor, button));
+
+    private static MenuFlyout Show(Button button, Action<MenuFlyout> fill)
+    {
+        var menu = new MenuFlyout { Placement = Avalonia.Controls.PlacementMode.BottomEdgeAlignedLeft };
+        fill(menu);
+        LastOpened = menu;
+        if (menu.Items.Count > 0) menu.ShowAt(button);
+        return menu;
+    }
+
+    public static void FillMode(MenuFlyout menu, RingModeRow row, Control? anchor = null)
     {
         menu.Items.Clear();
         if (row.Actions is not { } list || !row.CanEdit) return;
@@ -28,7 +47,7 @@ public static class RingActionMenu
             if (ActionPairs.FromEntry(list, entry) is { } pair) row.ChoosePair(pair);
             return Task.CompletedTask;
         }
-        var find = KeyActionSearch.FindItem(pairs, Pick, menu.Target);
+        var find = KeyActionSearch.FindItem(pairs, Pick, anchor ?? menu.Target);
         find.Name = ModeSearchName;
         menu.Items.Add(find);
         menu.Items.Add(new Separator());
@@ -53,11 +72,11 @@ public static class RingActionMenu
             menu.Items.Add(new MenuItem { Header = Localizer.Te("tablet.ring.no_pairs", "This application's list has no pairs for a ring"), IsEnabled = false });
     }
 
-    public static void FillCentre(MenuFlyout menu, RingModesEditor editor)
+    public static void FillCentre(MenuFlyout menu, RingModesEditor editor, Control? anchor = null)
     {
         menu.Items.Clear();
         if (editor.Actions is not { } list || !editor.CanEdit) return;
-        var find = KeyActionSearch.FindItem(list, editor.ChooseCentreActionAsync, menu.Target);
+        var find = KeyActionSearch.FindItem(list, editor.ChooseCentreActionAsync, anchor ?? menu.Target);
         find.Name = CentreSearchName;
         menu.Items.Add(find);
         menu.Items.Add(new Separator());

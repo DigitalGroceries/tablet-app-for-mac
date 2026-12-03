@@ -50,9 +50,8 @@ public class V33RingActionsShots
         var centre = view.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "RingCentreActionsButton");
         Assert.True(centre.IsEffectivelyVisible);
 
-        buttons[2].Flyout!.ShowAt(buttons[2]);
+        var menu = RingActionMenu.OpenMode(buttons[2], (RingModeRow)buttons[2].DataContext!);
         for (int i = 0; i < 4; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
-        var menu = (MenuFlyout)buttons[2].Flyout!;
         Assert.Equal("Search tool or action", ((MenuItem)menu.Items[0]!).Header);
         var brush = menu.Items.OfType<MenuItem>().First(m => (string?)m.Header == "Brush and colours");
         brush.IsSubMenuOpen = true;

@@ -31,14 +31,14 @@ public partial class TabletDetailView : UserControl, ITabbedContent
 
     // V33 #287: a key's menu starts with the chosen application's actions.
     // V33 #303: a ring mode's and the centre button's "{App} actions…" menus.
-    private void OnRingModeMenuOpening(object? sender, EventArgs e)
+    private void OnRingModeActionsClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        if (sender is MenuFlyout menu && menu.Target?.DataContext is RingModeRow row) RingActionMenu.FillMode(menu, row);
+        if (sender is Button { DataContext: RingModeRow row } button) RingActionMenu.OpenMode(button, row);
     }
 
-    private void OnRingCentreMenuOpening(object? sender, EventArgs e)
+    private void OnRingCentreActionsClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        if (sender is MenuFlyout menu && menu.Target?.DataContext is WheelEditor { RingModes: { } editor }) RingActionMenu.FillCentre(menu, editor);
+        if (sender is Button { DataContext: WheelEditor { RingModes: { } editor } } button) RingActionMenu.OpenCentre(button, editor);
     }
 
     private void OnKeyMenuOpening(object? sender, EventArgs e)
