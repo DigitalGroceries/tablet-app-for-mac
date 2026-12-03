@@ -61,6 +61,17 @@ public class V33AddTabletShots
         double Top(Visual v) => v.TranslatePoint(new Point(0, 0), view)!.Value.Y;
         Assert.True(Top(status) < Top(adds[0]) && Top(adds[0]) < Top(forget), $"status {Top(status)}, add {Top(adds[0])}, forget {Top(forget)}");
 
+        // V33 #302 (Digital Groceries 3 Dec 2026, his mockup): the Digital Groceries mark, bottom right, level with the tablet cards' end.
+        var mark = view.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Rectangle>().Single(r => r.Name == "DigitalGroceriesMark");
+        Assert.True(mark.IsEffectivelyVisible);
+        Assert.True(mark.Bounds.Width >= 100);
+        Assert.True(mark.TranslatePoint(new Point(0, 0), view)!.Value.X > view.Bounds.Width / 2, "the mark is on the right");
+        Assert.NotNull(mark.OpacityMask);
+        Assert.Equal(0.5, mark.Opacity, 3);                                   // "Try 50" (after 20% was too faint)
+        var box = view.GetVisualDescendants().OfType<Border>().Single(b => b.Name == "HomeTabletsBox");
+        double Bottom(Visual v) => v.TranslatePoint(new Point(0, v.Bounds.Height), view)!.Value.Y;
+        Assert.True(System.Math.Abs(Bottom(mark) - Bottom(box)) < 1.5, $"mark bottom {Bottom(mark)}, tablets frame bottom {Bottom(box)}");
+
         adds[0].Command!.Execute(null);
         Assert.Equal(1, added);
         var dir = System.Environment.GetEnvironmentVariable("OTA_SHOTS_DIR") ?? Sweep.ShotsRoot + "/ota-33-shots";

@@ -2,10 +2,14 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
+using Avalonia;
 using Avalonia.VisualTree;
 using OpenTabletArtist.Domain.Health;
 using OpenTabletArtist.Services;
 using OpenTabletArtist.ViewModels;
+
+using Avalonia;
+using Avalonia.VisualTree;
 
 namespace OpenTabletArtist.Views;
 
@@ -20,6 +24,7 @@ public partial class DashboardView : UserControl
         // Hidden developer affordance: right-clicking a synthetic ("developer-induced") Needs-attention
         // card offers a Dismiss. Real warnings raise no menu, so they can't be dismissed this way.
         AddHandler(ContextRequestedEvent, OnCardContextRequested, RoutingStrategies.Bubble);
+        LayoutUpdated += (_, _) => PlaceMark();   // V33 #302
     }
 
     void ApplyLanguage()
@@ -85,4 +90,19 @@ public partial class DashboardView : UserControl
     }
 
     private object? _cardHint;
+
+    /// <summary>V33 #302 (Digital Groceries 3 Dec 2026: "the logo should sit at its lowest point on the same line as the Your tablets
+    /// frame"): the mark's bottom is level with the bottom of the tablets frame; with no tablets listed it sits at the page's foot.</summary>
+    internal void PlaceMark()
+    {
+        if (DigitalGroceriesMark is not { } mark) return;
+        double top;
+        if (HomeTabletsBox is { IsEffectivelyVisible: true } box && box.Bounds.Height > 0
+            && box.TranslatePoint(new Avalonia.Point(0, box.Bounds.Height), this) is { } bottom)
+            top = bottom.Y - mark.Height;
+        else
+            top = Bounds.Height - mark.Height;
+        top = System.Math.Max(0, top);
+        if (System.Math.Abs(mark.Margin.Top - top) > 0.5) mark.Margin = new Avalonia.Thickness(0, top, mark.Margin.Right, 0);
+    }
 }

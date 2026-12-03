@@ -9,6 +9,8 @@
          quiet: content (Needs attention / Your tablets) leads directly. -->
     <!-- Two-column Home (#combine): the home content on the left, the folded-in About content on the
          right. Left-aligned block, capped so the two columns stay a comfortable reading width. -->
+    <!-- V33 #302: Home is the page's content (the Grid) with the Digital Groceries mark over its bottom-right corner. -->
+    <Panel>
     <Grid ColumnDefinitions="*,32,*" MaxWidth="1360" HorizontalAlignment="Left">
         <!-- LEFT — about · tablets. About/Resources lead as a short preamble, above the tablets
              they introduce; everything wanting attention lives in the right column. -->
@@ -200,4 +202,17 @@
              "Your tablets"; there is no heading and no all-clear text any more. -->
         <!-- Build R6: the links moved up into the nav row (MainWindow HomeLinksHost). -->
     </Grid>
+    <!-- V33 #302 (Digital Groceries 3 Dec 2026, his mockup of Home with the DIGITAL GROCERIES mark in the bottom-right corner:
+         "Yes or No?" - yes): the Digital Groceries mark, small and quiet, at the page's right edge, at the bottom of Home. Drawn in the
+         page's muted text colour through the logo's shape, so it suits every look. -->
+    <!-- Digital Groceries 3 Dec 2026: "Make the logo more transparent. Try 20%", then "Thats too much. Try 50" and "the logo should sit at its lowest point on the
+         same line as the Your tablets frame" (its bottom follows HomeTabletsBox's bottom, DashboardView.PlaceMark). -->
+    <Rectangle x:Name="DigitalGroceriesMark" Width="150" Height="150" Margin="0,0,8,0"
+               HorizontalAlignment="Right" VerticalAlignment="Top" Fill="{DynamicResource TextMutedBrush}" Opacity="0.5"
+               ToolTip.Tip="Digital Groceries">
+        <Rectangle.OpacityMask>
+            <ImageBrush Source="avares://OpenTabletArtist/Assets/digital-groceries-logo.png" Stretch="Uniform" />
+        </Rectangle.OpacityMask>
+    </Rectangle>
+    </Panel>
 </UserControl>
