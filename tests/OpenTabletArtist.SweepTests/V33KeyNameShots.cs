@@ -63,6 +63,27 @@ public class V33KeyNameShots
             boxes[5].Text = "Undo";
             for (int i = 0; i < 3; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
             w.CaptureRenderedFrame()!.Save($"{Dir}/v33-key-name-box.png");
+
+            // V33 (Digital Groceries 2 Dec 2026: "completely remove the 3 dots and make the Button icons with the numbers inside and their
+            // corresponding labels ... clickable so they open the same menu"): no "•••" on a key; its number chip and its name open the menu.
+            Assert.DoesNotContain(view.GetVisualDescendants().OfType<OpenTabletArtist.Controls.IconButton>(),
+                b => (Avalonia.Automation.AutomationProperties.GetName(b) ?? "") == "More actions" && b.IsEffectivelyVisible);
+            var nubs = view.GetVisualDescendants().OfType<Button>().Where(b => b.Name == "KeyNubMenuButton" && b.IsEffectivelyVisible).ToList();
+            var titles = view.GetVisualDescendants().OfType<Button>().Where(b => b.Name == "KeyCardMenuButton" && b.IsEffectivelyVisible).ToList();
+            Assert.Equal(ed.AuxButtons.Count, nubs.Count);
+            var hint = view.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Name == "ExpressKeysFrameHint");
+            Assert.True(hint.IsEffectivelyVisible);
+            Assert.Equal("Click a button to choose what it does", hint.Text);
+            Assert.Equal(ed.AuxButtons.Count, titles.Count);
+            titles[1].Flyout!.ShowAt(titles[1]);
+            for (int i = 0; i < 6; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+            Assert.True(titles[1].Flyout!.IsOpen);
+            w.CaptureRenderedFrame()!.Save($"{Dir}/v33-key-menu.png");
+            titles[1].Flyout!.Hide();
+            nubs[2].Flyout!.ShowAt(nubs[2]);
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(nubs[2].Flyout!.IsOpen);
+            nubs[2].Flyout!.Hide();
             w.Close();
         }
         finally

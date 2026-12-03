@@ -374,7 +374,7 @@
   "tablet.eraser.pressure_shared": "Tryckkänsligheten delas med Penna.",
   "tablet.expresskeys.enable": "Alla knappar",
   "tablet.expresskeys.body": "ExpressKeys är knapparna på din ritplatta (inte de på pennan).",
-  "tablet.expresskeys.choose_hint": "Klicka på ••• bredvid en knapp för att välja vad den gör: ett kortkommando, ett musklick eller rullning.",
+  "tablet.expresskeys.choose_hint": "Klicka på en knapps nummer eller namn för att välja vad den gör: ett kortkommando, ett musklick eller rullning.",
   "tablet.not_set_up": "Inte inställd",
   "tablet.not_set_up.choose": "Välj vad den gör…",
   "tablet.not_set_up.used": "Du använde just den här. Den gör ingenting än.",
@@ -640,7 +640,7 @@
   "tablet.expresskeys.key_turn_off": "Stäng av",
   "tablet.expresskeys.key_turn_on": "Slå på",
   "tablet.expresskeys.key_needs_all": "Slå på Alla knappar först",
-  "tablet.expresskeys.key_note": "Om du vill stänga av bara en knapp klickar du på ••• bredvid den och väljer Stäng av. En knapp fungerar bara när både Alla knappar och knappen är På.",
+  "tablet.expresskeys.key_note": "Om du vill stänga av bara en knapp klickar du på dess nummer eller namn och väljer Stäng av. En knapp fungerar bara när både Alla knappar och knappen är På.",
   "tablet.ring.enable_all": "Touch Rings",
   "tablet.ring.about_enable_all": "Ställ Touch Rings på Av för att pausa alla ringar, eller använd varje rings egen På/Av. Dina inställningar behålls.",
   "tablet.strip.enable": "Touch Strip",
@@ -909,5 +909,7 @@
   "report.key_order": "Lägg till var knapparna sitter på min ritplatta (från ”Ställ in mina knappar”)",
   "report.key_order.help": "Det hjälper oss att rita den här ritplattemodellen rätt för alla. Det innehåller modellnamnet och knappnummer, inget om dig.",
   "tablet.key.name_hint": "Custom label",
-  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back."
+  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back.",
+  "tablet.key.menu_tip": "Click to change, clear or turn off this key",
+  "tablet.expresskeys.frame_hint": "Click a button to choose what it does"
 }

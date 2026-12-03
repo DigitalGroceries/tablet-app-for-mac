@@ -370,7 +370,7 @@
   "tablet.eraser.pressure_shared": "压感与笔共用。",
   "tablet.expresskeys.enable": "所有按键",
   "tablet.expresskeys.body": "ExpressKeys 是数位板上的按键（不是笔上的按键）。",
-  "tablet.expresskeys.choose_hint": "点击按键旁的 •••，选择它的功能：键盘快捷键、鼠标点击或滚动。",
+  "tablet.expresskeys.choose_hint": "点击按键的编号或名称，选择它的功能：键盘快捷键、鼠标点击或滚动。",
   "tablet.not_set_up": "未设置",
   "tablet.not_set_up.choose": "选择它的功能…",
   "tablet.not_set_up.used": "您刚刚使用了它，但它还没有任何功能。",
@@ -631,7 +631,7 @@
   "tablet.expresskeys.key_turn_off": "关闭",
   "tablet.expresskeys.key_turn_on": "开启",
   "tablet.expresskeys.key_needs_all": "请先开启“所有按键”",
-  "tablet.expresskeys.key_note": "只想关闭某一个按键时，点击它旁边的 •••，选择“关闭”。只有“所有按键”和该按键都处于开启状态时，按键才会工作。",
+  "tablet.expresskeys.key_note": "只想关闭某一个按键时，点击它的编号或名称，选择“关闭”。只有“所有按键”和该按键都处于开启状态时，按键才会工作。",
   "tablet.ring.enable_all": "触控环",
   "tablet.ring.about_enable_all": "关闭“触控环”可暂停所有触控环，也可以使用每个触控环自己的开关。设置会保留。",
   "tablet.strip.enable": "触控条",
@@ -909,5 +909,7 @@
   "report.key_order": "添加我的数位板按键位置（来自“设置我的按键”）",
   "report.key_order.help": "这有助于我们为所有人正确绘制这款数位板。其中只有型号名称和按键编号，不含任何关于你的信息。",
   "tablet.key.name_hint": "Custom label",
-  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back."
+  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back.",
+  "tablet.key.menu_tip": "Click to change, clear or turn off this key",
+  "tablet.expresskeys.frame_hint": "Click a button to choose what it does"
 }

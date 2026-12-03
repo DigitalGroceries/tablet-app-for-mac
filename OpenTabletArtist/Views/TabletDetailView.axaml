@@ -248,8 +248,7 @@
              full Entity card (with the button glyph) for the ExpressKeys tab; WheelBindingRow (below) is
              a flat row for the direction/button rows that live directly inside a single wheel card. -->
         <DataTemplate x:Key="ButtonBindingCard">
-            <ctrl:Entity Classes="expressCard" Classes.pressed="{Binding IsPressed}"
-                    Icon="{StaticResource IconButtonPointer}" Opacity="{Binding CardOpacity}">
+            <ctrl:Entity Classes="expressCard" Classes.pressed="{Binding IsPressed}" Opacity="{Binding CardOpacity}">
                 <Grid ColumnSpacing="12">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" SharedSizeGroup="KeyCardTitle" />
@@ -266,16 +265,39 @@
                              Margin="8,0,0,0" AcceptsReturn="False" IsVisible="{Binding ShowNameItem}"
                              ToolTip.Tip="{Binding NameKeysTip}" AutomationProperties.Name="{Binding NameBoxName}" />
                     <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center" MaxWidth="300">
-                        <!-- V32 (Digital Groceries, 2 Dec 2026: "The ExpressKeys page can take some font size enlargement for the names of the
-                             buttons and what is their assignment."): name 17, assignment 15. -->
-                        <TextBlock x:Name="KeyCardLabel" Text="{Binding Label}" FontWeight="SemiBold" FontSize="17"
-                                   Foreground="{DynamicResource TextPrimaryBrush}"
-                                   TextWrapping="Wrap" />
-                        <TextBlock x:Name="KeyCardSummary" Text="{Binding Summary}" TextWrapping="Wrap" IsVisible="{Binding ShowSummary}" FontSize="15"
-                                   Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <!-- V33 (Digital Groceries 2 Dec 2026: "completely remove the 3 dots and make the Button icons with the numbers inside and their
+                             corresponding labels (Button 1, Button 2 and so on) clickable so they open the same menu"): the key's icon, name and
+                             shortcut are one button that opens the key's menu (the number chip on the left opens it too). -->
+                        <Button x:Name="KeyCardMenuButton" Theme="{StaticResource LinkButton}" HorizontalAlignment="Left"
+                                ToolTip.Tip="{Binding KeyMenuTip}" AutomationProperties.Name="{Binding Label}">
+                            <Button.Flyout>
+                            <MenuFlyout>
+                                <MenuItem Header="Edit…" Command="{Binding EditCommand}" />
+                                <MenuItem Header="Clear" Command="{Binding ClearCommand}" />
+                                <!-- TASKS #28: this key's own On/Off. Greyed, with a tooltip, while All buttons is Off. -->
+                                <MenuItem Header="{Binding KeyToggleHeader}" Command="{Binding ToggleKeyCommand}"
+                                          IsVisible="{Binding ShowKeyToggle}"
+                                          ToolTip.Tip="{Binding KeyToggleTip}" ToolTip.ShowOnDisabled="True" />
+                            </MenuFlyout>
+                            </Button.Flyout>
+                            <Grid ColumnDefinitions="Auto,*">
+                                <Viewbox Grid.Column="0" Width="20" Height="20" VerticalAlignment="Top" Margin="0,1,14,0">
+                                    <Path Data="{StaticResource IconButtonPointer}" Fill="{DynamicResource TextMutedBrush}" />
+                                </Viewbox>
+                                <StackPanel Grid.Column="1" Spacing="2">
+                                    <!-- V32 (Digital Groceries, 2 Dec 2026: "The ExpressKeys page can take some font size enlargement for the names of the
+                                         buttons and what is their assignment."): name 17, assignment 15. -->
+                                    <TextBlock x:Name="KeyCardLabel" Text="{Binding Label}" FontWeight="SemiBold" FontSize="17"
+                                               Foreground="{DynamicResource TextPrimaryBrush}"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock x:Name="KeyCardSummary" Text="{Binding Summary}" TextWrapping="Wrap" IsVisible="{Binding ShowSummary}" FontSize="15"
+                                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                                </StackPanel>
+                            </Grid>
+                        </Button>
                         <!-- V30 #200 B2: nothing on this key yet - say so, and offer to choose. Digital Groceries 23 Nov (test build 1): grey small links are not seen,
                              so the line is bold yellow (AttentionTextBrush) (Digital Groceries 19:23: 'These warning texts must be in bold yellow') and Choose is a real button. -->
-                        <StackPanel Orientation="Vertical" Spacing="6" Margin="0,4,0,0" IsVisible="{Binding IsNotSetUp}">
+                        <StackPanel Orientation="Vertical" Spacing="6" Margin="34,4,0,0" IsVisible="{Binding IsNotSetUp}">
                             <!-- Light steps: dark ink on a yellow highlight (AttentionFillBrush; transparent on dark steps, where the text itself is yellow). -->
                             <Border Background="{DynamicResource AttentionFillBrush}" CornerRadius="4" Padding="6,2" Margin="-6,0,0,0" HorizontalAlignment="Left"
                                     IsVisible="{Binding !JustUsed}">
@@ -295,27 +317,6 @@
                                 Padding="14,6" Cursor="Hand" HorizontalAlignment="Left" />
                         </StackPanel>
                     </StackPanel>
-                    <!-- The card's actions behind one "…", the same menu the wheel rows carry
-                         (#row-actions, #692). This was a bare pencil glyph, which made Edit the only
-                         thing you could see to do to a button and left Clear reachable only by opening
-                         the editor and pressing Clear in there. Clear greys out when nothing is mapped.
-                         Command bindings, not Click handlers: both commands live on the row's own
-                         DataContext, which a flyout inherits. -->
-                    <ctrl:IconButton Grid.Column="2" Icon="{StaticResource IconDotsHorizontal}"
-                                     VerticalAlignment="Center"
-                                     ToolTip.Tip="More options for this action"
-                                     AutomationProperties.Name="More actions">
-                        <ctrl:IconButton.Flyout>
-                            <MenuFlyout>
-                                <MenuItem Header="Edit…" Command="{Binding EditCommand}" />
-                                <MenuItem Header="Clear" Command="{Binding ClearCommand}" />
-                                <!-- TASKS #28: this key's own On/Off. Greyed, with a tooltip, while All buttons is Off. -->
-                                <MenuItem Header="{Binding KeyToggleHeader}" Command="{Binding ToggleKeyCommand}"
-                                          IsVisible="{Binding ShowKeyToggle}"
-                                          ToolTip.Tip="{Binding KeyToggleTip}" ToolTip.ShowOnDisabled="True" />
-                            </MenuFlyout>
-                        </ctrl:IconButton.Flyout>
-                    </ctrl:IconButton>
                 </Grid>
             </ctrl:Entity>
         </DataTemplate>
@@ -1269,6 +1270,15 @@
                             ToolTip.Tip="Clear every ExpressKey action (no action). Asks first." />
                 </Grid>
                 <Border x:Name="ExpressKeysBox" Classes="wacomBox" Grid.IsSharedSizeScope="True" IsVisible="{Binding !NoAuxButtons}" Width="600" HorizontalAlignment="Left">
+                <StackPanel>
+                <!-- V33 (Digital Groceries 2 Dec 2026: "add a helpful text ... saying 'Click a button to chose what it does'" - "that helpful text should
+                     live inside the frame as the first thing at the top"). -->
+                <!-- "Make the hint in yellow": the same bold yellow as the app's other attention lines (yellow text on dark looks, dark text on a
+                     yellow highlight on light ones: AttentionFillBrush / AttentionTextBrush). -->
+                <Border Background="{DynamicResource AttentionFillBrush}" CornerRadius="4" Padding="6,2" Margin="0,2,0,10" HorizontalAlignment="Left">
+                    <TextBlock x:Name="ExpressKeysFrameHint" Text="{Binding ExpressKeysFrameHint}" FontSize="15" FontWeight="Bold"
+                               Foreground="{DynamicResource AttentionTextBrush}" TextWrapping="Wrap" />
+                </Border>
                 <Grid x:Name="ExpressKeysDiagram" Width="574" HorizontalAlignment="Left">
                     <Border Width="64" HorizontalAlignment="Left" CornerRadius="14,0,0,14" BorderThickness="2,2,0,2"
                             BorderBrush="{DynamicResource TextMutedBrush}" Background="{DynamicResource GlassBgBrush}" />
@@ -1278,10 +1288,22 @@
                                 <!-- TASKS #212: the keys are listed in the order they sit (AuxButtonsInPlace), numbered by place;
                                      the first key of a second group (below the ring) has a gap above it. -->
                                 <Grid ColumnDefinitions="64,36,*" Classes="expressKeyRow" Classes.newGroup="{Binding StartsNewGroup}">
-                                    <Border Classes="expressKeyNub" Classes.pressed="{Binding IsPressed}" Width="30" Height="20" CornerRadius="5"
-                                            HorizontalAlignment="Center" VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding Place}" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Border>
+                                    <Button x:Name="KeyNubMenuButton" Theme="{StaticResource LinkButton}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                            ToolTip.Tip="{Binding KeyMenuTip}" AutomationProperties.Name="{Binding Label}">
+                                        <Button.Flyout>
+                                        <MenuFlyout>
+                                <MenuItem Header="Edit…" Command="{Binding EditCommand}" />
+                                <MenuItem Header="Clear" Command="{Binding ClearCommand}" />
+                                <!-- TASKS #28: this key's own On/Off. Greyed, with a tooltip, while All buttons is Off. -->
+                                <MenuItem Header="{Binding KeyToggleHeader}" Command="{Binding ToggleKeyCommand}"
+                                          IsVisible="{Binding ShowKeyToggle}"
+                                          ToolTip.Tip="{Binding KeyToggleTip}" ToolTip.ShowOnDisabled="True" />
+                            </MenuFlyout>
+                                        </Button.Flyout>
+                                        <Border Classes="expressKeyNub" Classes.pressed="{Binding IsPressed}" Width="30" Height="20" CornerRadius="5">
+                                            <TextBlock Text="{Binding Place}" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                    </Button>
                                     <Border Grid.Column="1" Height="1" VerticalAlignment="Center" Margin="-12,0,0,0"
                                             Background="{DynamicResource TextMutedBrush}" />
                                     <ContentControl Grid.Column="2" Content="{Binding}" ContentTemplate="{StaticResource ButtonBindingCard}" />
@@ -1290,6 +1312,7 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </Grid>
+                </StackPanel>
                 </Border>
 
                 <!-- Empty state when the tablet has no auxiliary buttons. -->
@@ -1312,7 +1335,7 @@
                     <TextBlock x:Name="LblExpressKeysBody" TextWrapping="Wrap"
                                Text="ExpressKeys are the buttons on your tablet (not the ones on your pen)." />
                     <TextBlock x:Name="LblExpressKeysChoose" TextWrapping="Wrap"
-                               Text="Click ••• next to a key to choose what it does: a keyboard shortcut, a mouse click or scrolling." />
+                               Text="Click a key's number or name to choose what it does: a keyboard shortcut, a mouse click or scrolling." />
                     <!-- The live highlight is the answer to "which key is Button 3?", and nothing on the
                          tab said it was there. Saying so is the cheapest version of that fix. -->
                     <TextBlock x:Name="LblExpressKeysPress" TextWrapping="Wrap"
@@ -1320,7 +1343,7 @@
                     <TextBlock x:Name="LblExpressKeysEnableNote" TextWrapping="Wrap"
                                Text="Use the All buttons switch to stop every key working, for example if your hand keeps pressing one by accident. Your settings are kept, and the keys work again when you turn it back On." />
                     <TextBlock x:Name="LblExpressKeysKeyNote" TextWrapping="Wrap"
-                               Text="To turn off just one key, click ••• next to it and choose Turn off. A key works only when All buttons and the key are both On." />
+                               Text="To turn off just one key, click its number or name and choose Turn off. A key works only when All buttons and the key are both On." />
                     <TextBlock x:Name="LblExpressKeysPerApp" TextWrapping="Wrap"
                                Text="Your key settings are saved for this tablet. Each application can have its own: pick it in the Application row above." />
                 </StackPanel>

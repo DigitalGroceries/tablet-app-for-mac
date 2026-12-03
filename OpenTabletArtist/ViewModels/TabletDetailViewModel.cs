@@ -2166,6 +2166,9 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         : WheelsAreStrips ? Localizer.Te("tablet.strip.one", "Touch Strip")
         : Localizer.Te("tablet.tab.touch_ring", "Touch Ring");
 
+    /// <summary>V33 (Digital Groceries 2 Dec 2026): the first line inside the ExpressKeys frame.</summary>
+    public string ExpressKeysFrameHint => Localizer.Te("tablet.expresskeys.frame_hint", "Click a button to choose what it does");
+
     /// <summary>V33 #267 / #273: the About box names the part the tablet has (Touch Ring, Dial or Touch Strip).</summary>
     public string WheelAboutTitle => WheelsAreStrips
         ? (HasSeveralRings ? Localizer.Te("tablet.strip.about_many", "About the Touch Strips") : Localizer.Te("tablet.strip.about", "About the Touch Strip"))

@@ -47,10 +47,10 @@ public class V26HelpTextTests
         Assert.True(about.IsEffectivelyVisible);
         var texts = about.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible).Select(t => t.Text).ToList();
         Assert.Contains("ExpressKeys are the buttons on your tablet (not the ones on your pen).", texts);
-        Assert.Contains("Click ••• next to a key to choose what it does: a keyboard shortcut, a mouse click or scrolling.", texts);
+        Assert.Contains("Click a key's number or name to choose what it does: a keyboard shortcut, a mouse click or scrolling.", texts);
         Assert.Contains("Press a key on your tablet to see which row it is.", texts);
         Assert.Contains("Use the All buttons switch to stop every key working, for example if your hand keeps pressing one by accident. Your settings are kept, and the keys work again when you turn it back On.", texts);
-        Assert.Contains("To turn off just one key, click ••• next to it and choose Turn off. A key works only when All buttons and the key are both On.", texts);
+        Assert.Contains("To turn off just one key, click its number or name and choose Turn off. A key works only when All buttons and the key are both On.", texts);
         Assert.Contains("Your key settings are saved for this tablet. Each application can have its own: pick it in the Application row above.", texts);
         w.Close();
     }

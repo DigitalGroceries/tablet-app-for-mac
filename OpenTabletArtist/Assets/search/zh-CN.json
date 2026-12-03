@@ -630,6 +630,11 @@
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
   },
   {
+    "text": "Click a button to choose what it does",
+    "path": "数位板 › 功能 › ExpressKeys",
+    "route": "tablet/ToolFunctionsButton/ButtonsTab"
+  },
+  {
     "text": "按钮 1",
     "path": "数位板 › 功能 › ExpressKeys",
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
@@ -700,7 +705,7 @@
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
   },
   {
-    "text": "点击按键旁的 •••，选择它的功能：键盘快捷键、鼠标点击或滚动。",
+    "text": "点击按键的编号或名称，选择它的功能：键盘快捷键、鼠标点击或滚动。",
     "path": "数位板 › 功能 › ExpressKeys",
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
   },
@@ -715,7 +720,7 @@
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
   },
   {
-    "text": "只想关闭某一个按键时，点击它旁边的 •••，选择“关闭”。只有“所有按键”和该按键都处于开启状态时，按键才会工作。",
+    "text": "只想关闭某一个按键时，点击它的编号或名称，选择“关闭”。只有“所有按键”和该按键都处于开启状态时，按键才会工作。",
     "path": "数位板 › 功能 › ExpressKeys",
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
   },

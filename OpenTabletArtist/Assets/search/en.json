@@ -590,6 +590,11 @@
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
   },
   {
+    "text": "Click a button to choose what it does",
+    "path": "Tablet › Functions › ExpressKeys",
+    "route": "tablet/ToolFunctionsButton/ButtonsTab"
+  },
+  {
     "text": "Button 1",
     "path": "Tablet › Functions › ExpressKeys",
     "route": "tablet/ToolFunctionsButton/ButtonsTab"

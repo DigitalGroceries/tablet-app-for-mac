@@ -590,6 +590,11 @@
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
   },
   {
+    "text": "Click a button to choose what it does",
+    "path": "Tavoletta › Funzioni › ExpressKeys",
+    "route": "tablet/ToolFunctionsButton/ButtonsTab"
+  },
+  {
     "text": "Pulsante 1",
     "path": "Tavoletta › Funzioni › ExpressKeys",
     "route": "tablet/ToolFunctionsButton/ButtonsTab"

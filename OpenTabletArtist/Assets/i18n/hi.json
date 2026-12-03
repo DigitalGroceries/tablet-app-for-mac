@@ -374,7 +374,7 @@
   "tablet.eraser.pressure_shared": "दबाव संवेदनशीलता पेन के साथ साझा है।",
   "tablet.expresskeys.enable": "सभी बटन",
   "tablet.expresskeys.body": "ExpressKeys आपके टैबलेट पर लगे बटन हैं (आपके पेन पर लगे बटन नहीं)।",
-  "tablet.expresskeys.choose_hint": "कोई की क्या करे, यह चुनने के लिए उसके पास ••• पर क्लिक करें: कीबोर्ड शॉर्टकट, माउस क्लिक या स्क्रॉल।",
+  "tablet.expresskeys.choose_hint": "कोई की क्या करे, यह चुनने के लिए उसके नंबर या नाम पर क्लिक करें: कीबोर्ड शॉर्टकट, माउस क्लिक या स्क्रॉल।",
   "tablet.not_set_up": "सेट नहीं है",
   "tablet.not_set_up.choose": "चुनें कि यह क्या करे…",
   "tablet.not_set_up.used": "आपने अभी इसे इस्तेमाल किया। यह अभी कुछ नहीं करता।",
@@ -640,7 +640,7 @@
   "tablet.expresskeys.key_turn_off": "बंद करें",
   "tablet.expresskeys.key_turn_on": "चालू करें",
   "tablet.expresskeys.key_needs_all": "पहले \"सभी बटन\" चालू करें",
-  "tablet.expresskeys.key_note": "सिर्फ़ एक ExpressKey बंद करने के लिए, उसके बगल में ••• पर क्लिक करें और \"बंद करें\" चुनें। कोई ExpressKey तभी काम करती है जब \"सभी बटन\" और वह ExpressKey, दोनों चालू हों।",
+  "tablet.expresskeys.key_note": "सिर्फ़ एक ExpressKey बंद करने के लिए, उसके नंबर या नाम पर क्लिक करें और \"बंद करें\" चुनें। कोई ExpressKey तभी काम करती है जब \"सभी बटन\" और वह ExpressKey, दोनों चालू हों।",
   "tablet.ring.enable_all": "Touch Rings",
   "tablet.ring.about_enable_all": "सभी रिंग रोकने के लिए Touch Rings को बंद करें, या हर रिंग का अपना चालू/बंद इस्तेमाल करें। आपकी सेटिंग्स बनी रहती हैं।",
   "tablet.strip.enable": "Touch Strip",
@@ -909,5 +909,7 @@
   "report.key_order": "जोड़ें कि मेरे टैबलेट पर बटन कहाँ हैं (\"मेरे बटन सेट करें\" से)",
   "report.key_order.help": "इससे हमें यह टैबलेट मॉडल सबके लिए सही बनाने में मदद मिलती है। इसमें मॉडल का नाम और बटन नंबर हैं, आपके बारे में कुछ नहीं।",
   "tablet.key.name_hint": "Custom label",
-  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back."
+  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back.",
+  "tablet.key.menu_tip": "Click to change, clear or turn off this key",
+  "tablet.expresskeys.frame_hint": "Click a button to choose what it does"
 }

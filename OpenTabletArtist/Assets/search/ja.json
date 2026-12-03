@@ -630,6 +630,11 @@
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
   },
   {
+    "text": "Click a button to choose what it does",
+    "path": "タブレット › ファンクション › ExpressKeys",
+    "route": "tablet/ToolFunctionsButton/ButtonsTab"
+  },
+  {
     "text": "ボタン 1",
     "path": "タブレット › ファンクション › ExpressKeys",
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
@@ -700,7 +705,7 @@
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
   },
   {
-    "text": "キーの横の ••• をクリックして、そのキーの動作を選びます：キーボードショートカット、マウスクリック、スクロール。",
+    "text": "キーの番号または名前をクリックして、そのキーの動作を選びます：キーボードショートカット、マウスクリック、スクロール。",
     "path": "タブレット › ファンクション › ExpressKeys",
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
   },

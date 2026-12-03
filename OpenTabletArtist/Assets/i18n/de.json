@@ -370,7 +370,7 @@
   "tablet.eraser.pressure_shared": "Die Druckempfindlichkeit wird mit dem Stift geteilt.",
   "tablet.expresskeys.enable": "Alle Tasten",
   "tablet.expresskeys.body": "ExpressKeys sind die Tasten an deinem Tablet (nicht die am Stift).",
-  "tablet.expresskeys.choose_hint": "Klicke neben einer Taste auf •••, um festzulegen, was sie tut: ein Tastenkürzel, ein Mausklick oder Scrollen.",
+  "tablet.expresskeys.choose_hint": "Klicke auf die Nummer oder den Namen einer Taste, um festzulegen, was sie tut: ein Tastenkürzel, ein Mausklick oder Scrollen.",
   "tablet.not_set_up": "Nicht eingerichtet",
   "tablet.not_set_up.choose": "Funktion wählen …",
   "tablet.not_set_up.used": "Du hast das gerade benutzt. Noch ist keine Funktion zugewiesen.",
@@ -631,7 +631,7 @@
   "tablet.expresskeys.key_turn_off": "Ausschalten",
   "tablet.expresskeys.key_turn_on": "Einschalten",
   "tablet.expresskeys.key_needs_all": "Schalte zuerst „Alle Tasten“ ein",
-  "tablet.expresskeys.key_note": "Um nur eine Taste auszuschalten, klicke neben ihr auf ••• und wähle „Ausschalten“. Eine Taste funktioniert nur, wenn „Alle Tasten“ und die Taste selbst eingeschaltet sind.",
+  "tablet.expresskeys.key_note": "Um nur eine Taste auszuschalten, klicke auf ihre Nummer oder ihren Namen und wähle „Ausschalten“. Eine Taste funktioniert nur, wenn „Alle Tasten“ und die Taste selbst eingeschaltet sind.",
   "tablet.ring.enable_all": "Touch-Ringe",
   "tablet.ring.about_enable_all": "Schalte „Touch-Ringe“ aus, um alle Ringe zu pausieren, oder nutze den eigenen Ein/Aus-Schalter jedes Rings. Deine Einstellungen bleiben erhalten.",
   "tablet.strip.enable": "Touch Strip",
@@ -909,5 +909,7 @@
   "report.key_order": "Hinzufügen, wo die Tasten auf meinem Tablet sitzen (aus „Meine Tasten einrichten“)",
   "report.key_order.help": "Das hilft uns, dieses Tablet-Modell für alle richtig zu zeichnen. Es enthält den Modellnamen und Tastennummern, nichts über dich.",
   "tablet.key.name_hint": "Custom label",
-  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back."
+  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back.",
+  "tablet.key.menu_tip": "Click to change, clear or turn off this key",
+  "tablet.expresskeys.frame_hint": "Click a button to choose what it does"
 }

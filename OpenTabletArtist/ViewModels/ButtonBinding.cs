@@ -46,6 +46,7 @@ public partial class ButtonBinding : ObservableObject
             OnPropertyChanged(nameof(NameHint));
             OnPropertyChanged(nameof(NameKeysTip));
             OnPropertyChanged(nameof(NameBoxName));
+            OnPropertyChanged(nameof(KeyMenuTip));
             OnPropertyChanged(nameof(KeyToggleHeader));
             OnPropertyChanged(nameof(KeyToggleTip));
             OnPropertyChanged(nameof(NotSetUpText));
@@ -121,6 +122,9 @@ public partial class ButtonBinding : ObservableObject
     /// <summary>What a screen reader says for the box: "Button 1 label".</summary>
     public string NameBoxName => $"{Label} – {NameHint}";
     public int NameMaxLength => KeyNameStore.MaxLength;
+
+    /// <summary>V33: the key's number, icon and name open its menu (the "•••" is gone).</summary>
+    public string KeyMenuTip => Localizer.Te("tablet.key.menu_tip", "Click to change, clear or turn off this key");
 
     /// <summary>Keep <paramref name="name"/> (null or blank removes it) and show it.</summary>
     public async Task SetNameAsync(string? name)

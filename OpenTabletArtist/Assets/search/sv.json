@@ -590,6 +590,11 @@
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
   },
   {
+    "text": "Click a button to choose what it does",
+    "path": "Ritplatta › Funktioner › ExpressKeys",
+    "route": "tablet/ToolFunctionsButton/ButtonsTab"
+  },
+  {
     "text": "Knapp 1",
     "path": "Ritplatta › Funktioner › ExpressKeys",
     "route": "tablet/ToolFunctionsButton/ButtonsTab"

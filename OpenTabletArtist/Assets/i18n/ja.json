@@ -370,7 +370,7 @@
   "tablet.eraser.pressure_shared": "筆圧感知はペンと共通です。",
   "tablet.expresskeys.enable": "すべてのボタン",
   "tablet.expresskeys.body": "ExpressKeys は、タブレット本体のボタンです（ペンのボタンではありません）。",
-  "tablet.expresskeys.choose_hint": "キーの横の ••• をクリックして、そのキーの動作を選びます：キーボードショートカット、マウスクリック、スクロール。",
+  "tablet.expresskeys.choose_hint": "キーの番号または名前をクリックして、そのキーの動作を選びます：キーボードショートカット、マウスクリック、スクロール。",
   "tablet.not_set_up": "未設定",
   "tablet.not_set_up.choose": "動作を選ぶ…",
   "tablet.not_set_up.used": "今操作しましたが、まだ何も設定されていません。",
@@ -631,7 +631,7 @@
   "tablet.expresskeys.key_turn_off": "オフにする",
   "tablet.expresskeys.key_turn_on": "オンにする",
   "tablet.expresskeys.key_needs_all": "先に「すべてのボタン」をオンにしてください",
-  "tablet.expresskeys.key_note": "キーを1つだけオフにするには、そのキーの横の ••• をクリックして「オフにする」を選びます。「すべてのボタン」とそのキーの両方がオンのときだけ、キーは動作します。",
+  "tablet.expresskeys.key_note": "キーを1つだけオフにするには、そのキーの番号または名前をクリックして「オフにする」を選びます。「すべてのボタン」とそのキーの両方がオンのときだけ、キーは動作します。",
   "tablet.ring.enable_all": "タッチリング",
   "tablet.ring.about_enable_all": "「タッチリング」をオフにすると、すべてのリングを一時停止します。リングごとのオン/オフも使えます。設定は残ります。",
   "tablet.strip.enable": "タッチストリップ",
@@ -909,5 +909,7 @@
   "report.key_order": "タブレットのボタンの位置を追加する（「ボタンを設定」から）",
   "report.key_order.help": "このタブレットの機種をみんなのために正しく描くのに役立ちます。機種名とボタン番号だけで、あなたに関する情報は含みません。",
   "tablet.key.name_hint": "Custom label",
-  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back."
+  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back.",
+  "tablet.key.menu_tip": "Click to change, clear or turn off this key",
+  "tablet.expresskeys.frame_hint": "Click a button to choose what it does"
 }

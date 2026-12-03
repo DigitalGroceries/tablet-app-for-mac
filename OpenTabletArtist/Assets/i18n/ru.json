@@ -370,7 +370,7 @@
   "tablet.eraser.pressure_shared": "Чувствительность к давлению общая с пером.",
   "tablet.expresskeys.enable": "Все кнопки",
   "tablet.expresskeys.body": "ExpressKeys — это кнопки на вашем планшете (не на пере).",
-  "tablet.expresskeys.choose_hint": "Нажмите ••• рядом с клавишей, чтобы выбрать, что она делает: сочетание клавиш, щелчок мыши или прокрутку.",
+  "tablet.expresskeys.choose_hint": "Нажмите на номер или название клавиши, чтобы выбрать, что она делает: сочетание клавиш, щелчок мыши или прокрутку.",
   "tablet.not_set_up": "Не настроено",
   "tablet.not_set_up.choose": "Выберите действие…",
   "tablet.not_set_up.used": "Вы только что это использовали. Пока это ничего не делает.",
@@ -631,7 +631,7 @@
   "tablet.expresskeys.key_turn_off": "Выключить",
   "tablet.expresskeys.key_turn_on": "Включить",
   "tablet.expresskeys.key_needs_all": "Сначала включите «Все кнопки»",
-  "tablet.expresskeys.key_note": "Чтобы выключить только одну клавишу, нажмите ••• рядом с ней и выберите «Выключить». Клавиша работает, только когда включены и «Все кнопки», и сама клавиша.",
+  "tablet.expresskeys.key_note": "Чтобы выключить только одну клавишу, нажмите на её номер или название и выберите «Выключить». Клавиша работает, только когда включены и «Все кнопки», и сама клавиша.",
   "tablet.ring.enable_all": "Тач-ринги",
   "tablet.ring.about_enable_all": "Выключите «Тач-ринги», чтобы приостановить все кольца, или используйте собственный переключатель каждого кольца. Настройки сохранятся.",
   "tablet.strip.enable": "Сенсорная полоса",
@@ -909,5 +909,7 @@
   "report.key_order": "Добавить расположение кнопок моего планшета (из «Настроить мои кнопки»)",
   "report.key_order.help": "Это помогает нам правильно нарисовать эту модель планшета для всех. Здесь только название модели и номера кнопок, ничего о вас.",
   "tablet.key.name_hint": "Custom label",
-  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back."
+  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back.",
+  "tablet.key.menu_tip": "Click to change, clear or turn off this key",
+  "tablet.expresskeys.frame_hint": "Click a button to choose what it does"
 }

@@ -374,7 +374,7 @@
   "tablet.eraser.pressure_shared": "Usikivu wa shinikizo unashirikiwa na Kalamu.",
   "tablet.expresskeys.enable": "Vitufe vyote",
   "tablet.expresskeys.body": "ExpressKeys ni vitufe vilivyo kwenye kibao chako (si vile vilivyo kwenye kalamu yako).",
-  "tablet.expresskeys.choose_hint": "Bofya ••• kando ya kitufe ili kuchagua kinachofanya: njia ya mkato ya kibodi, kubofya kipanya au kusogeza.",
+  "tablet.expresskeys.choose_hint": "Bofya nambari au jina la kitufe ili kuchagua kinachofanya: njia ya mkato ya kibodi, kubofya kipanya au kusogeza.",
   "tablet.not_set_up": "Haijawekwa",
   "tablet.not_set_up.choose": "Chagua kitakachofanya…",
   "tablet.not_set_up.used": "Umetumia hiki sasa hivi. Bado hakifanyi chochote.",
@@ -640,7 +640,7 @@
   "tablet.expresskeys.key_turn_off": "Zima",
   "tablet.expresskeys.key_turn_on": "Washa",
   "tablet.expresskeys.key_needs_all": "Washa Vitufe vyote kwanza",
-  "tablet.expresskeys.key_note": "Ili kuzima kitufe kimoja tu, bofya ••• kando yake na uchague Zima. Kitufe hufanya kazi tu wakati Vitufe vyote na kitufe hicho vimewashwa vyote viwili.",
+  "tablet.expresskeys.key_note": "Ili kuzima kitufe kimoja tu, bofya nambari au jina lake na uchague Zima. Kitufe hufanya kazi tu wakati Vitufe vyote na kitufe hicho vimewashwa vyote viwili.",
   "tablet.ring.enable_all": "Touch Ring zote",
   "tablet.ring.about_enable_all": "Zima Touch Ring zote ili kusitisha kila moja, au tumia Washa/Zima ya kila Touch Ring. Mipangilio yako haipotei.",
   "tablet.strip.enable": "Touch Strip",
@@ -909,5 +909,7 @@
   "report.key_order": "Ongeza mahali vitufe vilipo kwenye kibao changu (kutoka \"Weka vitufe vyangu\")",
   "report.key_order.help": "Inatusaidia kuchora modeli hii ya kibao vizuri kwa kila mtu. Ina jina la modeli na namba za vitufe, hakuna chochote kukuhusu.",
   "tablet.key.name_hint": "Custom label",
-  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back."
+  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back.",
+  "tablet.key.menu_tip": "Click to change, clear or turn off this key",
+  "tablet.expresskeys.frame_hint": "Click a button to choose what it does"
 }

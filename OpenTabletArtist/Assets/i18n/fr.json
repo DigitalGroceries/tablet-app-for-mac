@@ -370,7 +370,7 @@
   "tablet.eraser.pressure_shared": "La sensibilité à la pression est partagée avec le stylet.",
   "tablet.expresskeys.enable": "Tous les boutons",
   "tablet.expresskeys.body": "Les ExpressKeys sont les boutons de votre tablette (pas ceux du stylet).",
-  "tablet.expresskeys.choose_hint": "Cliquez sur ••• à côté d'une touche pour choisir ce qu'elle fait : un raccourci clavier, un clic de souris ou un défilement.",
+  "tablet.expresskeys.choose_hint": "Cliquez sur le numéro ou le nom d'une touche pour choisir ce qu'elle fait : un raccourci clavier, un clic de souris ou un défilement.",
   "tablet.not_set_up": "Non configuré",
   "tablet.not_set_up.choose": "Choisir son action…",
   "tablet.not_set_up.used": "Vous venez de l'utiliser. Aucune action n'y est encore associée.",
@@ -631,7 +631,7 @@
   "tablet.expresskeys.key_turn_off": "Désactiver",
   "tablet.expresskeys.key_turn_on": "Activer",
   "tablet.expresskeys.key_needs_all": "Activez d'abord « Tous les boutons »",
-  "tablet.expresskeys.key_note": "Pour désactiver une seule touche, cliquez sur ••• à côté d'elle et choisissez « Désactiver ». Une touche ne fonctionne que si « Tous les boutons » et la touche elle-même sont activés.",
+  "tablet.expresskeys.key_note": "Pour désactiver une seule touche, cliquez sur son numéro ou son nom et choisissez « Désactiver ». Une touche ne fonctionne que si « Tous les boutons » et la touche elle-même sont activés.",
   "tablet.ring.enable_all": "Anneaux tactiles",
   "tablet.ring.about_enable_all": "Désactivez « Anneaux tactiles » pour mettre tous les anneaux en pause, ou utilisez l'interrupteur propre à chaque anneau. Vos réglages sont conservés.",
   "tablet.strip.enable": "Bande tactile",
@@ -909,5 +909,7 @@
   "report.key_order": "Ajouter où se trouvent les boutons de ma tablette (depuis « Configurer mes boutons »)",
   "report.key_order.help": "Cela nous aide à dessiner correctement ce modèle de tablette pour tout le monde. Il contient le nom du modèle et des numéros de boutons, rien sur vous.",
   "tablet.key.name_hint": "Custom label",
-  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back."
+  "tablet.key.name_keys": "Type a name for this key. Return keeps it, Escape puts the old one back.",
+  "tablet.key.menu_tip": "Click to change, clear or turn off this key",
+  "tablet.expresskeys.frame_hint": "Click a button to choose what it does"
 }

@@ -590,6 +590,11 @@
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
   },
   {
+    "text": "Click a button to choose what it does",
+    "path": "Kibao › Vitendo › ExpressKeys",
+    "route": "tablet/ToolFunctionsButton/ButtonsTab"
+  },
+  {
     "text": "Kitufe cha 1",
     "path": "Kibao › Vitendo › ExpressKeys",
     "route": "tablet/ToolFunctionsButton/ButtonsTab"
