@@ -25,6 +25,11 @@ case "$BETA" in 0|no|"") ;; yes) INFO="$VER-beta" ;; *) INFO="$VER-beta$BETA" ;;
 # number (the team counts builds in its own notes, not in the app). Never publish a test build.
 TEST=${TEST:-}
 [ -z "$TEST" ] || { [ "$BETA" = 0 ] || [ "$BETA" = no ] || [ -z "$BETA" ] || { echo "TEST and BETA can't be used together." >&2; exit 1; }; INFO="$VER-test"; }
+# Digital Groceries, 3 Dec 2026 ("How it is possible for the in-app manual to be skipped from update for so many versions that is still
+# on v30?"): the manual's first line names the version by hand, and Versions 31, 32 and 33 test builds went out saying "App version 30."
+# No build (test or release) is packed until that line names this version.
+MANUAL_MD="$(cd "$(dirname "$0")/.." && pwd)/OpenTabletArtist/Assets/manual/manual.md"
+grep -q "^App version $VER\. " "$MANUAL_MD" || { echo "The user manual's first line must say \"App version $VER.\" (TABLET-APP-RELEASE-STEPS step 9a). Update OpenTabletArtist/Assets/manual/manual.md. Nothing is packed." >&2; exit 1; }
 # Digital Groceries, 16 Nov 2026: no release without every test suite passing. Only an unpublished TEST build may skip them.
 # Release pack (Digital Groceries, 2 Dec 2026: the Version 32 pack took over an hour because it ran every suite again).
 # GitHub's "build" workflow runs all 7 suites on every push (Linux: all of them, sweep included; macOS: all but the sweep).

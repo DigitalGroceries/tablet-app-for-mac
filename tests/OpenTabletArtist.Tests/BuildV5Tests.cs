@@ -26,7 +26,9 @@ public class BuildV5Tests
     {
         var m = File.ReadAllText(Path.Combine(Root(), "OpenTabletArtist", "Assets", "manual", "manual.md"));
         Assert.DoesNotContain("Z" + "ak", m);
-        Assert.Contains("App version 30", m);   // the cover line follows the app version (V30 build 3, task list L6.7)
+        // The cover line names the version (V30 build 3, task list L6.7). Digital Groceries 3 Dec 2026: this test used to insist on
+        // "App version 30", so the line was never moved on; the number is now checked where it is known, by the pack (step 9a).
+        Assert.Matches(@"(?m)^App version \d+\. British English\.", m);
         Assert.Contains("PTH-650", m);           // L6.7: the tablets users told us work are named
         Assert.Contains("macOS 27.0.1", m);
     }
