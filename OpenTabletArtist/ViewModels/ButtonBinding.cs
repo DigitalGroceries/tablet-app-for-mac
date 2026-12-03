@@ -22,8 +22,11 @@ public partial class ButtonBinding : ObservableObject
     public ButtonBinding(int index, AuxBinding binding, bool isOtherBinding, string otherLabel,
         bool canEdit, Func<int, AuxBinding, Task>? applyBinding, string? label = null,
         Func<AuxBinding, string, Task<AuxBinding?>>? editBinding = null,
-        bool? keyOn = null, bool allButtonsOn = true, Func<int, bool, Task>? applyKeyOn = null)
+        bool? keyOn = null, bool allButtonsOn = true, Func<int, bool, Task>? applyKeyOn = null,
+        string? customName = null, Func<int, string?, Task<string?>>? applyName = null)
     {
+        _customName = KeyNameStore.Clean(customName);
+        _applyName = applyName;
         _keyOn = keyOn ?? true;
         ShowKeyToggle = keyOn != null;
         AllButtonsOn = allButtonsOn;
@@ -39,6 +42,12 @@ public partial class ButtonBinding : ObservableObject
         Localizer.LanguageChanged += () =>
         {
             OnPropertyChanged(nameof(Label));
+            OnPropertyChanged(nameof(SummaryLine));
+            OnPropertyChanged(nameof(NameMenuHeader));
+            OnPropertyChanged(nameof(RemoveNameHeader));
+            OnPropertyChanged(nameof(NameHint));
+            OnPropertyChanged(nameof(NameSaveText));
+            OnPropertyChanged(nameof(NameCancelText));
             OnPropertyChanged(nameof(KeyToggleHeader));
             OnPropertyChanged(nameof(KeyToggleTip));
             OnPropertyChanged(nameof(NotSetUpText));
@@ -83,7 +92,68 @@ public partial class ButtonBinding : ObservableObject
     public int Index { get; }
     private readonly string? _label;
     /// <summary>Row title. Defaults to localised "Button N"; wheel rows pass a custom label (the direction).</summary>
-    public string Label => _label ?? ButtonLabel(Place);
+    public string Label => _label ?? _customName ?? ButtonLabel(Place);
+
+    // ── V33 #286: the user's own name for this key ("Play / Stop"), kept per table (KeyNameStore) ──
+    private string? _customName;
+    private readonly Func<int, string?, Task<string?>>? _applyName;
+
+    /// <summary>The user's own name for this key, or null.</summary>
+    public string? CustomName => _customName;
+    public bool HasCustomName => _customName != null;
+
+    /// <summary>The line under the title: the shortcut, with "Button N · " in front once the key has its own name,
+    /// so the number is still there to find the key on the tablet.</summary>
+    public string SummaryLine => HasCustomName && _label == null ? $"{ButtonLabel(Place)} · {Summary}" : Summary;
+
+    /// <summary>The "•••" menu offers naming on ExpressKeys cards (not on the ring's direction rows).</summary>
+    public bool ShowNameItem => ShowKeyToggle && CanEdit && _applyName != null;
+    public bool ShowRemoveName => ShowNameItem && HasCustomName;
+    public string NameMenuHeader => HasCustomName
+        ? Localizer.Te("tablet.key.rename", "Rename this key…")
+        : Localizer.Te("tablet.key.name", "Name this key…");
+    public string RemoveNameHeader => Localizer.Te("tablet.key.name_remove", "Remove the name");
+    public string NameHint => Localizer.Te("tablet.key.name_hint", "A name for this key, e.g. Play / Stop");
+    public string NameSaveText => Localizer.Te("tablet.key.name_save", "Save");
+    public string NameCancelText => Localizer.Te("tablet.key.name_cancel", "Cancel");
+    public int NameMaxLength => KeyNameStore.MaxLength;
+
+    /// <summary>The name box is open under the title.</summary>
+    [ObservableProperty] private bool _isNaming;
+    [ObservableProperty] private string _nameDraft = "";
+
+    [RelayCommand]
+    private void StartNaming()
+    {
+        if (!ShowNameItem) return;
+        NameDraft = _customName ?? "";
+        IsNaming = true;
+    }
+
+    [RelayCommand]
+    private void CancelNaming() => IsNaming = false;
+
+    [RelayCommand]
+    private async Task SaveName()
+    {
+        IsNaming = false;
+        await SetNameAsync(NameDraft);
+    }
+
+    [RelayCommand]
+    private async Task RemoveName() => await SetNameAsync(null);
+
+    /// <summary>Keep <paramref name="name"/> (null or blank removes it) and show it.</summary>
+    public async Task SetNameAsync(string? name)
+    {
+        var kept = KeyNameStore.Clean(name);
+        if (_applyName != null) kept = await _applyName(Index, kept);
+        if (kept == _customName) return;
+        _customName = kept;
+        OnPropertyChanged(nameof(CustomName)); OnPropertyChanged(nameof(HasCustomName));
+        OnPropertyChanged(nameof(Label)); OnPropertyChanged(nameof(SummaryLine));
+        OnPropertyChanged(nameof(ShowRemoveName)); OnPropertyChanged(nameof(NameMenuHeader));
+    }
 
     // ── TASKS #212: where the key sits ──
     private int _place;
@@ -100,6 +170,7 @@ public partial class ButtonBinding : ObservableObject
             _place = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(Label));
+            OnPropertyChanged(nameof(SummaryLine));
         }
     }
 
@@ -159,7 +230,7 @@ public partial class ButtonBinding : ObservableObject
         if (binding == _applied) return;        // no change
         var before = _applied;
         _applied = binding;
-        OnPropertyChanged(nameof(Summary)); OnPropertyChanged(nameof(IsNotSetUp)); OnPropertyChanged(nameof(ShowSummary));
+        OnPropertyChanged(nameof(Summary)); OnPropertyChanged(nameof(SummaryLine)); OnPropertyChanged(nameof(IsNotSetUp)); OnPropertyChanged(nameof(ShowSummary));
         OnPropertyChanged(nameof(KeysText));
         ClearCommand.NotifyCanExecuteChanged();
         if (_applyBinding != null) await _applyBinding(Index, binding);
@@ -184,7 +255,7 @@ public partial class ButtonBinding : ObservableObject
         if (binding == _applied && !IsOtherBinding) return;
         _applied = binding;
         IsOtherBinding = false;
-        OnPropertyChanged(nameof(Summary)); OnPropertyChanged(nameof(IsNotSetUp)); OnPropertyChanged(nameof(ShowSummary));
+        OnPropertyChanged(nameof(Summary)); OnPropertyChanged(nameof(SummaryLine)); OnPropertyChanged(nameof(IsNotSetUp)); OnPropertyChanged(nameof(ShowSummary));
         OnPropertyChanged(nameof(KeysText));
         ClearCommand.NotifyCanExecuteChanged();
         if (_applyBinding != null) await _applyBinding(Index, binding);
@@ -196,7 +267,7 @@ public partial class ButtonBinding : ObservableObject
     {
         _applied = binding;
         IsOtherBinding = false;
-        OnPropertyChanged(nameof(Summary)); OnPropertyChanged(nameof(IsNotSetUp)); OnPropertyChanged(nameof(ShowSummary));
+        OnPropertyChanged(nameof(Summary)); OnPropertyChanged(nameof(SummaryLine)); OnPropertyChanged(nameof(IsNotSetUp)); OnPropertyChanged(nameof(ShowSummary));
         OnPropertyChanged(nameof(KeysText));
         ClearCommand.NotifyCanExecuteChanged();
     }
@@ -213,7 +284,7 @@ public partial class ButtonBinding : ObservableObject
         _applied = AuxBinding.Unbound;
         IsOtherBinding = false;
         OtherLabel = "";
-        OnPropertyChanged(nameof(Summary)); OnPropertyChanged(nameof(IsNotSetUp)); OnPropertyChanged(nameof(ShowSummary));
+        OnPropertyChanged(nameof(Summary)); OnPropertyChanged(nameof(SummaryLine)); OnPropertyChanged(nameof(IsNotSetUp)); OnPropertyChanged(nameof(ShowSummary));
         OnPropertyChanged(nameof(KeysText));
         ClearCommand.NotifyCanExecuteChanged();
         if (_applyBinding != null) await _applyBinding(Index, _applied);

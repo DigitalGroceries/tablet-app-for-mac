@@ -907,5 +907,11 @@
   "keymap.group_power": "Бутон за захранване",
   "keymap.page_tip": "Покажете на приложението къде се намира всеки бутон на таблета, бутон по бутон. След това бутоните се показват в този ред.",
   "report.key_order": "Добави къде се намират бутоните на таблета ми (от „Настрой бутоните ми“)",
-  "report.key_order.help": "Помага ни да нарисуваме правилно този модел таблет за всички. Съдържа името на модела и номерата на бутоните, нищо за вас."
+  "report.key_order.help": "Помага ни да нарисуваме правилно този модел таблет за всички. Съдържа името на модела и номерата на бутоните, нищо за вас.",
+  "tablet.key.name": "Name this key…",
+  "tablet.key.rename": "Rename this key…",
+  "tablet.key.name_remove": "Remove the name",
+  "tablet.key.name_hint": "A name for this key, e.g. Play / Stop",
+  "tablet.key.name_save": "Save",
+  "tablet.key.name_cancel": "Cancel"
 }

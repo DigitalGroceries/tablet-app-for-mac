@@ -907,5 +907,11 @@
   "keymap.group_power": "पावर बटन",
   "keymap.page_tip": "ऐप को दिखाएँ कि आपके टैबलेट पर हर बटन कहाँ है, एक-एक बटन करके। फिर बटन उसी क्रम में दिखते हैं।",
   "report.key_order": "जोड़ें कि मेरे टैबलेट पर बटन कहाँ हैं (\"मेरे बटन सेट करें\" से)",
-  "report.key_order.help": "इससे हमें यह टैबलेट मॉडल सबके लिए सही बनाने में मदद मिलती है। इसमें मॉडल का नाम और बटन नंबर हैं, आपके बारे में कुछ नहीं।"
+  "report.key_order.help": "इससे हमें यह टैबलेट मॉडल सबके लिए सही बनाने में मदद मिलती है। इसमें मॉडल का नाम और बटन नंबर हैं, आपके बारे में कुछ नहीं।",
+  "tablet.key.name": "Name this key…",
+  "tablet.key.rename": "Rename this key…",
+  "tablet.key.name_remove": "Remove the name",
+  "tablet.key.name_hint": "A name for this key, e.g. Play / Stop",
+  "tablet.key.name_save": "Save",
+  "tablet.key.name_cancel": "Cancel"
 }

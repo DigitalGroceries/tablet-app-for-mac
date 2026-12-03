@@ -2105,6 +2105,15 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         return AuxKeyOffStore.ScopeKey(tablet);
     }
 
+    /// <summary>V33 #286: keep the user's own name for ExpressKey <paramref name="button"/> (1-based) in the table on screen.
+    /// Names live only in the app's settings; the driver never needs them.</summary>
+    internal Task<string?> SetAuxKeyNameAsync(int button, string? name)
+    {
+        var kept = KeyNameStore.Set(KeyNameStore.ScopeOf(AuxKeyOffScope()), button, name);
+        AppLog.Info(kept == null ? $"Key {button}: name removed." : $"Key {button}: named \"{kept}\".");
+        return Task.FromResult(kept);
+    }
+
     private async Task SetAuxKeyOnAsync(int buttonIndex, bool on)
     {
         if (!AuxButtonsEnabled) return; // greyed in the menu; Turn on All buttons first

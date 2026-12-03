@@ -907,5 +907,11 @@
   "keymap.group_power": "Power button",
   "keymap.page_tip": "Show the app where each key sits on your tablet, one key at a time. The keys are then listed in that order.",
   "report.key_order": "Add where the buttons sit on my tablet (from \"Set up my buttons\")",
-  "report.key_order.help": "It helps us draw this tablet model correctly for everyone. It holds the tablet's model name and key numbers, nothing about you."
+  "report.key_order.help": "It helps us draw this tablet model correctly for everyone. It holds the tablet's model name and key numbers, nothing about you.",
+  "tablet.key.name": "Name this key…",
+  "tablet.key.rename": "Rename this key…",
+  "tablet.key.name_remove": "Remove the name",
+  "tablet.key.name_hint": "A name for this key, e.g. Play / Stop",
+  "tablet.key.name_save": "Save",
+  "tablet.key.name_cancel": "Cancel"
 }

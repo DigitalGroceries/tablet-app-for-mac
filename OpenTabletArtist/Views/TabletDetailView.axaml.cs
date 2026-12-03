@@ -28,6 +28,23 @@ public partial class TabletDetailView : UserControl, ITabbedContent
 {
     private Screens? _screens;
 
+    // V33 #286: the key name box takes the typing as soon as it opens, with the old name selected.
+    static TabletDetailView()
+    {
+        Visual.IsVisibleProperty.Changed.AddClassHandler<StackPanel>((panel, _) =>
+        {
+            if (panel.Name != "KeyNameEditor" || !panel.IsVisible) return;
+            Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+            {
+                if (panel.GetVisualDescendants().OfType<TextBox>().FirstOrDefault() is { } box)
+                {
+                    box.Focus();
+                    box.SelectAll();
+                }
+            }, Avalonia.Threading.DispatcherPriority.Input);
+        });
+    }
+
     public TabletDetailView()
     {
         InitializeComponent();

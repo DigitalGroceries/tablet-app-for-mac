@@ -183,6 +183,7 @@ public partial class TabletDetailViewModel
         var canEditAux = _applyAction != null && AuxButtonsEnabled;
         // TASKS #28: an Off key's table entry is empty; what it will do again once it is On is kept aside.
         var off = AuxKeyOffStore.Load(AuxKeyOffScope());
+        var names = KeyNameStore.Load(KeyNameStore.ScopeOf(AuxKeyOffScope()));   // V33 #286
         var newAuxButtons = new System.Collections.Generic.List<ButtonBinding>();
         for (int i = 0; i < auxStores.Count; i++)
         {
@@ -207,7 +208,9 @@ public partial class TabletDetailViewModel
                 editBinding: dial != null ? edit : _editBinding,
                 keyOn: AuxKeyOffStore.IsOn(off, i + 1),
                 allButtonsOn: AuxButtonsEnabled,
-                applyKeyOn: SetAuxKeyOnAsync));
+                applyKeyOn: SetAuxKeyOnAsync,
+                customName: names.GetValueOrDefault(i + 1),
+                applyName: SetAuxKeyNameAsync));
         }
         AuxButtons = newAuxButtons;
         AuxButtonsInPlace = KeysInPlace(newAuxButtons, KeyOrderStore.Load(_profile.Tablet),
@@ -240,6 +243,8 @@ public partial class TabletDetailViewModel
         // TASKS #28: the new application starts as a copy of All, so All's Off keys are Off there too.
         if (isNew)
             AuxKeyOffStore.CopyScope(AuxKeyOffStore.ScopeKey(tablet), AuxKeyOffStore.ScopeKey(tablet, appBundleId: candidate.BundleId));
+            KeyNameStore.CopyScope(KeyNameStore.ScopeOf(AuxKeyOffStore.ScopeKey(tablet)),
+                KeyNameStore.ScopeOf(AuxKeyOffStore.ScopeKey(tablet, appBundleId: candidate.BundleId)));   // V33 #286
         LoadAppProfiles();
         SelectedAppBundleId = candidate.BundleId;
         PerAppBindingRuntime.Shared?.Kick();
@@ -381,4 +386,5 @@ public sealed partial class AppProfileTile : ObservableObject
         DisplayName = string.IsNullOrWhiteSpace(p.DisplayName) ? p.BundleId : p.DisplayName,
         AppPath = p.AppPath ?? "",
     };
+
 }

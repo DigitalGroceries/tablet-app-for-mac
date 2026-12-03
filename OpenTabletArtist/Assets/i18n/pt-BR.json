@@ -907,5 +907,11 @@
   "keymap.group_power": "Botão liga/desliga",
   "keymap.page_tip": "Mostre ao app onde fica cada botão da sua mesa digitalizadora, um botão de cada vez. Depois os botões são listados nessa ordem.",
   "report.key_order": "Adicionar onde ficam os botões da minha mesa digitalizadora (de \"Configurar meus botões\")",
-  "report.key_order.help": "Isso nos ajuda a desenhar este modelo de mesa digitalizadora corretamente para todos. Contém o nome do modelo e números de botões, nada sobre você."
+  "report.key_order.help": "Isso nos ajuda a desenhar este modelo de mesa digitalizadora corretamente para todos. Contém o nome do modelo e números de botões, nada sobre você.",
+  "tablet.key.name": "Name this key…",
+  "tablet.key.rename": "Rename this key…",
+  "tablet.key.name_remove": "Remove the name",
+  "tablet.key.name_hint": "A name for this key, e.g. Play / Stop",
+  "tablet.key.name_save": "Save",
+  "tablet.key.name_cancel": "Cancel"
 }

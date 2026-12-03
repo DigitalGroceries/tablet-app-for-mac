@@ -907,5 +907,11 @@
   "keymap.group_power": "Kitufe cha kuwasha",
   "keymap.page_tip": "Onyesha programu kila kitufe kiko wapi kwenye kibao chako, kitufe kimoja kwa wakati. Kisha vitufe vinaorodheshwa kwa mpangilio huo.",
   "report.key_order": "Ongeza mahali vitufe vilipo kwenye kibao changu (kutoka \"Weka vitufe vyangu\")",
-  "report.key_order.help": "Inatusaidia kuchora modeli hii ya kibao vizuri kwa kila mtu. Ina jina la modeli na namba za vitufe, hakuna chochote kukuhusu."
+  "report.key_order.help": "Inatusaidia kuchora modeli hii ya kibao vizuri kwa kila mtu. Ina jina la modeli na namba za vitufe, hakuna chochote kukuhusu.",
+  "tablet.key.name": "Name this key…",
+  "tablet.key.rename": "Rename this key…",
+  "tablet.key.name_remove": "Remove the name",
+  "tablet.key.name_hint": "A name for this key, e.g. Play / Stop",
+  "tablet.key.name_save": "Save",
+  "tablet.key.name_cancel": "Cancel"
 }

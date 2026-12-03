@@ -907,5 +907,11 @@
   "keymap.group_power": "Strömknapp",
   "keymap.page_tip": "Visa appen var varje knapp sitter på din ritplatta, en knapp i taget. Sedan listas knapparna i den ordningen.",
   "report.key_order": "Lägg till var knapparna sitter på min ritplatta (från ”Ställ in mina knappar”)",
-  "report.key_order.help": "Det hjälper oss att rita den här ritplattemodellen rätt för alla. Det innehåller modellnamnet och knappnummer, inget om dig."
+  "report.key_order.help": "Det hjälper oss att rita den här ritplattemodellen rätt för alla. Det innehåller modellnamnet och knappnummer, inget om dig.",
+  "tablet.key.name": "Name this key…",
+  "tablet.key.rename": "Rename this key…",
+  "tablet.key.name_remove": "Remove the name",
+  "tablet.key.name_hint": "A name for this key, e.g. Play / Stop",
+  "tablet.key.name_save": "Save",
+  "tablet.key.name_cancel": "Cancel"
 }

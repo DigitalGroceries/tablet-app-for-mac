@@ -907,5 +907,11 @@
   "keymap.group_power": "Кнопка питания",
   "keymap.page_tip": "Покажите приложению, где находится каждая кнопка планшета, по одной кнопке. После этого кнопки идут в этом порядке.",
   "report.key_order": "Добавить расположение кнопок моего планшета (из «Настроить мои кнопки»)",
-  "report.key_order.help": "Это помогает нам правильно нарисовать эту модель планшета для всех. Здесь только название модели и номера кнопок, ничего о вас."
+  "report.key_order.help": "Это помогает нам правильно нарисовать эту модель планшета для всех. Здесь только название модели и номера кнопок, ничего о вас.",
+  "tablet.key.name": "Name this key…",
+  "tablet.key.rename": "Rename this key…",
+  "tablet.key.name_remove": "Remove the name",
+  "tablet.key.name_hint": "A name for this key, e.g. Play / Stop",
+  "tablet.key.name_save": "Save",
+  "tablet.key.name_cancel": "Cancel"
 }
