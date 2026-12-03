@@ -30,6 +30,12 @@ public class ManualV33Tests
     [InlineData("#259 ExpressKey Remote", "Wacom's ExpressKey Remote (EKR-100) works through its USB receiver")]
     [InlineData("#273 strip modes", "**Switch modes with** (where a ring has **Centre button**) chooses the ExpressKey that switches its modes")]
     [InlineData("#273 sunken strip and About box", "a slim slot sunk into the tablet")]
+    [InlineData("#288 the key's menu from its number or name", "click a key's number, its icon or its name (**Button 1**) to open its menu")]
+    [InlineData("#286 custom labels", "the small green screen beside each key's name holds a name of your own")]
+    [InlineData("#287 ready-made actions", "Picking one gives the key that action's shortcut and puts its name in the key's label")]
+    [InlineData("#285 import applies at once", "applies the file at once (Version 33)")]
+    [InlineData("#289 Home order", "then **Check for updates now**, then **Update automatically**")]
+    [InlineData("#288 About beside the keys", "**About ExpressKeys** sits beside the keys")]
     [InlineData("#267 switch between two wheels", "a switch above the box has one button for each, for example **Dial 1** and **Dial 2**")]
     public void The_manual_describes_the_change(string task, string words) =>
         Assert.True(Manual().Contains(words), $"{task}: the in-app manual does not describe it yet (release step 9a)");
