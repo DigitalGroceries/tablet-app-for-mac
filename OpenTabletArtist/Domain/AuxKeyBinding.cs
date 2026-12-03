@@ -455,7 +455,15 @@ public static class AuxKeyBinding
     /// Only what people read changes; the stored value stays OTD's name.</summary>
     internal static string KeyDisplayName(string value) =>
         value.Length == 2 && value[0] == 'D' && char.IsDigit(value[1]) ? value[1].ToString()
-        : PunctuationSign(value) ?? value;
+        : KeypadName(value) ?? PunctuationSign(value) ?? value;
+
+    /// <summary>V33 #287: number-pad keys by the name the DAW manuals use ("Num 0", "Num *"), so Cubase's Record shows as "Num *".</summary>
+    internal static string? KeypadName(string value) => value switch
+    {
+        "Add" => "Num +", "Subtract" => "Num -", "Multiply" => "Num *", "Divide" => "Num /", "Decimal" => "Num .",
+        _ when value.Length == 7 && value.StartsWith("Keypad", StringComparison.Ordinal) && char.IsDigit(value[6]) => "Num " + value[6],
+        _ => null,
+    };
 
     /// <summary>#251 S6: the sign printed on a punctuation key, by OTD's name for it, or null for any other key.
     /// A switch, not a table: <see cref="Options"/> is built while the class starts, before later fields are set.</summary>

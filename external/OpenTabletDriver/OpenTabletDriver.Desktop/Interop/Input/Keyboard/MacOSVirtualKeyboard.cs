@@ -146,6 +146,8 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Keyboard
             { "Escape", CGKeyCode.kVK_Escape },
             { "Multiply", CGKeyCode.kVK_ANSI_KeypadMultiply },
             { "Add", CGKeyCode.kVK_ANSI_KeypadPlus },
+            // Tablet App for Mac V33 #287: number-pad minus, as on Windows and Linux (Cubase: Rewind = Num -).
+            { "Subtract", CGKeyCode.kVK_ANSI_KeypadMinus },
             { "Help", CGKeyCode.kVK_Help },
             //{ "Pause", CGKeyCode.kVK_F15 },
             { "Clear", CGKeyCode.kVK_ANSI_KeypadClear },

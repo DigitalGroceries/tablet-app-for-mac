@@ -1,0 +1,37 @@
+{
+  "app": "REAPER",
+  "bundleIds": [ "com.cockos.reaper" ],
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.reaper.fm/userguide.php (REAPER 7.79 User Guide, Digital Groceries' copy ReaperUserGuide779a.pdf: 2.3, 2.6, 2.15, 2.18, 3.x, 9.x, 15.x; Windows keys, 'Mac users ... substitute Cmd for Ctrl and Opt for Alt')"
+  ],
+  "groups": [
+    { "group": "Transport", "actions": [
+      { "name": "Play / Stop", "keys": "Space", "official": "Stop (or Spacebar) - 2.15 Managing the Play Cursor" },
+      { "name": "Pause", "keys": "Enter", "official": "Pause (or Enter) - 2.15" },
+      { "name": "Record", "keys": "Cmd+R", "official": "Record: Ctrl R (Mac: Cmd R)" },
+      { "name": "Go to Start", "keys": "Home", "official": "Press Home or W to rewind to the start" },
+      { "name": "Repeat on/off", "keys": "R", "official": "Pressing the R key toggles this repeat function" },
+      { "name": "Previous Marker", "keys": "LeftBracket", "official": "Go to previous marker: [" },
+      { "name": "Next Marker", "keys": "RightBracket", "official": "Go to next marker: ]" },
+      { "name": "Insert Marker", "keys": "M", "official": "Insert marker at current position: M" }
+    ]},
+    { "group": "Tracks", "actions": [
+      { "name": "Previous Track", "keys": "Cmd+Alt+Up", "official": "Go to previous track: Ctrl Alt Up (Mac: Cmd Opt Up)" },
+      { "name": "Next Track", "keys": "Cmd+Alt+Down", "official": "Go to next track: Ctrl Alt Down (Mac: Cmd Opt Down)" },
+      { "name": "Mixer", "keys": "Cmd+M", "official": "Toggle display of mixer: Ctrl M (Mac: Cmd M)" }
+    ]},
+    { "group": "Edit", "actions": [
+      { "name": "Undo", "keys": "Cmd+Z", "official": "Undo: Ctrl Z (Mac: Cmd Z)" },
+      { "name": "Redo", "keys": "Cmd+Shift+Z", "official": "Redo: Ctrl Shift Z (Mac: Cmd Shift Z)" },
+      { "name": "Split Item", "keys": "S", "official": "Split item at edit or play cursor: S" },
+      { "name": "Save", "keys": "Cmd+S", "official": "Save Project: Ctrl S (Mac: Cmd S)" }
+    ]},
+    { "group": "Zoom", "actions": [
+      { "name": "Zoom In", "keys": "Up", "official": "Zoom in (horizontally): + (plus) or up arrow" },
+      { "name": "Zoom Out", "keys": "Down", "official": "Zoom out (horizontally): - (minus) or down arrow" },
+      { "name": "Zoom to Time Selection", "keys": "Cmd+PageUp", "official": "Zoom to Time Selection: Ctrl PageUp (Mac: Cmd PageUp)" },
+      { "name": "Zoom to Project", "keys": "Cmd+PageDown", "official": "Zoom back to Project: Ctrl PageDown (Mac: Cmd PageDown)" }
+    ]}
+  ]
+}

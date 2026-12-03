@@ -55,6 +55,26 @@ public class AppActionsTests
         Assert.Equal(new AuxCombo(ctrl, shift, alt, key, cmd), a.Combo);
     }
 
+    [Theory]
+    [InlineData("com.cockos.reaper", "Record", "R", false, false, false, true)]
+    [InlineData("com.cockos.reaper", "Next Track", "Down", false, false, true, true)]
+    [InlineData("com.steinberg.cubase15", "Record", "Multiply", false, false, false, false)]
+    [InlineData("com.steinberg.cubase15", "Rewind", "Subtract", false, false, false, false)]
+    [InlineData("com.steinberg.cubase15", "Fast Forward", "Add", false, true, false, false)]
+    public void DawLists_UseTheirManualsDefaultKeys_WithCmdForCtrlOnAMac(string app, string name, string key, bool ctrl, bool shift, bool alt, bool cmd)
+    {
+        var a = AppActions.For(app)!.All.Single(x => x.Name == name);
+        Assert.Equal(new AuxCombo(ctrl, shift, alt, key, cmd), a.Combo);
+    }
+
+    [Theory]
+    [InlineData("Multiply", "Num *")]
+    [InlineData("Subtract", "Num -")]
+    [InlineData("Keypad0", "Num 0")]
+    [InlineData("Decimal", "Num .")]
+    [InlineData("Comma", ",")]
+    public void NumberPadKeys_ShowAsNum(string key, string shown) => Assert.Equal(shown, AuxKeyBinding.KeyDisplayName(key));
+
     [Fact]
     public void ListsAreFoundByBundleId_IgnoringCase()
     {

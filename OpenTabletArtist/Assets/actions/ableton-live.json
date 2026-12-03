@@ -1,0 +1,46 @@
+{
+  "app": "Ableton Live",
+  "bundleIds": [ "com.ableton.live" ],
+  "checked": "2026-12-02",
+  "sources": [
+    "https://www.ableton.com/en/manual/live-keyboard-shortcuts/ (Ableton Reference Manual Version 12, chapter 42 Live Keyboard Shortcuts, Mac column)"
+  ],
+  "groups": [
+    { "group": "Transport", "actions": [
+      { "name": "Play / Stop", "keys": "Space", "official": "42.20 Play from Start Marker/Stop: Space" },
+      { "name": "Continue Play", "keys": "Shift+Space", "official": "42.20 Continue Play from Stop Point: Shift Space" },
+      { "name": "Record", "keys": "F9", "official": "42.20 Record: F9" },
+      { "name": "Arm Arrangement Recording", "keys": "Shift+F9", "official": "42.20 Arm Recording in Arrangement View: Shift F9" },
+      { "name": "Record to Session View", "keys": "Cmd+Shift+F9", "official": "42.20 Record to Session View: Cmd Shift F9" },
+      { "name": "Back to Arrangement", "keys": "F10", "official": "42.20 Back to Arrangement: F10" },
+      { "name": "Go to Beginning", "keys": "Home", "official": "42.20 Move Insert Marker to Beginning: Home" },
+      { "name": "Metronome on/off", "keys": "O", "official": "42.20 Toggle Metronome: O" },
+      { "name": "Loop on/off", "keys": "Cmd+L", "official": "42.16 Toggle Loop Brace: Cmd L" }
+    ]},
+    { "group": "Views", "actions": [
+      { "name": "Session / Arrangement", "keys": "Tab", "official": "42.1 Toggle Session/Arrangement View: Tab" },
+      { "name": "Device / Clip View", "keys": "Shift+Tab", "official": "42.1 Toggle Between Device/Clip View: Shift Tab" },
+      { "name": "Browser", "keys": "Cmd+Alt+B", "official": "42.1 Hide/Show Browser: Cmd Option B" },
+      { "name": "Mixer", "keys": "Cmd+Alt+M", "official": "42.1 Hide/Show Mixer: Cmd Option M" },
+      { "name": "Plug-In Windows", "keys": "Cmd+Alt+P", "official": "42.4 Hide/Show Open Plug-In Windows: Cmd Option P" },
+      { "name": "Zoom to Selection", "keys": "Z", "official": "42.16 Zoom to Arrangement Time Selection: Z" },
+      { "name": "Zoom Back", "keys": "X", "official": "42.16 Zoom Back from Arrangement Time Selection: X" }
+    ]},
+    { "group": "Tracks", "actions": [
+      { "name": "Arm Track", "keys": "C", "official": "42.19 Arm Selected Tracks: C" },
+      { "name": "Solo Track", "keys": "S", "official": "42.19 Solo Selected Tracks: S" },
+      { "name": "New Audio Track", "keys": "Cmd+T", "official": "42.19 Insert Audio Track: Cmd T" },
+      { "name": "New MIDI Track", "keys": "Cmd+Shift+T", "official": "42.19 Insert MIDI Track: Cmd Shift T" }
+    ]},
+    { "group": "Edit", "actions": [
+      { "name": "Undo", "keys": "Cmd+Z", "official": "42.5 Undo: Cmd Z" },
+      { "name": "Redo", "keys": "Cmd+Shift+Z", "official": "42.5 Redo: Cmd Shift Z" },
+      { "name": "Duplicate", "keys": "Cmd+D", "official": "42.5 Duplicate: Cmd D" },
+      { "name": "Split Clip", "keys": "Cmd+E", "official": "42.16 Split Clip at Selection: Cmd E" },
+      { "name": "Consolidate", "keys": "Cmd+J", "official": "42.16 Consolidate Selection into Clip: Cmd J" },
+      { "name": "Draw Mode", "keys": "B", "official": "42.13 Toggle Draw Mode: B" },
+      { "name": "Automation Mode", "keys": "A", "official": "42.7 Toggle Automation Mode: A" },
+      { "name": "Save", "keys": "Cmd+S", "official": "42.3 Save Live Set: Cmd S" }
+    ]}
+  ]
+}

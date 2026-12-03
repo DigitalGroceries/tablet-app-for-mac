@@ -1,0 +1,56 @@
+{
+  "app": "Cubase",
+  "bundleIds": [ "com.steinberg.cubase15" ],
+  "checked": "2026-12-02",
+  "sources": [
+    "https://steinberg.help/ (Cubase Pro 15.0.30 Operation Manual, Digital Groceries' copy: Default Key Commands - Transport, Edit, File, Zoom, Devices, Navigate; 'Ctrl/Cmd' = Cmd on macOS, 'Alt/Opt' = Opt)"
+  ],
+  "groups": [
+    { "group": "Transport", "actions": [
+      { "name": "Play / Stop", "keys": "Space", "official": "Start/Stop: Space" },
+      { "name": "Record", "keys": "Multiply", "official": "Record: Num *" },
+      { "name": "Stop", "keys": "Keypad0", "official": "Stop: Num 0" },
+      { "name": "Rewind", "keys": "Subtract", "official": "Rewind: Num -" },
+      { "name": "Forward", "keys": "Add", "official": "Forward: Num +" },
+      { "name": "Fast Rewind", "keys": "Shift+Subtract", "official": "Fast Rewind: Shift - Num -" },
+      { "name": "Fast Forward", "keys": "Shift+Add", "official": "Fast Forward: Shift - Num +" },
+      { "name": "Go to Project Start", "keys": "Decimal", "official": "Go to Project Start: Num ." },
+      { "name": "Go to Left Locator", "keys": "Keypad1", "official": "Go to Left Locator: Num 1" },
+      { "name": "Go to Right Locator", "keys": "Keypad2", "official": "Go to Right Locator: Num 2" },
+      { "name": "Play Selection", "keys": "Alt+Space", "official": "Play Selection Range: Alt/Opt - Space" }
+    ]},
+    { "group": "Cycle and click", "actions": [
+      { "name": "Cycle on/off", "keys": "Divide", "official": "Cycle: Num /" },
+      { "name": "Metronome on/off", "keys": "C", "official": "Activate Metronome: C" },
+      { "name": "Punch In on/off", "keys": "I", "official": "Activate Punch In: I" },
+      { "name": "Punch Out on/off", "keys": "O", "official": "Activate Punch Out: O" },
+      { "name": "Locators to Selection", "keys": "P", "official": "Locators to Selection: P" },
+      { "name": "Loop Selection", "keys": "Alt+P", "official": "Loop Selection: Alt/Opt - P" }
+    ]},
+    { "group": "Markers", "actions": [
+      { "name": "Previous Marker", "keys": "Shift+B", "official": "Locate Previous Marker: Shift - B" },
+      { "name": "Next Marker", "keys": "Shift+N", "official": "Locate Next Marker: Shift - N" }
+    ]},
+    { "group": "Tracks", "actions": [
+      { "name": "Previous Track", "keys": "Up", "official": "Navigate - Up: Up Arrow" },
+      { "name": "Next Track", "keys": "Down", "official": "Navigate - Down: Down Arrow" },
+      { "name": "Record Enable", "keys": "R", "official": "Record Enable: R" },
+      { "name": "Mute", "keys": "M", "official": "Mute: M" },
+      { "name": "Solo", "keys": "S", "official": "Solo: S" },
+      { "name": "MixConsole", "keys": "F3", "official": "Devices - MixConsole: F3" }
+    ]},
+    { "group": "Edit", "actions": [
+      { "name": "Undo", "keys": "Cmd+Z", "official": "Undo: Ctrl/Cmd - Z" },
+      { "name": "Redo", "keys": "Cmd+Shift+Z", "official": "Redo: Ctrl/Cmd - Shift - Z" },
+      { "name": "Split at Cursor", "keys": "Alt+X", "official": "Split At Cursor: Alt/Opt - X" },
+      { "name": "Snap on/off", "keys": "J", "official": "Snap On/Off: J" },
+      { "name": "Save", "keys": "Cmd+S", "official": "Save: Ctrl/Cmd - S" }
+    ]},
+    { "group": "Zoom", "actions": [
+      { "name": "Zoom In", "keys": "H", "official": "Zoom In: H" },
+      { "name": "Zoom Out", "keys": "G", "official": "Zoom Out: G" },
+      { "name": "Zoom Full", "keys": "Shift+F", "official": "Zoom Full: Shift - F" },
+      { "name": "Zoom to Selection", "keys": "Alt+S", "official": "Zoom to Selection: Alt/Opt - S" }
+    ]}
+  ]
+}
