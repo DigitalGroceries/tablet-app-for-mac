@@ -676,67 +676,78 @@
                  it selects the app-wide active tablet, so it is chrome rather than page content, and
                  taking it off this row gives the pivots the full width and the page back a band of
                  vertical space. -->
-            <WrapPanel Orientation="Horizontal" x:Name="TabRail" VerticalAlignment="Center">
-                <!-- Build O: tabs follow the selected Tool tile, like Wacom. -->
-                <RadioButton Content="expresskeys" x:Name="ButtonsTab" IsVisible="{Binding #ToolFunctionsButton.IsChecked}"
-                             Theme="{StaticResource PivotTab}" Margin="0,3,8,3" />
-                <RadioButton Content="{Binding WheelsTabLabel}" x:Name="WheelsTab"
-                             Theme="{StaticResource PivotTab}" Margin="0,3,8,3">
-                    <RadioButton.IsVisible>
-                        <MultiBinding Converter="{x:Static BoolConverters.And}">
-                            <Binding Path="HasWheels" />
-                            <Binding Path="#ToolFunctionsButton.IsChecked" />
-                        </MultiBinding>
-                    </RadioButton.IsVisible>
-                </RadioButton>
-                <RadioButton Content="pen" x:Name="PenTab" IsChecked="True" IsVisible="{Binding PenToolActive}"
-                             Theme="{StaticResource PivotTab}" Margin="0,3,8,3" />
-                <!-- V29 #177 (Digital Groceries 20 Nov ~18:52: "Should we move the Floating keyboard menu to its own tab / button in between the Eraser
-                     and Mapping buttons so all 4 tabs have menu of somewhat the same size?" ... "Do it"). -->
-                <RadioButton Content="keyboard" x:Name="KeyboardTab" IsVisible="{Binding PenToolActive}"
-                             Theme="{StaticResource PivotTab}" Margin="0,3,8,3" />
-                <RadioButton Content="mapping" x:Name="MappingTab"
-                             Theme="{StaticResource PivotTab}" Margin="0,3,8,3">
-                    <RadioButton.IsVisible>
-                        <MultiBinding Converter="{x:Static BoolConverters.And}">
-                            <Binding Path="HasAreaMapping" />
-                            <Binding Path="PenToolActive" />
-                        </MultiBinding>
-                    </RadioButton.IsVisible>
-                </RadioButton>
-                <RadioButton Content="about" x:Name="AboutTab" IsVisible="{Binding #ToolMoreButton.IsChecked}"
-                             Theme="{StaticResource PivotTab}" Margin="0,3,8,3" />
-                <RadioButton Content="calibration" x:Name="CalibrationTab"
-                             Theme="{StaticResource PivotTab}" Margin="0,3,8,3">
-                    <RadioButton.IsVisible>
-                        <MultiBinding Converter="{x:Static BoolConverters.And}">
-                            <Binding Path="HasAreaMapping" />
-                            <Binding Path="#ToolMoreButton.IsChecked" />
-                        </MultiBinding>
-                    </RadioButton.IsVisible>
-                </RadioButton>
-                <!-- R12: Max hover reachable again, under More (OTA). -->
-                <RadioButton Content="hover" x:Name="HoverTab" IsVisible="{Binding #ToolMoreButton.IsChecked}"
-                             Theme="{StaticResource PivotTab}" Margin="0,3,8,3" />
-                <RadioButton Content="filters" x:Name="FiltersTab"
-                             Theme="{StaticResource PivotTab}" Margin="0,3,8,3">
-                    <RadioButton.IsVisible>
-                        <MultiBinding Converter="{x:Static BoolConverters.And}">
-                            <Binding Path="ShowFiltersTab" />
-                            <Binding Path="#ToolMoreButton.IsChecked" />
-                        </MultiBinding>
-                    </RadioButton.IsVisible>
-                </RadioButton>
-                <RadioButton Content="json" x:Name="JsonTab"
-                             Theme="{StaticResource PivotTab}" Margin="0,3,8,3">
-                    <RadioButton.IsVisible>
-                        <MultiBinding Converter="{x:Static BoolConverters.And}">
-                            <Binding Path="ShowJsonTab" />
-                            <Binding Path="#ToolMoreButton.IsChecked" />
-                        </MultiBinding>
-                    </RadioButton.IsVisible>
-                </RadioButton>
-            </WrapPanel>
+            <!-- V33 #301 (Digital Groceries 3 Dec 2026, screenshots of the Pen page: "These 3 buttons need to be moved up and next to the
+                 Pen, Keyboard and Mapping buttons"): Options…, ? and Report a problem… sit at the right end of the tab row, on every tab;
+                 the bar that held them at the bottom of the page is gone, so the page has that height back. -->
+            <Grid ColumnDefinitions="*,Auto">
+                <WrapPanel Orientation="Horizontal" x:Name="TabRail" VerticalAlignment="Center">
+                    <!-- Build O: tabs follow the selected Tool tile, like Wacom. -->
+                    <RadioButton Content="expresskeys" x:Name="ButtonsTab" IsVisible="{Binding #ToolFunctionsButton.IsChecked}"
+                                 Theme="{StaticResource PivotTab}" Margin="0,3,8,3" />
+                    <RadioButton Content="{Binding WheelsTabLabel}" x:Name="WheelsTab"
+                                 Theme="{StaticResource PivotTab}" Margin="0,3,8,3">
+                        <RadioButton.IsVisible>
+                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                <Binding Path="HasWheels" />
+                                <Binding Path="#ToolFunctionsButton.IsChecked" />
+                            </MultiBinding>
+                        </RadioButton.IsVisible>
+                    </RadioButton>
+                    <RadioButton Content="pen" x:Name="PenTab" IsChecked="True" IsVisible="{Binding PenToolActive}"
+                                 Theme="{StaticResource PivotTab}" Margin="0,3,8,3" />
+                    <!-- V29 #177 (Digital Groceries 20 Nov ~18:52: "Should we move the Floating keyboard menu to its own tab / button in between the Eraser
+                         and Mapping buttons so all 4 tabs have menu of somewhat the same size?" ... "Do it"). -->
+                    <RadioButton Content="keyboard" x:Name="KeyboardTab" IsVisible="{Binding PenToolActive}"
+                                 Theme="{StaticResource PivotTab}" Margin="0,3,8,3" />
+                    <RadioButton Content="mapping" x:Name="MappingTab"
+                                 Theme="{StaticResource PivotTab}" Margin="0,3,8,3">
+                        <RadioButton.IsVisible>
+                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                <Binding Path="HasAreaMapping" />
+                                <Binding Path="PenToolActive" />
+                            </MultiBinding>
+                        </RadioButton.IsVisible>
+                    </RadioButton>
+                    <RadioButton Content="about" x:Name="AboutTab" IsVisible="{Binding #ToolMoreButton.IsChecked}"
+                                 Theme="{StaticResource PivotTab}" Margin="0,3,8,3" />
+                    <RadioButton Content="calibration" x:Name="CalibrationTab"
+                                 Theme="{StaticResource PivotTab}" Margin="0,3,8,3">
+                        <RadioButton.IsVisible>
+                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                <Binding Path="HasAreaMapping" />
+                                <Binding Path="#ToolMoreButton.IsChecked" />
+                            </MultiBinding>
+                        </RadioButton.IsVisible>
+                    </RadioButton>
+                    <!-- R12: Max hover reachable again, under More (OTA). -->
+                    <RadioButton Content="hover" x:Name="HoverTab" IsVisible="{Binding #ToolMoreButton.IsChecked}"
+                                 Theme="{StaticResource PivotTab}" Margin="0,3,8,3" />
+                    <RadioButton Content="filters" x:Name="FiltersTab"
+                                 Theme="{StaticResource PivotTab}" Margin="0,3,8,3">
+                        <RadioButton.IsVisible>
+                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                <Binding Path="ShowFiltersTab" />
+                                <Binding Path="#ToolMoreButton.IsChecked" />
+                            </MultiBinding>
+                        </RadioButton.IsVisible>
+                    </RadioButton>
+                    <RadioButton Content="json" x:Name="JsonTab"
+                                 Theme="{StaticResource PivotTab}" Margin="0,3,8,3">
+                        <RadioButton.IsVisible>
+                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                <Binding Path="ShowJsonTab" />
+                                <Binding Path="#ToolMoreButton.IsChecked" />
+                            </MultiBinding>
+                        </RadioButton.IsVisible>
+                    </RadioButton>
+                </WrapPanel>
+                <!-- Build O: like Wacom's (Options… · Help); Version 5: no About button; Version 22 BETA 3: the report is here too. -->
+                <StackPanel x:Name="WacomBottomBar" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="10">
+                    <Button x:Name="BtnOptions" Classes="bottomBar" Content="Options…" Click="OnBottomOptions" ToolTip.Tip="More tablet options (calibration, filters, JSON)." />
+                    <Button Classes="bottomBar" Content="?" MinWidth="34" Click="OnBottomHelp" ToolTip.Tip="Open the user manual." />
+                    <Button x:Name="BtnReport" Classes="bottomBar" Click="OnBottomReport" />
+                </StackPanel>
+            </Grid>
         </Border>
 
         <!-- About tab content: a clean read-out of the tablet's specs, plus a Resources area that will
@@ -2317,15 +2328,6 @@
             </Border>
         </ScrollViewer>
 
-        <!-- ===== Build O: bottom bar like Wacom's (About · Options… · Help). Default lives on each tab. ===== -->
-        <Border Grid.Row="3" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0" Padding="0,8,0,0" Margin="0,8,0,0">
-            <StackPanel x:Name="WacomBottomBar" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="24">
-                <!-- Version 5: the bottom About button duplicated the About page and did nothing there; removed. -->
-                <Button x:Name="BtnOptions" Classes="bottomBar" Content="Options…" Click="OnBottomOptions" ToolTip.Tip="More tablet options (calibration, filters, JSON)." />
-                <Button Classes="bottomBar" Content="?" MinWidth="34" Click="OnBottomHelp" ToolTip.Tip="Open the user manual." />
-                <!-- Version 22 BETA 3 (owner's request): the report, also in the pen menu and the app menu. -->
-                <Button x:Name="BtnReport" Classes="bottomBar" Click="OnBottomReport" />
-            </StackPanel>
-        </Border>
+        <!-- V33 #301: the Options… / ? / Report bar moved up into the tab row (see TabRail). -->
     </Grid>
 </UserControl>

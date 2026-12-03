@@ -111,7 +111,11 @@
                 <!-- V33 (Digital Groceries 2 Dec 2026): "'Check for updates' button moves under the button 'Earlier versions...'" and
                      "'Update automatically' moves above 'You have the latest version'". -->
                 <WrapPanel x:Name="UpdateNowRow" ItemSpacing="8" LineSpacing="8" ItemsAlignment="End" HorizontalAlignment="Right">
-                    <Button x:Name="CheckForUpdatesButton" Content="{Binding CheckUpdatesLabel}" Command="{Binding CheckForUpdatesCommand}" />
+                    <!-- V33 #300 (Digital Groceries 3 Dec 2026: "The font colour on the text 'Check for updates now' on the Home page should be
+                         changed to yellow just like in the button 'Tell a friend'"): the same yellow text as Tell a friend. -->
+                    <Button x:Name="CheckForUpdatesButton" Command="{Binding CheckForUpdatesCommand}">
+                        <TextBlock x:Name="CheckForUpdatesText" Text="{Binding CheckUpdatesLabel}" Foreground="{DynamicResource RecommendTextBrush}" />
+                    </Button>
                     <Button x:Name="UpdateNowButton" Content="{Binding UpdateNowLabel}" IsVisible="{Binding UpdateReady}" Command="{Binding UpdateNowCommand}" />
                 </WrapPanel>
                 <CheckBox x:Name="UpdateAutomaticallyBox" Content="{Binding UpdateAutomaticallyLabel}" IsChecked="{Binding UpdateAutomatically}" HorizontalAlignment="Right" />

@@ -36,7 +36,7 @@ public sealed class ManualWindow : Window
         Title = "Tablet App for Mac – User Manual";
         Width = 860; Height = 900; MinWidth = 560;
         Title = Services.Localizer.Te("manual.title", "User manual");
-        var page = Build(Load(Services.Localizer.ResolvedCode), action =>
+        var page = Build(InApp(Load(Services.Localizer.ResolvedCode)), action =>
         {
             Close();   // the page or window the button opens is behind this sheet
             Avalonia.Threading.Dispatcher.UIThread.Post(() => DoFix(action));
@@ -54,6 +54,35 @@ public sealed class ManualWindow : Window
     }
 
     internal static string Load() => Load("en");
+
+    /// <summary>V33 (Digital Groceries 3 Dec 2026: "the in-app manual explains how the app needs to be installed which is like to find
+    /// explanation on how to open a box inside the box"; plan agreed "y"): inside the app the manual starts with using the app. The
+    /// install sections are left out here (the PDF and the website keep them first, for people who don't have the app yet), and one
+    /// line under the version points to the online manual for installing on another Mac. "Something doesn't work?" stays.</summary>
+    internal static readonly string[] InstallSections =
+        { "Before you start", "Quick start", "Introduction and requirements", "Install and first launch" };
+
+    internal static string InApp(string md)
+    {
+        var lines = md.Replace("\r\n", "\n").Split('\n');
+        var kept = new List<string>();
+        bool skip = false, noted = false;
+        foreach (var line in lines)
+        {
+            if (line.StartsWith("## ", StringComparison.Ordinal))
+                skip = Array.IndexOf(InstallSections, line[3..].Trim()) >= 0;
+            if (skip) continue;
+            kept.Add(line);
+            if (!noted && line.StartsWith("App version ", StringComparison.Ordinal))
+            {
+                kept.Add("");
+                kept.Add(Services.Localizer.Te("manual.install_elsewhere",
+                    "Installing the app on another Mac? The install steps are in the online version (the button above)."));
+                noted = true;
+            }
+        }
+        return string.Join("\n", kept);
+    }
 
     /// <summary>The manual in <paramref name="lang"/> (manual.&lt;code&gt;.md) when there is one, else English.
     /// Everything is read from the app itself, so no internet connection is needed.</summary>

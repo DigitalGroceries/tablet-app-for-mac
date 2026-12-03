@@ -922,5 +922,6 @@
   "tablet.key.find_hint": "Type what it should do, for example: colour picker",
   "tablet.key.find_none": "Nothing found. Try other words, or pick from the list in the menu.",
   "tablet.app.menu_remove": "Remove {name} from the list",
-  "tablet.app.menu_add": "Add an application…"
+  "tablet.app.menu_add": "Add an application…",
+  "manual.install_elsewhere": "Installing the app on another Mac? The install steps are in the online version (the button above)."
 }

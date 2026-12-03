@@ -39,6 +39,7 @@ public class ManualV33Tests
     [InlineData("#293 search tool or action", "type what the key should do in your own words, such as **colour picker**")]
     [InlineData("#290 a modifier on its own", "a modifier on its own, such as just **Shift**, can be saved too")]
     [InlineData("first line names the version (Digital Groceries 3 Dec)", "App version 33. British English.")]
+    [InlineData("#296-#298 Application row", "**drag** an application's tile along the row to put it where you want it")]
     [InlineData("#267 switch between two wheels", "a switch above the box has one button for each, for example **Dial 1** and **Dial 2**")]
     public void The_manual_describes_the_change(string task, string words) =>
         Assert.True(Manual().Contains(words), $"{task}: the in-app manual does not describe it yet (release step 9a)");
