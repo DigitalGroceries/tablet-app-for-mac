@@ -507,6 +507,16 @@ public sealed class RadialMenuOverlay : IDisposable
             if (!_window.IsVisible)
             {
                 MacDesktop.RememberFrontmost();   // the app a slice's shortcut must reach
+                // V33 #312/#313: the slices of the application under the pen (or, over this app, of the one chosen in its Application row).
+                if (!st.IsPalette && st.Depth == 0)
+                {
+                    try
+                    {
+                        var at = MacDesktop.CursorLocation() ?? new Point(st.X, st.Y);
+                        if (RadialMenuForApp.MenuFor(at, st.Menu) is { } forApp) Send(RadialMenuCommand.MenuChanged, menu: forApp);
+                    }
+                    catch (Exception ex) { AppLog.Warn("Radial menu: couldn't choose the application's slices.", ex); }
+                }
                 _escWasDown = EscapeProbe();      // an Esc that is already down isn't "close"
                 _window.Show();
             }

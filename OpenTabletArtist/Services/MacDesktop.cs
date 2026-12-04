@@ -183,6 +183,60 @@ internal static class MacDesktop
         catch (Exception) { _frontPid = 0; }
     }
 
+    /// <summary>V33 #313: the process whose normal window (layer 0) is under <paramref name="at"/> (screen points, top-left origin, as
+    /// <see cref="CursorLocation"/>), front to back; this app's own windows count. Null when none or off macOS.</summary>
+    public static int? WindowOwnerAt(Point at)
+    {
+        if (!OperatingSystem.IsMacOS()) return null;
+        IntPtr list = IntPtr.Zero, kLayer = IntPtr.Zero, kBounds = IntPtr.Zero, kPid = IntPtr.Zero;
+        try
+        {
+            list = CGWindowListCopyWindowInfo(OnScreenOnly | ExcludeDesktopElements, 0);
+            if (list == IntPtr.Zero) return null;
+            kLayer = CFStringCreateWithCString(IntPtr.Zero, "kCGWindowLayer", Utf8);
+            kBounds = CFStringCreateWithCString(IntPtr.Zero, "kCGWindowBounds", Utf8);
+            kPid = CFStringCreateWithCString(IntPtr.Zero, "kCGWindowOwnerPID", Utf8);
+            nint n = CFArrayGetCount(list);
+            for (nint i = 0; i < n; i++)
+            {
+                var d = CFArrayGetValueAtIndex(list, i);
+                if (!TryInt(d, kLayer, out var layer) || layer != 0) continue;
+                var b = CFDictionaryGetValue(d, kBounds);
+                if (b == IntPtr.Zero || !CGRectMakeWithDictionaryRepresentation(b, out var r)) continue;
+                if (at.X < r.X || at.Y < r.Y || at.X >= r.X + r.W || at.Y >= r.Y + r.H) continue;
+                return TryInt(d, kPid, out var pid) ? pid : null;
+            }
+            return null;
+        }
+        catch (Exception) { return null; }
+        finally
+        {
+            foreach (var cf in new[] { list, kLayer, kBounds, kPid })
+                if (cf != IntPtr.Zero) CFRelease(cf);
+        }
+    }
+
+    /// <summary>V33 #313: bring the app with process <paramref name="pid"/> to the front (its window is under the pen), and make it the
+    /// app a slice's shortcut goes to (<see cref="GiveFocusBack"/>). True when macOS took the request.</summary>
+    public static bool Activate(int pid)
+    {
+        if (!OperatingSystem.IsMacOS() || pid <= 0 || pid == Environment.ProcessId) return false;
+        try
+        {
+            var cls = ObjCGuard.Class("NSRunningApplication");
+            if (cls == IntPtr.Zero || !ObjCGuard.RespondsTo(cls, ObjCSelectors.RunningApplicationWithPid)) return false;
+            var target = SendPtrInt(cls, sel_registerName(ObjCSelectors.RunningApplicationWithPid), pid);
+            if (target == IntPtr.Zero || !ObjCGuard.RespondsTo(target, ObjCSelectors.ActivateWithOptions)) return false;
+            var ok = SendActivate(target, sel_registerName(ObjCSelectors.ActivateWithOptions), 0);
+            _frontPid = pid;
+            return ok;
+        }
+        catch (Exception) { return false; }
+    }
+
+    /// <summary>The process of the app in front now (not this one), as <see cref="RememberFrontmost"/> noted it; 0 = none.</summary>
+    public static int RememberedFrontPid => _frontPid;
+
     /// <summary>Safety net for a click on the radial menu: if macOS made this app active anyway, hand the keyboard back
     /// to the app that was in front. True when it had to. Does nothing when this app isn't active.</summary>
     public static bool GiveFocusBack()

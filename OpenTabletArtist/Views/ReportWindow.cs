@@ -147,7 +147,17 @@ public sealed class ReportWindow : Window
         var count = new TextBlock { Name = "ReportPictures", Text = vm.PicturesText, VerticalAlignment = VerticalAlignment.Center }.Fg("TextSecondaryBrush");
         body.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, Children = { add, count } });
 
-        var record = new Button { Name = "ReportRecord", Content = vm.RecordLabel, Command = vm.ToggleRecordCommand, IsVisible = vm.CanRecord };
+        // V33 #314 (Digital Groceries 4 Dec 2026: "The button "Record the problem" should have a thin red contour and a big red dot at the end
+        // of it after the text just like the recording button in Logic"): a thin red outline, the words, then a big red dot.
+        var recordRed = new SolidColorBrush(Color.FromRgb(0xE0, 0x3C, 0x31));
+        var recordText = new TextBlock { Name = "ReportRecordText", Text = vm.RecordLabel, VerticalAlignment = VerticalAlignment.Center };
+        var recordDot = new Avalonia.Controls.Shapes.Ellipse { Name = "ReportRecordDot", Width = 14, Height = 14, Fill = recordRed, VerticalAlignment = VerticalAlignment.Center };
+        var record = new Button
+        {
+            Name = "ReportRecord", Command = vm.ToggleRecordCommand, IsVisible = vm.CanRecord,
+            BorderBrush = recordRed, BorderThickness = new Thickness(1),
+            Content = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { recordText, recordDot } },
+        };
         var recordStatus = new TextBlock { Name = "ReportRecordStatus", Text = vm.RecordStatus, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap }.Fg("TextSecondaryBrush");
         var recordHint = new TextBlock { Name = "ReportRecordHint", Text = vm.RecordHint, FontSize = 12, TextWrapping = TextWrapping.Wrap, IsVisible = vm.CanRecord }.Fg("TextSecondaryBrush");
         body.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, IsVisible = vm.CanRecord, Children = { record, recordStatus } });
@@ -299,7 +309,7 @@ public sealed class ReportWindow : Window
         {
             if (e.PropertyName == nameof(ReportViewModel.PicturesText)) count.Text = vm.PicturesText;
             if (e.PropertyName == nameof(ReportViewModel.IsHowToOpen)) howToSteps.IsVisible = vm.IsHowToOpen;
-            if (e.PropertyName == nameof(ReportViewModel.RecordLabel)) record.Content = vm.RecordLabel;
+            if (e.PropertyName == nameof(ReportViewModel.RecordLabel)) recordText.Text = vm.RecordLabel;
             if (e.PropertyName == nameof(ReportViewModel.RecordStatus)) recordStatus.Text = vm.RecordStatus;
             if (e.PropertyName is nameof(ReportViewModel.IsRecording) or nameof(ReportViewModel.RecordStatus)) FollowRecording(vm);
             if (e.PropertyName == nameof(ReportViewModel.Status)) { status.Text = vm.Status; status.IsVisible = vm.Status.Length > 0; }

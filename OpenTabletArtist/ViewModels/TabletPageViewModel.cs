@@ -172,6 +172,10 @@ public partial class TabletPageViewModel : ObservableObject
         if (previous != null && Tablets.FirstOrDefault(t => Eq(t.Name, previous)) is { } keep) return keep;
 
         var lastUsed = _getLastUsed();
+        // V33 build 12 (Digital Groceries 4 Dec 2026, after importing onto Agent K's PTH-460: "It restarted with my tablet connected and
+        // not Agent Ks as it was before the import"): after the app's own restart, the tablet that was chosen comes back, plugged in or not.
+        if (ReopenTablet.Take(Tablets.Select(t => t.Name)) is { } again && Tablets.FirstOrDefault(t => Eq(t.Name, again)) is { } back)
+            return back;
         var detected = Tablets.Where(t => t.IsDetected).ToList();
         if (detected.Count > 0)
             return detected.FirstOrDefault(t => Eq(t.Name, lastUsed)) ?? detected[0];

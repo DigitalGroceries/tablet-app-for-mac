@@ -382,6 +382,13 @@ public partial class MainViewModel : ObservableObject, IDisposable
         // V33 #308: offer a file's settings to the chosen tablet when it has the same buttons and ring. The chosen tablet is the one
         // the app shows (it may not be plugged in), not the driver's active one (always a connected tablet).
         Startup.Backup.ChosenTablet = () => TabletPage.SelectedTablet?.Name ?? _session.ActiveTabletName;
+        // V33 #312/#313: the radial pop-up shows the slices of the application under the pen; over this app, of the one chosen in the
+        // Application row of the tablet the pen works on.
+        RadialMenuForApp.Tablet = () => _session.ActiveTabletName;
+        RadialMenuForApp.AllBindings = () => _session.ActiveTabletName is { } t ? PerAppBindingRuntime.StashedAllBindings(t) : null;
+        RadialMenuForApp.ChosenApp = () =>
+            TabletPage.Content is { } page && string.Equals(page.TabletName, _session.ActiveTabletName, StringComparison.OrdinalIgnoreCase)
+                ? page.SelectedAppBundleId : null;
         Startup.Backup.AskUseSimilar = (source, target) => _dialogs.ShowConfirmAsync(
             Localizer.Te("backup.import.similar_title", "Use these settings for your tablet?"),
             Localizer.Te("backup.import.similar_text",

@@ -159,6 +159,13 @@ internal static class MacFrontmostApp
         }
     }
 
+    /// <summary>V33 #313: the bundle id of process <paramref name="pid"/>, or null.</summary>
+    public static string? BundleIdOf(int pid)
+    {
+        if (!OperatingSystem.IsMacOS()) return null;
+        try { return BundleId(pid); } catch (Exception) { return null; }
+    }
+
     private static string? BundleId(int pid)
     {
         EnsureAppKit();

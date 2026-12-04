@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Media;
 using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -53,13 +55,19 @@ public class ReportRecordTests
         {
             var record = Named<Button>(sheet, "ReportRecord");
             Assert.True(record.IsVisible);
-            Assert.Equal("Record the problem", record.Content);
+            var text = Named<TextBlock>(sheet, "ReportRecordText");
+            Assert.Equal("Record the problem", text.Text);
+            // #314 (Digital Groceries 4 Dec 2026): a thin red outline and a big red dot after the words, like Logic's record button.
+            Assert.Equal(new Thickness(1), record.BorderThickness);
+            Assert.Equal(Color.FromRgb(0xE0, 0x3C, 0x31), ((ISolidColorBrush)record.BorderBrush!).Color);
+            var dot = Named<Avalonia.Controls.Shapes.Ellipse>(sheet, "ReportRecordDot");
+            Assert.True(dot.Width >= 12);
             Assert.True(Named<TextBlock>(sheet, "ReportRecordHint").IsVisible);
 
             await vm.ToggleRecordCommand.ExecuteAsync(null);
             Dispatcher.UIThread.RunJobs();
             Assert.True(vm.IsRecording);
-            Assert.Equal("Stop recording", record.Content);
+            Assert.Equal("Stop recording", text.Text);
             d.Emit();
             Dispatcher.UIThread.RunJobs();
             Assert.Equal("Recording… messages from the tablet so far: 1", Named<TextBlock>(sheet, "ReportRecordStatus").Text);
@@ -67,7 +75,7 @@ public class ReportRecordTests
             await vm.ToggleRecordCommand.ExecuteAsync(null);
             Dispatcher.UIThread.RunJobs();
             Assert.False(vm.IsRecording);
-            Assert.Equal("Record the problem", record.Content);
+            Assert.Equal("Record the problem", text.Text);
             Assert.Equal("Recording added to the report: 1 messages from the tablet.", Named<TextBlock>(sheet, "ReportRecordStatus").Text);
             Assert.Equal(new[] { true, false }, d.Debug);
         }

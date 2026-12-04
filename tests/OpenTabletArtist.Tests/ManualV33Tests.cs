@@ -47,6 +47,7 @@ public class ManualV33Tests
     [InlineData("#303 centre Edit and Clear", "its menu ends with **Edit…** (the full editor, every tab, as on an ExpressKey) and **Clear**")]
     [InlineData("#303 mode Clear", "A mode's menu ends with **Clear** too")]
     [InlineData("#305 radial actions per application", "a button such as **Logic Pro actions…** gives that slice one of the application's actions")]
+    [InlineData("#312/#313 the pop-up follows the window under the pen", "The pop-up shows the slices of the application whose window is under the pen")]
     [InlineData("#308 import onto a similar tablet", "the app asks **Use these settings for your tablet?**")]
     [InlineData("#309 selected tablet in yellow", "the chosen tablet's name is in yellow")]
     [InlineData("#307 drop a settings file", "drop it anywhere on the app's window (Version 33), and it is imported just as with")]

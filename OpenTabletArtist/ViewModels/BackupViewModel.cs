@@ -97,6 +97,7 @@ public partial class BackupViewModel : ObservableObject
         var backup = Path.GetFileName(safety);
         try { AppSettings.Set(LastImportKey, Newtonsoft.Json.JsonConvert.SerializeObject(new[] { file, backup })); }
         catch (Exception ex) { AppLog.Warn("Couldn't keep the import note.", ex); }
+        ReopenTablet.Note(ChosenTablet?.Invoke());   // build 12: the app comes back on the tablet that was chosen
         var restarting = RestartOverride != null ? RestartOverride() : AppRelaunch.Request();
         Say((restarting
                 ? Localizer.Te("backup.import.done_restart", "Settings from {file} are in use. The app restarts now to finish. Your previous settings were backed up first ({backup}).")
