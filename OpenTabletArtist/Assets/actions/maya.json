@@ -1,0 +1,408 @@
+{
+  "app": "Maya",
+  "bundleIds": [
+    "*maya*"
+  ],
+  "checked": "2026-12-04",
+  "sources": [
+    "https://help.autodesk.com/view/MAYAUL/2026/ENU/?guid=GUID-30CACC9D-8FBE-4B85-8A8F-C5ADF32DDD4E (Autodesk Maya 2026 Help, All Maya Hotkeys; on macOS Ctrl stays Control, Alt is Option, and \"Ctrl (or Cmd)\" rows also work with Command; read 4 Dec 2026)",
+    "Team/Tablet App for Mac/Maya Defaults/SOURCE.md"
+  ],
+  "groups": [
+    {
+      "group": "Edit",
+      "actions": [
+        {
+          "name": "Undo",
+          "keys": "Cmd+Z",
+          "official": "Undo (Cmd+Z)"
+        },
+        {
+          "name": "Redo",
+          "keys": "Cmd+Y",
+          "official": "Redo (Cmd+Y)"
+        },
+        {
+          "name": "Repeat last action",
+          "keys": "G",
+          "official": "Repeat last action (G)"
+        },
+        {
+          "name": "Cut",
+          "keys": "Cmd+X",
+          "official": "Cut (Cmd+X)"
+        },
+        {
+          "name": "Copy",
+          "keys": "Cmd+C",
+          "official": "Copy (Cmd+C)"
+        },
+        {
+          "name": "Paste",
+          "keys": "Cmd+V",
+          "official": "Paste (Cmd+V)"
+        },
+        {
+          "name": "Duplicate",
+          "keys": "Ctrl+D",
+          "official": "Duplicate (Ctrl+D)"
+        },
+        {
+          "name": "Duplicate with Transform",
+          "keys": "Shift+D",
+          "official": "Duplicate with Transform (Shift+D)"
+        },
+        {
+          "name": "Duplicate Special",
+          "keys": "Ctrl+Shift+D",
+          "official": "Duplicate Special (Ctrl+Shift+D)"
+        },
+        {
+          "name": "Group",
+          "keys": "Ctrl+G",
+          "official": "Group (Ctrl+G)"
+        },
+        {
+          "name": "Parent",
+          "keys": "P",
+          "official": "Parent (P)"
+        },
+        {
+          "name": "Unparent",
+          "keys": "Shift+P",
+          "official": "Unparent (Shift+P)"
+        }
+      ]
+    },
+    {
+      "group": "Tools",
+      "actions": [
+        {
+          "name": "Select Tool",
+          "keys": "Q",
+          "official": "Select Tool (Q)"
+        },
+        {
+          "name": "Move Tool",
+          "keys": "W",
+          "official": "Move Tool (W)"
+        },
+        {
+          "name": "Rotate Tool",
+          "keys": "E",
+          "official": "Rotate Tool (E)"
+        },
+        {
+          "name": "Scale Tool",
+          "keys": "R",
+          "official": "Scale Tool (R)"
+        },
+        {
+          "name": "Show manipulator tool",
+          "keys": "T",
+          "official": "Show manipulator tool (T)"
+        },
+        {
+          "name": "Last used tool",
+          "keys": "Y",
+          "official": "Last used tool (Y)"
+        },
+        {
+          "name": "Complete current tool",
+          "keys": "Enter",
+          "official": "Complete current tool (Enter)"
+        },
+        {
+          "name": "Increase manipulator size",
+          "keys": "Equal",
+          "official": "Increase manipulator size (=)"
+        },
+        {
+          "name": "Decrease manipulator size",
+          "keys": "Minus",
+          "official": "Decrease manipulator size (-)"
+        },
+        {
+          "name": "Object / Component mode",
+          "keys": "F8",
+          "official": "Object / Component mode (F8)"
+        },
+        {
+          "name": "Vertex",
+          "keys": "F9",
+          "official": "Vertex (F9)"
+        },
+        {
+          "name": "Edge",
+          "keys": "F10",
+          "official": "Edge (F10)"
+        },
+        {
+          "name": "Face",
+          "keys": "F11",
+          "official": "Face (F11)"
+        },
+        {
+          "name": "UV",
+          "keys": "F12",
+          "official": "UV (F12)"
+        },
+        {
+          "name": "Quad Draw Tool",
+          "keys": "Ctrl+Shift+Q",
+          "official": "Quad Draw Tool (Ctrl+Shift+Q)"
+        },
+        {
+          "name": "Multi-Cut Tool",
+          "keys": "Ctrl+Shift+X",
+          "official": "Multi-Cut Tool (Ctrl+Shift+X)"
+        }
+      ]
+    },
+    {
+      "group": "Animation",
+      "actions": [
+        {
+          "name": "Set keyframe",
+          "keys": "S",
+          "official": "Set keyframe (S)"
+        },
+        {
+          "name": "Key translate",
+          "keys": "Shift+W",
+          "official": "Key translate (Shift+W)"
+        },
+        {
+          "name": "Key rotate",
+          "keys": "Shift+E",
+          "official": "Key rotate (Shift+E)"
+        },
+        {
+          "name": "Key scale",
+          "keys": "Shift+R",
+          "official": "Key scale (Shift+R)"
+        },
+        {
+          "name": "Play / stop",
+          "keys": "Alt+V",
+          "official": "Play / stop (Opt+V)"
+        },
+        {
+          "name": "Next frame",
+          "keys": "Alt+Period",
+          "official": "Next frame (Opt+.)"
+        },
+        {
+          "name": "Previous frame",
+          "keys": "Alt+Comma",
+          "official": "Previous frame (Opt+,)"
+        },
+        {
+          "name": "Next key",
+          "keys": "Period",
+          "official": "Next key (.)"
+        },
+        {
+          "name": "Previous key",
+          "keys": "Comma",
+          "official": "Previous key (,)"
+        },
+        {
+          "name": "Go to Min Frame",
+          "keys": "Alt+Shift+V",
+          "official": "Go to Min Frame (Opt+Shift+V)"
+        }
+      ]
+    },
+    {
+      "group": "Sculpt and paint",
+      "actions": [
+        {
+          "name": "Upper brush radius",
+          "keys": "B",
+          "official": "Upper brush radius (B)"
+        },
+        {
+          "name": "Lower brush radius",
+          "keys": "Shift+B",
+          "official": "Lower brush radius (Shift+B)"
+        },
+        {
+          "name": "Max displacement",
+          "keys": "M",
+          "official": "Max displacement (M)"
+        },
+        {
+          "name": "Paint value",
+          "keys": "N",
+          "official": "Paint value (N)"
+        },
+        {
+          "name": "Pick color mode",
+          "keys": "Slash",
+          "official": "Pick color mode (/)"
+        },
+        {
+          "name": "Flood",
+          "keys": "Alt+F",
+          "official": "Flood (Opt+F)"
+        },
+        {
+          "name": "Show Wireframe",
+          "keys": "Alt+A",
+          "official": "Show Wireframe (Opt+A)"
+        }
+      ]
+    },
+    {
+      "group": "View",
+      "actions": [
+        {
+          "name": "Frame All",
+          "keys": "A",
+          "official": "Frame All (A)"
+        },
+        {
+          "name": "Frame All in all views",
+          "keys": "Shift+A",
+          "official": "Frame All in all views (Shift+A)"
+        },
+        {
+          "name": "Frame Selected",
+          "keys": "F",
+          "official": "Frame Selected (F)"
+        },
+        {
+          "name": "Frame Selected in all views",
+          "keys": "Shift+F",
+          "official": "Frame Selected in all views (Shift+F)"
+        },
+        {
+          "name": "Single / multi pane",
+          "keys": "Space",
+          "official": "Single / multi pane (Space)"
+        },
+        {
+          "name": "Full-screen panels",
+          "keys": "Ctrl+Space",
+          "official": "Full-screen panels (Ctrl+Space)"
+        },
+        {
+          "name": "Undo view change",
+          "keys": "LeftBracket",
+          "official": "Undo view change ([)"
+        },
+        {
+          "name": "Redo view change",
+          "keys": "RightBracket",
+          "official": "Redo view change (])"
+        },
+        {
+          "name": "Wireframe",
+          "keys": "D4",
+          "official": "Wireframe (4)"
+        },
+        {
+          "name": "Shaded",
+          "keys": "D5",
+          "official": "Shaded (5)"
+        },
+        {
+          "name": "Shaded and Textured",
+          "keys": "D6",
+          "official": "Shaded and Textured (6)"
+        },
+        {
+          "name": "Use All Lights",
+          "keys": "D7",
+          "official": "Use All Lights (7)"
+        },
+        {
+          "name": "Smooth mesh off",
+          "keys": "D1",
+          "official": "Smooth mesh off (1)"
+        },
+        {
+          "name": "Smooth mesh cage",
+          "keys": "D2",
+          "official": "Smooth mesh cage (2)"
+        },
+        {
+          "name": "Smooth mesh preview",
+          "keys": "D3",
+          "official": "Smooth mesh preview (3)"
+        },
+        {
+          "name": "Hide Selection",
+          "keys": "Ctrl+H",
+          "official": "Hide Selection (Ctrl+H)"
+        },
+        {
+          "name": "Show Selection",
+          "keys": "Shift+H",
+          "official": "Show Selection (Shift+H)"
+        },
+        {
+          "name": "Hide Unselected",
+          "keys": "Alt+H",
+          "official": "Hide Unselected (Opt+H)"
+        },
+        {
+          "name": "Isolate Select",
+          "keys": "Ctrl+D1",
+          "official": "Isolate Select (Ctrl+1)"
+        },
+        {
+          "name": "Background color",
+          "keys": "Alt+B",
+          "official": "Background color (Opt+B)"
+        }
+      ]
+    },
+    {
+      "group": "File",
+      "actions": [
+        {
+          "name": "New Scene",
+          "keys": "Cmd+N",
+          "official": "New Scene (Cmd+N)"
+        },
+        {
+          "name": "Open Scene",
+          "keys": "Cmd+O",
+          "official": "Open Scene (Cmd+O)"
+        },
+        {
+          "name": "Save Scene",
+          "keys": "Cmd+S",
+          "official": "Save Scene (Cmd+S)"
+        },
+        {
+          "name": "Save Scene As",
+          "keys": "Shift+Cmd+S",
+          "official": "Save Scene As (Shift+Cmd+S)"
+        },
+        {
+          "name": "Modeling menu set",
+          "keys": "F2",
+          "official": "Modeling menu set (F2)"
+        },
+        {
+          "name": "Rigging menu set",
+          "keys": "F3",
+          "official": "Rigging menu set (F3)"
+        },
+        {
+          "name": "Animation menu set",
+          "keys": "F4",
+          "official": "Animation menu set (F4)"
+        },
+        {
+          "name": "Rendering menu set",
+          "keys": "F6",
+          "official": "Rendering menu set (F6)"
+        }
+      ]
+    }
+  ]
+}

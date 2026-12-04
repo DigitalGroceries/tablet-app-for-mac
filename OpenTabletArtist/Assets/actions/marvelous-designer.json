@@ -1,0 +1,263 @@
+{
+  "app": "Marvelous Designer",
+  "bundleIds": [
+    "*marvelous*"
+  ],
+  "checked": "2026-12-04",
+  "sources": [
+    "https://cdn.marvelousdesigner.com/images/misc/4848a2e6b54527e2ca4ec0fc1645cc37.jpg (Marvelous Designer's own Mac Keyboard Shortcuts guide, from its newsroom post 'Marvelous Designer Shortcut Guide is Here', read 4 Dec 2026)",
+    "Team/Tablet App for Mac/Marvelous Designer Defaults/SOURCE.md"
+  ],
+  "groups": [
+    {
+      "group": "Edit",
+      "actions": [
+        {
+          "name": "Undo",
+          "keys": "Cmd+Z",
+          "official": "Undo (Cmd+Z)"
+        },
+        {
+          "name": "Redo",
+          "keys": "Cmd+Y",
+          "official": "Redo (Cmd+Y)"
+        },
+        {
+          "name": "Symmetric Pattern (with Sewing)",
+          "keys": "Cmd+D",
+          "official": "Symmetric Pattern (with Sewing) (Cmd+D)"
+        },
+        {
+          "name": "Solidify",
+          "keys": "Cmd+E",
+          "official": "Solidify (Cmd+E)"
+        },
+        {
+          "name": "Strengthen",
+          "keys": "Cmd+H",
+          "official": "Strengthen (Cmd+H)"
+        },
+        {
+          "name": "Deactivate (Pattern Only)",
+          "keys": "Cmd+J",
+          "official": "Deactivate (Pattern Only) (Cmd+J)"
+        },
+        {
+          "name": "Freeze",
+          "keys": "Cmd+K",
+          "official": "Freeze (Cmd+K)"
+        },
+        {
+          "name": "Hide / Show Pattern",
+          "keys": "Shift+Q",
+          "official": "Hide / Show Pattern (Shift+Q)"
+        },
+        {
+          "name": "Isolate Selection",
+          "keys": "Shift+I",
+          "official": "Isolate Selection (Shift+I)"
+        },
+        {
+          "name": "Arrangement Points",
+          "keys": "Shift+F",
+          "official": "Arrangement Points (Shift+F)"
+        }
+      ]
+    },
+    {
+      "group": "3D window",
+      "actions": [
+        {
+          "name": "Focus Zoom (on Selection)",
+          "keys": "F",
+          "official": "Focus Zoom (on Selection) (F)"
+        },
+        {
+          "name": "Reset 3D Arrangement (Selected)",
+          "keys": "Cmd+F",
+          "official": "Reset 3D Arrangement (Selected) (Cmd+F)"
+        },
+        {
+          "name": "Flip Horizontally",
+          "keys": "Shift+H",
+          "official": "Flip Horizontally (Shift+H)"
+        },
+        {
+          "name": "Superimpose Under",
+          "keys": "Cmd+LeftBracket",
+          "official": "Superimpose Under (Cmd+[)"
+        },
+        {
+          "name": "Superimpose Over",
+          "keys": "Cmd+RightBracket",
+          "official": "Superimpose Over (Cmd+])"
+        },
+        {
+          "name": "Show / Hide Avatar",
+          "keys": "Shift+A",
+          "official": "Show / Hide Avatar (Shift+A)"
+        },
+        {
+          "name": "Show / Hide Avatar Joints",
+          "keys": "Shift+X",
+          "official": "Show / Hide Avatar Joints (Shift+X)"
+        },
+        {
+          "name": "Show / Hide Strain Map",
+          "keys": "Alt+D7",
+          "official": "Show / Hide Strain Map (Opt+7)"
+        },
+        {
+          "name": "Show / Hide Wireframe",
+          "keys": "Alt+W",
+          "official": "Show / Hide Wireframe (Opt+W)"
+        },
+        {
+          "name": "Thick Textured Surface",
+          "keys": "Alt+D1",
+          "official": "Thick Textured Surface (Opt+1)"
+        }
+      ]
+    },
+    {
+      "group": "Tools",
+      "actions": [
+        {
+          "name": "(3D) Select / Move Tool",
+          "keys": "Q",
+          "official": "(3D) Select / Move Tool (Q)"
+        },
+        {
+          "name": "Pin (Individual)",
+          "keys": "W",
+          "official": "Pin (Individual) (W)"
+        },
+        {
+          "name": "Create Topology",
+          "keys": "U",
+          "official": "Create Topology (U)"
+        },
+        {
+          "name": "Transform Pattern",
+          "keys": "A",
+          "official": "Transform Pattern (A)"
+        },
+        {
+          "name": "Edit Pattern",
+          "keys": "Z",
+          "official": "Edit Pattern (Z)"
+        },
+        {
+          "name": "Add Points",
+          "keys": "X",
+          "official": "Add Points (X)"
+        },
+        {
+          "name": "Edit Curvature",
+          "keys": "C",
+          "official": "Edit Curvature (C)"
+        },
+        {
+          "name": "Edit Curve Point",
+          "keys": "V",
+          "official": "Edit Curve Point (V)"
+        },
+        {
+          "name": "Edit Sewing",
+          "keys": "B",
+          "official": "Edit Sewing (B)"
+        },
+        {
+          "name": "Segment Sewing",
+          "keys": "N",
+          "official": "Segment Sewing (N)"
+        },
+        {
+          "name": "Free Sewing",
+          "keys": "M",
+          "official": "Free Sewing (M)"
+        },
+        {
+          "name": "Polygon",
+          "keys": "H",
+          "official": "Polygon (H)"
+        },
+        {
+          "name": "Internal Polygon / Line",
+          "keys": "G",
+          "official": "Internal Polygon / Line (G)"
+        },
+        {
+          "name": "Shape Rectangle",
+          "keys": "S",
+          "official": "Shape Rectangle (S)"
+        },
+        {
+          "name": "Shape Ellipse",
+          "keys": "E",
+          "official": "Shape Ellipse (E)"
+        },
+        {
+          "name": "Inner Ellipse",
+          "keys": "R",
+          "official": "Inner Ellipse (R)"
+        },
+        {
+          "name": "Edit Texture",
+          "keys": "T",
+          "official": "Edit Texture (T)"
+        },
+        {
+          "name": "Library",
+          "keys": "Y",
+          "official": "Library (Y)"
+        },
+        {
+          "name": "Trace",
+          "keys": "I",
+          "official": "Trace (I)"
+        },
+        {
+          "name": "Edit Topstitch",
+          "keys": "J",
+          "official": "Edit Topstitch (J)"
+        },
+        {
+          "name": "Segment Topstitch",
+          "keys": "K",
+          "official": "Segment Topstitch (K)"
+        },
+        {
+          "name": "Free Topstitch",
+          "keys": "L",
+          "official": "Free Topstitch (L)"
+        },
+        {
+          "name": "Seamline Topstitch",
+          "keys": "Semicolon",
+          "official": "Seamline Topstitch (;)"
+        }
+      ]
+    },
+    {
+      "group": "2D window",
+      "actions": [
+        {
+          "name": "Invert Selection",
+          "keys": "Shift+Cmd+I",
+          "official": "Invert Selection (Shift+Cmd+I)"
+        },
+        {
+          "name": "Layer Clone (Over)",
+          "keys": "Shift+Cmd+V",
+          "official": "Layer Clone (Over) (Shift+Cmd+V)"
+        },
+        {
+          "name": "Clone as Pattern",
+          "keys": "Shift+Cmd+C",
+          "official": "Clone as Pattern (Shift+Cmd+C)"
+        }
+      ]
+    }
+  ]
+}

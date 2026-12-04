@@ -1,0 +1,339 @@
+{
+  "app": "ZBrush",
+  "bundleIds": [
+    "*zbrush*"
+  ],
+  "checked": "2026-12-04",
+  "sources": [
+    "https://help.maxon.net/zbr/en-us/Content/html/user-guide/keyboard-shortcuts/shortcuts-by-category/shortcuts-by-category.html (Maxon's ZBrush User Guide, read 4 Dec 2026)",
+    "https://help.maxon.net/zbr/en-us/Content/html/user-guide/keyboard-shortcuts/keyboard-shortcuts.html (Maxon: on a Mac use Cmd for Ctrl; Alt is Option)",
+    "Team/Tablet App for Mac/ZBrush Defaults/SOURCE.md"
+  ],
+  "groups": [
+    {
+      "group": "Edit",
+      "actions": [
+        {
+          "name": "Undo",
+          "keys": "Cmd+Z",
+          "official": "Undo (Cmd+Z)"
+        },
+        {
+          "name": "Redo",
+          "keys": "Shift+Cmd+Z",
+          "official": "Redo (Shift+Cmd+Z)"
+        },
+        {
+          "name": "Show/hide floating palettes",
+          "keys": "Tab",
+          "official": "Show/hide floating palettes (Tab)"
+        },
+        {
+          "name": "Tools palette",
+          "keys": "F1",
+          "official": "Tools palette (F1)"
+        },
+        {
+          "name": "Brushes palette",
+          "keys": "F2",
+          "official": "Brushes palette (F2)"
+        },
+        {
+          "name": "Strokes palette",
+          "keys": "F3",
+          "official": "Strokes palette (F3)"
+        },
+        {
+          "name": "Alphas palette",
+          "keys": "F4",
+          "official": "Alphas palette (F4)"
+        },
+        {
+          "name": "Textures palette",
+          "keys": "F5",
+          "official": "Textures palette (F5)"
+        },
+        {
+          "name": "Materials palette",
+          "keys": "F6",
+          "official": "Materials palette (F6)"
+        },
+        {
+          "name": "Show/hide Lightbox",
+          "keys": "Comma",
+          "official": "Show/hide Lightbox (,)"
+        }
+      ]
+    },
+    {
+      "group": "Sculpt",
+      "actions": [
+        {
+          "name": "Draw Size",
+          "keys": "S",
+          "official": "Draw Size (S)"
+        },
+        {
+          "name": "Focal Shift",
+          "keys": "O",
+          "official": "Focal Shift (O)"
+        },
+        {
+          "name": "RGB Intensity",
+          "keys": "I",
+          "official": "RGB Intensity (I)"
+        },
+        {
+          "name": "Z Intensity",
+          "keys": "U",
+          "official": "Z Intensity (U)"
+        },
+        {
+          "name": "Increase Draw Size",
+          "keys": "RightBracket",
+          "official": "Increase Draw Size (])"
+        },
+        {
+          "name": "Decrease Draw Size",
+          "keys": "LeftBracket",
+          "official": "Decrease Draw Size ([)"
+        },
+        {
+          "name": "Edit mode on/off",
+          "keys": "T",
+          "official": "Edit mode on/off (T)"
+        },
+        {
+          "name": "Draw",
+          "keys": "Q",
+          "official": "Draw (Q)"
+        },
+        {
+          "name": "Move",
+          "keys": "W",
+          "official": "Move (W)"
+        },
+        {
+          "name": "Scale",
+          "keys": "E",
+          "official": "Scale (E)"
+        },
+        {
+          "name": "Rotate",
+          "keys": "R",
+          "official": "Rotate (R)"
+        },
+        {
+          "name": "Brush pop-up",
+          "keys": "B",
+          "official": "Brush pop-up (B)"
+        },
+        {
+          "name": "Select Color under cursor",
+          "keys": "C",
+          "official": "Select Color under cursor (C)"
+        },
+        {
+          "name": "Switch Color",
+          "keys": "V",
+          "official": "Switch Color (V)"
+        },
+        {
+          "name": "Lazy mouse",
+          "keys": "L",
+          "official": "Lazy mouse (L)"
+        },
+        {
+          "name": "Replay Last Stroke",
+          "keys": "D1",
+          "official": "Replay Last Stroke (1)"
+        }
+      ]
+    },
+    {
+      "group": "Model",
+      "actions": [
+        {
+          "name": "Fit Mesh to view",
+          "keys": "F",
+          "official": "Fit Mesh to view (F)"
+        },
+        {
+          "name": "Perspective",
+          "keys": "P",
+          "official": "Perspective (P)"
+        },
+        {
+          "name": "Floor Grid",
+          "keys": "Shift+P",
+          "official": "Floor Grid (Shift+P)"
+        },
+        {
+          "name": "Activate Symmetry",
+          "keys": "X",
+          "official": "Activate Symmetry (X)"
+        },
+        {
+          "name": "Show/hide Polyframe",
+          "keys": "Shift+F",
+          "official": "Show/hide Polyframe (Shift+F)"
+        },
+        {
+          "name": "List all SubTools",
+          "keys": "N",
+          "official": "List all SubTools (N)"
+        },
+        {
+          "name": "Divide",
+          "keys": "Cmd+D",
+          "official": "Divide (Cmd+D)"
+        },
+        {
+          "name": "Lower Res",
+          "keys": "Shift+D",
+          "official": "Lower Res (Shift+D)"
+        },
+        {
+          "name": "Higher Res",
+          "keys": "D",
+          "official": "Higher Res (D)"
+        },
+        {
+          "name": "Edge Loop",
+          "keys": "Cmd+E",
+          "official": "Edge Loop (Cmd+E)"
+        },
+        {
+          "name": "Set Pivot Point",
+          "keys": "Cmd+P",
+          "official": "Set Pivot Point (Cmd+P)"
+        },
+        {
+          "name": "Point Selection Mode",
+          "keys": "Shift+Cmd+P",
+          "official": "Point Selection Mode (Shift+Cmd+P)"
+        },
+        {
+          "name": "Snapshot to canvas",
+          "keys": "Shift+S",
+          "official": "Snapshot to canvas (Shift+S)"
+        },
+        {
+          "name": "Group Masked and Clear Mask",
+          "keys": "Cmd+W",
+          "official": "Group Masked and Clear Mask (Cmd+W)"
+        },
+        {
+          "name": "HD Sculpting in/out",
+          "keys": "A",
+          "official": "HD Sculpting in/out (A)"
+        }
+      ]
+    },
+    {
+      "group": "Mask and visibility",
+      "actions": [
+        {
+          "name": "View Mask",
+          "keys": "Cmd+H",
+          "official": "View Mask (Cmd+H)"
+        },
+        {
+          "name": "Invert Mask",
+          "keys": "Cmd+I",
+          "official": "Invert Mask (Cmd+I)"
+        },
+        {
+          "name": "Mask All",
+          "keys": "Cmd+A",
+          "official": "Mask All (Cmd+A)"
+        },
+        {
+          "name": "Grow visible mesh",
+          "keys": "Shift+Cmd+X",
+          "official": "Grow visible mesh (Shift+Cmd+X)"
+        },
+        {
+          "name": "Shrink visible mesh",
+          "keys": "Shift+Cmd+S",
+          "official": "Shrink visible mesh (Shift+Cmd+S)"
+        },
+        {
+          "name": "Grow all visible mesh",
+          "keys": "Shift+Cmd+A",
+          "official": "Grow all visible mesh (Shift+Cmd+A)"
+        },
+        {
+          "name": "Outer Ring visibility",
+          "keys": "Shift+Cmd+O",
+          "official": "Outer Ring visibility (Shift+Cmd+O)"
+        }
+      ]
+    },
+    {
+      "group": "View",
+      "actions": [
+        {
+          "name": "Actual Size",
+          "keys": "D0",
+          "official": "Actual Size (0)"
+        },
+        {
+          "name": "Half Size",
+          "keys": "Cmd+D0",
+          "official": "Half Size (Cmd+0)"
+        },
+        {
+          "name": "Zoom In",
+          "keys": "Add",
+          "official": "Zoom In (+)"
+        },
+        {
+          "name": "Zoom Out",
+          "keys": "Minus",
+          "official": "Zoom Out (-)"
+        },
+        {
+          "name": "Spotlight on/off",
+          "keys": "Shift+Z",
+          "official": "Spotlight on/off (Shift+Z)"
+        },
+        {
+          "name": "Spotlight Dial",
+          "keys": "Z",
+          "official": "Spotlight Dial (Z)"
+        },
+        {
+          "name": "Best Preview Render",
+          "keys": "Shift+R",
+          "official": "Best Preview Render (Shift+R)"
+        },
+        {
+          "name": "Render All",
+          "keys": "Shift+Cmd+R",
+          "official": "Render All (Shift+Cmd+R)"
+        }
+      ]
+    },
+    {
+      "group": "File",
+      "actions": [
+        {
+          "name": "Open Project",
+          "keys": "Cmd+O",
+          "official": "Open Project (Cmd+O)"
+        },
+        {
+          "name": "Save Project",
+          "keys": "Cmd+S",
+          "official": "Save Project (Cmd+S)"
+        },
+        {
+          "name": "Save Tool (the model)",
+          "keys": "Shift+Cmd+T",
+          "official": "Save Tool (the model) (Shift+Cmd+T)"
+        }
+      ]
+    }
+  ]
+}

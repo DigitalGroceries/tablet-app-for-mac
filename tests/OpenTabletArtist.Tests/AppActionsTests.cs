@@ -107,7 +107,23 @@ public class AppActionsTests
     [InlineData("jp.co.celsys.CLIPSTUDIOPAINT", "Clip Studio Paint")]
     [InlineData("com.corel.Painter2023", "Corel Painter")]
     [InlineData("com.escapemotions.rebelle", "Rebelle")]
+    [InlineData("com.ambientdesign.ArtRage6", "ArtRage")]
+    [InlineData("com.maxon.zbrush", "ZBrush")]
+    [InlineData("net.maxon.cinema4d", "Cinema 4D")]
+    [InlineData("com.autodesk.Maya.2026", "Maya")]
+    [InlineData("com.sidefx.houdini", "Houdini")]
+    [InlineData("com.adobe.Substance3DPainter", "Substance 3D Painter")]
+    [InlineData("com.clo3d.MarvelousDesigner", "Marvelous Designer")]
     public void NewArtAppsAreFound(string bundleId, string app) => Assert.Equal(app, AppActions.For(bundleId)!.App);
+
+    // V33 #315: a "*word*" id must never take an application that has its own exact list.
+    [Fact]
+    public void ExactIdsAreNeverTakenByAStarId()
+    {
+        foreach (var list in AppActions.All)
+            foreach (var id in list.BundleIds.Where(b => !b.Contains('*')))
+                Assert.Same(list, AppActions.For(id));
+    }
 
     [Theory]
     [InlineData("Shift+Cmd+Z", true)]

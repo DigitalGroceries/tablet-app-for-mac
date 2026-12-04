@@ -133,9 +133,9 @@
           "official": "Fill (L)"
         },
         {
-          "name": "Pick Color",
+          "name": "Pick Color (eyedropper)",
           "keys": "I",
-          "official": "Pick Color (I)"
+          "official": "Pick Color (eyedropper) (I)"
         },
         {
           "name": "Mix Mode",

@@ -33,6 +33,7 @@ public class ManualV33Tests
     [InlineData("#288 the key's menu from its number or name", "click a key's number, its icon or its name (**Button 1**) to open its menu")]
     [InlineData("#286 custom labels", "the small green screen beside each key's name holds a name of your own")]
     [InlineData("#287 ready-made actions", "Picking one gives the key that action's shortcut and puts its name in the key's label")]
+    [InlineData("#315 drawing and 3D apps", "and for drawing and 3D artists Krita, Clip Studio Paint, Corel Painter")]
     [InlineData("#285 import applies at once", "applies the file at once (Version 33)")]
     [InlineData("#289 Home order", "then **Check for updates now**, then **Update automatically**")]
     [InlineData("#288 About beside the keys", "**About ExpressKeys** sits beside the keys")]

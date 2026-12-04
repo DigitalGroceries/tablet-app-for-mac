@@ -153,9 +153,9 @@
           "official": "Selection (Shift+S)"
         },
         {
-          "name": "Color Sampler",
+          "name": "Color Sampler (eyedropper)",
           "keys": "Shift+C",
-          "official": "Color Sampler (Shift+C)"
+          "official": "Color Sampler (eyedropper) (Shift+C)"
         },
         {
           "name": "Cloner",

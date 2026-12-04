@@ -1,0 +1,375 @@
+{
+  "app": "Substance 3D Painter",
+  "bundleIds": [
+    "*substance3dpainter*",
+    "*substance-painter*",
+    "*substancepainter*"
+  ],
+  "checked": "2026-12-04",
+  "sources": [
+    "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/interface/settings/shortcuts (Adobe Substance 3D Painter documentation, MacOS column, updated 8 Oct 2026, read 4 Dec 2026)",
+    "Team/Tablet App for Mac/Substance 3D Painter Defaults/SOURCE.md"
+  ],
+  "groups": [
+    {
+      "group": "Edit",
+      "actions": [
+        {
+          "name": "Undo",
+          "keys": "Cmd+Z",
+          "official": "Undo (Cmd+Z)"
+        },
+        {
+          "name": "Redo",
+          "keys": "Cmd+Y",
+          "official": "Redo (Cmd+Y)"
+        },
+        {
+          "name": "Hide UI",
+          "keys": "Tab",
+          "official": "Hide UI (Tab)"
+        },
+        {
+          "name": "Baking mode",
+          "keys": "F8",
+          "official": "Baking mode (F8)"
+        },
+        {
+          "name": "Painting mode",
+          "keys": "F9",
+          "official": "Painting mode (F9)"
+        },
+        {
+          "name": "Rendering mode",
+          "keys": "F10",
+          "official": "Rendering mode (F10)"
+        },
+        {
+          "name": "Pause engine computation",
+          "keys": "Shift+Escape",
+          "official": "Pause engine computation (Shift+Escape)"
+        },
+        {
+          "name": "Bake Mesh Maps",
+          "keys": "Shift+Cmd+B",
+          "official": "Bake Mesh Maps (Shift+Cmd+B)"
+        }
+      ]
+    },
+    {
+      "group": "Tools",
+      "actions": [
+        {
+          "name": "Paint tool",
+          "keys": "D1",
+          "official": "Paint tool (1)"
+        },
+        {
+          "name": "Paint tool + Particles",
+          "keys": "Cmd+D1",
+          "official": "Paint tool + Particles (Cmd+1)"
+        },
+        {
+          "name": "Eraser tool",
+          "keys": "D2",
+          "official": "Eraser tool (2)"
+        },
+        {
+          "name": "Eraser + Particles",
+          "keys": "Cmd+D2",
+          "official": "Eraser + Particles (Cmd+2)"
+        },
+        {
+          "name": "Projection tool",
+          "keys": "D3",
+          "official": "Projection tool (3)"
+        },
+        {
+          "name": "Projection + Particles",
+          "keys": "Cmd+D3",
+          "official": "Projection + Particles (Cmd+3)"
+        },
+        {
+          "name": "Polygon Fill",
+          "keys": "D4",
+          "official": "Polygon Fill (4)"
+        },
+        {
+          "name": "Smudge tool",
+          "keys": "D5",
+          "official": "Smudge tool (5)"
+        },
+        {
+          "name": "Clone tool (relative)",
+          "keys": "D6",
+          "official": "Clone tool (relative) (6)"
+        },
+        {
+          "name": "Clone tool (absolute)",
+          "keys": "Cmd+D6",
+          "official": "Clone tool (absolute) (Cmd+6)"
+        },
+        {
+          "name": "Pick stroke material",
+          "keys": "P",
+          "official": "Pick stroke material (P)"
+        },
+        {
+          "name": "Lazy Mouse",
+          "keys": "D",
+          "official": "Lazy Mouse (D)"
+        },
+        {
+          "name": "Symmetry",
+          "keys": "L",
+          "official": "Symmetry (L)"
+        },
+        {
+          "name": "Resume previous stroke",
+          "keys": "A",
+          "official": "Resume previous stroke (A)"
+        },
+        {
+          "name": "Ignore stencil mask",
+          "keys": "N",
+          "official": "Ignore stencil mask (N)"
+        }
+      ]
+    },
+    {
+      "group": "Brush",
+      "actions": [
+        {
+          "name": "Increase tool size",
+          "keys": "RightBracket",
+          "official": "Increase tool size (])"
+        },
+        {
+          "name": "Decrease tool size",
+          "keys": "LeftBracket",
+          "official": "Decrease tool size ([)"
+        },
+        {
+          "name": "Invert grayscale",
+          "keys": "X",
+          "official": "Invert grayscale (X)"
+        }
+      ]
+    },
+    {
+      "group": "Transform",
+      "actions": [
+        {
+          "name": "Show/Hide manipulator",
+          "keys": "Q",
+          "official": "Show/Hide manipulator (Q)"
+        },
+        {
+          "name": "Bigger manipulator",
+          "keys": "Add",
+          "official": "Increase the manipulator size (+)"
+        },
+        {
+          "name": "Smaller manipulator",
+          "keys": "Minus",
+          "official": "Smaller manipulator (-)"
+        },
+        {
+          "name": "Object / World space",
+          "keys": "T",
+          "official": "Object / World space (T)"
+        },
+        {
+          "name": "Translate tool",
+          "keys": "W",
+          "official": "Translate tool (W)"
+        },
+        {
+          "name": "Rotate tool",
+          "keys": "E",
+          "official": "Rotate tool (E)"
+        },
+        {
+          "name": "Scale tool",
+          "keys": "R",
+          "official": "Scale tool (R)"
+        },
+        {
+          "name": "Surface tool",
+          "keys": "Shift+W",
+          "official": "Surface tool (Shift+W)"
+        },
+        {
+          "name": "Warp edit mode",
+          "keys": "Shift+V",
+          "official": "Warp edit mode (Shift+V)"
+        }
+      ]
+    },
+    {
+      "group": "Layers",
+      "actions": [
+        {
+          "name": "Copy layer",
+          "keys": "Cmd+C",
+          "official": "Copy layer (Cmd+C)"
+        },
+        {
+          "name": "Cut layer",
+          "keys": "Cmd+X",
+          "official": "Cut layer (Cmd+X)"
+        },
+        {
+          "name": "Paste layer",
+          "keys": "Cmd+V",
+          "official": "Paste layer (Cmd+V)"
+        },
+        {
+          "name": "Delete layer",
+          "keys": "Delete",
+          "official": "Delete layer (Delete)"
+        },
+        {
+          "name": "Duplicate layer",
+          "keys": "Cmd+D",
+          "official": "Duplicate layer (Cmd+D)"
+        },
+        {
+          "name": "Group layer",
+          "keys": "Cmd+G",
+          "official": "Group layer (Cmd+G)"
+        },
+        {
+          "name": "Copy layer content",
+          "keys": "Alt+Cmd+C",
+          "official": "Copy layer content (Opt+Cmd+C)"
+        },
+        {
+          "name": "Paste layer content",
+          "keys": "Alt+Cmd+V",
+          "official": "Paste layer content (Opt+Cmd+V)"
+        }
+      ]
+    },
+    {
+      "group": "Mask",
+      "actions": [
+        {
+          "name": "Quick mask on/off",
+          "keys": "U",
+          "official": "Quick mask on/off (U)"
+        },
+        {
+          "name": "Clear quick mask",
+          "keys": "Y",
+          "official": "Clear quick mask (Y)"
+        },
+        {
+          "name": "Invert quick mask",
+          "keys": "I",
+          "official": "Invert quick mask (I)"
+        }
+      ]
+    },
+    {
+      "group": "View",
+      "actions": [
+        {
+          "name": "Center the whole mesh",
+          "keys": "F",
+          "official": "Center the whole mesh (F)"
+        },
+        {
+          "name": "Camera Perspective",
+          "keys": "F5",
+          "official": "Camera Perspective (F5)"
+        },
+        {
+          "name": "Camera Orthographic",
+          "keys": "F6",
+          "official": "Camera Orthographic (F6)"
+        },
+        {
+          "name": "Next channel",
+          "keys": "C",
+          "official": "Next channel (C)"
+        },
+        {
+          "name": "Previous channel",
+          "keys": "Shift+C",
+          "official": "Previous channel (Shift+C)"
+        },
+        {
+          "name": "Display material",
+          "keys": "M",
+          "official": "Display material (M)"
+        },
+        {
+          "name": "Next mesh map",
+          "keys": "B",
+          "official": "Next mesh map (B)"
+        },
+        {
+          "name": "Previous mesh map",
+          "keys": "Shift+B",
+          "official": "Previous mesh map (Shift+B)"
+        },
+        {
+          "name": "Layout 3D/2D",
+          "keys": "F1",
+          "official": "Layout 3D/2D (F1)"
+        },
+        {
+          "name": "Layout 3D only",
+          "keys": "F2",
+          "official": "Layout 3D only (F2)"
+        },
+        {
+          "name": "Layout 2D only",
+          "keys": "F3",
+          "official": "Layout 2D only (F3)"
+        },
+        {
+          "name": "Swap 2D / 3D view",
+          "keys": "F4",
+          "official": "Swap 2D / 3D view (F4)"
+        },
+        {
+          "name": "Texture Set isolate",
+          "keys": "Alt+Q",
+          "official": "Texture Set isolate (Opt+Q)"
+        },
+        {
+          "name": "Hide excluded geometry",
+          "keys": "Alt+H",
+          "official": "Hide excluded geometry (Opt+H)"
+        }
+      ]
+    },
+    {
+      "group": "File",
+      "actions": [
+        {
+          "name": "Save project",
+          "keys": "Cmd+S",
+          "official": "Save project (Cmd+S)"
+        },
+        {
+          "name": "Open project",
+          "keys": "Cmd+O",
+          "official": "Open project (Cmd+O)"
+        },
+        {
+          "name": "New project",
+          "keys": "Cmd+N",
+          "official": "New project (Cmd+N)"
+        },
+        {
+          "name": "Export textures",
+          "keys": "Shift+Cmd+E",
+          "official": "Export textures (Shift+Cmd+E)"
+        }
+      ]
+    }
+  ]
+}

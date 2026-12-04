@@ -1,0 +1,438 @@
+{
+  "app": "Cinema 4D",
+  "bundleIds": [
+    "*cinema4d*"
+  ],
+  "checked": "2026-12-04",
+  "sources": [
+    "https://support.maxon.net/hc/en-us/articles/31517029697820-What-are-the-keyboard-shortcuts-in-Cinema-4D (Maxon Knowledge Base, Cinema 4D 2026 defaults, macOS column, read 4 Dec 2026)",
+    "Team/Tablet App for Mac/Cinema 4D Defaults/SOURCE.md"
+  ],
+  "groups": [
+    {
+      "group": "Edit",
+      "actions": [
+        {
+          "name": "Undo",
+          "keys": "Cmd+Z",
+          "official": "Undo (Cmd+Z)"
+        },
+        {
+          "name": "Redo",
+          "keys": "Cmd+Y",
+          "official": "Redo (Cmd+Y)"
+        },
+        {
+          "name": "Undo (Action)",
+          "keys": "Shift+Z",
+          "official": "Undo (Action) (Shift+Z)"
+        },
+        {
+          "name": "Delete",
+          "keys": "Backspace",
+          "official": "Delete (Backspace)"
+        },
+        {
+          "name": "Commander",
+          "keys": "Shift+C",
+          "official": "Commander (Shift+C)"
+        },
+        {
+          "name": "Active tool / Selection tool",
+          "keys": "Space",
+          "official": "Active tool / Selection tool (Space)"
+        },
+        {
+          "name": "Last two tools",
+          "keys": "Shift+Space",
+          "official": "Last two tools (Shift+Space)"
+        },
+        {
+          "name": "General pop-up menu",
+          "keys": "V",
+          "official": "General pop-up menu (V)"
+        },
+        {
+          "name": "Modeling pop-up menu",
+          "keys": "Alt+Cmd+V",
+          "official": "Modeling pop-up menu (Opt+Cmd+V)"
+        },
+        {
+          "name": "Snapping pop-up menu",
+          "keys": "P",
+          "official": "Snapping pop-up menu (P)"
+        },
+        {
+          "name": "Project Settings",
+          "keys": "Cmd+D",
+          "official": "Project Settings (Cmd+D)"
+        }
+      ]
+    },
+    {
+      "group": "Tools",
+      "actions": [
+        {
+          "name": "Move tool",
+          "keys": "E",
+          "official": "Move tool (E)"
+        },
+        {
+          "name": "Rotate tool",
+          "keys": "R",
+          "official": "Rotate tool (R)"
+        },
+        {
+          "name": "Scale tool",
+          "keys": "T",
+          "official": "Scale tool (T)"
+        },
+        {
+          "name": "Lasso Selection",
+          "keys": "D8",
+          "official": "Lasso Selection (8)"
+        },
+        {
+          "name": "Brush Selection",
+          "keys": "D9",
+          "official": "Brush Selection (9)"
+        },
+        {
+          "name": "Rectangle Selection",
+          "keys": "D0",
+          "official": "Rectangle Selection (0)"
+        },
+        {
+          "name": "Last modeling mode",
+          "keys": "Enter",
+          "official": "Last modeling mode (Enter)"
+        },
+        {
+          "name": "Make Editable",
+          "keys": "C",
+          "official": "Make Editable (C)"
+        },
+        {
+          "name": "Enable Axis",
+          "keys": "L",
+          "official": "Enable Axis (L)"
+        },
+        {
+          "name": "World / Object coordinates",
+          "keys": "W",
+          "official": "World / Object coordinates (W)"
+        },
+        {
+          "name": "Lock X-Axis",
+          "keys": "X",
+          "official": "Lock X-Axis (X)"
+        },
+        {
+          "name": "Lock Y-Axis",
+          "keys": "Y",
+          "official": "Lock Y-Axis (Y)"
+        },
+        {
+          "name": "Lock Z-Axis",
+          "keys": "Z",
+          "official": "Lock Z-Axis (Z)"
+        },
+        {
+          "name": "Enable Snap",
+          "keys": "Shift+S",
+          "official": "Enable Snap (Shift+S)"
+        },
+        {
+          "name": "Enable Quantizing",
+          "keys": "Shift+Q",
+          "official": "Enable Quantizing (Shift+Q)"
+        },
+        {
+          "name": "Enable Symmetry",
+          "keys": "Alt+W",
+          "official": "Enable Symmetry (Opt+W)"
+        },
+        {
+          "name": "Extrude",
+          "keys": "D",
+          "official": "Extrude (D)"
+        },
+        {
+          "name": "Inset",
+          "keys": "I",
+          "official": "Inset (I)"
+        },
+        {
+          "name": "Bridge",
+          "keys": "B",
+          "official": "Bridge (B)"
+        },
+        {
+          "name": "Weight Subdivision Surface",
+          "keys": "Period",
+          "official": "Weight Subdivision Surface (.)"
+        }
+      ]
+    },
+    {
+      "group": "Select",
+      "actions": [
+        {
+          "name": "Select All",
+          "keys": "Cmd+A",
+          "official": "Select All (Cmd+A)"
+        },
+        {
+          "name": "Deselect All",
+          "keys": "Shift+Cmd+A",
+          "official": "Deselect All (Shift+Cmd+A)"
+        },
+        {
+          "name": "Group Objects",
+          "keys": "Alt+G",
+          "official": "Group Objects (Opt+G)"
+        }
+      ]
+    },
+    {
+      "group": "View",
+      "actions": [
+        {
+          "name": "Frame Selected Elements",
+          "keys": "S",
+          "official": "Frame Selected Elements (S)"
+        },
+        {
+          "name": "Frame Selected Objects",
+          "keys": "O",
+          "official": "Frame Selected Objects (O)"
+        },
+        {
+          "name": "Frame Geometry",
+          "keys": "H",
+          "official": "Frame Geometry (H)"
+        },
+        {
+          "name": "Undo View",
+          "keys": "Shift+Cmd+Z",
+          "official": "Undo View (Shift+Cmd+Z)"
+        },
+        {
+          "name": "Redo View",
+          "keys": "Shift+Cmd+Y",
+          "official": "Redo View (Shift+Cmd+Y)"
+        },
+        {
+          "name": "View 1",
+          "keys": "F1",
+          "official": "View 1 (F1)"
+        },
+        {
+          "name": "View 2",
+          "keys": "F2",
+          "official": "View 2 (F2)"
+        },
+        {
+          "name": "View 3",
+          "keys": "F3",
+          "official": "View 3 (F3)"
+        },
+        {
+          "name": "View 4",
+          "keys": "F4",
+          "official": "View 4 (F4)"
+        },
+        {
+          "name": "All four views",
+          "keys": "F5",
+          "official": "All four views (F5)"
+        },
+        {
+          "name": "Axis handles on/off",
+          "keys": "Alt+D",
+          "official": "Axis handles on/off (Opt+D)"
+        },
+        {
+          "name": "Redraw the viewport",
+          "keys": "A",
+          "official": "Redraw the viewport (A)"
+        }
+      ]
+    },
+    {
+      "group": "Animation",
+      "actions": [
+        {
+          "name": "Play Forwards",
+          "keys": "F8",
+          "official": "Play Forwards (F8)"
+        },
+        {
+          "name": "Play Backwards",
+          "keys": "F6",
+          "official": "Play Backwards (F6)"
+        },
+        {
+          "name": "Stop",
+          "keys": "F7",
+          "official": "Stop (F7)"
+        },
+        {
+          "name": "Record Active Objects",
+          "keys": "F9",
+          "official": "Record Active Objects (F9)"
+        },
+        {
+          "name": "Autokeying",
+          "keys": "Cmd+F9",
+          "official": "Autokeying (Cmd+F9)"
+        },
+        {
+          "name": "Go to Start",
+          "keys": "Shift+F",
+          "official": "Go to Start (Shift+F)"
+        },
+        {
+          "name": "Go to End",
+          "keys": "Shift+G",
+          "official": "Go to End (Shift+G)"
+        },
+        {
+          "name": "Previous Frame",
+          "keys": "F",
+          "official": "Previous Frame (F)"
+        },
+        {
+          "name": "Next Frame",
+          "keys": "G",
+          "official": "Next Frame (G)"
+        },
+        {
+          "name": "Previous Key",
+          "keys": "Cmd+F",
+          "official": "Previous Key (Cmd+F)"
+        },
+        {
+          "name": "Next Key",
+          "keys": "Cmd+G",
+          "official": "Next Key (Cmd+G)"
+        }
+      ]
+    },
+    {
+      "group": "Render",
+      "actions": [
+        {
+          "name": "Render View",
+          "keys": "Cmd+R",
+          "official": "Render View (Cmd+R)"
+        },
+        {
+          "name": "Render to Picture Viewer",
+          "keys": "Shift+R",
+          "official": "Render to Picture Viewer (Shift+R)"
+        },
+        {
+          "name": "Render Settings",
+          "keys": "Cmd+B",
+          "official": "Render Settings (Cmd+B)"
+        },
+        {
+          "name": "Make Preview",
+          "keys": "Alt+B",
+          "official": "Make Preview (Opt+B)"
+        }
+      ]
+    },
+    {
+      "group": "File",
+      "actions": [
+        {
+          "name": "New Project",
+          "keys": "Cmd+N",
+          "official": "New Project (Cmd+N)"
+        },
+        {
+          "name": "Open",
+          "keys": "Cmd+O",
+          "official": "Open (Cmd+O)"
+        },
+        {
+          "name": "Save Project",
+          "keys": "Cmd+S",
+          "official": "Save Project (Cmd+S)"
+        },
+        {
+          "name": "Save Project As",
+          "keys": "Shift+Cmd+S",
+          "official": "Save Project As (Shift+Cmd+S)"
+        },
+        {
+          "name": "Save Incremental",
+          "keys": "Alt+Cmd+S",
+          "official": "Save Incremental (Opt+Cmd+S)"
+        },
+        {
+          "name": "Object Manager",
+          "keys": "Shift+F1",
+          "official": "Object Manager (Shift+F1)"
+        },
+        {
+          "name": "Material Manager",
+          "keys": "Shift+F2",
+          "official": "Material Manager (Shift+F2)"
+        },
+        {
+          "name": "Attribute Manager",
+          "keys": "Shift+F5",
+          "official": "Attribute Manager (Shift+F5)"
+        }
+      ]
+    },
+    {
+      "group": "Sculpt and paint",
+      "actions": [
+        {
+          "name": "Brush size smaller",
+          "keys": "LeftBracket",
+          "official": "Brush size smaller ([)"
+        },
+        {
+          "name": "Brush size larger",
+          "keys": "RightBracket",
+          "official": "Brush size larger (])"
+        },
+        {
+          "name": "Brush pressure lower",
+          "keys": "Quote",
+          "official": "Brush pressure lower (')"
+        },
+        {
+          "name": "Brush pressure higher",
+          "keys": "Backslash",
+          "official": "Brush pressure higher (\\)"
+        },
+        {
+          "name": "Brush hardness lower",
+          "keys": "Shift+LeftBracket",
+          "official": "Brush hardness lower (Shift+[)"
+        },
+        {
+          "name": "Brush hardness higher",
+          "keys": "Shift+RightBracket",
+          "official": "Brush hardness higher (Shift+])"
+        },
+        {
+          "name": "Paint pressure lower",
+          "keys": "Cmd+LeftBracket",
+          "official": "Paint pressure lower (Cmd+[)"
+        },
+        {
+          "name": "Paint pressure higher",
+          "keys": "Cmd+RightBracket",
+          "official": "Paint pressure higher (Cmd+])"
+        }
+      ]
+    }
+  ]
+}

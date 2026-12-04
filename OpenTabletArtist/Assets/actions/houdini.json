@@ -1,0 +1,219 @@
+{
+  "app": "Houdini",
+  "bundleIds": [
+    "*houdini*"
+  ],
+  "checked": "2026-12-04",
+  "sources": [
+    "https://www.sidefx.com/docs/houdini/start/hotkeys.html (SideFX Houdini 22.0 docs, Hotkey quick reference, read 4 Dec 2026)",
+    "https://www.sidefx.com/docs/houdini/basics/macosx.html (SideFX: MacOS notes)",
+    "Team/Tablet App for Mac/Houdini Defaults/SOURCE.md"
+  ],
+  "groups": [
+    {
+      "group": "Tools",
+      "actions": [
+        {
+          "name": "Tab menu of nodes",
+          "keys": "Tab",
+          "official": "Tab menu of nodes (Tab)"
+        },
+        {
+          "name": "Select",
+          "keys": "S",
+          "official": "Select (S)"
+        },
+        {
+          "name": "Move",
+          "keys": "T",
+          "official": "Move (T)"
+        },
+        {
+          "name": "Rotate",
+          "keys": "R",
+          "official": "Rotate (R)"
+        },
+        {
+          "name": "Scale",
+          "keys": "E",
+          "official": "Scale (E)"
+        },
+        {
+          "name": "Node-specific handles",
+          "keys": "Enter",
+          "official": "Node-specific handles (Enter)"
+        },
+        {
+          "name": "View tool",
+          "keys": "Escape",
+          "official": "View tool (Escape)"
+        }
+      ]
+    },
+    {
+      "group": "Select",
+      "actions": [
+        {
+          "name": "Object / component selection",
+          "keys": "F8",
+          "official": "Object / component selection (F8)"
+        },
+        {
+          "name": "Select objects",
+          "keys": "D1",
+          "official": "Select objects (1)"
+        },
+        {
+          "name": "Select points",
+          "keys": "D2",
+          "official": "Select points (2)"
+        },
+        {
+          "name": "Select edges",
+          "keys": "D3",
+          "official": "Select edges (3)"
+        },
+        {
+          "name": "Select primitives",
+          "keys": "D4",
+          "official": "Select primitives (4)"
+        },
+        {
+          "name": "Select vertices",
+          "keys": "D5",
+          "official": "Select vertices (5)"
+        },
+        {
+          "name": "Select all",
+          "keys": "N",
+          "official": "Select all (N)"
+        },
+        {
+          "name": "Select nothing",
+          "keys": "Shift+N",
+          "official": "Select nothing (Shift+N)"
+        }
+      ]
+    },
+    {
+      "group": "View",
+      "actions": [
+        {
+          "name": "Shaded / wireframe",
+          "keys": "W",
+          "official": "Shaded / wireframe (W)"
+        },
+        {
+          "name": "Display options",
+          "keys": "D",
+          "official": "Display options (D)"
+        }
+      ]
+    },
+    {
+      "group": "Animation",
+      "actions": [
+        {
+          "name": "Set keyframe",
+          "keys": "K",
+          "official": "Set keyframe (K)"
+        },
+        {
+          "name": "Auto-keying on/off",
+          "keys": "Alt+K",
+          "official": "Auto-keying on/off (Opt+K)"
+        },
+        {
+          "name": "Key translations",
+          "keys": "Shift+T",
+          "official": "Key translations (Shift+T)"
+        },
+        {
+          "name": "Key rotations",
+          "keys": "Shift+R",
+          "official": "Key rotations (Shift+R)"
+        },
+        {
+          "name": "Key scale",
+          "keys": "Shift+E",
+          "official": "Key scale (Shift+E)"
+        },
+        {
+          "name": "Play forward",
+          "keys": "Up",
+          "official": "Play forward (Up)"
+        },
+        {
+          "name": "Play backward",
+          "keys": "Down",
+          "official": "Play backward (Down)"
+        },
+        {
+          "name": "Previous frame",
+          "keys": "Left",
+          "official": "Previous frame (Left)"
+        },
+        {
+          "name": "Next frame",
+          "keys": "Right",
+          "official": "Next frame (Right)"
+        }
+      ]
+    },
+    {
+      "group": "Panes",
+      "actions": [
+        {
+          "name": "Scene view",
+          "keys": "Alt+D1",
+          "official": "Scene view (Opt+1)"
+        },
+        {
+          "name": "Network editor",
+          "keys": "Alt+D2",
+          "official": "Network editor (Opt+2)"
+        },
+        {
+          "name": "Parameters",
+          "keys": "Alt+D3",
+          "official": "Parameters (Opt+3)"
+        },
+        {
+          "name": "Tree view",
+          "keys": "Alt+D4",
+          "official": "Tree view (Opt+4)"
+        },
+        {
+          "name": "Textport",
+          "keys": "Alt+D5",
+          "official": "Textport (Opt+5)"
+        },
+        {
+          "name": "Animation editor",
+          "keys": "Alt+D6",
+          "official": "Animation editor (Opt+6)"
+        },
+        {
+          "name": "Material palette",
+          "keys": "Alt+D7",
+          "official": "Material palette (Opt+7)"
+        },
+        {
+          "name": "Details view",
+          "keys": "Alt+D8",
+          "official": "Details view (Opt+8)"
+        },
+        {
+          "name": "Tear off tab",
+          "keys": "Alt+Shift+C",
+          "official": "Tear off tab (Opt+Shift+C)"
+        },
+        {
+          "name": "Close all tabs",
+          "keys": "Alt+Slash",
+          "official": "Close all tabs (Opt+/)"
+        }
+      ]
+    }
+  ]
+}
