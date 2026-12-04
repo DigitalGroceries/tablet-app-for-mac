@@ -1,0 +1,418 @@
+{
+  "app": "Krita",
+  "bundleIds": [
+    "org.krita"
+  ],
+  "checked": "2026-12-04",
+  "sources": [
+    "Team/Tablet App for Mac/Krita Defaults/ (Krita's own krita_default.shortcuts and the tool shortcuts set in its code; github.com/KDE/krita commit 6f07a90, 4 Dec 2026)",
+    "https://doc.qt.io/qt-6/qt.html#KeyboardModifier-enum (Krita is a Qt app; Qt's Ctrl is the Command key on a Mac)"
+  ],
+  "groups": [
+    {
+      "group": "Edit",
+      "actions": [
+        {
+          "name": "Undo",
+          "keys": "Cmd+Z",
+          "official": "Undo (Cmd+Z)"
+        },
+        {
+          "name": "Redo",
+          "keys": "Shift+Cmd+Z",
+          "official": "Redo (Shift+Cmd+Z)"
+        },
+        {
+          "name": "Copy merged",
+          "keys": "Shift+Cmd+C",
+          "official": "Copy merged (Shift+Cmd+C)"
+        },
+        {
+          "name": "Paste at Cursor",
+          "keys": "Alt+Cmd+V",
+          "official": "Paste at Cursor (Opt+Cmd+V)"
+        },
+        {
+          "name": "Paste into Active Layer",
+          "keys": "Shift+Cmd+V",
+          "official": "Paste into Active Layer (Shift+Cmd+V)"
+        },
+        {
+          "name": "Paste as Reference Image",
+          "keys": "Shift+Cmd+R",
+          "official": "Paste as Reference Image (Shift+Cmd+R)"
+        },
+        {
+          "name": "Clear",
+          "keys": "Delete",
+          "official": "Clear (Delete)"
+        },
+        {
+          "name": "Fill with Foreground Color",
+          "keys": "Shift+Backspace",
+          "official": "Fill with Foreground Color (Shift+Backspace)"
+        },
+        {
+          "name": "Fill with Background Color",
+          "keys": "Backspace",
+          "official": "Fill with Background Color (Backspace)"
+        },
+        {
+          "name": "Apply Filter Again",
+          "keys": "Cmd+F",
+          "official": "Apply Filter Again (Cmd+F)"
+        }
+      ]
+    },
+    {
+      "group": "Tools",
+      "actions": [
+        {
+          "name": "Freehand Brush Tool",
+          "keys": "B",
+          "official": "Freehand Brush Tool (B)"
+        },
+        {
+          "name": "Multibrush Tool",
+          "keys": "Q",
+          "official": "Multibrush Tool (Q)"
+        },
+        {
+          "name": "Move Tool",
+          "keys": "T",
+          "official": "Move Tool (T)"
+        },
+        {
+          "name": "Transform Tool",
+          "keys": "Cmd+T",
+          "official": "Transform Tool (Cmd+T)"
+        },
+        {
+          "name": "Fill Tool",
+          "keys": "F",
+          "official": "Fill Tool (F)"
+        },
+        {
+          "name": "Gradient Tool",
+          "keys": "G",
+          "official": "Gradient Tool (G)"
+        },
+        {
+          "name": "Color Sampler",
+          "keys": "P",
+          "official": "Color Sampler (P)"
+        },
+        {
+          "name": "Crop Tool",
+          "keys": "C",
+          "official": "Crop Tool (C)"
+        },
+        {
+          "name": "Rectangle Tool",
+          "keys": "Shift+R",
+          "official": "Rectangle Tool (Shift+R)"
+        },
+        {
+          "name": "Ellipse Tool",
+          "keys": "Shift+J",
+          "official": "Ellipse Tool (Shift+J)"
+        },
+        {
+          "name": "Rectangular Selection Tool",
+          "keys": "Cmd+R",
+          "official": "Rectangular Selection Tool (Cmd+R)"
+        },
+        {
+          "name": "Elliptical Selection Tool",
+          "keys": "J",
+          "official": "Elliptical Selection Tool (J)"
+        }
+      ]
+    },
+    {
+      "group": "Brush and colours",
+      "actions": [
+        {
+          "name": "Increase Brush Size",
+          "keys": "RightBracket",
+          "official": "Increase Brush Size (])"
+        },
+        {
+          "name": "Decrease Brush Size",
+          "keys": "LeftBracket",
+          "official": "Decrease Brush Size ([)"
+        },
+        {
+          "name": "Increase Opacity",
+          "keys": "O",
+          "official": "Increase Opacity (O)"
+        },
+        {
+          "name": "Decrease Opacity",
+          "keys": "I",
+          "official": "Decrease Opacity (I)"
+        },
+        {
+          "name": "Set eraser mode",
+          "keys": "E",
+          "official": "Set eraser mode (E)"
+        },
+        {
+          "name": "Make brush color darker",
+          "keys": "K",
+          "official": "Make brush color darker (K)"
+        },
+        {
+          "name": "Make brush color lighter",
+          "keys": "L",
+          "official": "Make brush color lighter (L)"
+        },
+        {
+          "name": "Next Favourite Preset",
+          "keys": "Comma",
+          "official": "Next Favourite Preset (,)"
+        },
+        {
+          "name": "Previous Favourite Preset",
+          "keys": "Period",
+          "official": "Previous Favourite Preset (.)"
+        },
+        {
+          "name": "Switch to Previous Preset",
+          "keys": "Slash",
+          "official": "Switch to Previous Preset (/)"
+        },
+        {
+          "name": "Show Brush Presets",
+          "keys": "F6",
+          "official": "Show Brush Presets (F6)"
+        }
+      ]
+    },
+    {
+      "group": "Layers",
+      "actions": [
+        {
+          "name": "Duplicate Layer or Mask",
+          "keys": "Cmd+J",
+          "official": "Duplicate Layer or Mask (Cmd+J)"
+        },
+        {
+          "name": "Merge with Layer Below",
+          "keys": "Cmd+E",
+          "official": "Merge with Layer Below (Cmd+E)"
+        },
+        {
+          "name": "Flatten image",
+          "keys": "Shift+Cmd+E",
+          "official": "Flatten image (Shift+Cmd+E)"
+        },
+        {
+          "name": "Remove Layer",
+          "keys": "Shift+Delete",
+          "official": "Remove Layer (Shift+Delete)"
+        },
+        {
+          "name": "Activate next layer",
+          "keys": "PageUp",
+          "official": "Activate next layer (PageUp)"
+        },
+        {
+          "name": "Activate previous layer",
+          "keys": "PageDown",
+          "official": "Activate previous layer (PageDown)"
+        },
+        {
+          "name": "Move Layer or Mask Up",
+          "keys": "Cmd+PageUp",
+          "official": "Move Layer or Mask Up (Cmd+PageUp)"
+        },
+        {
+          "name": "Move Layer or Mask Down",
+          "keys": "Cmd+PageDown",
+          "official": "Move Layer or Mask Down (Cmd+PageDown)"
+        },
+        {
+          "name": "Copy Selection to New Layer",
+          "keys": "Alt+Cmd+J",
+          "official": "Copy Selection to New Layer (Opt+Cmd+J)"
+        },
+        {
+          "name": "Cut Selection to New Layer",
+          "keys": "Shift+Cmd+J",
+          "official": "Cut Selection to New Layer (Shift+Cmd+J)"
+        },
+        {
+          "name": "Layer Properties...",
+          "keys": "F3",
+          "official": "Layer Properties... (F3)"
+        },
+        {
+          "name": "Rename current layer",
+          "keys": "F2",
+          "official": "Rename current layer (F2)"
+        }
+      ]
+    },
+    {
+      "group": "Select",
+      "actions": [
+        {
+          "name": "Select All",
+          "keys": "Cmd+A",
+          "official": "Select All (Cmd+A)"
+        },
+        {
+          "name": "Deselect",
+          "keys": "Shift+Cmd+A",
+          "official": "Deselect (Shift+Cmd+A)"
+        },
+        {
+          "name": "Reselect",
+          "keys": "Shift+Cmd+D",
+          "official": "Reselect (Shift+Cmd+D)"
+        },
+        {
+          "name": "Invert Selection",
+          "keys": "Shift+Cmd+I",
+          "official": "Invert Selection (Shift+Cmd+I)"
+        },
+        {
+          "name": "Feather Selection...",
+          "keys": "Shift+F6",
+          "official": "Feather Selection... (Shift+F6)"
+        }
+      ]
+    },
+    {
+      "group": "Adjust",
+      "actions": [
+        {
+          "name": "Levels...",
+          "keys": "Cmd+L",
+          "official": "Levels... (Cmd+L)"
+        },
+        {
+          "name": "Color Adjustment curves...",
+          "keys": "Cmd+M",
+          "official": "Color Adjustment curves... (Cmd+M)"
+        },
+        {
+          "name": "HSV Adjustment...",
+          "keys": "Cmd+U",
+          "official": "HSV Adjustment... (Cmd+U)"
+        },
+        {
+          "name": "Color Balance...",
+          "keys": "Cmd+B",
+          "official": "Color Balance... (Cmd+B)"
+        },
+        {
+          "name": "Desaturate",
+          "keys": "Shift+Cmd+U",
+          "official": "Desaturate (Shift+Cmd+U)"
+        },
+        {
+          "name": "Invert",
+          "keys": "Cmd+I",
+          "official": "Invert (Cmd+I)"
+        }
+      ]
+    },
+    {
+      "group": "View",
+      "actions": [
+        {
+          "name": "Zoom In",
+          "keys": "Cmd+Equal",
+          "official": "Zoom In (Cmd+=)"
+        },
+        {
+          "name": "Zoom Out",
+          "keys": "Cmd+Minus",
+          "official": "Zoom Out (Cmd+-)"
+        },
+        {
+          "name": "Zoom to 100%",
+          "keys": "Cmd+D0",
+          "official": "Zoom to 100% (Cmd+0)"
+        },
+        {
+          "name": "Rotate Canvas Left",
+          "keys": "Cmd+LeftBracket",
+          "official": "Rotate Canvas Left (Cmd+[)"
+        },
+        {
+          "name": "Rotate Canvas Right",
+          "keys": "Cmd+RightBracket",
+          "official": "Rotate Canvas Right (Cmd+])"
+        },
+        {
+          "name": "Mirror View",
+          "keys": "M",
+          "official": "Mirror View (M)"
+        },
+        {
+          "name": "Mirror View Around Cursor",
+          "keys": "Alt+M",
+          "official": "Mirror View Around Cursor (Opt+M)"
+        },
+        {
+          "name": "Show Canvas Only",
+          "keys": "Tab",
+          "official": "Show Canvas Only (Tab)"
+        },
+        {
+          "name": "Full Screen Mode",
+          "keys": "Shift+Cmd+F",
+          "official": "Full Screen Mode (Shift+Cmd+F)"
+        },
+        {
+          "name": "Show Grid",
+          "keys": "Shift+Cmd+Quote",
+          "official": "Show Grid (Shift+Cmd+')"
+        },
+        {
+          "name": "Instant Preview Mode",
+          "keys": "Shift+L",
+          "official": "Instant Preview Mode (Shift+L)"
+        }
+      ]
+    },
+    {
+      "group": "File",
+      "actions": [
+        {
+          "name": "Save",
+          "keys": "Cmd+S",
+          "official": "Save (Cmd+S)"
+        },
+        {
+          "name": "Save As...",
+          "keys": "Shift+Cmd+S",
+          "official": "Save As... (Shift+Cmd+S)"
+        },
+        {
+          "name": "Save Incremental Version",
+          "keys": "Alt+Cmd+S",
+          "official": "Save Incremental Version (Opt+Cmd+S)"
+        },
+        {
+          "name": "Save Incremental Backup",
+          "keys": "F4",
+          "official": "Save Incremental Backup (F4)"
+        },
+        {
+          "name": "Scale Image To New Size...",
+          "keys": "Alt+Cmd+I",
+          "official": "Scale Image To New Size... (Opt+Cmd+I)"
+        },
+        {
+          "name": "Resize Canvas...",
+          "keys": "Alt+Cmd+C",
+          "official": "Resize Canvas... (Opt+Cmd+C)"
+        }
+      ]
+    }
+  ]
+}

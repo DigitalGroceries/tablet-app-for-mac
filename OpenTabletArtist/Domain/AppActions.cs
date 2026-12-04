@@ -32,10 +32,22 @@ public static class AppActions
     /// <summary>Every list in the app.</summary>
     public static IReadOnlyList<AppActionList> All => Lists.Value;
 
-    /// <summary>The list for an application, by its bundle id (case ignored), or null.</summary>
+    /// <summary>The list for an application, by its bundle id (case ignored), or null. An exact id wins; a list id ending in "*"
+    /// matches every id that starts with the part before it, for makers who put the year in the id ("com.corel.Painter2023").</summary>
     public static AppActionList? For(string? bundleId) =>
         string.IsNullOrEmpty(bundleId) ? null
-            : All.FirstOrDefault(l => l.BundleIds.Any(b => string.Equals(b, bundleId, StringComparison.OrdinalIgnoreCase)));
+            : All.FirstOrDefault(l => l.BundleIds.Any(b => string.Equals(b, bundleId, StringComparison.OrdinalIgnoreCase)))
+              ?? All.FirstOrDefault(l => l.BundleIds.Any(b => Matches(b, bundleId)));
+
+    /// <summary>True when a list's id ending in "*" covers this bundle id: "com.corel.Painter*" = starts with, and "*artrage*" =
+    /// contains, for a maker whose Mac id isn't published anywhere we could check (the app's name is always in it).</summary>
+    internal static bool Matches(string listId, string bundleId)
+    {
+        if (!listId.EndsWith('*')) return false;
+        if (listId.StartsWith('*'))
+            return listId.Length > 4 && bundleId.Contains(listId[1..^1], StringComparison.OrdinalIgnoreCase);
+        return listId.Length > 1 && bundleId.StartsWith(listId[..^1], StringComparison.OrdinalIgnoreCase);
+    }
 
     /// <summary>"Shift+Cmd+Z" → the combo, or null when a part is not known.</summary>
     public static AuxCombo? ParseKeys(string? keys)

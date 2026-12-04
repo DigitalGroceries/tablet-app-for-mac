@@ -88,6 +88,27 @@ public class AppActionsTests
         Assert.Null(AppActions.For(null));
     }
 
+    // V33 #315: an id ending in "*" covers the maker's yearly ids; a plain id still has to match whole.
+    [Theory]
+    [InlineData("com.corel.Painter*", "com.corel.Painter2023", true)]
+    [InlineData("com.corel.Painter*", "COM.COREL.PAINTER2026", true)]
+    [InlineData("com.corel.Painter*", "com.corel.CorelDRAW", false)]
+    [InlineData("com.corel.Painter", "com.corel.Painter2023", false)]
+    [InlineData("*", "com.anything", false)]
+    [InlineData("*artrage*", "com.ambientdesign.ArtRage6", true)]
+    [InlineData("*artrage*", "com.example.paint", false)]
+    [InlineData("**", "com.anything", false)]
+    public void StarIdsCoverYearlyIds(string listId, string bundleId, bool covered) =>
+        Assert.Equal(covered, AppActions.Matches(listId, bundleId));
+
+    [Theory]
+    [InlineData("org.krita", "Krita")]
+    [InlineData("org.blenderfoundation.blender", "Blender")]
+    [InlineData("jp.co.celsys.CLIPSTUDIOPAINT", "Clip Studio Paint")]
+    [InlineData("com.corel.Painter2023", "Corel Painter")]
+    [InlineData("com.escapemotions.rebelle", "Rebelle")]
+    public void NewArtAppsAreFound(string bundleId, string app) => Assert.Equal(app, AppActions.For(bundleId)!.App);
+
     [Theory]
     [InlineData("Shift+Cmd+Z", true)]
     [InlineData("Ctrl+Alt+Cmd+P", true)]

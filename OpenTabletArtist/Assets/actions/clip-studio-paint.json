@@ -1,0 +1,400 @@
+{
+  "app": "Clip Studio Paint",
+  "bundleIds": [
+    "jp.co.celsys.CLIPSTUDIOPAINT"
+  ],
+  "checked": "2026-12-04",
+  "sources": [
+    "https://help.clip-studio.com/en-us/manual_en/780_shortcuts/Menu_Shortcuts.htm (Clip Studio Paint User Guide, Ver. 5.0: on macOS Ctrl is Command and Alt is Option)",
+    "https://help.clip-studio.com/en-us/manual_en/780_shortcuts/Tool_Shortcuts.htm",
+    "https://help.clip-studio.com/en-us/manual_en/780_shortcuts/Optional_Shortcuts.htm",
+    "Team/Tablet App for Mac/Clip Studio Paint Defaults/SOURCE.md (read 4 Dec 2026; bundle id from Mac crash reports on ask.clip-studio.com)"
+  ],
+  "groups": [
+    {
+      "group": "Edit",
+      "actions": [
+        {
+          "name": "Undo",
+          "keys": "Cmd+Z",
+          "official": "Undo (Cmd+Z)"
+        },
+        {
+          "name": "Redo",
+          "keys": "Shift+Cmd+Z",
+          "official": "Redo (Shift+Cmd+Z)"
+        },
+        {
+          "name": "Cut",
+          "keys": "Cmd+X",
+          "official": "Cut (Cmd+X)"
+        },
+        {
+          "name": "Copy",
+          "keys": "Cmd+C",
+          "official": "Copy (Cmd+C)"
+        },
+        {
+          "name": "Paste",
+          "keys": "Cmd+V",
+          "official": "Paste (Cmd+V)"
+        },
+        {
+          "name": "Paste to shown position",
+          "keys": "Shift+Cmd+V",
+          "official": "Paste to shown position (Shift+Cmd+V)"
+        },
+        {
+          "name": "Erase",
+          "keys": "Delete",
+          "official": "Erase (Delete)"
+        },
+        {
+          "name": "Delete Outside Selection",
+          "keys": "Shift+Delete",
+          "official": "Delete Outside Selection (Shift+Delete)"
+        },
+        {
+          "name": "Fill",
+          "keys": "Alt+Delete",
+          "official": "Fill (Opt+Delete)"
+        },
+        {
+          "name": "Scale/Rotate",
+          "keys": "Cmd+T",
+          "official": "Scale/Rotate (Cmd+T)"
+        },
+        {
+          "name": "Free Transform",
+          "keys": "Shift+Cmd+T",
+          "official": "Free Transform (Shift+Cmd+T)"
+        },
+        {
+          "name": "Hue/Saturation/Luminosity",
+          "keys": "Cmd+U",
+          "official": "Hue/Saturation/Luminosity (Cmd+U)"
+        },
+        {
+          "name": "Reverse gradient",
+          "keys": "Cmd+I",
+          "official": "Reverse gradient (Cmd+I)"
+        }
+      ]
+    },
+    {
+      "group": "Tools",
+      "actions": [
+        {
+          "name": "Zoom",
+          "keys": "Slash",
+          "official": "Zoom (/)"
+        },
+        {
+          "name": "Move (Hand)",
+          "keys": "H",
+          "official": "Move (Hand) (H)"
+        },
+        {
+          "name": "Move (Rotate)",
+          "keys": "R",
+          "official": "Move (Rotate) (R)"
+        },
+        {
+          "name": "Operation (Object)",
+          "keys": "O",
+          "official": "Operation (Object) (O)"
+        },
+        {
+          "name": "Operation (Select layer)",
+          "keys": "D",
+          "official": "Operation (Select layer) (D)"
+        },
+        {
+          "name": "Operation (Light table)",
+          "keys": "L",
+          "official": "Operation (Light table) (L)"
+        },
+        {
+          "name": "Move layer",
+          "keys": "K",
+          "official": "Move layer (K)"
+        },
+        {
+          "name": "Selection",
+          "keys": "M",
+          "official": "Selection (M)"
+        },
+        {
+          "name": "Auto select",
+          "keys": "W",
+          "official": "Auto select (W)"
+        },
+        {
+          "name": "Eyedropper",
+          "keys": "I",
+          "official": "Eyedropper (I)"
+        },
+        {
+          "name": "Pen / Pencil",
+          "keys": "P",
+          "official": "Pen / Pencil (P)"
+        },
+        {
+          "name": "Brush / Airbrush / Decoration",
+          "keys": "B",
+          "official": "Brush / Airbrush / Decoration (B)"
+        },
+        {
+          "name": "Eraser",
+          "keys": "E",
+          "official": "Eraser (E)"
+        },
+        {
+          "name": "Blend / Distort",
+          "keys": "J",
+          "official": "Blend / Distort (J)"
+        },
+        {
+          "name": "Fill / Gradient",
+          "keys": "G",
+          "official": "Fill / Gradient (G)"
+        },
+        {
+          "name": "Figure / Frame border / Ruler",
+          "keys": "U",
+          "official": "Figure / Frame border / Ruler (U)"
+        },
+        {
+          "name": "Text / Balloon",
+          "keys": "T",
+          "official": "Text / Balloon (T)"
+        },
+        {
+          "name": "Correct line",
+          "keys": "Y",
+          "official": "Correct line (Y)"
+        },
+        {
+          "name": "Switch to previous tool",
+          "keys": "Comma",
+          "official": "Switch to previous tool (,)"
+        },
+        {
+          "name": "Switch to next tool",
+          "keys": "Period",
+          "official": "Switch to next tool (.)"
+        }
+      ]
+    },
+    {
+      "group": "Brush and colours",
+      "actions": [
+        {
+          "name": "Smaller brush size preset",
+          "keys": "LeftBracket",
+          "official": "Smaller brush size preset ([)"
+        },
+        {
+          "name": "Larger brush size preset",
+          "keys": "RightBracket",
+          "official": "Larger brush size preset (])"
+        },
+        {
+          "name": "Reduce opacity",
+          "keys": "Cmd+LeftBracket",
+          "official": "Reduce opacity (Cmd+[)"
+        },
+        {
+          "name": "Increase opacity",
+          "keys": "Cmd+RightBracket",
+          "official": "Increase opacity (Cmd+])"
+        },
+        {
+          "name": "Reduce brush density",
+          "keys": "Shift+Cmd+O",
+          "official": "Reduce brush density (Shift+Cmd+O)"
+        },
+        {
+          "name": "Increase brush density",
+          "keys": "Shift+Cmd+P",
+          "official": "Increase brush density (Shift+Cmd+P)"
+        },
+        {
+          "name": "Switch main color and sub color",
+          "keys": "X",
+          "official": "Switch main color and sub color (X)"
+        },
+        {
+          "name": "Switch drawing and transparent color",
+          "keys": "C",
+          "official": "Switch drawing and transparent color (C)"
+        }
+      ]
+    },
+    {
+      "group": "Layers",
+      "actions": [
+        {
+          "name": "New Raster Layer",
+          "keys": "Shift+Cmd+N",
+          "official": "New Raster Layer (Shift+Cmd+N)"
+        },
+        {
+          "name": "Create folder and insert layer",
+          "keys": "Cmd+G",
+          "official": "Create folder and insert layer (Cmd+G)"
+        },
+        {
+          "name": "Ungroup Layer Folder",
+          "keys": "Shift+Cmd+G",
+          "official": "Ungroup Layer Folder (Shift+Cmd+G)"
+        },
+        {
+          "name": "Clip to Layer Below",
+          "keys": "Alt+Cmd+G",
+          "official": "Clip to Layer Below (Opt+Cmd+G)"
+        },
+        {
+          "name": "Merge with layer below",
+          "keys": "Cmd+E",
+          "official": "Merge with layer below (Cmd+E)"
+        },
+        {
+          "name": "Merge selected layers",
+          "keys": "Shift+Alt+E",
+          "official": "Merge selected layers (Shift+Opt+E)"
+        },
+        {
+          "name": "Merge visible layers",
+          "keys": "Shift+Cmd+E",
+          "official": "Merge visible layers (Shift+Cmd+E)"
+        },
+        {
+          "name": "Layer Above",
+          "keys": "Alt+RightBracket",
+          "official": "Layer Above (Opt+])"
+        },
+        {
+          "name": "Layer Below",
+          "keys": "Alt+LeftBracket",
+          "official": "Layer Below (Opt+[)"
+        },
+        {
+          "name": "Switch using layer color",
+          "keys": "Cmd+B",
+          "official": "Switch using layer color (Cmd+B)"
+        }
+      ]
+    },
+    {
+      "group": "Select",
+      "actions": [
+        {
+          "name": "Select All",
+          "keys": "Cmd+A",
+          "official": "Select All (Cmd+A)"
+        },
+        {
+          "name": "Deselect",
+          "keys": "Cmd+D",
+          "official": "Deselect (Cmd+D)"
+        },
+        {
+          "name": "Reselect",
+          "keys": "Shift+Cmd+D",
+          "official": "Reselect (Shift+Cmd+D)"
+        },
+        {
+          "name": "Invert selected area",
+          "keys": "Shift+Cmd+I",
+          "official": "Invert selected area (Shift+Cmd+I)"
+        }
+      ]
+    },
+    {
+      "group": "View",
+      "actions": [
+        {
+          "name": "Zoom in",
+          "keys": "Cmd+Add",
+          "official": "Zoom in (Cmd+Numpad +)"
+        },
+        {
+          "name": "Zoom out",
+          "keys": "Cmd+Minus",
+          "official": "Zoom out (Cmd+-)"
+        },
+        {
+          "name": "100%",
+          "keys": "Alt+Cmd+D0",
+          "official": "100% (Opt+Cmd+0)"
+        },
+        {
+          "name": "Fit to Screen",
+          "keys": "Cmd+D0",
+          "official": "Fit to Screen (Cmd+0)"
+        },
+        {
+          "name": "Ruler",
+          "keys": "Cmd+R",
+          "official": "Ruler (Cmd+R)"
+        },
+        {
+          "name": "Snap to Ruler",
+          "keys": "Cmd+D1",
+          "official": "Snap to Ruler (Cmd+1)"
+        },
+        {
+          "name": "Snap to Special Ruler",
+          "keys": "Cmd+D2",
+          "official": "Snap to Special Ruler (Cmd+2)"
+        },
+        {
+          "name": "Snap to Grid",
+          "keys": "Cmd+D3",
+          "official": "Snap to Grid (Cmd+3)"
+        },
+        {
+          "name": "Show/Hide All Palettes",
+          "keys": "Tab",
+          "official": "Show/Hide All Palettes (Tab)"
+        },
+        {
+          "name": "Hide Menu Bar",
+          "keys": "Shift+Tab",
+          "official": "Hide Menu Bar (Shift+Tab)"
+        }
+      ]
+    },
+    {
+      "group": "File",
+      "actions": [
+        {
+          "name": "New",
+          "keys": "Cmd+N",
+          "official": "New (Cmd+N)"
+        },
+        {
+          "name": "Open",
+          "keys": "Cmd+O",
+          "official": "Open (Cmd+O)"
+        },
+        {
+          "name": "Save",
+          "keys": "Cmd+S",
+          "official": "Save (Cmd+S)"
+        },
+        {
+          "name": "Save as",
+          "keys": "Shift+Cmd+S",
+          "official": "Save as (Shift+Cmd+S)"
+        },
+        {
+          "name": "Close",
+          "keys": "Cmd+W",
+          "official": "Close (Cmd+W)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,398 @@
+{
+  "app": "Blender",
+  "bundleIds": [
+    "org.blenderfoundation.blender"
+  ],
+  "checked": "2026-12-04",
+  "sources": [
+    "Team/Tablet App for Mac/Blender Defaults/ (Blender's own default keymap blender_default.py with default preferences; github.com/blender/blender commit 18b3643, 4 Dec 2026)",
+    "https://github.com/blender/blender/blob/main/scripts/modules/bl_keymap_utils/platform_helpers.py (on a Mac every Ctrl shortcut also works with Cmd, except plain Ctrl with H, M, Space, W, `, . or Tab)"
+  ],
+  "groups": [
+    {
+      "group": "Edit",
+      "actions": [
+        {
+          "name": "Undo",
+          "keys": "Cmd+Z",
+          "official": "Undo (Cmd+Z)"
+        },
+        {
+          "name": "Redo",
+          "keys": "Shift+Cmd+Z",
+          "official": "Redo (Shift+Cmd+Z)"
+        },
+        {
+          "name": "Undo History",
+          "keys": "Alt+Cmd+Z",
+          "official": "Undo History (Opt+Cmd+Z)"
+        },
+        {
+          "name": "Repeat Last",
+          "keys": "Shift+R",
+          "official": "Repeat Last (Shift+R)"
+        },
+        {
+          "name": "Adjust Last Operation",
+          "keys": "F9",
+          "official": "Adjust Last Operation (F9)"
+        },
+        {
+          "name": "Menu Search",
+          "keys": "F3",
+          "official": "Menu Search (F3)"
+        },
+        {
+          "name": "Copy Objects",
+          "keys": "Cmd+C",
+          "official": "Copy Objects (Cmd+C)"
+        },
+        {
+          "name": "Paste Objects",
+          "keys": "Cmd+V",
+          "official": "Paste Objects (Cmd+V)"
+        }
+      ]
+    },
+    {
+      "group": "Object",
+      "actions": [
+        {
+          "name": "Toggle Edit Mode",
+          "keys": "Tab",
+          "official": "Toggle Edit Mode (Tab)"
+        },
+        {
+          "name": "Mode Pie Menu",
+          "keys": "Ctrl+Tab",
+          "official": "Mode Pie Menu (Ctrl+Tab)"
+        },
+        {
+          "name": "Move / Sculpt Grab",
+          "keys": "G",
+          "official": "Move / Sculpt Grab (G)"
+        },
+        {
+          "name": "Rotate",
+          "keys": "R",
+          "official": "Rotate (R)"
+        },
+        {
+          "name": "Scale / Sculpt Smooth",
+          "keys": "S",
+          "official": "Scale / Sculpt Smooth (S)"
+        },
+        {
+          "name": "Add Menu",
+          "keys": "Shift+A",
+          "official": "Add Menu (Shift+A)"
+        },
+        {
+          "name": "Duplicate",
+          "keys": "Shift+D",
+          "official": "Duplicate (Shift+D)"
+        },
+        {
+          "name": "Duplicate Linked",
+          "keys": "Alt+D",
+          "official": "Duplicate Linked (Opt+D)"
+        },
+        {
+          "name": "Delete",
+          "keys": "X",
+          "official": "Delete (X)"
+        },
+        {
+          "name": "Join",
+          "keys": "Cmd+J",
+          "official": "Join (Cmd+J)"
+        },
+        {
+          "name": "Apply Menu",
+          "keys": "Cmd+A",
+          "official": "Apply Menu (Cmd+A)"
+        },
+        {
+          "name": "Parent",
+          "keys": "Cmd+P",
+          "official": "Parent (Cmd+P)"
+        },
+        {
+          "name": "Snap Pie Menu",
+          "keys": "Shift+S",
+          "official": "Snap Pie Menu (Shift+S)"
+        },
+        {
+          "name": "Hide",
+          "keys": "H",
+          "official": "Hide (H)"
+        },
+        {
+          "name": "Show Hidden",
+          "keys": "Alt+H",
+          "official": "Show Hidden (Opt+H)"
+        },
+        {
+          "name": "Move to Collection / Sculpt Mask",
+          "keys": "M",
+          "official": "Move to Collection / Sculpt Mask (M)"
+        },
+        {
+          "name": "Insert Keyframe / Sculpt Inflate",
+          "keys": "I",
+          "official": "Insert Keyframe / Sculpt Inflate (I)"
+        },
+        {
+          "name": "Clear Location",
+          "keys": "Alt+G",
+          "official": "Clear Location (Opt+G)"
+        },
+        {
+          "name": "Clear Rotation",
+          "keys": "Alt+R",
+          "official": "Clear Rotation (Opt+R)"
+        },
+        {
+          "name": "Clear Scale",
+          "keys": "Alt+S",
+          "official": "Clear Scale (Opt+S)"
+        }
+      ]
+    },
+    {
+      "group": "Select",
+      "actions": [
+        {
+          "name": "Select All",
+          "keys": "A",
+          "official": "Select All (A)"
+        },
+        {
+          "name": "Select None",
+          "keys": "Alt+A",
+          "official": "Select None (Opt+A)"
+        },
+        {
+          "name": "Invert Selection / Sculpt Invert Mask",
+          "keys": "Cmd+I",
+          "official": "Invert Selection / Sculpt Invert Mask (Cmd+I)"
+        },
+        {
+          "name": "Box Select",
+          "keys": "B",
+          "official": "Box Select (B)"
+        },
+        {
+          "name": "Circle Select / Sculpt Clay Strips",
+          "keys": "C",
+          "official": "Circle Select / Sculpt Clay Strips (C)"
+        },
+        {
+          "name": "Select Linked",
+          "keys": "Shift+L",
+          "official": "Select Linked (Shift+L)"
+        }
+      ]
+    },
+    {
+      "group": "Sculpt",
+      "actions": [
+        {
+          "name": "Brush Size",
+          "keys": "F",
+          "official": "Brush Size (F)"
+        },
+        {
+          "name": "Brush Strength",
+          "keys": "Shift+F",
+          "official": "Brush Strength (Shift+F)"
+        },
+        {
+          "name": "Draw brush (Sculpt)",
+          "keys": "V",
+          "official": "Draw brush (Sculpt) (V)"
+        },
+        {
+          "name": "Pinch / Magnify brush (Sculpt)",
+          "keys": "P",
+          "official": "Pinch / Magnify brush (Sculpt) (P)"
+        },
+        {
+          "name": "Keying Menu / Sculpt Snake Hook",
+          "keys": "K",
+          "official": "Keying Menu / Sculpt Snake Hook (K)"
+        },
+        {
+          "name": "Clear Mask (Sculpt)",
+          "keys": "Alt+M",
+          "official": "Clear Mask (Sculpt) (Opt+M)"
+        },
+        {
+          "name": "Voxel Remesh (Sculpt)",
+          "keys": "Cmd+R",
+          "official": "Voxel Remesh (Sculpt) (Cmd+R)"
+        }
+      ]
+    },
+    {
+      "group": "View",
+      "actions": [
+        {
+          "name": "Frame Selected",
+          "keys": "Decimal",
+          "official": "Frame Selected (Numpad .)"
+        },
+        {
+          "name": "Frame All",
+          "keys": "Home",
+          "official": "Frame All (Home)"
+        },
+        {
+          "name": "Center Cursor and Frame All",
+          "keys": "Shift+C",
+          "official": "Center Cursor and Frame All (Shift+C)"
+        },
+        {
+          "name": "Camera View",
+          "keys": "Keypad0",
+          "official": "Camera View (Numpad 0)"
+        },
+        {
+          "name": "Front View",
+          "keys": "Keypad1",
+          "official": "Front View (Numpad 1)"
+        },
+        {
+          "name": "Back View",
+          "keys": "Cmd+Keypad1",
+          "official": "Back View (Cmd+Numpad 1)"
+        },
+        {
+          "name": "Right View",
+          "keys": "Keypad3",
+          "official": "Right View (Numpad 3)"
+        },
+        {
+          "name": "Left View",
+          "keys": "Cmd+Keypad3",
+          "official": "Left View (Cmd+Numpad 3)"
+        },
+        {
+          "name": "Top View",
+          "keys": "Keypad7",
+          "official": "Top View (Numpad 7)"
+        },
+        {
+          "name": "Bottom View",
+          "keys": "Cmd+Keypad7",
+          "official": "Bottom View (Cmd+Numpad 7)"
+        },
+        {
+          "name": "Perspective / Orthographic",
+          "keys": "Keypad5",
+          "official": "Perspective / Orthographic (Numpad 5)"
+        },
+        {
+          "name": "Orbit Left",
+          "keys": "Keypad4",
+          "official": "Orbit Left (Numpad 4)"
+        },
+        {
+          "name": "Orbit Right",
+          "keys": "Keypad6",
+          "official": "Orbit Right (Numpad 6)"
+        },
+        {
+          "name": "Orbit Up",
+          "keys": "Keypad8",
+          "official": "Orbit Up (Numpad 8)"
+        },
+        {
+          "name": "Orbit Down",
+          "keys": "Keypad2",
+          "official": "Orbit Down (Numpad 2)"
+        },
+        {
+          "name": "Local View",
+          "keys": "Divide",
+          "official": "Local View (Numpad /)"
+        },
+        {
+          "name": "Shading Pie Menu",
+          "keys": "Z",
+          "official": "Shading Pie Menu (Z)"
+        },
+        {
+          "name": "Toggle Wireframe",
+          "keys": "Shift+Z",
+          "official": "Toggle Wireframe (Shift+Z)"
+        },
+        {
+          "name": "Toggle X-Ray",
+          "keys": "Alt+Z",
+          "official": "Toggle X-Ray (Opt+Z)"
+        },
+        {
+          "name": "Toolbar",
+          "keys": "T",
+          "official": "Toolbar (T)"
+        },
+        {
+          "name": "Sidebar",
+          "keys": "N",
+          "official": "Sidebar (N)"
+        },
+        {
+          "name": "Fly / Walk Navigation",
+          "keys": "Shift+Grave",
+          "official": "Fly / Walk Navigation (Shift+`)"
+        },
+        {
+          "name": "Pivot Point Pie Menu",
+          "keys": "Period",
+          "official": "Pivot Point Pie Menu (.)"
+        },
+        {
+          "name": "Orientation Pie Menu",
+          "keys": "Comma",
+          "official": "Orientation Pie Menu (,)"
+        }
+      ]
+    },
+    {
+      "group": "File",
+      "actions": [
+        {
+          "name": "Save",
+          "keys": "Cmd+S",
+          "official": "Save (Cmd+S)"
+        },
+        {
+          "name": "Save As",
+          "keys": "Shift+Cmd+S",
+          "official": "Save As (Shift+Cmd+S)"
+        },
+        {
+          "name": "Save Incremental",
+          "keys": "Alt+Cmd+S",
+          "official": "Save Incremental (Opt+Cmd+S)"
+        },
+        {
+          "name": "Open",
+          "keys": "Cmd+O",
+          "official": "Open (Cmd+O)"
+        },
+        {
+          "name": "Render Image",
+          "keys": "F12",
+          "official": "Render Image (F12)"
+        },
+        {
+          "name": "View Render",
+          "keys": "F11",
+          "official": "View Render (F11)"
+        }
+      ]
+    }
+  ]
+}
