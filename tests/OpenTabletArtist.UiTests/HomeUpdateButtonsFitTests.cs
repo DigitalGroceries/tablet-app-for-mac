@@ -14,6 +14,7 @@ namespace OpenTabletArtist.UiTests;
 /// <summary>Version 23 (owner's report, 4 Nov 2026): on Home, "Go back to Version 21" showed as "Go back to Ver…" at
 /// every window size, because the three update buttons didn't fit in one row. The row now wraps: a button that
 /// doesn't fit goes under, whole.</summary>
+[Collection(nameof(LanguageSwitchCollection))]
 public class HomeUpdateButtonsFitTests
 {
     [AvaloniaTheory]

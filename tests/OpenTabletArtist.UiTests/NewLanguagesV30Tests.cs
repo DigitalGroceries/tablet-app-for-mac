@@ -13,6 +13,7 @@ namespace OpenTabletArtist.UiTests;
 /// then "also the most popular african language too"): Japanese was already there; Hindi and Swahili are new. Every key
 /// of en.json, the same placeholders, offered in Settings › System › Language, and a Mac set to Hindi (India) or
 /// Swahili (Kenya, Tanzania) gets them.</summary>
+[Collection(nameof(LanguageSwitchCollection))]
 public class NewLanguagesV30Tests
 {
     public static readonly TheoryData<string> Codes = new() { "hi", "sw" };
