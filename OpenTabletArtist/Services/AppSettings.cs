@@ -20,6 +20,11 @@ public static class AppSettings
 
     private static JObject? _cache;
 
+    /// <summary>V33 build 12: one reader or writer at a time. Two threads writing at once (the app's background work, or tests in
+    /// parallel) could lose a key or fail the file write: GitHub's Linux run of 68548a2 lost "test.isolationProbe" to a parallel
+    /// write, and the team's own Mac runner's run of 262b955 had Factory_Resets fail its write the same way (TEAM-FACTS 4 Dec 2026).</summary>
+    private static readonly object Gate = new();
+
     /// <summary>How the settings file loaded on startup (#21). <see cref="SettingsLoadStatus.Ok"/> normally;
     /// otherwise the file was unreadable and either preserved to a backup (recoverable) or, worse, couldn't
     /// even be moved aside. The Home health check reads this so a corrupt settings file isn't silently
@@ -41,14 +46,17 @@ public static class AppSettings
 
     public static string? Get(string key)
     {
-        return Load()[key]?.ToString();
+        lock (Gate) return Load()[key]?.ToString();
     }
 
     public static void Set(string key, string value)
     {
-        var obj = Load();
-        obj[key] = value;
-        Persist(obj);
+        lock (Gate)
+        {
+            var obj = Load();
+            obj[key] = value;
+            Persist(obj);
+        }
     }
 
     /// <summary>
@@ -59,10 +67,13 @@ public static class AppSettings
     public static bool SetMany(IReadOnlyDictionary<string, string> values)
     {
         if (values.Count == 0) return true;
-        var obj = Load();
-        foreach (var (key, value) in values)
-            obj[key] = value;
-        return Persist(obj);
+        lock (Gate)
+        {
+            var obj = Load();
+            foreach (var (key, value) in values)
+                obj[key] = value;
+            return Persist(obj);
+        }
     }
 
     /// <summary>Item 17 (#26): a full restore of the preferences. Every key that <paramref name="keep"/> doesn't
@@ -70,9 +81,12 @@ public static class AppSettings
     /// so choices made after the backup don't survive the restore. One write. Returns false if the write failed.</summary>
     public static bool ReplaceAll(IReadOnlyDictionary<string, string> values, Func<string, bool> keep)
     {
-        var obj = Load();
-        Replace(obj, values, keep);
-        return Persist(obj);
+        lock (Gate)
+        {
+            var obj = Load();
+            Replace(obj, values, keep);
+            return Persist(obj);
+        }
     }
 
     /// <summary>Pure part of <see cref="ReplaceAll"/> (unit-tested).</summary>
@@ -87,8 +101,11 @@ public static class AppSettings
     /// <summary>Removes a key (no-op if absent). Used to clear a snapshot's hotkey mapping (#320).</summary>
     public static void Remove(string key)
     {
-        var obj = Load();
-        if (obj.Remove(key)) Persist(obj);
+        lock (Gate)
+        {
+            var obj = Load();
+            if (obj.Remove(key)) Persist(obj);
+        }
     }
 
     /// <summary>
@@ -100,9 +117,10 @@ public static class AppSettings
     public static IReadOnlyList<string> Keys(string prefix)
     {
         var keys = new List<string>();
-        foreach (var p in Load().Properties())
-            if (p.Name.StartsWith(prefix, StringComparison.Ordinal))
-                keys.Add(p.Name);
+        lock (Gate)
+            foreach (var p in Load().Properties())
+                if (p.Name.StartsWith(prefix, StringComparison.Ordinal))
+                    keys.Add(p.Name);
         return keys;
     }
 
