@@ -3,9 +3,10 @@
   "bundleIds": [
     "com.adobe.Photoshop"
   ],
-  "checked": "2026-12-03",
+  "checked": "2026-12-04",
   "sources": [
-    "Team/Tablet App for Mac/Photoshop Defaults.htm (Photoshop 2025 itself: Edit > Keyboard Shortcuts, set Photoshop Defaults, Summarize, Mac, 3 Dec 2026)"
+    "Team/Tablet App for Mac/Photoshop Defaults.htm (Photoshop 2025 itself: Edit > Keyboard Shortcuts, set Photoshop Defaults, Summarize, Mac, 3 Dec 2026)",
+    "Team/Tablet App for Mac/Photoshop Defaults.htm (Photoshop itself: Edit > Keyboard Shortcuts, set Photoshop Defaults, Summarize, Mac; all sections read 4 Dec 2026: Application Menus, Panel Menus, Tools, Taskspace)"
   ],
   "groups": [
     {
@@ -50,6 +51,66 @@
           "name": "Fade...",
           "keys": "Shift+Cmd+F",
           "official": "Fade... (Shift+Cmd+F)"
+        },
+        {
+          "name": "Preferences General...",
+          "keys": "Cmd+K",
+          "official": "General... (Cmd+K)"
+        },
+        {
+          "name": "Hide Others",
+          "keys": "Alt+Cmd+H",
+          "official": "Hide Others (Opt+Cmd+H)"
+        },
+        {
+          "name": "Cut",
+          "keys": "Cmd+X",
+          "official": "Cut (Cmd+X)"
+        },
+        {
+          "name": "Copy",
+          "keys": "Cmd+C",
+          "official": "Copy (Cmd+C)"
+        },
+        {
+          "name": "Paste",
+          "keys": "Cmd+V",
+          "official": "Paste (Cmd+V)"
+        },
+        {
+          "name": "Paste Into",
+          "keys": "Shift+Alt+Cmd+V",
+          "official": "Paste Into (Opt+Shift+Cmd+V)"
+        },
+        {
+          "name": "Search",
+          "keys": "Cmd+F",
+          "official": "Search (Cmd+F)"
+        },
+        {
+          "name": "Content-Aware Scale",
+          "keys": "Shift+Alt+Cmd+C",
+          "official": "Content-Aware Scale (Opt+Shift+Cmd+C)"
+        },
+        {
+          "name": "Transform Again",
+          "keys": "Shift+Cmd+T",
+          "official": "Again (Shift+Cmd+T)"
+        },
+        {
+          "name": "Color Settings...",
+          "keys": "Shift+Cmd+K",
+          "official": "Color Settings... (Shift+Cmd+K)"
+        },
+        {
+          "name": "Keyboard Shortcuts...",
+          "keys": "Shift+Alt+Cmd+K",
+          "official": "Keyboard Shortcuts... (Opt+Shift+Cmd+K)"
+        },
+        {
+          "name": "Menus (customize)...",
+          "keys": "Shift+Alt+Cmd+M",
+          "official": "Menus... (Opt+Shift+Cmd+M)"
         }
       ]
     },
@@ -59,87 +120,112 @@
         {
           "name": "Brush Tool",
           "keys": "B",
-          "official": "Brush Tool (B)"
+          "official": "Brush Tool (B); also Pencil Tool (B); also Color Replacement Tool (B); also Mixer Brush Tool (B); also in Select and Mask: Brush Tool (B); also in Content-Aware Fill: Sampling Brush Tool (B); also in Neural Filters: Selection Brush Tool (B)"
         },
         {
           "name": "Eraser Tool",
           "keys": "E",
-          "official": "Eraser Tool (E)"
+          "official": "Eraser Tool (E); also Background Eraser Tool (E); also Magic Eraser Tool (E); also in Select and Mask: Cycle Tool Mode (E); also in Content-Aware Fill: Cycle Tool Mode (E); also in Neural Filters: Selection Removal Brush Tool (E)"
         },
         {
           "name": "Eyedropper Tool",
           "keys": "I",
-          "official": "Eyedropper Tool (I)"
+          "official": "Eyedropper Tool (I); also Color Sampler Tool (I); also Ruler Tool (I); also Note Tool (I); also Count Tool (I)"
         },
         {
           "name": "Move Tool",
           "keys": "V",
-          "official": "Move Tool (V)"
+          "official": "Move Tool (V); also Artboard Tool (V); also in Select and Mask: Overlay (V)"
         },
         {
           "name": "Lasso Tool",
           "keys": "L",
-          "official": "Lasso Tool (L)"
+          "official": "Lasso Tool (L); also Selection Brush Tool (L); also Polygonal Lasso Tool (L); also Magnetic Lasso Tool (L); also in Select and Mask: Lasso Tool (L); also in Select and Mask: Polygonal Lasso Tool (L); also in Content-Aware Fill: Lasso Tool (L); also in Content-Aware Fill: Polygonal Lasso Tool (L)"
         },
         {
           "name": "Quick Selection Tool",
           "keys": "W",
-          "official": "Quick Selection Tool (W)"
+          "official": "Quick Selection Tool (W); also Object Selection Tool (W); also Magic Wand Tool (W); also in Select and Mask: Quick Selection Tool (W); also in Select and Mask: Object Selection Tool (W)"
         },
         {
           "name": "Crop Tool",
           "keys": "C",
-          "official": "Crop Tool (C)"
+          "official": "Crop Tool (C); also Perspective Crop Tool (C); also Slice Tool (C); also Slice Select Tool (C)"
         },
         {
           "name": "Clone Stamp Tool",
           "keys": "S",
-          "official": "Clone Stamp Tool (S)"
+          "official": "Clone Stamp Tool (S); also Pattern Stamp Tool (S); also in Neural Filters: Sampling Brush Tool (S)"
         },
         {
           "name": "Spot Healing Brush Tool",
           "keys": "J",
-          "official": "Spot Healing Brush Tool (J)"
+          "official": "Spot Healing Brush Tool (J); also Remove Tool (J); also Patch Tool (J); also Content-Aware Move Tool (J); also Red Eye Tool (J); also in Select and Mask: Show Edge (J)"
         },
         {
           "name": "Gradient Tool",
           "keys": "G",
-          "official": "Gradient Tool (G)"
+          "official": "Gradient Tool (G); also Paint Bucket Tool (G)"
         },
         {
           "name": "Dodge Tool",
           "keys": "O",
-          "official": "Dodge Tool (O)"
+          "official": "Dodge Tool (O); also Sponge Tool (O); also Burn Tool (O); also in Select and Mask: Onion Skin (O)"
         },
         {
           "name": "Type Tool",
           "keys": "T",
-          "official": "Horizontal Type Tool (T)"
+          "official": "Horizontal Type Tool (T); also Vertical Type Tool (T); also Vertical Type Mask Tool (T); also Horizontal Type Mask Tool (T); also in Select and Mask: On White (T)"
         },
         {
           "name": "Pen Tool",
           "keys": "P",
-          "official": "Pen Tool (P)"
+          "official": "Pen Tool (P); also Freeform Pen Tool (P); also Content-Aware Tracing Tool (P); also Curvature Pen Tool (P); also in Select and Mask: Show Original (P)"
         },
         {
           "name": "Hand Tool",
           "keys": "H",
-          "official": "Hand Tool (H)"
+          "official": "Hand Tool (H); also in Select and Mask: Hand Tool (H); also in Content-Aware Fill: Hand Tool (H); also in Neural Filters: Hand Tool (H)"
         },
         {
           "name": "Rotate View Tool",
           "keys": "R",
-          "official": "Rotate View Tool (R)"
+          "official": "Rotate View Tool (R); also in Select and Mask: Refine Edge Brush Tool (R)"
         },
         {
           "name": "Zoom Tool",
           "keys": "Z",
-          "official": "Zoom Tool (Z)"
+          "official": "Zoom Tool (Z); also in Select and Mask: Zoom Tool (Z); also in Content-Aware Fill: Zoom Tool (Z); also in Neural Filters: Zoom Tool (Z)"
         },
         {
           "name": "Quick Mask",
           "keys": "Q",
           "official": "Toggle Standard/Quick Mask Modes (Q)"
+        },
+        {
+          "name": "Rectangular / Elliptical Marquee Tool",
+          "keys": "M",
+          "official": "Rectangular Marquee Tool / Elliptical Marquee Tool (M); also in Select and Mask: Marching Ants (M)"
+        },
+        {
+          "name": "History / Art History Brush Tool",
+          "keys": "Y",
+          "official": "History Brush Tool / Art History Brush Tool (Y); also in Select and Mask: On Layers (Y)"
+        },
+        {
+          "name": "Path Selection / Direct Selection Tool",
+          "keys": "A",
+          "official": "Path Selection Tool / Direct Selection Tool (A); also in Select and Mask: On Black (A); also in Content-Aware Fill: Alignment Tool (A)"
+        },
+        {
+          "name": "Rectangle / Ellipse / Shape Tools",
+          "keys": "U",
+          "official": "Rectangle Tool / Ellipse Tool / Triangle Tool / Polygon Tool / Line Tool / Custom Shape Tool (U)"
+        },
+        {
+          "name": "Frame Tool",
+          "keys": "K",
+          "official": "Frame Tool (K); also in Select and Mask: Black & White (K)"
         }
       ]
     },
@@ -149,12 +235,12 @@
         {
           "name": "Decrease Brush Size",
           "keys": "LeftBracket",
-          "official": "Decrease Brush Size ([)"
+          "official": "Decrease Brush Size ([); also Show Next Layer Boundary ([)"
         },
         {
           "name": "Increase Brush Size",
           "keys": "RightBracket",
-          "official": "Increase Brush Size (])"
+          "official": "Increase Brush Size (]); also Show Previous Layer Boundary (])"
         },
         {
           "name": "Decrease Brush Hardness",
@@ -174,7 +260,37 @@
         {
           "name": "Switch Colors",
           "keys": "X",
-          "official": "Switch Foreground/Background Colors (X)"
+          "official": "Switch Foreground/Background Colors (X); also in Select and Mask: Disable Views (X)"
+        },
+        {
+          "name": "Toggle Preserve Transparency",
+          "keys": "Slash",
+          "official": "Toggle Preserve Transparency (/)"
+        },
+        {
+          "name": "Previous Brush",
+          "keys": "Comma",
+          "official": "Previous Brush (,)"
+        },
+        {
+          "name": "Next Brush",
+          "keys": "Period",
+          "official": "Next Brush (.)"
+        },
+        {
+          "name": "First Brush",
+          "keys": "Shift+Comma",
+          "official": "First Brush (<)"
+        },
+        {
+          "name": "Last Brush",
+          "keys": "Shift+Period",
+          "official": "Last Brush (>)"
+        },
+        {
+          "name": "Toggle Preview Mode",
+          "keys": "N",
+          "official": "Toggle Preview Mode (N)"
         }
       ]
     },
@@ -215,6 +331,51 @@
           "name": "Merge Visible",
           "keys": "Shift+Cmd+E",
           "official": "Merge Visible (Shift+Cmd+E)"
+        },
+        {
+          "name": "Layer Via Cut",
+          "keys": "Shift+Cmd+J",
+          "official": "Layer Via Cut (Shift+Cmd+J)"
+        },
+        {
+          "name": "Layer Quick Export as PNG",
+          "keys": "Shift+Cmd+Quote",
+          "official": "Quick Export as PNG (Shift+Cmd+')"
+        },
+        {
+          "name": "Layer Export As...",
+          "keys": "Shift+Alt+Cmd+Quote",
+          "official": "Export As... (Opt+Shift+Cmd+')"
+        },
+        {
+          "name": "Hide Layers",
+          "keys": "Cmd+Comma",
+          "official": "Hide Layers (Cmd+,)"
+        },
+        {
+          "name": "Bring to Front",
+          "keys": "Shift+Cmd+RightBracket",
+          "official": "Bring to Front (Shift+Cmd+])"
+        },
+        {
+          "name": "Bring Forward",
+          "keys": "Cmd+RightBracket",
+          "official": "Bring Forward (Cmd+])"
+        },
+        {
+          "name": "Send Backward",
+          "keys": "Cmd+LeftBracket",
+          "official": "Send Backward (Cmd+[)"
+        },
+        {
+          "name": "Send to Back",
+          "keys": "Shift+Cmd+LeftBracket",
+          "official": "Send to Back (Shift+Cmd+[)"
+        },
+        {
+          "name": "Lock Layers...",
+          "keys": "Cmd+Slash",
+          "official": "Lock Layers... (Cmd+/)"
         }
       ]
     },
@@ -245,6 +406,21 @@
           "name": "Select and Mask...",
           "keys": "Alt+Cmd+R",
           "official": "Select and Mask... (Opt+Cmd+R)"
+        },
+        {
+          "name": "All Layers",
+          "keys": "Alt+Cmd+A",
+          "official": "All Layers (Opt+Cmd+A)"
+        },
+        {
+          "name": "Find Layers",
+          "keys": "Shift+Alt+Cmd+F",
+          "official": "Find Layers (Opt+Shift+Cmd+F)"
+        },
+        {
+          "name": "Feather...",
+          "keys": "Shift+F6",
+          "official": "Feather... (Shift+F6)"
         }
       ]
     },
@@ -270,6 +446,51 @@
           "name": "Invert",
           "keys": "Cmd+I",
           "official": "Invert (Cmd+I)"
+        },
+        {
+          "name": "Color Balance...",
+          "keys": "Cmd+B",
+          "official": "Color Balance... (Cmd+B)"
+        },
+        {
+          "name": "Black & White...",
+          "keys": "Shift+Alt+Cmd+B",
+          "official": "Black & White... (Opt+Shift+Cmd+B)"
+        },
+        {
+          "name": "Desaturate",
+          "keys": "Shift+Cmd+U",
+          "official": "Desaturate (Shift+Cmd+U)"
+        },
+        {
+          "name": "Auto Tone",
+          "keys": "Shift+Cmd+L",
+          "official": "Auto Tone (Shift+Cmd+L)"
+        },
+        {
+          "name": "Auto Contrast",
+          "keys": "Shift+Alt+Cmd+L",
+          "official": "Auto Contrast (Opt+Shift+Cmd+L)"
+        },
+        {
+          "name": "Auto Color",
+          "keys": "Shift+Cmd+B",
+          "official": "Auto Color (Shift+Cmd+B)"
+        },
+        {
+          "name": "Image Size...",
+          "keys": "Alt+Cmd+I",
+          "official": "Image Size... (Opt+Cmd+I)"
+        },
+        {
+          "name": "Canvas Size...",
+          "keys": "Alt+Cmd+C",
+          "official": "Canvas Size... (Opt+Cmd+C)"
+        },
+        {
+          "name": "Record Measurements",
+          "keys": "Shift+Cmd+M",
+          "official": "Record Measurements (Shift+Cmd+M)"
         }
       ]
     },
@@ -299,7 +520,52 @@
         {
           "name": "Screen Modes",
           "keys": "F",
-          "official": "Toggle Screen Modes (F)"
+          "official": "Toggle Screen Modes (F); also in Select and Mask: Cycle View Mode (F)"
+        },
+        {
+          "name": "Proof Colors",
+          "keys": "Cmd+Y",
+          "official": "Proof Colors (Cmd+Y)"
+        },
+        {
+          "name": "Gamut Warning",
+          "keys": "Shift+Cmd+Y",
+          "official": "Gamut Warning (Shift+Cmd+Y)"
+        },
+        {
+          "name": "Zoom In",
+          "keys": "Cmd+Equal",
+          "official": "Zoom In (Cmd++)"
+        },
+        {
+          "name": "Extras",
+          "keys": "Cmd+H",
+          "official": "Extras (Cmd+H)"
+        },
+        {
+          "name": "Show Target Path",
+          "keys": "Shift+Cmd+H",
+          "official": "Target Path (Shift+Cmd+H)"
+        },
+        {
+          "name": "Show Grid",
+          "keys": "Cmd+Quote",
+          "official": "Grid (Cmd+')"
+        },
+        {
+          "name": "Show Guides",
+          "keys": "Cmd+Semicolon",
+          "official": "Guides (Cmd+;)"
+        },
+        {
+          "name": "Snap",
+          "keys": "Shift+Cmd+Semicolon",
+          "official": "Snap (Shift+Cmd+;)"
+        },
+        {
+          "name": "Lock Guides",
+          "keys": "Alt+Cmd+Semicolon",
+          "official": "Lock Guides (Opt+Cmd+;)"
         }
       ]
     },
@@ -315,6 +581,146 @@
           "name": "Save As...",
           "keys": "Shift+Cmd+S",
           "official": "Save As... (Shift+Cmd+S)"
+        },
+        {
+          "name": "New...",
+          "keys": "Cmd+N",
+          "official": "New... (Cmd+N)"
+        },
+        {
+          "name": "Open...",
+          "keys": "Cmd+O",
+          "official": "Open... (Cmd+O)"
+        },
+        {
+          "name": "Browse in Bridge...",
+          "keys": "Alt+Cmd+O",
+          "official": "Browse in Bridge... (Opt+Cmd+O)"
+        },
+        {
+          "name": "Close",
+          "keys": "Cmd+W",
+          "official": "Close (Cmd+W)"
+        },
+        {
+          "name": "Close All",
+          "keys": "Alt+Cmd+W",
+          "official": "Close All (Opt+Cmd+W)"
+        },
+        {
+          "name": "Close Others",
+          "keys": "Alt+Cmd+P",
+          "official": "Close Others (Opt+Cmd+P)"
+        },
+        {
+          "name": "Close and Go to Bridge...",
+          "keys": "Shift+Cmd+W",
+          "official": "Close and Go to Bridge... (Shift+Cmd+W)"
+        },
+        {
+          "name": "Save a Copy...",
+          "keys": "Alt+Cmd+S",
+          "official": "Save a Copy... (Opt+Cmd+S)"
+        },
+        {
+          "name": "Revert",
+          "keys": "F12",
+          "official": "Revert (F12)"
+        },
+        {
+          "name": "Export As...",
+          "keys": "Shift+Alt+Cmd+W",
+          "official": "Export As... (Opt+Shift+Cmd+W)"
+        },
+        {
+          "name": "Save for Web (Legacy)...",
+          "keys": "Shift+Alt+Cmd+S",
+          "official": "Save for Web (Legacy)... (Opt+Shift+Cmd+S)"
+        },
+        {
+          "name": "File Info...",
+          "keys": "Shift+Alt+Cmd+I",
+          "official": "File Info... (Opt+Shift+Cmd+I)"
+        },
+        {
+          "name": "Print...",
+          "keys": "Cmd+P",
+          "official": "Print... (Cmd+P)"
+        },
+        {
+          "name": "Print One Copy",
+          "keys": "Shift+Alt+Cmd+P",
+          "official": "Print One Copy (Opt+Shift+Cmd+P)"
+        }
+      ]
+    },
+    {
+      "group": "Filter",
+      "actions": [
+        {
+          "name": "Last Filter",
+          "keys": "Ctrl+Cmd+F",
+          "official": "Last Filter (Control+Cmd+F)"
+        },
+        {
+          "name": "Adaptive Wide Angle...",
+          "keys": "Shift+Alt+Cmd+A",
+          "official": "Adaptive Wide Angle... (Opt+Shift+Cmd+A)"
+        },
+        {
+          "name": "Camera Raw Filter...",
+          "keys": "Shift+Cmd+A",
+          "official": "Camera Raw Filter... (Shift+Cmd+A)"
+        },
+        {
+          "name": "Lens Correction...",
+          "keys": "Shift+Cmd+R",
+          "official": "Lens Correction... (Shift+Cmd+R)"
+        },
+        {
+          "name": "Liquify...",
+          "keys": "Shift+Cmd+X",
+          "official": "Liquify... (Shift+Cmd+X)"
+        },
+        {
+          "name": "Vanishing Point...",
+          "keys": "Alt+Cmd+V",
+          "official": "Vanishing Point... (Opt+Cmd+V)"
+        }
+      ]
+    },
+    {
+      "group": "Window",
+      "actions": [
+        {
+          "name": "Minimize Window",
+          "keys": "Ctrl+Cmd+M",
+          "official": "Minimize (Control+Cmd+M)"
+        },
+        {
+          "name": "Actions Panel",
+          "keys": "Alt+F9",
+          "official": "Actions (Opt+F9)"
+        },
+        {
+          "name": "Brush Settings Panel",
+          "keys": "F5",
+          "official": "Brush Settings (F5)"
+        },
+        {
+          "name": "Color Panel",
+          "keys": "F6",
+          "official": "Color (F6)"
+        },
+        {
+          "name": "Info Panel",
+          "keys": "F8",
+          "official": "Info (F8)"
+        },
+        {
+          "name": "Layers Panel",
+          "keys": "F7",
+          "official": "Layers (F7)"
         }
       ]
     }

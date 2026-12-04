@@ -132,4 +132,28 @@ public class AppActionsTests
     [InlineData("Cmd+NoSuchKey", false)]
     [InlineData("", false)]
     public void Keys_Parse(string keys, bool ok) => Assert.Equal(ok, AppActions.ParseKeys(keys) != null);
+
+    // V33 #317 (Digital Groceries, 4 Dec 2026: "How can I ask you to list all commands and you decide to cherry pick whatever you
+    // like?"): every list holds the maker's everyday commands. An application is let off one only where its maker gives that
+    // command no Mac key (the reason is in the list's LEFT-OUT note in the team's Tablet folder).
+    static readonly Dictionary<string, string[]> NoMakerKey = new()
+    {
+        ["Cinema 4D"] = new[] { "cut", "copy", "paste" },            // not in Maxon's Cinema 4D 2026 shortcut list
+        ["Houdini"] = new[] { "undo", "redo", "cut", "copy", "paste", "save" },   // Ctrl keys: SideFX shows no Mac key
+        ["Marvelous Designer"] = new[] { "cut", "copy", "paste", "save" },          // not on its Mac shortcut guide
+        ["RawTherapee"] = new[] { "undo", "redo", "cut", "copy", "paste" },        // RawPedia gives no Mac key for its Ctrl keys
+        ["ZBrush"] = new[] { "cut", "copy", "paste" },                // ZBrush has no such commands
+    };
+
+    [Fact]
+    public void Every_list_has_the_everyday_commands()
+    {
+        foreach (var list in AppActions.All)
+        {
+            var names = string.Join(" | ", list.All.Select(a => a.Name.ToLowerInvariant()));
+            var excused = NoMakerKey.TryGetValue(list.App, out var e) ? e : Array.Empty<string>();
+            foreach (var word in new[] { "undo", "redo", "cut", "copy", "paste", "save" }.Except(excused))
+                Assert.True(names.Contains(word), $"{list.App} has no '{word}' command");
+        }
+    }
 }

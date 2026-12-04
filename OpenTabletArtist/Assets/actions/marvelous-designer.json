@@ -6,7 +6,8 @@
   "checked": "2026-12-04",
   "sources": [
     "https://cdn.marvelousdesigner.com/images/misc/4848a2e6b54527e2ca4ec0fc1645cc37.jpg (Marvelous Designer's own Mac Keyboard Shortcuts guide, from its newsroom post 'Marvelous Designer Shortcut Guide is Here', read 4 Dec 2026)",
-    "Team/Tablet App for Mac/Marvelous Designer Defaults/SOURCE.md"
+    "Team/Tablet App for Mac/Marvelous Designer Defaults/SOURCE.md",
+    "https://www.marvelousdesigner.com/support/news/view/d9fffb13e83a401baa91b639c7795f15 (Marvelous Designer newsroom, \"Marvelous Designer Shortcut Guide is Here\", 22 Jun 2026; links the Mac guide picture)"
   ],
   "groups": [
     {
@@ -60,7 +61,7 @@
         {
           "name": "Arrangement Points",
           "keys": "Shift+F",
-          "official": "Arrangement Points (Shift+F)"
+          "official": "Arrangement Points (Shift+F) / Show / Hide Arrangement Points (Shift+F)"
         }
       ]
     },
@@ -256,6 +257,11 @@
           "name": "Clone as Pattern",
           "keys": "Shift+Cmd+C",
           "official": "Clone as Pattern (Shift+Cmd+C)"
+        },
+        {
+          "name": "Zoom Extents All",
+          "keys": "Shift+D0",
+          "official": "Zoom Extents All ( ) )"
         }
       ]
     }

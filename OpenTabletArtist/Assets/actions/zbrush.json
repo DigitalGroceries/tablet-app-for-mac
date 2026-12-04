@@ -7,31 +7,28 @@
   "sources": [
     "https://help.maxon.net/zbr/en-us/Content/html/user-guide/keyboard-shortcuts/shortcuts-by-category/shortcuts-by-category.html (Maxon's ZBrush User Guide, read 4 Dec 2026)",
     "https://help.maxon.net/zbr/en-us/Content/html/user-guide/keyboard-shortcuts/keyboard-shortcuts.html (Maxon: on a Mac use Cmd for Ctrl; Alt is Option)",
-    "Team/Tablet App for Mac/ZBrush Defaults/SOURCE.md"
+    "Team/Tablet App for Mac/ZBrush Defaults/SOURCE.md",
+    "https://help.maxon.net/zbr/en-us/Content/html/user-guide/keyboard-shortcuts/shortcuts-by-palette/shortcuts-by-palette.html (Maxon ZBrush User Guide, Shortcuts by Palette, read 4 Dec 2026)",
+    "https://help.maxon.net/zbr/en-us/Content/html/user-guide/keyboard-shortcuts/defaulthotkeys-file/defaulthotkeys-file.html (Maxon: Default Hotkeys file StartupHotkeys.txt - brush hotkeys, [ ], Undo/Redo and Tool Undo/Redo, read 4 Dec 2026)"
   ],
   "groups": [
     {
       "group": "Edit",
       "actions": [
         {
-          "name": "Undo",
+          "name": "Undo / Tool Undo",
           "keys": "Cmd+Z",
-          "official": "Undo (Cmd+Z)"
+          "official": "Undo (Cmd+Z) / Tool Undo (Cmd+Z)"
         },
         {
-          "name": "Redo",
+          "name": "Redo / Tool Redo",
           "keys": "Shift+Cmd+Z",
-          "official": "Redo (Shift+Cmd+Z)"
+          "official": "Redo (Shift+Cmd+Z) / Tool Redo (Shift+Cmd+Z)"
         },
         {
           "name": "Show/hide floating palettes",
           "keys": "Tab",
           "official": "Show/hide floating palettes (Tab)"
-        },
-        {
-          "name": "Tools palette",
-          "keys": "F1",
-          "official": "Tools palette (F1)"
         },
         {
           "name": "Brushes palette",
@@ -62,6 +59,16 @@
           "name": "Show/hide Lightbox",
           "keys": "Comma",
           "official": "Show/hide Lightbox (,)"
+        },
+        {
+          "name": "Show QuickMenu / Stencil Coin Controller",
+          "keys": "Space",
+          "official": "Show QuickMenu (Space) / Coin Controller (Space)"
+        },
+        {
+          "name": "Projection Master",
+          "keys": "G",
+          "official": "Projection Master (G)"
         }
       ]
     },
@@ -147,6 +154,31 @@
           "name": "Replay Last Stroke",
           "keys": "D1",
           "official": "Replay Last Stroke (1)"
+        },
+        {
+          "name": "Show all meshes in brush (IMM)",
+          "keys": "M",
+          "official": "Show all meshes in brush - InsertMultiMesh (M)"
+        },
+        {
+          "name": "Record Stroke",
+          "keys": "D3",
+          "official": "Record Stroke (3)"
+        },
+        {
+          "name": "Replay All Recorded Strokes",
+          "keys": "D2",
+          "official": "Replay All Recorded Strokes (2)"
+        },
+        {
+          "name": "Snapshot Curve",
+          "keys": "D5",
+          "official": "Snapshot Curve (5)"
+        },
+        {
+          "name": "Smooth Curve",
+          "keys": "D6",
+          "official": "Smooth Curve (6)"
         }
       ]
     },
@@ -164,9 +196,9 @@
           "official": "Perspective (P)"
         },
         {
-          "name": "Floor Grid",
+          "name": "Floor Grid / Clear Pivot Point",
           "keys": "Shift+P",
-          "official": "Floor Grid (Shift+P)"
+          "official": "Floor Grid (Shift+P) / Clear Pivot Point (Shift+P)"
         },
         {
           "name": "Activate Symmetry",
@@ -224,9 +256,14 @@
           "official": "Group Masked and Clear Mask (Cmd+W)"
         },
         {
-          "name": "HD Sculpting in/out",
+          "name": "HD Sculpting in/out / Render HD / Skin",
           "keys": "A",
-          "official": "HD Sculpting in/out (A)"
+          "official": "HD Sculpting in/out (A) / Render all HD Geometry (A, cursor over background) / Preview Adaptive Skin / Preview Unified Skin (A)"
+        },
+        {
+          "name": "ZSketch Edit mode",
+          "keys": "Shift+A",
+          "official": "Activate ZSketch Edit mode (Shift+A)"
         }
       ]
     },
@@ -234,9 +271,9 @@
       "group": "Mask and visibility",
       "actions": [
         {
-          "name": "View Mask",
+          "name": "View Mask / Hide/Show Stencil",
           "keys": "Cmd+H",
-          "official": "View Mask (Cmd+H)"
+          "official": "View Mask (Cmd+H) / Hide/Show Stencil (Cmd+H)"
         },
         {
           "name": "Invert Mask",
@@ -267,6 +304,11 @@
           "name": "Outer Ring visibility",
           "keys": "Shift+Cmd+O",
           "official": "Outer Ring visibility (Shift+Cmd+O)"
+        },
+        {
+          "name": "Stencil On",
+          "keys": "Alt+H",
+          "official": "Stencil On (Opt+H)"
         }
       ]
     },
@@ -312,6 +354,11 @@
           "name": "Render All",
           "keys": "Shift+Cmd+R",
           "official": "Render All (Shift+Cmd+R)"
+        },
+        {
+          "name": "Cursor Selective Render",
+          "keys": "Cmd+R",
+          "official": "Cursor Selective Render (Cmd+R)"
         }
       ]
     },
@@ -332,6 +379,106 @@
           "name": "Save Tool (the model)",
           "keys": "Shift+Cmd+T",
           "official": "Save Tool (the model) (Shift+Cmd+T)"
+        }
+      ]
+    },
+    {
+      "group": "Canvas and layers",
+      "actions": [
+        {
+          "name": "Clear Layer",
+          "keys": "Cmd+N",
+          "official": "Clear Layer (Cmd+N)"
+        },
+        {
+          "name": "Fill Layer",
+          "keys": "Cmd+F",
+          "official": "Fill Layer (Cmd+F)"
+        },
+        {
+          "name": "Bake Layer",
+          "keys": "Cmd+B",
+          "official": "Bake Layer (Cmd+B)"
+        },
+        {
+          "name": "Remove Marker",
+          "keys": "Cmd+M",
+          "official": "Remove Marker (Cmd+M)"
+        },
+        {
+          "name": "Crop and Fill",
+          "keys": "Shift+Cmd+F",
+          "official": "CropAndFill (Shift+Cmd+F)"
+        },
+        {
+          "name": "Grab Texture From Document",
+          "keys": "Shift+Cmd+G",
+          "official": "Grab Texture From Document (Shift+Cmd+G)"
+        }
+      ]
+    },
+    {
+      "group": "Timeline and movie",
+      "actions": [
+        {
+          "name": "Snapshot to Movie",
+          "keys": "Shift+Cmd+D1",
+          "official": "Snapshot to Movie (Shift+Cmd+! on a US keyboard)"
+        },
+        {
+          "name": "Snapshot to Movie (UK keyboard)",
+          "keys": "Shift+Cmd+PageUp",
+          "official": "Snapshot to Movie (Shift+Cmd+Page Up on a UK keyboard)"
+        },
+        {
+          "name": "Previous Camera key frame",
+          "keys": "Left",
+          "official": "Go to Previous Camera key frame Dot (Left Arrow)"
+        },
+        {
+          "name": "Next Camera key frame",
+          "keys": "Right",
+          "official": "Go to Next Camera key frame Dot (Right Arrow)"
+        },
+        {
+          "name": "Stop the Timeline",
+          "keys": "Escape",
+          "official": "Stop the Timeline (Esc)"
+        }
+      ]
+    },
+    {
+      "group": "Custom UI and ZScript",
+      "actions": [
+        {
+          "name": "Store Configuration File",
+          "keys": "Shift+Cmd+I",
+          "official": "Store Configuration File (Shift+Cmd+I)"
+        },
+        {
+          "name": "Load UI Configuration File",
+          "keys": "Cmd+L",
+          "official": "Load User Interface Configuration File (Cmd+L)"
+        },
+        {
+          "name": "Save UI Configuration File",
+          "keys": "Shift+Alt+Cmd+I",
+          "official": "Save User Interface Configuration File (Shift+Opt+Cmd+I)"
+        },
+        {
+          "name": "Load ZScript",
+          "keys": "Shift+Cmd+L",
+          "official": "Load ZScript (Shift+Cmd+L)"
+        },
+        {
+          "name": "Reload ZScript",
+          "keys": "Cmd+U",
+          "official": "Reload ZScript (Cmd+U)"
+        },
+        {
+          "name": "Show/hide ZScript window",
+          "keys": "H",
+          "official": "Show/hide ZScript window (H)"
         }
       ]
     }

@@ -343,6 +343,11 @@
           "name": "Hide excluded geometry",
           "keys": "Alt+H",
           "official": "Hide excluded geometry (Opt+H)"
+        },
+        {
+          "name": "Toggle animation",
+          "keys": "Space",
+          "official": "Toggle animation (Space)"
         }
       ]
     },
@@ -368,6 +373,11 @@
           "name": "Export textures",
           "keys": "Shift+Cmd+E",
           "official": "Export textures (Shift+Cmd+E)"
+        },
+        {
+          "name": "Close project",
+          "keys": "Cmd+W",
+          "official": "Close project (Cmd+W)"
         }
       ]
     }

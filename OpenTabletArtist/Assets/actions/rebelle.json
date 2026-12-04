@@ -1,493 +1,929 @@
 {
-  "app": "Rebelle",
-  "bundleIds": [
-    "com.escapemotions.rebelle*"
-  ],
-  "checked": "2026-12-04",
-  "sources": [
-    "https://escapemotions.com/products/rebelle/manual/8/keyboard-shortcuts/ (Rebelle 8 Manual, Mac OS column, read 4 Dec 2026)",
-    "Team/Tablet App for Mac/Rebelle Defaults/SOURCE.md"
-  ],
-  "groups": [
+ "app": "Rebelle",
+ "bundleIds": [
+  "com.escapemotions.rebelle*"
+ ],
+ "checked": "2026-12-04",
+ "sources": [
+  "https://escapemotions.com/products/rebelle/manual/8/keyboard-shortcuts/ (Rebelle 8 Manual, Mac OS column, read 4 Dec 2026)",
+  "Team/Tablet App for Mac/Rebelle Defaults/SOURCE.md",
+  "https://escapemotions.com/products/rebelle/manual/8/keyboard-shortcuts/ (Rebelle 8 Manual, all sections: Panels, Files, Edit, Tools, Working with Brush Presets, Favorite Brushes, Brushes & Painting, Working with Water, Stencils, Selections, Image and Selection Transformations, Layers & Groups, Sliders, Color Filters, Color, Color Management, View, Other; Mac OS column, Alt = Option)"
+ ],
+ "groups": [
+  {
+   "group": "Edit",
+   "actions": [
     {
-      "group": "Edit",
-      "actions": [
-        {
-          "name": "Undo",
-          "keys": "Cmd+Z",
-          "official": "Undo (Cmd+Z)"
-        },
-        {
-          "name": "Redo",
-          "keys": "Shift+Cmd+Z",
-          "official": "Redo (Shift+Cmd+Z)"
-        },
-        {
-          "name": "Cut",
-          "keys": "Cmd+X",
-          "official": "Cut (Cmd+X)"
-        },
-        {
-          "name": "Copy",
-          "keys": "Cmd+C",
-          "official": "Copy (Cmd+C)"
-        },
-        {
-          "name": "Paste",
-          "keys": "Cmd+V",
-          "official": "Paste (Cmd+V)"
-        },
-        {
-          "name": "Transform",
-          "keys": "T",
-          "official": "Transform (T)"
-        },
-        {
-          "name": "Image Size",
-          "keys": "Alt+Cmd+I",
-          "official": "Image Size (Opt+Cmd+I)"
-        },
-        {
-          "name": "Canvas Size",
-          "keys": "Alt+Cmd+C",
-          "official": "Canvas Size (Opt+Cmd+C)"
-        }
-      ]
+     "name": "Undo",
+     "keys": "Cmd+Z",
+     "official": "Undo (Cmd+Z)"
     },
     {
-      "group": "Tools",
-      "actions": [
-        {
-          "name": "Watercolors",
-          "keys": "Shift+W",
-          "official": "Watercolors (Shift+W)"
-        },
-        {
-          "name": "Oils & Acrylics",
-          "keys": "Shift+O",
-          "official": "Oils & Acrylics (Shift+O)"
-        },
-        {
-          "name": "Express Oils",
-          "keys": "Shift+A",
-          "official": "Express Oils (Shift+A)"
-        },
-        {
-          "name": "Pastels",
-          "keys": "Shift+T",
-          "official": "Pastels (Shift+T)"
-        },
-        {
-          "name": "Pencils",
-          "keys": "Shift+N",
-          "official": "Pencils (Shift+N)"
-        },
-        {
-          "name": "Inks",
-          "keys": "Shift+I",
-          "official": "Inks (Shift+I)"
-        },
-        {
-          "name": "Markers",
-          "keys": "Shift+M",
-          "official": "Markers (Shift+M)"
-        },
-        {
-          "name": "Airbrushes",
-          "keys": "Shift+H",
-          "official": "Airbrushes (Shift+H)"
-        },
-        {
-          "name": "Eraser",
-          "keys": "E",
-          "official": "Eraser (E)"
-        },
-        {
-          "name": "Last Paint Brush",
-          "keys": "B",
-          "official": "Last Paint Brush (B)"
-        },
-        {
-          "name": "Last Erase Brush",
-          "keys": "Shift+E",
-          "official": "Last Erase Brush (Shift+E)"
-        },
-        {
-          "name": "Blend",
-          "keys": "N",
-          "official": "Blend (N)"
-        },
-        {
-          "name": "Smudge",
-          "keys": "S",
-          "official": "Smudge (S)"
-        },
-        {
-          "name": "Clone",
-          "keys": "Shift+C",
-          "official": "Clone (Shift+C)"
-        },
-        {
-          "name": "Fill",
-          "keys": "L",
-          "official": "Fill (L)"
-        },
-        {
-          "name": "Pick Color (eyedropper)",
-          "keys": "I",
-          "official": "Pick Color (eyedropper) (I)"
-        },
-        {
-          "name": "Mix Mode",
-          "keys": "X",
-          "official": "Mix Mode (X)"
-        },
-        {
-          "name": "Water",
-          "keys": "W",
-          "official": "Water (W)"
-        },
-        {
-          "name": "Dry",
-          "keys": "Y",
-          "official": "Dry (Y)"
-        },
-        {
-          "name": "Blow",
-          "keys": "O",
-          "official": "Blow (O)"
-        },
-        {
-          "name": "Selection",
-          "keys": "M",
-          "official": "Selection (M)"
-        }
-      ]
+     "name": "Redo",
+     "keys": "Shift+Cmd+Z",
+     "official": "Redo (Shift+Cmd+Z)"
     },
     {
-      "group": "Brush and colours",
-      "actions": [
-        {
-          "name": "Increase Brush Size",
-          "keys": "RightBracket",
-          "official": "Increase Brush Size (])"
-        },
-        {
-          "name": "Decrease Brush Size",
-          "keys": "LeftBracket",
-          "official": "Decrease Brush Size ([)"
-        },
-        {
-          "name": "Increase Brush Opacity",
-          "keys": "Cmd+RightBracket",
-          "official": "Increase Brush Opacity (Cmd+])"
-        },
-        {
-          "name": "Decrease Brush Opacity",
-          "keys": "Cmd+LeftBracket",
-          "official": "Decrease Brush Opacity (Cmd+[)"
-        },
-        {
-          "name": "Increase Brush Water",
-          "keys": "Cmd+Quote",
-          "official": "Increase Brush Water (Cmd+')"
-        },
-        {
-          "name": "Decrease Brush Water",
-          "keys": "Cmd+Semicolon",
-          "official": "Decrease Brush Water (Cmd+;)"
-        },
-        {
-          "name": "Increase Brush Pressure",
-          "keys": "Shift+Cmd+RightBracket",
-          "official": "Increase Brush Pressure (Shift+Cmd+])"
-        },
-        {
-          "name": "Decrease Brush Pressure",
-          "keys": "Shift+Cmd+LeftBracket",
-          "official": "Decrease Brush Pressure (Shift+Cmd+[)"
-        },
-        {
-          "name": "Paint Mode",
-          "keys": "D1",
-          "official": "Paint Mode (1)"
-        },
-        {
-          "name": "Paint & Mix",
-          "keys": "D2",
-          "official": "Paint & Mix (2)"
-        },
-        {
-          "name": "Paint & Blend",
-          "keys": "D3",
-          "official": "Paint & Blend (3)"
-        },
-        {
-          "name": "Blend Mode",
-          "keys": "D4",
-          "official": "Blend Mode (4)"
-        },
-        {
-          "name": "Erase Mode",
-          "keys": "D5",
-          "official": "Erase Mode (5)"
-        },
-        {
-          "name": "Switch Paint / Blend",
-          "keys": "V",
-          "official": "Switch Paint / Blend (V)"
-        },
-        {
-          "name": "Switch Paint / Erase",
-          "keys": "A",
-          "official": "Switch Paint / Erase (A)"
-        },
-        {
-          "name": "Primary / Secondary Color",
-          "keys": "Cmd+Backslash",
-          "official": "Primary / Secondary Color (Cmd+\\)"
-        },
-        {
-          "name": "Use Primary Color",
-          "keys": "C",
-          "official": "Use Primary Color (C)"
-        },
-        {
-          "name": "Set Warmer Color",
-          "keys": "Alt+W",
-          "official": "Set Warmer Color (Opt+W)"
-        },
-        {
-          "name": "Set Cooler Color",
-          "keys": "Alt+C",
-          "official": "Set Cooler Color (Opt+C)"
-        }
-      ]
+     "name": "Cut",
+     "keys": "Cmd+X",
+     "official": "Cut (Cmd+X)"
     },
     {
-      "group": "Water",
-      "actions": [
-        {
-          "name": "Show Wet",
-          "keys": "H",
-          "official": "Show Wet (H)"
-        },
-        {
-          "name": "Pause Diffusion",
-          "keys": "D",
-          "official": "Pause Diffusion (D)"
-        },
-        {
-          "name": "Wet the Layer",
-          "keys": "Shift+L",
-          "official": "Wet the Layer (Shift+L)"
-        },
-        {
-          "name": "Wet All Visible",
-          "keys": "Shift+V",
-          "official": "Wet All Visible (Shift+V)"
-        },
-        {
-          "name": "Dry the Layer",
-          "keys": "Shift+D",
-          "official": "Dry the Layer (Shift+D)"
-        },
-        {
-          "name": "Fast Dry",
-          "keys": "F",
-          "official": "Fast Dry (F)"
-        },
-        {
-          "name": "Canvas Tilt on/off",
-          "keys": "Alt+T",
-          "official": "Canvas Tilt on/off (Opt+T)"
-        }
-      ]
+     "name": "Copy",
+     "keys": "Cmd+C",
+     "official": "Copy (Cmd+C)"
     },
     {
-      "group": "Layers",
-      "actions": [
-        {
-          "name": "Add New Layer",
-          "keys": "Shift+Cmd+N",
-          "official": "Add New Layer (Shift+Cmd+N)"
-        },
-        {
-          "name": "Duplicate Layer",
-          "keys": "Shift+Cmd+D",
-          "official": "Duplicate Layer (Shift+Cmd+D)"
-        },
-        {
-          "name": "Merge Layers",
-          "keys": "Cmd+E",
-          "official": "Merge Layers (Cmd+E)"
-        },
-        {
-          "name": "Merge Visible Layers",
-          "keys": "Shift+Cmd+E",
-          "official": "Merge Visible Layers (Shift+Cmd+E)"
-        },
-        {
-          "name": "Remove Layer",
-          "keys": "Shift+Alt+D",
-          "official": "Remove Layer (Shift+Opt+D)"
-        },
-        {
-          "name": "Group Layers",
-          "keys": "Cmd+G",
-          "official": "Group Layers (Cmd+G)"
-        },
-        {
-          "name": "Select Prev Layer",
-          "keys": "Alt+LeftBracket",
-          "official": "Select Prev Layer (Opt+[)"
-        },
-        {
-          "name": "Select Next Layer",
-          "keys": "Alt+RightBracket",
-          "official": "Select Next Layer (Opt+])"
-        },
-        {
-          "name": "Lock Layer Transparency",
-          "keys": "Slash",
-          "official": "Lock Layer Transparency (/)"
-        },
-        {
-          "name": "Clear Layer",
-          "keys": "Delete",
-          "official": "Clear Layer (Delete)"
-        }
-      ]
+     "name": "Paste",
+     "keys": "Cmd+V",
+     "official": "Paste (Cmd+V)"
     },
     {
-      "group": "Select",
-      "actions": [
-        {
-          "name": "Select All",
-          "keys": "Cmd+A",
-          "official": "Select All (Cmd+A)"
-        },
-        {
-          "name": "Deselect All",
-          "keys": "Cmd+D",
-          "official": "Deselect All (Cmd+D)"
-        },
-        {
-          "name": "Invert Selection",
-          "keys": "Shift+Cmd+I",
-          "official": "Invert Selection (Shift+Cmd+I)"
-        },
-        {
-          "name": "Rectangle Selection",
-          "keys": "Alt+Cmd+R",
-          "official": "Rectangle Selection (Opt+Cmd+R)"
-        },
-        {
-          "name": "Freehand Selection",
-          "keys": "Alt+Cmd+F",
-          "official": "Freehand Selection (Opt+Cmd+F)"
-        },
-        {
-          "name": "Magic Wand Selection",
-          "keys": "Alt+Cmd+W",
-          "official": "Magic Wand Selection (Opt+Cmd+W)"
-        }
-      ]
+     "name": "Transform",
+     "keys": "T",
+     "official": "Transform (T)"
     },
     {
-      "group": "View",
-      "actions": [
-        {
-          "name": "Zoom In",
-          "keys": "Add",
-          "official": "Zoom In (+)"
-        },
-        {
-          "name": "Zoom Out",
-          "keys": "Minus",
-          "official": "Zoom Out (-)"
-        },
-        {
-          "name": "Zoom 100%",
-          "keys": "D0",
-          "official": "Zoom 100% (0)"
-        },
-        {
-          "name": "Fit to Screen",
-          "keys": "Period",
-          "official": "Fit to Screen (.)"
-        },
-        {
-          "name": "Rotate Canvas",
-          "keys": "R",
-          "official": "Rotate Canvas (R)"
-        },
-        {
-          "name": "Rotate Counterclockwise",
-          "keys": "Alt+Cmd+Left",
-          "official": "Rotate Counterclockwise (Opt+Cmd+Left)"
-        },
-        {
-          "name": "Rotate Clockwise",
-          "keys": "Alt+Cmd+Right",
-          "official": "Rotate Clockwise (Opt+Cmd+Right)"
-        },
-        {
-          "name": "Reset Rotation",
-          "keys": "Alt+Cmd+D0",
-          "official": "Reset Rotation (Opt+Cmd+0)"
-        },
-        {
-          "name": "Flip Viewport",
-          "keys": "Shift+F",
-          "official": "Flip Viewport (Shift+F)"
-        },
-        {
-          "name": "View Greyscale",
-          "keys": "G",
-          "official": "View Greyscale (G)"
-        },
-        {
-          "name": "Show Grid",
-          "keys": "Shift+G",
-          "official": "Show Grid (Shift+G)"
-        },
-        {
-          "name": "Desktop / Tablet mode",
-          "keys": "Tab",
-          "official": "Desktop / Tablet mode (Tab)"
-        }
-      ]
+     "name": "Image Size",
+     "keys": "Alt+Cmd+I",
+     "official": "Image Size (Opt+Cmd+I)"
     },
     {
-      "group": "File",
-      "actions": [
-        {
-          "name": "Save",
-          "keys": "Cmd+S",
-          "official": "Save (Cmd+S)"
-        },
-        {
-          "name": "Save As...",
-          "keys": "Shift+Cmd+S",
-          "official": "Save As... (Shift+Cmd+S)"
-        },
-        {
-          "name": "Iterative Save",
-          "keys": "Alt+Cmd+S",
-          "official": "Iterative Save (Opt+Cmd+S)"
-        },
-        {
-          "name": "New...",
-          "keys": "Cmd+N",
-          "official": "New... (Cmd+N)"
-        },
-        {
-          "name": "Open...",
-          "keys": "Cmd+O",
-          "official": "Open... (Cmd+O)"
-        }
-      ]
+     "name": "Canvas Size",
+     "keys": "Alt+Cmd+C",
+     "official": "Canvas Size (Opt+Cmd+C)"
+    },
+    {
+     "name": "Transform (Cmd+T)",
+     "keys": "Cmd+T",
+     "official": "Transform (Cmd+T)"
     }
-  ]
+   ]
+  },
+  {
+   "group": "Tools",
+   "actions": [
+    {
+     "name": "Watercolors",
+     "keys": "Shift+W",
+     "official": "Watercolors (Shift+W)"
+    },
+    {
+     "name": "Oils & Acrylics",
+     "keys": "Shift+O",
+     "official": "Oils & Acrylics (Shift+O)"
+    },
+    {
+     "name": "Express Oils",
+     "keys": "Shift+A",
+     "official": "Express Oils (Shift+A)"
+    },
+    {
+     "name": "Pastels",
+     "keys": "Shift+T",
+     "official": "Pastels (Shift+T)"
+    },
+    {
+     "name": "Pencils",
+     "keys": "Shift+N",
+     "official": "Pencils (Shift+N)"
+    },
+    {
+     "name": "Inks",
+     "keys": "Shift+I",
+     "official": "Inks (Shift+I)"
+    },
+    {
+     "name": "Markers",
+     "keys": "Shift+M",
+     "official": "Markers (Shift+M)"
+    },
+    {
+     "name": "Airbrushes",
+     "keys": "Shift+H",
+     "official": "Airbrushes (Shift+H)"
+    },
+    {
+     "name": "Eraser",
+     "keys": "E",
+     "official": "Eraser (E)"
+    },
+    {
+     "name": "Go to Last Paint Brush",
+     "keys": "B",
+     "official": "Go to Last Paint Brush (B)"
+    },
+    {
+     "name": "Go to Last Erase Brush",
+     "keys": "Shift+E",
+     "official": "Go to Last Erase Brush (Shift+E)"
+    },
+    {
+     "name": "Blend",
+     "keys": "N",
+     "official": "Blend (N)"
+    },
+    {
+     "name": "Smudge",
+     "keys": "S",
+     "official": "Smudge (S)"
+    },
+    {
+     "name": "Clone",
+     "keys": "Shift+C",
+     "official": "Clone (Shift+C)"
+    },
+    {
+     "name": "Fill",
+     "keys": "L",
+     "official": "Fill (L)"
+    },
+    {
+     "name": "Pick Color (eyedropper)",
+     "keys": "I",
+     "official": "Pick Color (eyedropper) (I)"
+    },
+    {
+     "name": "Mix Mode",
+     "keys": "X",
+     "official": "Mix Mode (X)"
+    },
+    {
+     "name": "Water",
+     "keys": "W",
+     "official": "Water (W)"
+    },
+    {
+     "name": "Dry",
+     "keys": "Y",
+     "official": "Dry (Y)"
+    },
+    {
+     "name": "Blow",
+     "keys": "O",
+     "official": "Blow (O)"
+    },
+    {
+     "name": "Selection",
+     "keys": "M",
+     "official": "Selection (M)"
+    },
+    {
+     "name": "Favorite",
+     "keys": "Shift+B",
+     "official": "Tools: Favorite (Shift+B)"
+    }
+   ]
+  },
+  {
+   "group": "Brush and colours",
+   "actions": [
+    {
+     "name": "Increase Brush Size",
+     "keys": "RightBracket",
+     "official": "Increase Brush Size (])"
+    },
+    {
+     "name": "Decrease Brush Size",
+     "keys": "LeftBracket",
+     "official": "Decrease Brush Size ([)"
+    },
+    {
+     "name": "Increase Brush Opacity",
+     "keys": "Cmd+RightBracket",
+     "official": "Increase Brush Opacity (Cmd+])"
+    },
+    {
+     "name": "Decrease Brush Opacity",
+     "keys": "Cmd+LeftBracket",
+     "official": "Decrease Brush Opacity (Cmd+[)"
+    },
+    {
+     "name": "Increase Brush Water",
+     "keys": "Cmd+Quote",
+     "official": "Increase Brush Water (Cmd+')"
+    },
+    {
+     "name": "Decrease Brush Water",
+     "keys": "Cmd+Semicolon",
+     "official": "Decrease Brush Water (Cmd+;)"
+    },
+    {
+     "name": "Increase Brush Pressure",
+     "keys": "Shift+Cmd+RightBracket",
+     "official": "Increase Brush Pressure (Shift+Cmd+])"
+    },
+    {
+     "name": "Decrease Brush Pressure",
+     "keys": "Shift+Cmd+LeftBracket",
+     "official": "Decrease Brush Pressure (Shift+Cmd+[)"
+    },
+    {
+     "name": "Paint Mode",
+     "keys": "D1",
+     "official": "Paint Mode (1)"
+    },
+    {
+     "name": "Paint & Mix",
+     "keys": "D2",
+     "official": "Paint & Mix (2)"
+    },
+    {
+     "name": "Paint & Blend",
+     "keys": "D3",
+     "official": "Paint & Blend (3)"
+    },
+    {
+     "name": "Blend Mode",
+     "keys": "D4",
+     "official": "Blend Mode (4)"
+    },
+    {
+     "name": "Erase Mode",
+     "keys": "D5",
+     "official": "Erase Mode (5)"
+    },
+    {
+     "name": "Switch Paint / Blend",
+     "keys": "V",
+     "official": "Switch Paint / Blend (V)"
+    },
+    {
+     "name": "Switch Paint / Erase",
+     "keys": "A",
+     "official": "Switch Paint / Erase (A)"
+    },
+    {
+     "name": "Primary / Secondary Color",
+     "keys": "Cmd+Backslash",
+     "official": "Primary / Secondary Color (Cmd+\\)"
+    },
+    {
+     "name": "Use Primary Color",
+     "keys": "C",
+     "official": "Use Primary Color (C)"
+    },
+    {
+     "name": "Set Warmer Color",
+     "keys": "Alt+W",
+     "official": "Set Warmer Color (Opt+W)"
+    },
+    {
+     "name": "Set Cooler Color",
+     "keys": "Alt+C",
+     "official": "Set Cooler Color (Opt+C)"
+    },
+    {
+     "name": "Copy Brush Preset",
+     "keys": "Shift+Cmd+C",
+     "official": "Copy Brush Preset (Shift+Cmd+C)"
+    },
+    {
+     "name": "Paste Brush Preset",
+     "keys": "Shift+Cmd+V",
+     "official": "Paste Brush Preset (Shift+Cmd+V)"
+    },
+    {
+     "name": "Duplicate / Save as New Brush Preset",
+     "keys": "Shift+Cmd+P",
+     "official": "Duplicate Brush Preset (Cmd+Shift+P); Save as New Brush Preset (Cmd+Shift+P)"
+    },
+    {
+     "name": "Reset Brush Changes",
+     "keys": "Shift+Cmd+H",
+     "official": "Reset Brush Changes (Shift+Cmd+H)"
+    },
+    {
+     "name": "Save Changes as Default",
+     "keys": "Shift+Cmd+B",
+     "official": "Save Changes as Default (Shift+Cmd+B)"
+    },
+    {
+     "name": "Select First Brush Preset",
+     "keys": "D6",
+     "official": "Favorite Brushes: Select First Brush Preset (6)"
+    },
+    {
+     "name": "Select Second Brush Preset",
+     "keys": "D7",
+     "official": "Favorite Brushes: Select Second Brush Preset (7)"
+    },
+    {
+     "name": "Select Third Brush Preset",
+     "keys": "D8",
+     "official": "Favorite Brushes: Select Third Brush Preset (8)"
+    },
+    {
+     "name": "Select Fourth Brush Preset",
+     "keys": "D9",
+     "official": "Favorite Brushes: Select Fourth Brush Preset (9)"
+    },
+    {
+     "name": "Dirty Brush",
+     "keys": "Alt+D",
+     "official": "Dirty Brush (Alt+D)"
+    },
+    {
+     "name": "MultiColored Brush",
+     "keys": "Alt+M",
+     "official": "MultiColored Brush (Alt+M)"
+    },
+    {
+     "name": "Open System Color Dialog",
+     "keys": "Alt+Backslash",
+     "official": "Open System Color Dialog (Alt+\\)"
+    },
+    {
+     "name": "Increase Hue/Red",
+     "keys": "Alt+H",
+     "official": "Increase Hue/Red (Alt+H)"
+    },
+    {
+     "name": "Decrease Hue/Red",
+     "keys": "Shift+Alt+H",
+     "official": "Decrease Hue/Red (Alt+Shift+H)"
+    },
+    {
+     "name": "Increase Saturation/Green",
+     "keys": "Alt+S",
+     "official": "Increase Saturation/Green (Alt+S)"
+    },
+    {
+     "name": "Decrease Saturation/Green",
+     "keys": "Shift+Alt+S",
+     "official": "Decrease Saturation/Green (Alt+Shift+S)"
+    },
+    {
+     "name": "Increase Lightness/Blue",
+     "keys": "Alt+L",
+     "official": "Increase Lightness/Blue (Alt+L)"
+    },
+    {
+     "name": "Decrease Lightness/Blue",
+     "keys": "Shift+Alt+L",
+     "official": "Decrease Lightness/Blue (Alt+Shift+L)"
+    }
+   ]
+  },
+  {
+   "group": "Water",
+   "actions": [
+    {
+     "name": "Show Wet",
+     "keys": "H",
+     "official": "Show Wet (H)"
+    },
+    {
+     "name": "Pause Diffusion",
+     "keys": "D",
+     "official": "Pause Diffusion (D)"
+    },
+    {
+     "name": "Wet the Layer",
+     "keys": "Shift+L",
+     "official": "Wet the Layer (Shift+L)"
+    },
+    {
+     "name": "Wet All Visible",
+     "keys": "Shift+V",
+     "official": "Wet All Visible (Shift+V)"
+    },
+    {
+     "name": "Dry the Layer",
+     "keys": "Shift+D",
+     "official": "Dry the Layer (Shift+D)"
+    },
+    {
+     "name": "Fast Dry",
+     "keys": "F",
+     "official": "Fast Dry (F)"
+    },
+    {
+     "name": "Enable/Disable Canvas Tilt",
+     "keys": "Alt+T",
+     "official": "Enable/Disable Canvas Tilt (Alt+T)"
+    },
+    {
+     "name": "Show/Hide Stencil",
+     "keys": "Shift+Alt+N",
+     "official": "Stencils: Show/Hide Stencil (Alt+Shift+N)"
+    },
+    {
+     "name": "Remove Stencil",
+     "keys": "Backspace",
+     "official": "Stencils: Remove Stencil (Backspace)"
+    }
+   ]
+  },
+  {
+   "group": "Layers",
+   "actions": [
+    {
+     "name": "Add New Layer",
+     "keys": "Shift+Cmd+N",
+     "official": "Add New Layer (Shift+Cmd+N)"
+    },
+    {
+     "name": "Duplicate Layer",
+     "keys": "Shift+Cmd+D",
+     "official": "Duplicate Layer (Shift+Cmd+D)"
+    },
+    {
+     "name": "Merge Layers",
+     "keys": "Cmd+E",
+     "official": "Merge Layers (Cmd+E)"
+    },
+    {
+     "name": "Merge Visible Layers",
+     "keys": "Shift+Cmd+E",
+     "official": "Merge Visible Layers (Shift+Cmd+E)"
+    },
+    {
+     "name": "Remove Layer",
+     "keys": "Shift+Alt+D",
+     "official": "Remove Layer (Shift+Opt+D)"
+    },
+    {
+     "name": "Group Layers",
+     "keys": "Cmd+G",
+     "official": "Group Layers (Cmd+G)"
+    },
+    {
+     "name": "Select Prev Layer",
+     "keys": "Alt+LeftBracket",
+     "official": "Select Prev Layer (Opt+[)"
+    },
+    {
+     "name": "Select Next Layer",
+     "keys": "Alt+RightBracket",
+     "official": "Select Next Layer (Opt+])"
+    },
+    {
+     "name": "Lock Layer Transparency",
+     "keys": "Slash",
+     "official": "Lock Layer Transparency (/)"
+    },
+    {
+     "name": "Clear Layer",
+     "keys": "Delete",
+     "official": "Clear Layer (Delete)"
+    },
+    {
+     "name": "Add New Group",
+     "keys": "Alt+Cmd+G",
+     "official": "Add New Group (Cmd+Alt+G)"
+    },
+    {
+     "name": "Ungroup Layers",
+     "keys": "Shift+Cmd+G",
+     "official": "Ungroup Layers (Shift+Cmd+G)"
+    },
+    {
+     "name": "Select All Layers",
+     "keys": "Alt+Cmd+A",
+     "official": "Select All Layers (Cmd+Alt+A)"
+    },
+    {
+     "name": "Show/Hide Layer Group",
+     "keys": "Cmd+Period",
+     "official": "Show/Hide Layer Group (Cmd+.)"
+    },
+    {
+     "name": "Lock Layer",
+     "keys": "Cmd+Slash",
+     "official": "Lock Layer (Cmd+/)"
+    },
+    {
+     "name": "Move Layers Up",
+     "keys": "Alt+Minus",
+     "official": "Move Layers Up (Alt+-)"
+    },
+    {
+     "name": "Move Layers Down",
+     "keys": "Alt+Equal",
+     "official": "Move Layers Down (Alt+=)"
+    },
+    {
+     "name": "Rename Layer",
+     "keys": "Alt+N",
+     "official": "Rename Layer (Alt+N)"
+    },
+    {
+     "name": "Tracing Layer",
+     "keys": "Shift+Alt+T",
+     "official": "Tracing Layer (Alt+Shift+T)"
+    }
+   ]
+  },
+  {
+   "group": "Select",
+   "actions": [
+    {
+     "name": "Select All",
+     "keys": "Cmd+A",
+     "official": "Select All (Cmd+A)"
+    },
+    {
+     "name": "Deselect All",
+     "keys": "Cmd+D",
+     "official": "Deselect All (Cmd+D)"
+    },
+    {
+     "name": "Invert Selection",
+     "keys": "Shift+Cmd+I",
+     "official": "Invert Selection (Shift+Cmd+I)"
+    },
+    {
+     "name": "Rectangle Selection",
+     "keys": "Alt+Cmd+R",
+     "official": "Rectangle Selection (Opt+Cmd+R)"
+    },
+    {
+     "name": "Freehand Selection",
+     "keys": "Alt+Cmd+F",
+     "official": "Freehand Selection (Opt+Cmd+F)"
+    },
+    {
+     "name": "Magic Wand Selection",
+     "keys": "Alt+Cmd+W",
+     "official": "Magic Wand Selection (Opt+Cmd+W)"
+    },
+    {
+     "name": "Ellipse Selection",
+     "keys": "Alt+Cmd+E",
+     "official": "Ellipse Selection (Cmd+Alt+E)"
+    },
+    {
+     "name": "Polygon Selection",
+     "keys": "Alt+Cmd+P",
+     "official": "Polygon Selection (Cmd+Alt+P)"
+    },
+    {
+     "name": "Freehand with Lines Selection",
+     "keys": "Alt+Cmd+L",
+     "official": "Freehand with Lines Selection (Cmd+Alt+L)"
+    },
+    {
+     "name": "Show/Hide Selection",
+     "keys": "Q",
+     "official": "Show/Hide Selection (Q)"
+    },
+    {
+     "name": "Show/Hide Selection Lines",
+     "keys": "Alt+Q",
+     "official": "Show/Hide Selection Lines (Alt+Q)"
+    },
+    {
+     "name": "Confirm Selection / Transformation",
+     "keys": "Enter",
+     "official": "Confirm Selection (Enter); Confirm Transformation (Enter)"
+    },
+    {
+     "name": "Cancel Selection / Transformation",
+     "keys": "Escape",
+     "official": "Cancel Selection (Esc); Cancel Transformation (Esc)"
+    },
+    {
+     "name": "Move Selection Up 1px / Slider +1",
+     "keys": "Up",
+     "official": "Selections: Move Up by 1px (Up); Sliders: Increase Value +1 (Up)"
+    },
+    {
+     "name": "Move Selection Down 1px / Slider -1",
+     "keys": "Down",
+     "official": "Selections: Move Down by 1px (Down); Sliders: Decrease Value -1 (Down)"
+    },
+    {
+     "name": "Move Selection Left by 1px",
+     "keys": "Left",
+     "official": "Move Selection Left by 1px (Left)"
+    },
+    {
+     "name": "Move Selection Right by 1px",
+     "keys": "Right",
+     "official": "Move Selection Right by 1px (Right)"
+    },
+    {
+     "name": "Move Selection Up by 10px",
+     "keys": "Shift+Up",
+     "official": "Move Selection Up by 10px (Shift+Up)"
+    },
+    {
+     "name": "Move Selection Down by 10px",
+     "keys": "Shift+Down",
+     "official": "Move Selection Down by 10px (Shift+Down)"
+    },
+    {
+     "name": "Move Selection Left by 10px",
+     "keys": "Shift+Left",
+     "official": "Move Selection Left by 10px (Shift+Left)"
+    },
+    {
+     "name": "Move Selection Right by 10px",
+     "keys": "Shift+Right",
+     "official": "Move Selection Right by 10px (Shift+Right)"
+    }
+   ]
+  },
+  {
+   "group": "Adjust",
+   "actions": [
+    {
+     "name": "Brightness/Contrast",
+     "keys": "Cmd+M",
+     "official": "Brightness/Contrast (Cmd+M)"
+    },
+    {
+     "name": "Hue/Saturation",
+     "keys": "Cmd+U",
+     "official": "Hue/Saturation (Cmd+U)"
+    },
+    {
+     "name": "Color Balance",
+     "keys": "Cmd+B",
+     "official": "Color Balance (Cmd+B)"
+    },
+    {
+     "name": "Color Filter",
+     "keys": "Shift+Cmd+F",
+     "official": "Color Filter (Shift+Cmd+F)"
+    },
+    {
+     "name": "Colorize",
+     "keys": "Shift+Cmd+J",
+     "official": "Colorize (Shift+Cmd+J)"
+    },
+    {
+     "name": "Desaturate",
+     "keys": "Shift+Cmd+U",
+     "official": "Desaturate (Shift+Cmd+U)"
+    },
+    {
+     "name": "Invert",
+     "keys": "Cmd+I",
+     "official": "Invert (Cmd+I)"
+    },
+    {
+     "name": "Open Color Management",
+     "keys": "Shift+Cmd+K",
+     "official": "Open Color Management (Shift+Cmd+K)"
+    },
+    {
+     "name": "Proof Colors",
+     "keys": "Cmd+Y",
+     "official": "Proof Colors (Cmd+Y)"
+    },
+    {
+     "name": "Gamut Warning",
+     "keys": "Shift+Cmd+Y",
+     "official": "Gamut Warning (Shift+Cmd+Y)"
+    }
+   ]
+  },
+  {
+   "group": "View",
+   "actions": [
+    {
+     "name": "Zoom In",
+     "keys": "Add",
+     "official": "Zoom In (+)"
+    },
+    {
+     "name": "Zoom Out",
+     "keys": "Minus",
+     "official": "Zoom Out (-)"
+    },
+    {
+     "name": "Zoom 100%",
+     "keys": "D0",
+     "official": "Zoom 100% (0)"
+    },
+    {
+     "name": "Fit to Screen",
+     "keys": "Period",
+     "official": "Fit to Screen (.)"
+    },
+    {
+     "name": "Rotate Canvas",
+     "keys": "R",
+     "official": "Rotate Canvas (R)"
+    },
+    {
+     "name": "Rotate Counterclockwise",
+     "keys": "Alt+Cmd+Left",
+     "official": "Rotate Counterclockwise (Opt+Cmd+Left)"
+    },
+    {
+     "name": "Rotate Clockwise",
+     "keys": "Alt+Cmd+Right",
+     "official": "Rotate Clockwise (Opt+Cmd+Right)"
+    },
+    {
+     "name": "Reset Rotation",
+     "keys": "Alt+Cmd+D0",
+     "official": "Reset Rotation (Opt+Cmd+0)"
+    },
+    {
+     "name": "Flip Viewport",
+     "keys": "Shift+F",
+     "official": "Flip Viewport (Shift+F)"
+    },
+    {
+     "name": "View Greyscale",
+     "keys": "G",
+     "official": "View Greyscale (G)"
+    },
+    {
+     "name": "Show Grid",
+     "keys": "Shift+G",
+     "official": "Show Grid (Shift+G)"
+    },
+    {
+     "name": "Desktop / Tablet mode",
+     "keys": "Tab",
+     "official": "Desktop / Tablet mode (Tab)"
+    },
+    {
+     "name": "Slider Value +10",
+     "keys": "PageUp",
+     "official": "Sliders: Increase Value +10 (Pg Up)"
+    },
+    {
+     "name": "Slider Value -10",
+     "keys": "PageDown",
+     "official": "Sliders: Decrease Value -10 (Pg Down)"
+    },
+    {
+     "name": "Zoom In (Cmd++)",
+     "keys": "Cmd+Equal",
+     "official": "Zoom In (Cmd++)"
+    },
+    {
+     "name": "Zoom Out (Cmd+-)",
+     "keys": "Cmd+Minus",
+     "official": "Zoom Out (Cmd+-)"
+    },
+    {
+     "name": "Fit to Screen (Cmd+0)",
+     "keys": "Cmd+D0",
+     "official": "Fit to Screen (Cmd+0)"
+    },
+    {
+     "name": "Show Guides",
+     "keys": "Shift+U",
+     "official": "Show Guides (Shift+U)"
+    },
+    {
+     "name": "Show Ref. Image on Canvas",
+     "keys": "Shift+Y",
+     "official": "Show Ref. Image on Canvas (Shift+Y)"
+    },
+    {
+     "name": "Show Cursor",
+     "keys": "Shift+Cmd+X",
+     "official": "Show Cursor (Shift+Cmd+X)"
+    }
+   ]
+  },
+  {
+   "group": "Panels",
+   "actions": [
+    {
+     "name": "Tools panel",
+     "keys": "F3",
+     "official": "Panels: Tools (F3)"
+    },
+    {
+     "name": "Properties panel",
+     "keys": "F4",
+     "official": "Panels: Properties (F4)"
+    },
+    {
+     "name": "Brushes panel",
+     "keys": "F8",
+     "official": "Panels: Brushes (F8)"
+    },
+    {
+     "name": "Color panel",
+     "keys": "F6",
+     "official": "Panels: Color (F6)"
+    },
+    {
+     "name": "Mixing Palette panel",
+     "keys": "Shift+Cmd+M",
+     "official": "Panels: Mixing Palette (Shift+Cmd+M)"
+    },
+    {
+     "name": "Navigator panel",
+     "keys": "Cmd+K",
+     "official": "Panels: Navigator (Cmd+K)"
+    },
+    {
+     "name": "Preview panel",
+     "keys": "Shift+Cmd+W",
+     "official": "Panels: Preview (Shift+Cmd+W)"
+    },
+    {
+     "name": "Tilt panel",
+     "keys": "Cmd+L",
+     "official": "Panels: Tilt (Cmd+L)"
+    },
+    {
+     "name": "Layers panel",
+     "keys": "F7",
+     "official": "Panels: Layers (F7)"
+    },
+    {
+     "name": "Rulers panel",
+     "keys": "Shift+R",
+     "official": "Panels: Rulers (Shift+R)"
+    },
+    {
+     "name": "Reference Images panel",
+     "keys": "Shift+Cmd+R",
+     "official": "Panels: Reference Images (Shift+Cmd+R)"
+    },
+    {
+     "name": "Show/Hide Ref. Images",
+     "keys": "Cmd+R",
+     "official": "Panels: Show/Hide Ref. Images (Cmd+R)"
+    },
+    {
+     "name": "Assets panel",
+     "keys": "F10",
+     "official": "Panels: Assets (F10)"
+    },
+    {
+     "name": "Volume Presets panel",
+     "keys": "Cmd+J",
+     "official": "Panels: Volume Presets (Cmd+J)"
+    },
+    {
+     "name": "Brush Creator panel",
+     "keys": "F5",
+     "official": "Panels: Brush Creator (F5)"
+    },
+    {
+     "name": "Visual Settings panel",
+     "keys": "F12",
+     "official": "Panels: Visual Settings (F12)"
+    },
+    {
+     "name": "Record Time-lapse",
+     "keys": "Shift+Cmd+T",
+     "official": "Panels: Record Time-lapse (Shift+Cmd+T)"
+    }
+   ]
+  },
+  {
+   "group": "File",
+   "actions": [
+    {
+     "name": "Save",
+     "keys": "Cmd+S",
+     "official": "Save (Cmd+S)"
+    },
+    {
+     "name": "Save As...",
+     "keys": "Shift+Cmd+S",
+     "official": "Save As... (Shift+Cmd+S)"
+    },
+    {
+     "name": "Iterative Save",
+     "keys": "Alt+Cmd+S",
+     "official": "Iterative Save (Opt+Cmd+S)"
+    },
+    {
+     "name": "New...",
+     "keys": "Cmd+N",
+     "official": "New... (Cmd+N)"
+    },
+    {
+     "name": "Open...",
+     "keys": "Cmd+O",
+     "official": "Open... (Cmd+O)"
+    },
+    {
+     "name": "Import Image...",
+     "keys": "Shift+Cmd+O",
+     "official": "Import Image... (Shift+Cmd+O)"
+    },
+    {
+     "name": "Import Assets...",
+     "keys": "Shift+Cmd+A",
+     "official": "Import Assets... (Shift+Cmd+A)"
+    },
+    {
+     "name": "Open Preferences",
+     "keys": "Cmd+Comma",
+     "official": "Open Preferences (Cmd+,)"
+    },
+    {
+     "name": "Open Keyboard Shortcuts",
+     "keys": "Shift+Alt+K",
+     "official": "Open Keyboard Shortcuts (Alt+Shift+K)"
+    }
+   ]
+  }
+ ]
 }

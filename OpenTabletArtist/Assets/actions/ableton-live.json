@@ -1,46 +1,1013 @@
 {
-  "app": "Ableton Live",
-  "bundleIds": [ "com.ableton.live" ],
-  "checked": "2026-12-02",
-  "sources": [
-    "https://www.ableton.com/en/manual/live-keyboard-shortcuts/ (Ableton Reference Manual Version 12, chapter 42 Live Keyboard Shortcuts, Mac column)"
-  ],
-  "groups": [
-    { "group": "Transport", "actions": [
-      { "name": "Play / Stop", "keys": "Space", "official": "42.20 Play from Start Marker/Stop: Space" },
-      { "name": "Continue Play", "keys": "Shift+Space", "official": "42.20 Continue Play from Stop Point: Shift Space" },
-      { "name": "Record", "keys": "F9", "official": "42.20 Record: F9" },
-      { "name": "Arm Arrangement Recording", "keys": "Shift+F9", "official": "42.20 Arm Recording in Arrangement View: Shift F9" },
-      { "name": "Record to Session View", "keys": "Cmd+Shift+F9", "official": "42.20 Record to Session View: Cmd Shift F9" },
-      { "name": "Back to Arrangement", "keys": "F10", "official": "42.20 Back to Arrangement: F10" },
-      { "name": "Go to Beginning", "keys": "Home", "official": "42.20 Move Insert Marker to Beginning: Home" },
-      { "name": "Metronome on/off", "keys": "O", "official": "42.20 Toggle Metronome: O" },
-      { "name": "Loop on/off", "keys": "Cmd+L", "official": "42.16 Toggle Loop Brace: Cmd L" }
-    ]},
-    { "group": "Views", "actions": [
-      { "name": "Session / Arrangement", "keys": "Tab", "official": "42.1 Toggle Session/Arrangement View: Tab" },
-      { "name": "Device / Clip View", "keys": "Shift+Tab", "official": "42.1 Toggle Between Device/Clip View: Shift Tab" },
-      { "name": "Browser", "keys": "Cmd+Alt+B", "official": "42.1 Hide/Show Browser: Cmd Option B" },
-      { "name": "Mixer", "keys": "Cmd+Alt+M", "official": "42.1 Hide/Show Mixer: Cmd Option M" },
-      { "name": "Plug-In Windows", "keys": "Cmd+Alt+P", "official": "42.4 Hide/Show Open Plug-In Windows: Cmd Option P" },
-      { "name": "Zoom to Selection", "keys": "Z", "official": "42.16 Zoom to Arrangement Time Selection: Z" },
-      { "name": "Zoom Back", "keys": "X", "official": "42.16 Zoom Back from Arrangement Time Selection: X" }
-    ]},
-    { "group": "Tracks", "actions": [
-      { "name": "Arm Track", "keys": "C", "official": "42.19 Arm Selected Tracks: C" },
-      { "name": "Solo Track", "keys": "S", "official": "42.19 Solo Selected Tracks: S" },
-      { "name": "New Audio Track", "keys": "Cmd+T", "official": "42.19 Insert Audio Track: Cmd T" },
-      { "name": "New MIDI Track", "keys": "Cmd+Shift+T", "official": "42.19 Insert MIDI Track: Cmd Shift T" }
-    ]},
-    { "group": "Edit", "actions": [
-      { "name": "Undo", "keys": "Cmd+Z", "official": "42.5 Undo: Cmd Z" },
-      { "name": "Redo", "keys": "Cmd+Shift+Z", "official": "42.5 Redo: Cmd Shift Z" },
-      { "name": "Duplicate", "keys": "Cmd+D", "official": "42.5 Duplicate: Cmd D" },
-      { "name": "Split Clip", "keys": "Cmd+E", "official": "42.16 Split Clip at Selection: Cmd E" },
-      { "name": "Consolidate", "keys": "Cmd+J", "official": "42.16 Consolidate Selection into Clip: Cmd J" },
-      { "name": "Draw Mode", "keys": "B", "official": "42.13 Toggle Draw Mode: B" },
-      { "name": "Automation Mode", "keys": "A", "official": "42.7 Toggle Automation Mode: A" },
-      { "name": "Save", "keys": "Cmd+S", "official": "42.3 Save Live Set: Cmd S" }
-    ]}
-  ]
+ "app": "Ableton Live",
+ "bundleIds": [
+  "com.ableton.live"
+ ],
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.ableton.com/en/manual/live-keyboard-shortcuts/ (Ableton Reference Manual Version 12, chapter 42 Live Keyboard Shortcuts, Mac column)",
+  "https://www.ableton.com/en/manual/live-keyboard-shortcuts/ (Ableton Live 12 Reference Manual, 42 Live Keyboard Shortcuts, all sections 42.1-42.29, Mac column; read 2026-12-04)"
+ ],
+ "groups": [
+  {
+   "group": "Transport",
+   "actions": [
+    {
+     "name": "Play / Stop",
+     "keys": "Space",
+     "official": "42.20 Play from Start Marker/Stop: Space; 42.20 Transport: Play Arrangement View Selection (Space)"
+    },
+    {
+     "name": "Continue Play",
+     "keys": "Shift+Space",
+     "official": "42.20 Continue Play from Stop Point: Shift Space"
+    },
+    {
+     "name": "Record",
+     "keys": "F9",
+     "official": "42.20 Record: F9"
+    },
+    {
+     "name": "Arm Arrangement Recording",
+     "keys": "Shift+F9",
+     "official": "42.20 Arm Recording in Arrangement View: Shift F9"
+    },
+    {
+     "name": "Record to Session View",
+     "keys": "Cmd+Shift+F9",
+     "official": "42.20 Record to Session View: Cmd Shift F9"
+    },
+    {
+     "name": "Back to Arrangement",
+     "keys": "F10",
+     "official": "42.20 Back to Arrangement: F10"
+    },
+    {
+     "name": "Go to Beginning",
+     "keys": "Home",
+     "official": "42.20 Move Insert Marker to Beginning: Home; 42.15 Session View: Jump to the First Track of the Current Scene (Home)"
+    },
+    {
+     "name": "Metronome on/off",
+     "keys": "O",
+     "official": "42.20 Toggle Metronome: O"
+    },
+    {
+     "name": "Loop on/off",
+     "keys": "Cmd+L",
+     "official": "42.16 Toggle Loop Brace: Cmd L"
+    },
+    {
+     "name": "Set Start Marker",
+     "keys": "Cmd+F9",
+     "official": "Set Start Marker (Cmd+F9)"
+    },
+    {
+     "name": "Set Loop Brace Start",
+     "keys": "Cmd+F10",
+     "official": "Set Loop Brace Start (Cmd+F10)"
+    },
+    {
+     "name": "Set Loop Brace End",
+     "keys": "Cmd+F11",
+     "official": "Set Loop Brace End (Cmd+F11)"
+    },
+    {
+     "name": "Set End Marker",
+     "keys": "Cmd+F12",
+     "official": "Set End Marker (Cmd+F12)"
+    },
+    {
+     "name": "Nudge Loop Brace Right / Open Folder",
+     "keys": "Right",
+     "official": "42.8 Loop Brace and Start/End Markers: Nudge Loop Brace Right (Right); 42.11 Clip View Sample Editor: Move Selected Warp Marker (right) (Right); 42.15 Session View: Select Neighboring Clip/Slot (right) (Right); 42.16 Arrangement View: Fold/Unfold Selected Tracks (right) (Right); 42.16 Arrangement View: Nudge Selection Left/Right (right) (Right); 42.22 Browser: Close/Open Folders (right) (Right); 42.22 Browser: Preview Selected File (right arrow) (Right)"
+    },
+    {
+     "name": "Nudge Loop Brace Left / Close Folder",
+     "keys": "Left",
+     "official": "42.8 Loop Brace and Start/End Markers: Nudge Loop Brace Left (Left); 42.11 Clip View Sample Editor: Move Selected Warp Marker (left) (Left); 42.15 Session View: Select Neighboring Clip/Slot (left) (Left); 42.16 Arrangement View: Fold/Unfold Selected Tracks (left) (Left); 42.16 Arrangement View: Nudge Selection Left/Right (left) (Left); 42.22 Browser: Close/Open Folders (left) (Left)"
+    },
+    {
+     "name": "Double Loop Length / Note Velocity Up",
+     "keys": "Cmd+Up",
+     "official": "42.8 Loop Brace and Start/End Markers: Halve/Double Loop Length (up) (Cmd+Up); 42.12 Clip View MIDI Note Editor: Adjust Note Selection Velocity (up) (Cmd+Up); 42.15 Session View: Move Nonadjacent Scenes Without Collapsing (up) (Cmd+Up); 42.17 Comping: Replace Main Take Clip with Next/Previous Take (up) (Cmd+Up); 42.19 Commands for Tracks: Move Nonadjacent Tracks Without Collapsing (up) (Cmd+Up); 42.23 Similar Sample Swapping: Save as Similarity Reference (Cmd+Up)"
+    },
+    {
+     "name": "Halve Loop Length / Note Velocity Down",
+     "keys": "Cmd+Down",
+     "official": "42.8 Loop Brace and Start/End Markers: Halve/Double Loop Length (down) (Cmd+Down); 42.12 Clip View MIDI Note Editor: Adjust Note Selection Velocity (down) (Cmd+Down); 42.15 Session View: Move Nonadjacent Scenes Without Collapsing (down) (Cmd+Down); 42.17 Comping: Replace Main Take Clip with Next/Previous Take (down) (Cmd+Down); 42.19 Commands for Tracks: Move Nonadjacent Tracks Without Collapsing (down) (Cmd+Down); 42.23 Similar Sample Swapping: Return to Reference (Cmd+Down)"
+    },
+    {
+     "name": "Lengthen Loop / Select Next Warp Marker",
+     "keys": "Cmd+Right",
+     "official": "42.8 Loop Brace and Start/End Markers: Shorten/Lengthen Loop (right) (Cmd+Right); 42.11 Clip View Sample Editor: Select Warp Marker (right) (Cmd+Right); 42.15 Session View: Move Selected Track Left/Right (right) (Cmd+Right); 42.16 Arrangement View: Adjust Loop Brace Length (right) (Cmd+Right); 42.19 Commands for Tracks: Move Nonadjacent Tracks Without Collapsing (right) (Cmd+Right); 42.23 Similar Sample Swapping: Swap to Next Similar Sample (Cmd+Right)"
+    },
+    {
+     "name": "Shorten Loop / Move Track Left",
+     "keys": "Cmd+Left",
+     "official": "42.8 Loop Brace and Start/End Markers: Shorten/Lengthen Loop (left) (Cmd+Left); 42.11 Clip View Sample Editor: Select Warp Marker (left) (Cmd+Left); 42.15 Session View: Move Selected Track Left/Right (left) (Cmd+Left); 42.16 Arrangement View: Adjust Loop Brace Length (left) (Cmd+Left); 42.19 Commands for Tracks: Move Nonadjacent Tracks Without Collapsing (left) (Cmd+Left); 42.23 Similar Sample Swapping: Swap to Previous Similar Sample (Cmd+Left)"
+    },
+    {
+     "name": "Select Material in Loop",
+     "keys": "Shift+Cmd+L",
+     "official": "42.8 Loop Brace and Start/End Markers: Select Material in Loop (Shift+Cmd+L); 42.16 Arrangement View: Select Loop Brace Contents (Shift+Cmd+L)"
+    },
+    {
+     "name": "Activate/Deactivate Track 1",
+     "keys": "F1",
+     "official": "Activate/Deactivate Track 1 (F1)"
+    },
+    {
+     "name": "Activate/Deactivate Track 2",
+     "keys": "F2",
+     "official": "Activate/Deactivate Track 2 (F2)"
+    },
+    {
+     "name": "Activate/Deactivate Track 3",
+     "keys": "F3",
+     "official": "Activate/Deactivate Track 3 (F3)"
+    },
+    {
+     "name": "Activate/Deactivate Track 4",
+     "keys": "F4",
+     "official": "Activate/Deactivate Track 4 (F4)"
+    },
+    {
+     "name": "Activate/Deactivate Track 5",
+     "keys": "F5",
+     "official": "Activate/Deactivate Track 5 (F5)"
+    },
+    {
+     "name": "Activate/Deactivate Track 6",
+     "keys": "F6",
+     "official": "Activate/Deactivate Track 6 (F6)"
+    },
+    {
+     "name": "Activate/Deactivate Track 7",
+     "keys": "F7",
+     "official": "Activate/Deactivate Track 7 (F7)"
+    },
+    {
+     "name": "Activate/Deactivate Track 8",
+     "keys": "F8",
+     "official": "Activate/Deactivate Track 8 (F8)"
+    },
+    {
+     "name": "Turn Audio Engine On/Off",
+     "keys": "Alt+Shift+Cmd+E",
+     "official": "Turn Audio Engine On/Off (Opt+Shift+Cmd+E)"
+    }
+   ]
+  },
+  {
+   "group": "Views",
+   "actions": [
+    {
+     "name": "Session / Arrangement",
+     "keys": "Tab",
+     "official": "42.1 Toggle Session/Arrangement View: Tab; 42.2 Keyboard Focus and Navigation: Move to Next Focusable Control (Tab); 42.5 Editing: Move to Next Track/Scene When Renaming (Tab); 42.19 Commands for Tracks: Go to Next Track When Renaming (Tab)"
+    },
+    {
+     "name": "Device / Clip View",
+     "keys": "Shift+Tab",
+     "official": "42.1 Toggle Between Device/Clip View: Shift Tab; 42.2 Keyboard Focus and Navigation: Move to Previous Focusable Control (Shift+Tab)"
+    },
+    {
+     "name": "Browser",
+     "keys": "Cmd+Alt+B",
+     "official": "42.1 Hide/Show Browser: Cmd Option B"
+    },
+    {
+     "name": "Mixer",
+     "keys": "Cmd+Alt+M",
+     "official": "42.1 Hide/Show Mixer: Cmd Option M"
+    },
+    {
+     "name": "Plug-In Windows",
+     "keys": "Cmd+Alt+P",
+     "official": "42.4 Hide/Show Open Plug-In Windows: Cmd Option P"
+    },
+    {
+     "name": "Zoom to Selection",
+     "keys": "Z",
+     "official": "42.16 Zoom to Arrangement Time Selection: Z; 42.11 Clip View Sample Editor: Zoom to Clip Selection (Z); 42.24 Key/MIDI Map Mode and the Computer MIDI Keyboard: Adjust Computer MIDI Keyboard Octave Range Up/Down (Z) (Z)"
+    },
+    {
+     "name": "Zoom Back",
+     "keys": "X",
+     "official": "42.16 Zoom Back from Arrangement Time Selection: X; 42.11 Clip View Sample Editor: Zoom Back from Clip Selection (X); 42.24 Key/MIDI Map Mode and the Computer MIDI Keyboard: Adjust Computer MIDI Keyboard Octave Range Up/Down (X) (X)"
+    },
+    {
+     "name": "Toggle Full Screen Mode",
+     "keys": "Ctrl+Cmd+F",
+     "official": "Toggle Full Screen Mode (Ctrl+Cmd+F)"
+    },
+    {
+     "name": "Toggle Second Window",
+     "keys": "Shift+Cmd+W",
+     "official": "Toggle Second Window (Shift+Cmd+W)"
+    },
+    {
+     "name": "Device / Clip View (F12)",
+     "keys": "F12",
+     "official": "Toggle Between Device/Clip View (F12) (F12)"
+    },
+    {
+     "name": "Toggle Hot-Swap Mode",
+     "keys": "Q",
+     "official": "42.1 Showing and Hiding Views: Toggle Hot-Swap Mode (Q); 42.4 Working with Devices and Plug-Ins: Hot-Swap Selected Device (Q)"
+    },
+    {
+     "name": "Toggle Drum Rack/Last Selected Pad",
+     "keys": "D",
+     "official": "Toggle Drum Rack/Last Selected Pad (D)"
+    },
+    {
+     "name": "Hide/Show Info View",
+     "keys": "Shift+Slash",
+     "official": "Hide/Show Info View (Shift+/)"
+    },
+    {
+     "name": "Hide/Show Video Window",
+     "keys": "Alt+Cmd+V",
+     "official": "42.1 Showing and Hiding Views: Hide/Show Video Window (Opt+Cmd+V); 42.18 Bounce to Audio: Paste Bounced Audio (Opt+Cmd+V)"
+    },
+    {
+     "name": "Hide/Show Browser (5)",
+     "keys": "Alt+Cmd+D5",
+     "official": "Hide/Show Browser (Cmd Option 5) (Opt+Cmd+5)"
+    },
+    {
+     "name": "Hide/Show Overview",
+     "keys": "Alt+Cmd+O",
+     "official": "Hide/Show Overview (Opt+Cmd+O)"
+    },
+    {
+     "name": "Hide/Show In/Out",
+     "keys": "Alt+Cmd+I",
+     "official": "Hide/Show In/Out (Opt+Cmd+I)"
+    },
+    {
+     "name": "Hide/Show Sends",
+     "keys": "Alt+Cmd+S",
+     "official": "Hide/Show Sends (Opt+Cmd+S)"
+    },
+    {
+     "name": "Hide/Show Clip View",
+     "keys": "Alt+Cmd+D3",
+     "official": "Hide/Show Clip View (Opt+Cmd+3)"
+    },
+    {
+     "name": "Hide/Show Device View",
+     "keys": "Alt+Cmd+D4",
+     "official": "Hide/Show Device View (Opt+Cmd+4)"
+    },
+    {
+     "name": "Hide/Show Groove Pool",
+     "keys": "Alt+Cmd+D6",
+     "official": "Hide/Show the Groove Pool (Opt+Cmd+6)"
+    },
+    {
+     "name": "Hide/Show Learn View",
+     "keys": "Alt+Cmd+D7",
+     "official": "Hide/Show the Learn View (Opt+Cmd+7)"
+    },
+    {
+     "name": "Open Settings",
+     "keys": "Cmd+Comma",
+     "official": "Open the Settings (Cmd+,)"
+    },
+    {
+     "name": "Close Window/Dialog / Cancel Value Entry",
+     "keys": "Escape",
+     "official": "42.1 Showing and Hiding Views: Close Window/Dialog (Esc); 42.6 Adjusting Values: Cancel Value Entry (Esc); 42.15 Session View: Jump to Highlighted Track Title Bar (Esc)"
+    },
+    {
+     "name": "Zoom In Window",
+     "keys": "Cmd+Equal",
+     "official": "Zoom In Window (Cmd++)"
+    },
+    {
+     "name": "Zoom Out Window",
+     "keys": "Cmd+Minus",
+     "official": "Zoom Out Window (Cmd+-)"
+    },
+    {
+     "name": "Zoom In Time Ruler / Show Grouped Tracks",
+     "keys": "Add",
+     "official": "42.9 Zooming, Display and Selections: Zoom In Time Ruler (+); 42.12 Clip View MIDI Note Editor: Zoom In Horizontally (+); 42.19 Commands for Tracks: Show Grouped Tracks (+)"
+    },
+    {
+     "name": "Zoom Out Time Ruler",
+     "keys": "Minus",
+     "official": "42.9 Zooming, Display and Selections: Zoom Out Time Ruler (-); 42.12 Clip View MIDI Note Editor: Zoom Out Horizontally (-); 42.19 Commands for Tracks: Hide Grouped Tracks (-)"
+    },
+    {
+     "name": "Scroll Display to Follow Playback",
+     "keys": "Alt+Shift+F",
+     "official": "Scroll Display to Follow Playback (Opt+Shift+F)"
+    }
+   ]
+  },
+  {
+   "group": "Tracks",
+   "actions": [
+    {
+     "name": "Arm Track",
+     "keys": "C",
+     "official": "42.19 Arm Selected Tracks: C; 42.24 Key/MIDI Map Mode and the Computer MIDI Keyboard: Adjust Computer MIDI Keyboard Incoming Note Velocity Up/Down (C) (C)"
+    },
+    {
+     "name": "Solo Track",
+     "keys": "S",
+     "official": "42.19 Solo Selected Tracks: S; 42.15 Session View: Solo Selected Chain (S)"
+    },
+    {
+     "name": "New Audio Track",
+     "keys": "Cmd+T",
+     "official": "42.19 Insert Audio Track: Cmd T"
+    },
+    {
+     "name": "New MIDI Track",
+     "keys": "Cmd+Shift+T",
+     "official": "42.19 Insert MIDI Track: Cmd Shift T"
+    },
+    {
+     "name": "Insert Return Track",
+     "keys": "Alt+Cmd+T",
+     "official": "Insert Return Track (Opt+Cmd+T)"
+    },
+    {
+     "name": "Hide/Show Return Tracks",
+     "keys": "Alt+Cmd+R",
+     "official": "Hide/Show Return Tracks (Opt+Cmd+R)"
+    },
+    {
+     "name": "Freeze/Unfreeze Tracks",
+     "keys": "Alt+Shift+Cmd+F",
+     "official": "Freeze/Unfreeze Tracks (Opt+Shift+Cmd+F)"
+    }
+   ]
+  },
+  {
+   "group": "Edit",
+   "actions": [
+    {
+     "name": "Undo",
+     "keys": "Cmd+Z",
+     "official": "42.5 Undo: Cmd Z"
+    },
+    {
+     "name": "Redo",
+     "keys": "Cmd+Shift+Z",
+     "official": "42.5 Redo: Cmd Shift Z"
+    },
+    {
+     "name": "Duplicate",
+     "keys": "Cmd+D",
+     "official": "42.5 Duplicate: Cmd D; 42.17 Comping: Duplicate Selected Take Lane (Cmd+D)"
+    },
+    {
+     "name": "Split Clip",
+     "keys": "Cmd+E",
+     "official": "42.16 Split Clip at Selection: Cmd E; 42.12 Clip View MIDI Note Editor: Chop Selected Notes on Grid or Split Notes at Time Selection Start/End (Cmd+E); 42.15 Session View: Add/Remove Stop Button (Cmd+E)"
+    },
+    {
+     "name": "Consolidate",
+     "keys": "Cmd+J",
+     "official": "42.16 Consolidate Selection into Clip: Cmd J; 42.12 Clip View MIDI Note Editor: Join Notes (Cmd+J)"
+    },
+    {
+     "name": "Draw Mode",
+     "keys": "B",
+     "official": "42.13 Toggle Draw Mode: B"
+    },
+    {
+     "name": "Automation Mode",
+     "keys": "A",
+     "official": "42.7 Toggle Automation Mode: A"
+    },
+    {
+     "name": "Save",
+     "keys": "Cmd+S",
+     "official": "42.3 Save Live Set: Cmd S"
+    },
+    {
+     "name": "Cut",
+     "keys": "Cmd+X",
+     "official": "Cut (Cmd+X)"
+    },
+    {
+     "name": "Copy",
+     "keys": "Cmd+C",
+     "official": "Copy (Cmd+C)"
+    },
+    {
+     "name": "Paste",
+     "keys": "Cmd+V",
+     "official": "Paste (Cmd+V)"
+    },
+    {
+     "name": "Rename / Rename Selected Track",
+     "keys": "Cmd+R",
+     "official": "42.5 Editing: Rename (Cmd+R); 42.19 Commands for Tracks: Rename Selected Track (Cmd+R)"
+    },
+    {
+     "name": "Select All / Select All Notes",
+     "keys": "Cmd+A",
+     "official": "42.5 Editing: Select All (Cmd+A); 42.12 Clip View MIDI Note Editor: Select All Notes (Cmd+A); 42.15 Session View: Select All Clips/Slots (Cmd+A)"
+    },
+    {
+     "name": "Increment Value / Select Clip/Slot Above",
+     "keys": "Up",
+     "official": "42.6 Adjusting Values: Decrement/Increment (increment) (Up); 42.8 Loop Brace and Start/End Markers: Move Loop by Loop Length (up) (Up); 42.15 Session View: Select Neighboring Clip/Slot (up) (Up); 42.15 Session View: Move Up/Down Between Scenes (One at a Time) (up) (Up); 42.22 Browser: Scroll Down/Up (up) (Up)"
+    },
+    {
+     "name": "Decrement Value / Select Clip/Slot Below",
+     "keys": "Down",
+     "official": "42.6 Adjusting Values: Decrement/Increment (decrement) (Down); 42.8 Loop Brace and Start/End Markers: Move Loop by Loop Length (down) (Down); 42.15 Session View: Select Neighboring Clip/Slot (down) (Down); 42.15 Session View: Move Up/Down Between Scenes (One at a Time) (down) (Down); 42.22 Browser: Scroll Down/Up (down) (Down); 42.22 Browser: Jump to Search Results (Down)"
+    },
+    {
+     "name": "Increment in Octaves / Fine",
+     "keys": "Shift+Up",
+     "official": "Decrement/Increment in Octaves or Fine Adjustments (up) (Shift+Up)"
+    },
+    {
+     "name": "Decrement in Octaves / Fine",
+     "keys": "Shift+Down",
+     "official": "Decrement/Increment in Octaves or Fine Adjustments (down) (Shift+Down)"
+    },
+    {
+     "name": "Momentarily Toggle Fade Controls",
+     "keys": "F",
+     "official": "42.7 Commands for Breakpoint Envelopes: Momentarily Toggle Fade Controls (F); 42.16 Arrangement View: Momentarily Toggle Fade Handles (F)"
+    },
+    {
+     "name": "Delete Selected Breakpoint Envelope",
+     "keys": "Cmd+Backspace",
+     "official": "Delete Selected Breakpoint Envelope (Cmd+Delete)"
+    }
+   ]
+  },
+  {
+   "group": "Focus and navigation",
+   "actions": [
+    {
+     "name": "Focus Control Bar",
+     "keys": "Alt+D0",
+     "official": "Move Focus to the Control Bar (Opt+0)"
+    },
+    {
+     "name": "Focus Session View",
+     "keys": "Alt+D1",
+     "official": "Move Focus to the Session View (Opt+1)"
+    },
+    {
+     "name": "Focus Arrangement View",
+     "keys": "Alt+D2",
+     "official": "Move Focus to the Arrangement View (Opt+2)"
+    },
+    {
+     "name": "Focus Clip View",
+     "keys": "Alt+D3",
+     "official": "Move Focus to the Clip View (Opt+3)"
+    },
+    {
+     "name": "Focus Device View",
+     "keys": "Alt+D4",
+     "official": "Move Focus to the Device View (Opt+4)"
+    },
+    {
+     "name": "Focus Browser",
+     "keys": "Alt+D5",
+     "official": "Move Focus to the Browser (Opt+5)"
+    },
+    {
+     "name": "Focus Groove Pool",
+     "keys": "Alt+D6",
+     "official": "Move Focus to the Groove Pool (Opt+6)"
+    },
+    {
+     "name": "Focus Learn View",
+     "keys": "Alt+D7",
+     "official": "Move Focus to the Learn View (Opt+7)"
+    },
+    {
+     "name": "Focus Selected Clip Panel",
+     "keys": "Alt+D8",
+     "official": "Move Focus to the Selected Clip Panel (Opt+8)"
+    },
+    {
+     "name": "Focus Clip Panels",
+     "keys": "Alt+Shift+P",
+     "official": "Move Focus to the Clip Panels (Opt+Shift+P)"
+    },
+    {
+     "name": "Next Neighbor Control",
+     "keys": "Alt+Tab",
+     "official": "42.2 Keyboard Focus and Navigation: Move to Next Neighbor of Current Control (Opt+Tab); 42.10 Clip View Editor View Modes: Switch Between Sample/Envelopes Tabs (Opt+Tab)"
+    },
+    {
+     "name": "Previous Neighbor Control",
+     "keys": "Alt+Shift+Tab",
+     "official": "Move to Previous Neighbor of Current Control (Opt+Shift+Tab)"
+    }
+   ]
+  },
+  {
+   "group": "File",
+   "actions": [
+    {
+     "name": "New Live Set",
+     "keys": "Cmd+N",
+     "official": "New Live Set (Cmd+N)"
+    },
+    {
+     "name": "Open Live Set",
+     "keys": "Cmd+O",
+     "official": "Open Live Set (Cmd+O)"
+    },
+    {
+     "name": "Save Live Set As…",
+     "keys": "Shift+Cmd+S",
+     "official": "Save Live Set As… (Shift+Cmd+S)"
+    },
+    {
+     "name": "Export Audio/Video",
+     "keys": "Shift+Cmd+R",
+     "official": "Export Audio/Video (Shift+Cmd+R)"
+    },
+    {
+     "name": "Export MIDI File / Hide/Show Tag Editor",
+     "keys": "Shift+Cmd+E",
+     "official": "42.3 Working with Sets and the Program: Export MIDI File (Shift+Cmd+E); 42.12 Clip View MIDI Note Editor: Split Arrangement Clip Based on Time Selection (Shift+Cmd+E); 42.22 Browser: Hide/Show Tag Editor (Shift+Cmd+E)"
+    }
+   ]
+  },
+  {
+   "group": "Devices",
+   "actions": [
+    {
+     "name": "Group Devices / Group Notes (Play All)",
+     "keys": "Cmd+G",
+     "official": "42.4 Working with Devices and Plug-Ins: Group Devices (Cmd+G); 42.12 Clip View MIDI Note Editor: Group Notes (Play All) (Cmd+G); 42.19 Commands for Tracks: Group Selected Tracks (Cmd+G)"
+    },
+    {
+     "name": "Ungroup Devices / Ungroup Notes",
+     "keys": "Shift+Cmd+G",
+     "official": "42.4 Working with Devices and Plug-Ins: Ungroup Devices (Shift+Cmd+G); 42.12 Clip View MIDI Note Editor: Ungroup Notes (Shift+Cmd+G); 42.19 Commands for Tracks: Ungroup Tracks (Shift+Cmd+G)"
+    },
+    {
+     "name": "Reset Parameter Value / Delete",
+     "keys": "Backspace",
+     "official": "42.4 Working with Devices and Plug-Ins: Reset Parameter Value (Delete); 42.5 Editing: Delete (Delete); 42.6 Adjusting Values: Return to Default (Delete); 42.11 Clip View Sample Editor: Delete Warp Marker (Delete); 42.19 Commands for Tracks: Delete Track from Track Title Bar (Delete)"
+    },
+    {
+     "name": "Load Selected Device from Browser",
+     "keys": "Enter",
+     "official": "42.4 Working with Devices and Plug-Ins: Load Selected Device from Browser (Return); 42.6 Adjusting Values: Confirm Value Entry (Return); 42.15 Session View: Launch Selected Clip/Slot (Return); 42.17 Comping: Add Selected Take Lane Area to Main Track Lane (Return); 42.19 Commands for Tracks: Add Device from Browser (Return); 42.22 Browser: Load Selected Item from Browser (Return); 42.22 Browser: Jump to Search Results (Enter) (Return)"
+    },
+    {
+     "name": "Compare A/B Switch Device State",
+     "keys": "P",
+     "official": "Compare A/B: Switch Device State (P)"
+    },
+    {
+     "name": "Toggle MIDI Map Mode",
+     "keys": "Cmd+M",
+     "official": "Toggle MIDI Map Mode (Cmd+M)"
+    },
+    {
+     "name": "Toggle Key Map Mode",
+     "keys": "Cmd+K",
+     "official": "Toggle Key Map Mode (Cmd+K)"
+    },
+    {
+     "name": "Computer MIDI Keyboard",
+     "keys": "M",
+     "official": "Computer MIDI Keyboard (M)"
+    },
+    {
+     "name": "MIDI Keyboard Velocity (V)",
+     "keys": "V",
+     "official": "Adjust Computer MIDI Keyboard Incoming Note Velocity Up/Down (V) (V)"
+    },
+    {
+     "name": "Search Menu Entries (Help)",
+     "keys": "Shift+Cmd+Slash",
+     "official": "Search Menus (Shift+Cmd+/)"
+    }
+   ]
+  },
+  {
+   "group": "Clip View",
+   "actions": [
+    {
+     "name": "Switch to Sample/Notes Tab",
+     "keys": "Alt+Shift+D1",
+     "official": "Switch to Sample/Notes Tab (Opt+Shift+1)"
+    },
+    {
+     "name": "Switch to Envelopes Tab",
+     "keys": "Alt+Shift+D2",
+     "official": "Switch to Envelopes Tab (Opt+Shift+2)"
+    },
+    {
+     "name": "Switch to MPE Tab",
+     "keys": "Alt+Shift+D3",
+     "official": "Switch to MPE Tab (Opt+Shift+3)"
+    },
+    {
+     "name": "Quantize",
+     "keys": "Cmd+U",
+     "official": "Quantize (Cmd+U)"
+    },
+    {
+     "name": "Quantize Settings…",
+     "keys": "Shift+Cmd+U",
+     "official": "Quantize Settings… (Shift+Cmd+U)"
+    },
+    {
+     "name": "Move Clip Region Right",
+     "keys": "Shift+Right",
+     "official": "Move Clip Region with Start Marker (right) (Shift+Right)"
+    },
+    {
+     "name": "Move Clip Region Left",
+     "keys": "Shift+Left",
+     "official": "Move Clip Region with Start Marker (left) (Shift+Left)"
+    },
+    {
+     "name": "Insert Warp Marker / Insert Scene",
+     "keys": "Cmd+I",
+     "official": "42.11 Clip View Sample Editor: Insert Warp Marker (Cmd+I); 42.15 Session View: Insert Scene (Cmd+I); 42.16 Arrangement View: Insert Silence (Cmd+I)"
+    },
+    {
+     "name": "Insert Transient / Insert Captured Scene",
+     "keys": "Shift+Cmd+I",
+     "official": "42.11 Clip View Sample Editor: Insert Transient (Shift+Cmd+I); 42.15 Session View: Insert Captured Scene (Shift+Cmd+I)"
+    },
+    {
+     "name": "Delete Transient / Delete Time",
+     "keys": "Shift+Cmd+Backspace",
+     "official": "42.11 Clip View Sample Editor: Delete Transient (Shift+Cmd+Delete); 42.16 Arrangement View: Delete Time (Shift+Cmd+Delete)"
+    },
+    {
+     "name": "Fit Content to View Width",
+     "keys": "W",
+     "official": "42.11 Clip View Sample Editor: Fit Content to View Width (W); 42.16 Arrangement View: Optimize Arrangement Width (W)"
+    },
+    {
+     "name": "Fit Content to View Height",
+     "keys": "H",
+     "official": "42.11 Clip View Sample Editor: Fit Content to View Height (H); 42.16 Arrangement View: Optimize Arrangement Height (H)"
+    },
+    {
+     "name": "Fit Notes to Time Range",
+     "keys": "Alt+Cmd+J",
+     "official": "Fit Notes to Time Range (Opt+Cmd+J)"
+    },
+    {
+     "name": "Scroll Editor Up / Up Eight Scenes",
+     "keys": "PageUp",
+     "official": "42.12 Clip View MIDI Note Editor: Scroll Editor Vertically (up) (Page Up); 42.15 Session View: Move Up/Down Between Scenes (Eight at a Time) (up) (Page Up)"
+    },
+    {
+     "name": "Scroll Editor Down / Down Eight Scenes",
+     "keys": "PageDown",
+     "official": "42.12 Clip View MIDI Note Editor: Scroll Editor Vertically (down) (Page Down); 42.15 Session View: Move Up/Down Between Scenes (Eight at a Time) (down) (Page Down)"
+    },
+    {
+     "name": "Scroll Editor Up (fine)",
+     "keys": "Shift+PageUp",
+     "official": "Scroll Editor Vertically in Fine Increments (up) (Shift+Page Up)"
+    },
+    {
+     "name": "Scroll Editor Down (fine)",
+     "keys": "Shift+PageDown",
+     "official": "Scroll Editor Vertically in Fine Increments (down) (Shift+Page Down)"
+    },
+    {
+     "name": "Scroll Editor Left",
+     "keys": "Cmd+PageUp",
+     "official": "Scroll Editor Horizontally (Page Up) (Cmd+Page Up)"
+    },
+    {
+     "name": "Scroll Editor Right",
+     "keys": "Cmd+PageDown",
+     "official": "Scroll Editor Horizontally (Page Down) (Cmd+Page Down)"
+    },
+    {
+     "name": "Move Insert Marker to End",
+     "keys": "End",
+     "official": "42.12 Clip View MIDI Note Editor: Move Insert Marker to End (End); 42.15 Session View: Jump to the Last Track of the Current Scene (End); 42.15 Session View: Jump to the Current Scene from the Last Track (End)"
+    },
+    {
+     "name": "Select Next Note",
+     "keys": "Alt+Up",
+     "official": "Select Next/Previous Note (up) (Opt+Up)"
+    },
+    {
+     "name": "Select Previous Note",
+     "keys": "Alt+Down",
+     "official": "Select Next/Previous Note (down) (Opt+Down)"
+    },
+    {
+     "name": "Next Note in Same Key Track",
+     "keys": "Alt+Right",
+     "official": "Select Next/Previous Note in Same Key Track (right) (Opt+Right)"
+    },
+    {
+     "name": "Previous Note in Same Key Track",
+     "keys": "Alt+Left",
+     "official": "Select Next/Previous Note in Same Key Track (left) (Opt+Left)"
+    },
+    {
+     "name": "Velocity Deviation Up",
+     "keys": "Shift+Cmd+Up",
+     "official": "Adjust Note Selection Velocity Deviation (up) (Shift+Cmd+Up)"
+    },
+    {
+     "name": "Velocity Deviation Down",
+     "keys": "Shift+Cmd+Down",
+     "official": "Adjust Note Selection Velocity Deviation (down) (Shift+Cmd+Down)"
+    },
+    {
+     "name": "Note Chance Up",
+     "keys": "Alt+Cmd+Up",
+     "official": "Adjust Note Selection Chance (up) (Opt+Cmd+Up)"
+    },
+    {
+     "name": "Note Chance Down",
+     "keys": "Alt+Cmd+Down",
+     "official": "Adjust Note Selection Chance (down) (Opt+Cmd+Down)"
+    },
+    {
+     "name": "Toggle Full-Size Clip View",
+     "keys": "Alt+Cmd+E",
+     "official": "Toggle Full-Size Clip View (Opt+Cmd+E)"
+    },
+    {
+     "name": "Apply Current MIDI Tool Settings",
+     "keys": "Cmd+Enter",
+     "official": "42.12 Clip View MIDI Note Editor: Apply Current MIDI Tool Settings (Cmd+Return); 42.15 Session View: Stop Clips in Track with Slot Selection (Cmd+Return)"
+    },
+    {
+     "name": "Invert Note Selection",
+     "keys": "Shift+Cmd+A",
+     "official": "Invert Note Selection (Shift+Cmd+A)"
+    },
+    {
+     "name": "Highlight Scale",
+     "keys": "K",
+     "official": "Highlight Scale (K)"
+    },
+    {
+     "name": "Show/Hide MIDI Note Filters",
+     "keys": "Shift+Cmd+F",
+     "official": "42.12 Clip View MIDI Note Editor: Show/Hide MIDI Note Filters (Shift+Cmd+F); 42.22 Browser: Show Similar Files Using Similarity Search (Shift+Cmd+F)"
+    }
+   ]
+  },
+  {
+   "group": "Grid and quantize",
+   "actions": [
+    {
+     "name": "Narrow Grid",
+     "keys": "Cmd+D1",
+     "official": "Narrow Grid (Cmd+1)"
+    },
+    {
+     "name": "Widen Grid",
+     "keys": "Cmd+D2",
+     "official": "Widen Grid (Cmd+2)"
+    },
+    {
+     "name": "Triplet Grid",
+     "keys": "Cmd+D3",
+     "official": "Triplet Grid (Cmd+3)"
+    },
+    {
+     "name": "Snap to Grid",
+     "keys": "Cmd+D4",
+     "official": "Snap to Grid (Cmd+4)"
+    },
+    {
+     "name": "Fixed/Zoom-Adaptive Grid",
+     "keys": "Cmd+D5",
+     "official": "Fixed/Zoom-Adaptive Grid (Cmd+5)"
+    },
+    {
+     "name": "Sixteenth-Note Quantization",
+     "keys": "Cmd+D6",
+     "official": "Sixteenth-Note Quantization (Cmd+6)"
+    },
+    {
+     "name": "Eighth-Note Quantization",
+     "keys": "Cmd+D7",
+     "official": "Eighth-Note Quantization (Cmd+7)"
+    },
+    {
+     "name": "Quarter-Note Quantization",
+     "keys": "Cmd+D8",
+     "official": "Quarter-Note Quantization (Cmd+8)"
+    },
+    {
+     "name": "1-Bar Quantization",
+     "keys": "Cmd+D9",
+     "official": "1-Bar Quantization (Cmd+9)"
+    },
+    {
+     "name": "Quantization Off",
+     "keys": "Cmd+D0",
+     "official": "Quantization Off (Cmd+0)"
+    }
+   ]
+  },
+  {
+   "group": "Session",
+   "actions": [
+    {
+     "name": "Insert MIDI clip",
+     "keys": "Shift+Cmd+M",
+     "official": "Insert MIDI clip (Shift+Cmd+M)"
+    },
+    {
+     "name": "Toggle Follow Actions",
+     "keys": "Shift+Enter",
+     "official": "42.15 Session View: Toggle Follow Actions for Selected Clips (Shift+Return); 42.22 Browser: Preview Selected File (Shift+Return)"
+    },
+    {
+     "name": "Create Follow Action Chain",
+     "keys": "Shift+Cmd+Enter",
+     "official": "Create Follow Action Chain (Shift+Cmd+Return)"
+    },
+    {
+     "name": "Deactivate Selected Clip",
+     "keys": "D0",
+     "official": "42.15 Session View: Deactivate Selected Clip (0); 42.16 Arrangement View: Deactivate Selection (0); 42.19 Commands for Tracks: Deactivate Selected Track (0); 42.22 Browser: Reset Assigned Color(s) for Selected Browser Item(s) (0)"
+    }
+   ]
+  },
+  {
+   "group": "Arrangement",
+   "actions": [
+    {
+     "name": "Crop Selected Clips",
+     "keys": "Shift+Cmd+J",
+     "official": "Crop Selected Clips (Shift+Cmd+J)"
+    },
+    {
+     "name": "Create Fade/Crossfade",
+     "keys": "Alt+Cmd+F",
+     "official": "Create Fade/Crossfade (Opt+Cmd+F)"
+    },
+    {
+     "name": "Delete Fades/Crossfades",
+     "keys": "Alt+Cmd+Backspace",
+     "official": "Delete Fades/Crossfades in Selected Clip(s) (Opt+Cmd+Delete)"
+    },
+    {
+     "name": "Cut Time",
+     "keys": "Shift+Cmd+X",
+     "official": "Cut Time (Shift+Cmd+X)"
+    },
+    {
+     "name": "Copy Time",
+     "keys": "Shift+Cmd+C",
+     "official": "Copy Time (Shift+Cmd+C)"
+    },
+    {
+     "name": "Paste Time",
+     "keys": "Shift+Cmd+V",
+     "official": "Paste Time (Shift+Cmd+V)"
+    },
+    {
+     "name": "Duplicate Time",
+     "keys": "Shift+Cmd+D",
+     "official": "Duplicate Time (Shift+Cmd+D)"
+    },
+    {
+     "name": "Fold/Unfold Selected Tracks",
+     "keys": "U",
+     "official": "42.16 Arrangement View: Fold/Unfold Selected Tracks (U); 42.19 Commands for Tracks: Collapse/Expand Grouped Tracks (U)"
+    },
+    {
+     "name": "Unfold All Tracks",
+     "keys": "Alt+U",
+     "official": "Unfold All Tracks (Opt+U)"
+    },
+    {
+     "name": "Increase Track/Clip Height",
+     "keys": "Alt+Equal",
+     "official": "Adjust Height of Selected Tracks/Clips (Option+) (Opt++)"
+    },
+    {
+     "name": "Decrease Track/Clip Height",
+     "keys": "Alt+Minus",
+     "official": "Adjust Height of Selected Tracks/Clips (Option-) (Opt+-)"
+    },
+    {
+     "name": "Reverse Audio Clip Selection",
+     "keys": "R",
+     "official": "Reverse Audio Clip Selection (R)"
+    },
+    {
+     "name": "Play from Insert Marker",
+     "keys": "Alt+Space",
+     "official": "42.16 Arrangement View: Play from Insert Marker in Selected Clip (Opt+Space); 42.20 Transport: Stop Playback at End of Selection (Opt+Space)"
+    },
+    {
+     "name": "Insert Marker to Playhead",
+     "keys": "Shift+Cmd+Space",
+     "official": "Move Insert Marker to Playhead Position (Shift+Cmd+Space)"
+    },
+    {
+     "name": "Focus Mixer",
+     "keys": "Alt+Shift+M",
+     "official": "Move Focus to Mixer (Opt+Shift+M)"
+    },
+    {
+     "name": "Show Take Lanes",
+     "keys": "Alt+Cmd+U",
+     "official": "Show Take Lanes (Opt+Cmd+U)"
+    },
+    {
+     "name": "Audition Selected Take Lane",
+     "keys": "T",
+     "official": "Audition Selected Take Lane (T)"
+    },
+    {
+     "name": "Add Take Lane",
+     "keys": "Alt+Shift+T",
+     "official": "Add Take Lane (Opt+Shift+T)"
+    },
+    {
+     "name": "Bounce to New Track",
+     "keys": "Cmd+B",
+     "official": "Bounce to New Track (Cmd+B)"
+    }
+   ]
+  },
+  {
+   "group": "Browser",
+   "actions": [
+    {
+     "name": "Search in Browser",
+     "keys": "Cmd+F",
+     "official": "Search in Browser (Cmd+F)"
+    },
+    {
+     "name": "Browser Color 1",
+     "keys": "D1",
+     "official": "Assign Color 1 to Selected Browser Item(s) (1)"
+    },
+    {
+     "name": "Browser Color 2",
+     "keys": "D2",
+     "official": "Assign Color 2 to Selected Browser Item(s) (2)"
+    },
+    {
+     "name": "Browser Color 3",
+     "keys": "D3",
+     "official": "Assign Color 3 to Selected Browser Item(s) (3)"
+    },
+    {
+     "name": "Browser Color 4",
+     "keys": "D4",
+     "official": "Assign Color 4 to Selected Browser Item(s) (4)"
+    },
+    {
+     "name": "Browser Color 5",
+     "keys": "D5",
+     "official": "Assign Color 5 to Selected Browser Item(s) (5)"
+    },
+    {
+     "name": "Browser Color 6",
+     "keys": "D6",
+     "official": "Assign Color 6 to Selected Browser Item(s) (6)"
+    },
+    {
+     "name": "Browser Color 7",
+     "keys": "D7",
+     "official": "Assign Color 7 to Selected Browser Item(s) (7)"
+    },
+    {
+     "name": "Browser History Back",
+     "keys": "Cmd+LeftBracket",
+     "official": "Browser History Back (Cmd+[)"
+    },
+    {
+     "name": "Browser History Forward",
+     "keys": "Cmd+RightBracket",
+     "official": "Browser History Forward (Cmd+])"
+    },
+    {
+     "name": "Hide/Show Filter View",
+     "keys": "Alt+Cmd+G",
+     "official": "Hide/Show Filter View (Opt+Cmd+G)"
+    }
+   ]
+  }
+ ]
 }

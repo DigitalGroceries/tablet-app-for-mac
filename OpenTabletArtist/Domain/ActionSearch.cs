@@ -74,6 +74,7 @@ public static class ActionSearch
         if (words.Count == 0) return Array.Empty<AppAction>();
         int need = words.Count == 1 ? 1 : words.Count / 2;   // more words: half of them are enough; the best matches still come first
 
+        var typed = SettingSearch.Fold(query ?? "").Trim();
         var hits = new List<(int Found, int Rank, int Order, AppAction Action)>();
         int order = 0;
         foreach (var a in list.All)
@@ -89,7 +90,7 @@ public static class ActionSearch
                 found++;
                 rank += r;
             }
-            if (found >= need) hits.Add((found, rank, order, a));
+            if (found >= need) hits.Add((found, rank, SettingSearch.Fold(a.Name).Trim() == typed ? -1 : order, a));   // V33 #317: the action's own name typed in full comes first, even in a list of hundreds
             order++;
         }
         return hits.OrderByDescending(h => h.Found).ThenBy(h => h.Rank).ThenBy(h => h.Order)
@@ -104,7 +105,7 @@ public static class ActionSearch
     {
         if (hay.Any(h => h.StartsWith(w, StringComparison.Ordinal))) return 0;
         if (Also.TryGetValue(w, out var others)
-            && others.Any(o => o.Split(' ').All(part => hay.Any(h => h.StartsWith(part, StringComparison.Ordinal))))) return 1;
+            && others.Any(o => o.Split(' ').All(part => hay.Any(h => h.StartsWith(part, StringComparison.Ordinal))))) return 0;   // V33 #317: the word the user means counts as much as the word typed, so with the full lists "start" still finds Play first
         if (w.Length >= 3 && hay.Any(h => h.Contains(w, StringComparison.Ordinal))) return 2;
         if (w.Length >= 4)
         {

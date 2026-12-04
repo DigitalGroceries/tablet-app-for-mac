@@ -3,9 +3,11 @@
   "bundleIds": [
     "ai.storyteller.photocraft"
   ],
-  "checked": "2026-12-03",
+  "checked": "2026-12-04",
   "sources": [
-    "https://github.com/storytold/photocraft (the app's own code, read 3 Dec 2026: crates/ui-egui/src/menu_catalog.rs, crates/ui-egui/src/panels/tool_commands.rs, crates/engine-paint/src/cmd/brush_key_cmds.rs, edit.undo/redo, tools.defaultColors/swapColors)"
+    "https://github.com/storytold/photocraft (the app's own code, read 3 Dec 2026: crates/ui-egui/src/menu_catalog.rs, crates/ui-egui/src/panels/tool_commands.rs, crates/engine-paint/src/cmd/brush_key_cmds.rs, edit.undo/redo, tools.defaultColors/swapColors)",
+    "https://github.com/storytold/photocraft (the app's own code, commit 56bc4d6, read as text 4 Dec 2026: engine-core/src/shell_commands.rs SHELL_COMMANDS and TOOLS, ui-egui/src/menu_catalog.rs, every CommandSpec shortcut in engine-core, engine-paint, engine-vector, engine-core/src/prefs/shortcuts.rs, ui-egui/src/input/shortcut_dispatch.rs command_rows; Cmd is Command on macOS)",
+    "https://github.com/storytold/craft-libs (the maker's framework at commit 26ea14b that PhotoCraft's Cargo.toml pins, read as text: default keys of the command sets PhotoCraft uses: edit, opacity digits, blend keys, screen mode, layers panel, text editor, timeline, imaging dialogs)"
   ],
   "groups": [
     {
@@ -14,102 +16,217 @@
         {
           "name": "Brush",
           "keys": "B",
-          "official": "Brush Tool: B"
+          "official": "Brush Tool: B; also Pencil Tool: B; also Color Replacement Tool: B; also Mixer Brush Tool: B; also in Select and Mask: Brush Tool (B); also in Content-Aware Fill: Sampling Brush Tool (B); also in Liquify: Bloat Tool (B)"
         },
         {
           "name": "Eraser",
           "keys": "E",
-          "official": "Eraser Tool: E"
+          "official": "Eraser Tool: E; also Background Eraser Tool: E; also Magic Eraser Tool: E; also in Select and Mask: Add or Subtract (E); also in Liquify: Smooth Tool (E)"
         },
         {
           "name": "Eyedropper",
           "keys": "I",
-          "official": "Eyedropper Tool: I"
+          "official": "Eyedropper Tool: I; also Color Sampler Tool: I; also Ruler Tool: I; also Note Tool: I; also Count Tool: I"
         },
         {
           "name": "Clone Stamp",
           "keys": "S",
-          "official": "Clone Stamp Tool: S"
+          "official": "Clone Stamp Tool: S; also Pattern Stamp Tool: S; also in Liquify: Pucker Tool (S); also in Camera Raw (RAW Develop): Color Sampler Tool (S); also in Vanishing Point: Stamp Tool (S)"
         },
         {
           "name": "Healing",
           "keys": "J",
-          "official": "Spot Healing / Healing tools: J"
+          "official": "Spot Healing / Healing tools: J; also Spot Healing Brush Tool: J; also Remove Tool: J; also Patch Tool: J; also Content-Aware Move Tool: J; also Red Eye Tool: J; also in Select and Mask: Show Edge (J)"
         },
         {
           "name": "History Brush",
           "keys": "Y",
-          "official": "History Brush Tool: Y"
+          "official": "History Brush Tool: Y; also Art History Brush Tool: Y; also in Select and Mask: On Layers (Y)"
         },
         {
           "name": "Dodge / Burn",
           "keys": "O",
-          "official": "Dodge Tool: O"
+          "official": "Dodge Tool: O; also Burn Tool: O; also Sponge Tool: O; also in Select and Mask: Onion Skin (O); also in Liquify: Push Left Tool (O); also in Histogram/Scopes panel: Highlight Clipping Warning (O)"
         },
         {
           "name": "Gradient",
           "keys": "G",
-          "official": "Gradient Tool: G"
+          "official": "Gradient Tool: G; also Paint Bucket Tool: G"
         },
         {
           "name": "Move",
           "keys": "V",
-          "official": "Move Tool: V"
+          "official": "Move Tool: V; also Artboard Tool: V; also in Select and Mask: Overlay (V); also in Vanishing Point: Edit Plane Tool (V)"
         },
         {
           "name": "Marquee",
           "keys": "M",
-          "official": "Rectangular Marquee Tool: M"
+          "official": "Rectangular Marquee Tool: M; also Elliptical Marquee Tool: M; also in Select and Mask: Marching Ants (M)"
         },
         {
           "name": "Lasso",
           "keys": "L",
-          "official": "Lasso Tool: L"
+          "official": "Lasso Tool: L; also Polygonal Lasso Tool: L; also Magnetic Lasso Tool: L; also in Select and Mask: Lasso Tool (L); also in Content-Aware Fill: Lasso Tool (L)"
         },
         {
           "name": "Magic Wand",
           "keys": "W",
-          "official": "Magic Wand Tool: W"
+          "official": "Magic Wand Tool: W; also Quick Selection Tool: W; also Object Selection Tool: W; also in Liquify: Forward Warp Tool (W)"
         },
         {
           "name": "Crop",
           "keys": "C",
-          "official": "Crop Tool: C"
+          "official": "Crop Tool: C; also Perspective Crop Tool: C; also Slice Tool: C; also Slice Select Tool: C; also in Liquify: Twirl Clockwise Tool (C); also in Vanishing Point: Create Plane Tool (C)"
         },
         {
           "name": "Type",
           "keys": "T",
-          "official": "Horizontal Type Tool: T"
+          "official": "Horizontal Type Tool: T; also Vertical Type Tool: T; also Horizontal Type Mask Tool: T; also Vertical Type Mask Tool: T; also in Select and Mask: On White (T)"
         },
         {
           "name": "Pen",
           "keys": "P",
-          "official": "Pen Tool: P"
+          "official": "Pen Tool: P; also Freeform Pen Tool: P; also Curvature Pen Tool: P; also in Select and Mask: Show Original (P); also in Liquify: Preview (P)"
         },
         {
           "name": "Shapes",
           "keys": "U",
-          "official": "Rectangle Tool: U"
+          "official": "Rectangle Tool: U; also Ellipse Tool: U; also Triangle Tool: U; also Polygon Tool: U; also Star Tool: U; also Line Tool: U; also Custom Shape Tool: U; also in Histogram/Scopes panel: Shadow Clipping Warning (U)"
         },
         {
           "name": "Hand",
           "keys": "H",
-          "official": "Hand Tool: H"
+          "official": "Hand Tool: H; also in Select and Mask: Hand Tool (H); also in Content-Aware Fill: Hand Tool (H); also in Liquify: Hand Tool (H); also in Camera Raw (RAW Develop): Hand Tool (H); also in Vanishing Point: Hand Tool (H); also in Adaptive Wide Angle: Hand Tool (H)"
         },
         {
           "name": "Rotate View",
           "keys": "R",
-          "official": "Rotate View Tool: R"
+          "official": "Rotate View Tool: R; also in Select and Mask: Refine Edge Brush Tool (R); also in Liquify: Reconstruct Tool (R)"
         },
         {
           "name": "Zoom Tool",
           "keys": "Z",
-          "official": "Zoom Tool: Z"
+          "official": "Zoom Tool: Z; also in Select and Mask: Zoom Tool (Z); also in Content-Aware Fill: Zoom Tool (Z); also in Liquify: Zoom Tool (Z); also in Camera Raw (RAW Develop): Zoom Tool (Z); also in Vanishing Point: Zoom Tool (Z); also in Adaptive Wide Angle: Zoom Tool (Z)"
         },
         {
           "name": "Quick Mask",
           "keys": "Q",
           "official": "Edit in Quick Mask Mode: Q"
+        },
+        {
+          "name": "Path / Direct Selection",
+          "keys": "A",
+          "official": "Path Selection Tool / Direct Selection Tool: A; also in Select and Mask: On Black (A); also in Adaptive Wide Angle: Constraint Tool (A)"
+        },
+        {
+          "name": "Frame Tool",
+          "keys": "K",
+          "official": "Frame Tool: K; also in Select and Mask: Black & White (K)"
+        },
+        {
+          "name": "Next Move Group",
+          "keys": "Shift+V",
+          "official": "Tools > Next Move Tool: Shift+V (steps to the next tool on V)"
+        },
+        {
+          "name": "Next Rectangular Marquee Group",
+          "keys": "Shift+M",
+          "official": "Tools > Next Rectangular Marquee Tool: Shift+M (steps to the next tool on M)"
+        },
+        {
+          "name": "Next Lasso Group",
+          "keys": "Shift+L",
+          "official": "Tools > Next Lasso Tool: Shift+L (steps to the next tool on L); also in Select and Mask: Lasso Tool (Shift+L)"
+        },
+        {
+          "name": "Next Magic Wand Group",
+          "keys": "Shift+W",
+          "official": "Tools > Next Magic Wand Tool: Shift+W (steps to the next tool on W)"
+        },
+        {
+          "name": "Next Crop Group",
+          "keys": "Shift+C",
+          "official": "Tools > Next Crop Tool: Shift+C (steps to the next tool on C)"
+        },
+        {
+          "name": "Next Eyedropper Group",
+          "keys": "Shift+I",
+          "official": "Tools > Next Eyedropper Tool: Shift+I (steps to the next tool on I)"
+        },
+        {
+          "name": "Next Brush Group",
+          "keys": "Shift+B",
+          "official": "Tools > Next Brush Tool: Shift+B (steps to the next tool on B)"
+        },
+        {
+          "name": "Next Eraser Group",
+          "keys": "Shift+E",
+          "official": "Tools > Next Eraser Tool: Shift+E (steps to the next tool on E)"
+        },
+        {
+          "name": "Next Gradient Group",
+          "keys": "Shift+G",
+          "official": "Tools > Next Gradient Tool: Shift+G (steps to the next tool on G)"
+        },
+        {
+          "name": "Next Horizontal Type Group",
+          "keys": "Shift+T",
+          "official": "Tools > Next Horizontal Type Tool: Shift+T (steps to the next tool on T)"
+        },
+        {
+          "name": "Next Hand Group",
+          "keys": "Shift+H",
+          "official": "Tools > Next Hand Tool: Shift+H (steps to the next tool on H)"
+        },
+        {
+          "name": "Next Rotate View Group",
+          "keys": "Shift+R",
+          "official": "Tools > Next Rotate View Tool: Shift+R (steps to the next tool on R)"
+        },
+        {
+          "name": "Next Zoom Group",
+          "keys": "Shift+Z",
+          "official": "Tools > Next Zoom Tool: Shift+Z (steps to the next tool on Z)"
+        },
+        {
+          "name": "Next Spot Healing Brush Group",
+          "keys": "Shift+J",
+          "official": "Tools > Next Spot Healing Brush Tool: Shift+J (steps to the next tool on J)"
+        },
+        {
+          "name": "Next Clone Stamp Group",
+          "keys": "Shift+S",
+          "official": "Tools > Next Clone Stamp Tool: Shift+S (steps to the next tool on S)"
+        },
+        {
+          "name": "Next History Brush Group",
+          "keys": "Shift+Y",
+          "official": "Tools > Next History Brush Tool: Shift+Y (steps to the next tool on Y)"
+        },
+        {
+          "name": "Next Dodge Group",
+          "keys": "Shift+O",
+          "official": "Tools > Next Dodge Tool: Shift+O (steps to the next tool on O)"
+        },
+        {
+          "name": "Next Pen Group",
+          "keys": "Shift+P",
+          "official": "Tools > Next Pen Tool: Shift+P (steps to the next tool on P)"
+        },
+        {
+          "name": "Next Path Selection Group",
+          "keys": "Shift+A",
+          "official": "Tools > Next Path Selection Tool: Shift+A (steps to the next tool on A)"
+        },
+        {
+          "name": "Next Rectangle Group",
+          "keys": "Shift+U",
+          "official": "Tools > Next Rectangle Tool: Shift+U (steps to the next tool on U)"
+        },
+        {
+          "name": "Next Frame Group",
+          "keys": "Shift+K",
+          "official": "Tools > Next Frame Tool: Shift+K (steps to the next tool on K)"
         }
       ]
     },
@@ -119,12 +236,12 @@
         {
           "name": "Smaller Brush",
           "keys": "LeftBracket",
-          "official": "Decrease Brush Size: ["
+          "official": "Decrease Brush Size: [; also in Select and Mask: Smaller Brush ([); also in Content-Aware Fill: Smaller Brush ([); also in Liquify: Smaller Brush ([)"
         },
         {
           "name": "Bigger Brush",
           "keys": "RightBracket",
-          "official": "Increase Brush Size: ]"
+          "official": "Increase Brush Size: ]; also in Select and Mask: Larger Brush (]); also in Content-Aware Fill: Larger Brush (]); also in Liquify: Larger Brush (])"
         },
         {
           "name": "Softer Brush",
@@ -139,12 +256,182 @@
         {
           "name": "Default Colors",
           "keys": "D",
-          "official": "Default Foreground and Background Colors: D"
+          "official": "Default Foreground and Background Colors: D; also in Liquify: Thaw Mask Tool (D)"
         },
         {
           "name": "Swap Colors",
           "keys": "X",
           "official": "Switch Foreground and Background Colors: X"
+        },
+        {
+          "name": "Brush Smoothing 10%",
+          "keys": "Alt+D1",
+          "official": "Tools > Smoothing > Brush Smoothing 10%: Opt+1"
+        },
+        {
+          "name": "Brush Smoothing 20%",
+          "keys": "Alt+D2",
+          "official": "Tools > Smoothing > Brush Smoothing 20%: Opt+2; also in Adjustment dialogs (Curves, Levels...): Channel 1 (Opt+2)"
+        },
+        {
+          "name": "Brush Smoothing 30%",
+          "keys": "Alt+D3",
+          "official": "Tools > Smoothing > Brush Smoothing 30%: Opt+3; also in Adjustment dialogs (Curves, Levels...): Channel 2 (Opt+3)"
+        },
+        {
+          "name": "Brush Smoothing 40%",
+          "keys": "Alt+D4",
+          "official": "Tools > Smoothing > Brush Smoothing 40%: Opt+4; also in Adjustment dialogs (Curves, Levels...): Channel 3 (Opt+4)"
+        },
+        {
+          "name": "Brush Smoothing 50%",
+          "keys": "Alt+D5",
+          "official": "Tools > Smoothing > Brush Smoothing 50%: Opt+5; also in Adjustment dialogs (Curves, Levels...): Channel 4 (Opt+5)"
+        },
+        {
+          "name": "Brush Smoothing 60%",
+          "keys": "Alt+D6",
+          "official": "Tools > Smoothing > Brush Smoothing 60%: Opt+6; also in Adjustment dialogs (Curves, Levels...): Channel 5 (Opt+6)"
+        },
+        {
+          "name": "Brush Smoothing 70%",
+          "keys": "Alt+D7",
+          "official": "Tools > Smoothing > Brush Smoothing 70%: Opt+7"
+        },
+        {
+          "name": "Brush Smoothing 80%",
+          "keys": "Alt+D8",
+          "official": "Tools > Smoothing > Brush Smoothing 80%: Opt+8"
+        },
+        {
+          "name": "Brush Smoothing 90%",
+          "keys": "Alt+D9",
+          "official": "Tools > Smoothing > Brush Smoothing 90%: Opt+9"
+        },
+        {
+          "name": "Brush Smoothing 100%",
+          "keys": "Alt+D0",
+          "official": "Tools > Smoothing > Brush Smoothing 100%: Opt+0"
+        },
+        {
+          "name": "First Brush",
+          "keys": "Shift+Comma",
+          "official": "First Brush: Shift+,"
+        },
+        {
+          "name": "Last Brush",
+          "keys": "Shift+Period",
+          "official": "Last Brush: Shift+."
+        },
+        {
+          "name": "Next Brush",
+          "keys": "Period",
+          "official": "Next Brush: ."
+        },
+        {
+          "name": "Previous Brush",
+          "keys": "Comma",
+          "official": "Previous Brush: ,"
+        },
+        {
+          "name": "Opacity 100%",
+          "keys": "D0",
+          "official": "Opacity 0: 0 (tool or layer opacity 100%)"
+        },
+        {
+          "name": "Flow or Fill 100%",
+          "keys": "Shift+D0",
+          "official": "Flow or Fill 0: Shift+0 (100%)"
+        },
+        {
+          "name": "Opacity 10%",
+          "keys": "D1",
+          "official": "Opacity 1: 1 (tool or layer opacity 10%)"
+        },
+        {
+          "name": "Flow or Fill 10%",
+          "keys": "Shift+D1",
+          "official": "Flow or Fill 1: Shift+1 (10%)"
+        },
+        {
+          "name": "Opacity 20%",
+          "keys": "D2",
+          "official": "Opacity 2: 2 (tool or layer opacity 20%)"
+        },
+        {
+          "name": "Flow or Fill 20%",
+          "keys": "Shift+D2",
+          "official": "Flow or Fill 2: Shift+2 (20%)"
+        },
+        {
+          "name": "Opacity 30%",
+          "keys": "D3",
+          "official": "Opacity 3: 3 (tool or layer opacity 30%)"
+        },
+        {
+          "name": "Flow or Fill 30%",
+          "keys": "Shift+D3",
+          "official": "Flow or Fill 3: Shift+3 (30%)"
+        },
+        {
+          "name": "Opacity 40%",
+          "keys": "D4",
+          "official": "Opacity 4: 4 (tool or layer opacity 40%)"
+        },
+        {
+          "name": "Flow or Fill 40%",
+          "keys": "Shift+D4",
+          "official": "Flow or Fill 4: Shift+4 (40%)"
+        },
+        {
+          "name": "Opacity 50%",
+          "keys": "D5",
+          "official": "Opacity 5: 5 (tool or layer opacity 50%)"
+        },
+        {
+          "name": "Flow or Fill 50%",
+          "keys": "Shift+D5",
+          "official": "Flow or Fill 5: Shift+5 (50%)"
+        },
+        {
+          "name": "Opacity 60%",
+          "keys": "D6",
+          "official": "Opacity 6: 6 (tool or layer opacity 60%)"
+        },
+        {
+          "name": "Flow or Fill 60%",
+          "keys": "Shift+D6",
+          "official": "Flow or Fill 6: Shift+6 (60%)"
+        },
+        {
+          "name": "Opacity 70%",
+          "keys": "D7",
+          "official": "Opacity 7: 7 (tool or layer opacity 70%)"
+        },
+        {
+          "name": "Flow or Fill 70%",
+          "keys": "Shift+D7",
+          "official": "Flow or Fill 7: Shift+7 (70%)"
+        },
+        {
+          "name": "Opacity 80%",
+          "keys": "D8",
+          "official": "Opacity 8: 8 (tool or layer opacity 80%)"
+        },
+        {
+          "name": "Flow or Fill 80%",
+          "keys": "Shift+D8",
+          "official": "Flow or Fill 8: Shift+8 (80%)"
+        },
+        {
+          "name": "Opacity 90%",
+          "keys": "D9",
+          "official": "Opacity 9: 9 (tool or layer opacity 90%)"
+        },
+        {
+          "name": "Flow or Fill 90%",
+          "keys": "Shift+D9",
+          "official": "Flow or Fill 9: Shift+9 (90%)"
         }
       ]
     },
@@ -175,6 +462,111 @@
           "name": "Layers Panel",
           "keys": "F7",
           "official": "Window > Layers: F7"
+        },
+        {
+          "name": "Proof Colors",
+          "keys": "Cmd+Y",
+          "official": "View > Proof Colors: Cmd+Y"
+        },
+        {
+          "name": "Gamut Warning",
+          "keys": "Shift+Cmd+Y",
+          "official": "View > Gamut Warning: Cmd+Shift+Y"
+        },
+        {
+          "name": "Extras",
+          "keys": "Cmd+H",
+          "official": "View > Extras: Cmd+H; also in Content-Aware Fill: Hide Sampling Area (Cmd+H); also in Liquify: Show Mask (Cmd+H)"
+        },
+        {
+          "name": "Show Target Path",
+          "keys": "Shift+Cmd+H",
+          "official": "View > Show > Target Path: Cmd+Shift+H"
+        },
+        {
+          "name": "Show Grid",
+          "keys": "Cmd+Quote",
+          "official": "View > Show > Grid: Cmd+'"
+        },
+        {
+          "name": "Show Guides",
+          "keys": "Cmd+Semicolon",
+          "official": "View > Show > Guides: Cmd+;"
+        },
+        {
+          "name": "Rulers",
+          "keys": "Cmd+R",
+          "official": "View > Rulers: Cmd+R"
+        },
+        {
+          "name": "Snap",
+          "keys": "Shift+Cmd+Semicolon",
+          "official": "View > Snap: Cmd+Shift+;"
+        },
+        {
+          "name": "Lock Guides",
+          "keys": "Alt+Cmd+Semicolon",
+          "official": "View > Guides > Lock Guides: Cmd+Opt+;"
+        },
+        {
+          "name": "Cycle Screen Mode",
+          "keys": "F",
+          "official": "Cycle Screen Mode: F; also in Select and Mask: Next View (F); also in Liquify: Freeze Mask Tool (F)"
+        },
+        {
+          "name": "Cycle Screen Mode Backward",
+          "keys": "Shift+F",
+          "official": "Cycle Screen Mode Backward: Shift+F"
+        },
+        {
+          "name": "Darken Interface",
+          "keys": "Shift+Cmd+F1",
+          "official": "Darken Interface: Cmd+Shift+F1"
+        },
+        {
+          "name": "Lighten Interface",
+          "keys": "Shift+Cmd+F2",
+          "official": "Lighten Interface: Cmd+Shift+F2"
+        },
+        {
+          "name": "Rotate View Left",
+          "keys": "Shift+Alt+Comma",
+          "official": "View > Rotate View Left: Opt+Shift+,"
+        },
+        {
+          "name": "Rotate View Right",
+          "keys": "Shift+Alt+Period",
+          "official": "View > Rotate View Right: Opt+Shift+."
+        },
+        {
+          "name": "Show/Hide All Panels",
+          "keys": "Tab",
+          "official": "Show/Hide All Panels: Tab"
+        },
+        {
+          "name": "Show/Hide Panels (keep Tools)",
+          "keys": "Shift+Tab",
+          "official": "Show/Hide Panels: Shift+Tab"
+        },
+        {
+          "name": "Next Document",
+          "keys": "Ctrl+Tab",
+          "official": "Next Document: Ctrl+Tab"
+        },
+        {
+          "name": "Previous Document",
+          "keys": "Ctrl+Shift+Tab",
+          "official": "Previous Document: Ctrl+Shift+Tab"
+        },
+        {
+          "name": "Timeline Zoom In",
+          "keys": "Equal",
+          "official": "Timeline: Zoom In: = or +"
+        },
+        {
+          "name": "Timeline Zoom Out",
+          "keys": "Minus",
+          "official": "Timeline: Zoom Out: -; also in Layer Style list: Remove This Instance (-)"
         }
       ]
     },
@@ -199,12 +591,147 @@
         {
           "name": "Free Transform",
           "keys": "Cmd+T",
-          "official": "Edit > Free Transform: Cmd+T"
+          "official": "Edit > Free Transform: Cmd+T; also while editing type: Character Panel: Cmd+T"
         },
         {
           "name": "Save",
           "keys": "Cmd+S",
           "official": "File > Save: Cmd+S"
+        },
+        {
+          "name": "Fade…",
+          "keys": "Shift+Cmd+F",
+          "official": "Edit > Fade…: Cmd+Shift+F"
+        },
+        {
+          "name": "Cut",
+          "keys": "Cmd+X",
+          "official": "Edit > Cut: Cmd+X"
+        },
+        {
+          "name": "Copy",
+          "keys": "Cmd+C",
+          "official": "Edit > Copy: Cmd+C"
+        },
+        {
+          "name": "Copy Merged",
+          "keys": "Shift+Cmd+C",
+          "official": "Edit > Copy Merged: Cmd+Shift+C"
+        },
+        {
+          "name": "Paste",
+          "keys": "Cmd+V",
+          "official": "Edit > Paste: Cmd+V"
+        },
+        {
+          "name": "Paste in Place",
+          "keys": "Shift+Cmd+V",
+          "official": "Edit > Paste Special > Paste in Place: Cmd+Shift+V"
+        },
+        {
+          "name": "Paste Into",
+          "keys": "Shift+Alt+Cmd+V",
+          "official": "Edit > Paste Special > Paste Into: Cmd+Opt+Shift+V"
+        },
+        {
+          "name": "Search",
+          "keys": "Cmd+F",
+          "official": "Edit > Search…: Cmd+F"
+        },
+        {
+          "name": "Fill…",
+          "keys": "Shift+F5",
+          "official": "Edit > Fill…: Shift+F5"
+        },
+        {
+          "name": "Content-Aware Scale",
+          "keys": "Shift+Alt+Cmd+C",
+          "official": "Edit > Content-Aware Scale: Cmd+Opt+Shift+C"
+        },
+        {
+          "name": "Transform Again",
+          "keys": "Shift+Cmd+T",
+          "official": "Edit > Transform > Again: Cmd+Shift+T"
+        },
+        {
+          "name": "Color Settings…",
+          "keys": "Shift+Cmd+K",
+          "official": "Edit > Color Settings…: Cmd+Shift+K; also while editing type: All Caps: Cmd+Shift+K"
+        },
+        {
+          "name": "Keyboard Shortcuts…",
+          "keys": "Shift+Alt+Cmd+K",
+          "official": "Edit > Keyboard Shortcuts…: Cmd+Opt+Shift+K"
+        },
+        {
+          "name": "Menus (customize)…",
+          "keys": "Shift+Alt+Cmd+M",
+          "official": "Edit > Menus…: Cmd+Opt+Shift+M"
+        },
+        {
+          "name": "Preferences General…",
+          "keys": "Cmd+K",
+          "official": "Edit > Preferences > General…: Cmd+K"
+        },
+        {
+          "name": "Free Transform a Copy",
+          "keys": "Alt+Cmd+T",
+          "official": "Free Transform a Copy: Cmd+Opt+T"
+        },
+        {
+          "name": "Transform Again on a Copy",
+          "keys": "Shift+Alt+Cmd+T",
+          "official": "Edit > Transform > Transform Again on a Copy: Cmd+Opt+Shift+T"
+        },
+        {
+          "name": "Toggle Layer Mask Overlay",
+          "keys": "Backslash",
+          "official": "Toggle Layer Mask Overlay: \\; also Timeline: Zoom to Sequence: \\"
+        },
+        {
+          "name": "Fill with Background Color",
+          "keys": "Cmd+Backspace",
+          "official": "Fill with Background Color: Cmd+Backspace"
+        },
+        {
+          "name": "Fill Background, Preserve Transparency",
+          "keys": "Shift+Cmd+Backspace",
+          "official": "Fill with Background Color, Preserve Transparency: Cmd+Shift+Backspace"
+        },
+        {
+          "name": "Fill with Foreground Color",
+          "keys": "Alt+Backspace",
+          "official": "Fill with Foreground Color: Opt+Backspace"
+        },
+        {
+          "name": "Fill Foreground, Preserve Transparency",
+          "keys": "Shift+Alt+Backspace",
+          "official": "Fill with Foreground Color, Preserve Transparency: Opt+Shift+Backspace"
+        },
+        {
+          "name": "Fill from History",
+          "keys": "Alt+Cmd+Backspace",
+          "official": "Fill from History: Cmd+Opt+Backspace"
+        },
+        {
+          "name": "Clear / Delete",
+          "keys": "Backspace",
+          "official": "Edit > Clear (Delete key; with nothing selected deletes the selected layers): Delete"
+        },
+        {
+          "name": "Clear / Delete (forward delete)",
+          "keys": "Delete",
+          "official": "Edit > Clear: forward Delete"
+        },
+        {
+          "name": "Commit (options bar)",
+          "keys": "Enter",
+          "official": "Commit: Enter (options bar / transform)"
+        },
+        {
+          "name": "Cancel (options bar)",
+          "keys": "Escape",
+          "official": "Cancel: Escape (options bar / transform)"
         }
       ]
     },
@@ -219,12 +746,62 @@
         {
           "name": "Deselect",
           "keys": "Cmd+D",
-          "official": "Select > Deselect: Cmd+D"
+          "official": "Select > Deselect: Cmd+D; also in Liquify: Clear Mask (Cmd+D)"
         },
         {
           "name": "Invert Selection",
           "keys": "Cmd+Shift+I",
-          "official": "Select > Inverse: Cmd+Shift+I"
+          "official": "Select > Inverse: Cmd+Shift+I; also while editing type: Faux Italic: Cmd+Shift+I"
+        },
+        {
+          "name": "Reselect",
+          "keys": "Shift+Cmd+D",
+          "official": "Select > Reselect: Cmd+Shift+D"
+        },
+        {
+          "name": "All Layers",
+          "keys": "Alt+Cmd+A",
+          "official": "Select > All Layers: Cmd+Opt+A"
+        },
+        {
+          "name": "Find Layers",
+          "keys": "Shift+Alt+Cmd+F",
+          "official": "Select > Find Layers: Cmd+Opt+Shift+F"
+        },
+        {
+          "name": "Select and Mask…",
+          "keys": "Alt+Cmd+R",
+          "official": "Select > Select and Mask…: Cmd+Opt+R"
+        },
+        {
+          "name": "Feather…",
+          "keys": "Shift+F6",
+          "official": "Select > Modify > Feather…: Shift+F6"
+        },
+        {
+          "name": "Load Luminosity",
+          "keys": "Alt+Cmd+D2",
+          "official": "Load Luminosity: Cmd+Opt+2"
+        },
+        {
+          "name": "Add Path to Selection",
+          "keys": "Shift+Cmd+Enter",
+          "official": "Add Path to Selection: Cmd+Shift+Enter"
+        },
+        {
+          "name": "Intersect Path with Selection",
+          "keys": "Shift+Alt+Cmd+Enter",
+          "official": "Intersect Path with Selection: Cmd+Opt+Shift+Enter"
+        },
+        {
+          "name": "Subtract Path from Selection",
+          "keys": "Alt+Cmd+Enter",
+          "official": "Subtract Path from Selection: Cmd+Opt+Enter"
+        },
+        {
+          "name": "Make Selection from Path",
+          "keys": "Cmd+Enter",
+          "official": "Make Selection from Path: Cmd+Enter; also while editing type: Commit Text: Cmd+Enter"
         }
       ]
     },
@@ -245,6 +822,636 @@
           "name": "Merge Layers",
           "keys": "Cmd+E",
           "official": "Layer > Merge Layers: Cmd+E"
+        },
+        {
+          "name": "Layer Via Cut",
+          "keys": "Shift+Cmd+J",
+          "official": "Layer > New > Layer Via Cut: Cmd+Shift+J"
+        },
+        {
+          "name": "Layer Quick Export as PNG",
+          "keys": "Shift+Cmd+Quote",
+          "official": "Layer > Quick Export as PNG: Cmd+Shift+'"
+        },
+        {
+          "name": "Layer Export As…",
+          "keys": "Shift+Alt+Cmd+Quote",
+          "official": "Layer > Export As…: Cmd+Opt+Shift+'"
+        },
+        {
+          "name": "Create Clipping Mask",
+          "keys": "Alt+Cmd+G",
+          "official": "Layer > Create Clipping Mask: Cmd+Opt+G"
+        },
+        {
+          "name": "Group Layers",
+          "keys": "Cmd+G",
+          "official": "Layer > Group Layers: Cmd+G"
+        },
+        {
+          "name": "Ungroup Layers",
+          "keys": "Shift+Cmd+G",
+          "official": "Layer > Ungroup Layers: Cmd+Shift+G"
+        },
+        {
+          "name": "Hide Layers",
+          "keys": "Cmd+Comma",
+          "official": "Layer > Hide Layers: Cmd+,"
+        },
+        {
+          "name": "Bring to Front",
+          "keys": "Shift+Cmd+RightBracket",
+          "official": "Layer > Arrange > Bring to Front: Cmd+Shift+]"
+        },
+        {
+          "name": "Bring Forward",
+          "keys": "Cmd+RightBracket",
+          "official": "Layer > Arrange > Bring Forward: Cmd+]; also in Channels panel: Move Channel Up (Cmd+])"
+        },
+        {
+          "name": "Send Backward",
+          "keys": "Cmd+LeftBracket",
+          "official": "Layer > Arrange > Send Backward: Cmd+[; also in Channels panel: Move Channel Down (Cmd+[)"
+        },
+        {
+          "name": "Send to Back",
+          "keys": "Shift+Cmd+LeftBracket",
+          "official": "Layer > Arrange > Send to Back: Cmd+Shift+["
+        },
+        {
+          "name": "Lock Layers…",
+          "keys": "Cmd+Slash",
+          "official": "Layer > Lock Layers…: Cmd+/"
+        },
+        {
+          "name": "Merge Visible",
+          "keys": "Shift+Cmd+E",
+          "official": "Layer > Merge Visible: Cmd+Shift+E"
+        },
+        {
+          "name": "Target Composite Channel",
+          "keys": "Cmd+D2",
+          "official": "Target Composite Channel: Cmd+2"
+        },
+        {
+          "name": "Target Layer Mask",
+          "keys": "Cmd+Backslash",
+          "official": "Target Layer Mask: Cmd+\\"
+        },
+        {
+          "name": "Target Channel 3",
+          "keys": "Cmd+D3",
+          "official": "Target Channel 3: Cmd+3"
+        },
+        {
+          "name": "Target Channel 4",
+          "keys": "Cmd+D4",
+          "official": "Target Channel 4: Cmd+4"
+        },
+        {
+          "name": "Target Channel 5",
+          "keys": "Cmd+D5",
+          "official": "Target Channel 5: Cmd+5"
+        },
+        {
+          "name": "Target Channel 6",
+          "keys": "Cmd+D6",
+          "official": "Target Channel 6: Cmd+6"
+        },
+        {
+          "name": "Target Channel 7",
+          "keys": "Cmd+D7",
+          "official": "Target Channel 7: Cmd+7"
+        },
+        {
+          "name": "Target Channel 8",
+          "keys": "Cmd+D8",
+          "official": "Target Channel 8: Cmd+8"
+        },
+        {
+          "name": "Target Channel 9",
+          "keys": "Cmd+D9",
+          "official": "Target Channel 9: Cmd+9"
+        },
+        {
+          "name": "Lock Transparent Pixels",
+          "keys": "Slash",
+          "official": "Lock Transparent Pixels: /"
+        },
+        {
+          "name": "Add Layer Above to Selection",
+          "keys": "Shift+Alt+RightBracket",
+          "official": "Add Layer Above to Selection: Opt+Shift+]"
+        },
+        {
+          "name": "Add Layer Below to Selection",
+          "keys": "Shift+Alt+LeftBracket",
+          "official": "Add Layer Below to Selection: Opt+Shift+["
+        },
+        {
+          "name": "Select Layer Above",
+          "keys": "Alt+RightBracket",
+          "official": "Select Layer Above: Opt+]"
+        },
+        {
+          "name": "Select Layer Below",
+          "keys": "Alt+LeftBracket",
+          "official": "Select Layer Below: Opt+["
+        },
+        {
+          "name": "Select Bottom Layer",
+          "keys": "Alt+Comma",
+          "official": "Select Bottom Layer: Opt+,"
+        },
+        {
+          "name": "Select Top Layer",
+          "keys": "Alt+Period",
+          "official": "Select Top Layer: Opt+."
+        },
+        {
+          "name": "Stamp Down",
+          "keys": "Alt+Cmd+E",
+          "official": "Stamp Down: Cmd+Opt+E"
+        },
+        {
+          "name": "Stamp Visible",
+          "keys": "Shift+Alt+Cmd+E",
+          "official": "Stamp Visible: Cmd+Opt+Shift+E"
+        },
+        {
+          "name": "Show Effects",
+          "keys": "Shift+Right",
+          "official": "Layers panel: Show Effects: Shift+Right"
+        },
+        {
+          "name": "Hide Effects",
+          "keys": "Shift+Left",
+          "official": "Layers panel: Hide Effects: Shift+Left"
+        },
+        {
+          "name": "Show All Effects",
+          "keys": "Shift+Alt+Right",
+          "official": "Layers panel: Show All Effects: Shift+Opt+Right"
+        },
+        {
+          "name": "Hide All Effects",
+          "keys": "Shift+Alt+Left",
+          "official": "Layers panel: Hide All Effects: Shift+Opt+Left"
+        },
+        {
+          "name": "Cut (F2) / Rename Channel",
+          "keys": "F2",
+          "official": "Edit > Cut: F2 (Photoshop's second key for Cut); Channels panel: Rename Channel…: F2"
+        },
+        {
+          "name": "Layer Style list: Add Another Instance",
+          "keys": "Add",
+          "official": "Layer Style list: Add Another Instance: +"
+        }
+      ]
+    },
+    {
+      "group": "File",
+      "actions": [
+        {
+          "name": "New…",
+          "keys": "Cmd+N",
+          "official": "File > New…: Cmd+N"
+        },
+        {
+          "name": "Open…",
+          "keys": "Cmd+O",
+          "official": "File > Open…: Cmd+O"
+        },
+        {
+          "name": "Open As…",
+          "keys": "Shift+Alt+Cmd+O",
+          "official": "File > Open As…: Cmd+Opt+Shift+O"
+        },
+        {
+          "name": "Close",
+          "keys": "Cmd+W",
+          "official": "File > Close: Cmd+W"
+        },
+        {
+          "name": "Close All",
+          "keys": "Alt+Cmd+W",
+          "official": "File > Close All: Cmd+Opt+W"
+        },
+        {
+          "name": "Close Others",
+          "keys": "Alt+Cmd+P",
+          "official": "File > Close Others: Cmd+Opt+P"
+        },
+        {
+          "name": "Save As…",
+          "keys": "Shift+Cmd+S",
+          "official": "File > Save As…: Cmd+Shift+S"
+        },
+        {
+          "name": "Save a Copy…",
+          "keys": "Alt+Cmd+S",
+          "official": "File > Save a Copy…: Cmd+Opt+S"
+        },
+        {
+          "name": "Revert",
+          "keys": "F12",
+          "official": "File > Revert: F12"
+        },
+        {
+          "name": "Export As…",
+          "keys": "Shift+Alt+Cmd+W",
+          "official": "File > Export > Export As…: Cmd+Opt+Shift+W"
+        },
+        {
+          "name": "Save for Web (Legacy)…",
+          "keys": "Shift+Alt+Cmd+S",
+          "official": "File > Export > Save for Web (Legacy)…: Cmd+Opt+Shift+S"
+        },
+        {
+          "name": "File Info…",
+          "keys": "Shift+Alt+Cmd+I",
+          "official": "File > File Info…: Cmd+Opt+Shift+I"
+        },
+        {
+          "name": "Print…",
+          "keys": "Cmd+P",
+          "official": "File > Print…: Cmd+P"
+        },
+        {
+          "name": "Print One Copy",
+          "keys": "Shift+Alt+Cmd+P",
+          "official": "File > Print One Copy: Cmd+Opt+Shift+P"
+        }
+      ]
+    },
+    {
+      "group": "Image",
+      "actions": [
+        {
+          "name": "Levels…",
+          "keys": "Cmd+L",
+          "official": "Image > Adjustments > Levels…: Cmd+L"
+        },
+        {
+          "name": "Curves…",
+          "keys": "Cmd+M",
+          "official": "Image > Adjustments > Curves…: Cmd+M"
+        },
+        {
+          "name": "Hue/Saturation…",
+          "keys": "Cmd+U",
+          "official": "Image > Adjustments > Hue/Saturation…: Cmd+U"
+        },
+        {
+          "name": "Color Balance…",
+          "keys": "Cmd+B",
+          "official": "Image > Adjustments > Color Balance…: Cmd+B"
+        },
+        {
+          "name": "Black & White…",
+          "keys": "Shift+Alt+Cmd+B",
+          "official": "Image > Adjustments > Black & White…: Cmd+Opt+Shift+B"
+        },
+        {
+          "name": "Invert",
+          "keys": "Cmd+I",
+          "official": "Image > Adjustments > Invert: Cmd+I; also in Liquify: Invert All (Cmd+I)"
+        },
+        {
+          "name": "Desaturate",
+          "keys": "Shift+Cmd+U",
+          "official": "Image > Adjustments > Desaturate: Cmd+Shift+U; also while editing type: Underline: Cmd+Shift+U"
+        },
+        {
+          "name": "Auto Tone",
+          "keys": "Shift+Cmd+L",
+          "official": "Image > Auto Tone: Cmd+Shift+L"
+        },
+        {
+          "name": "Auto Contrast",
+          "keys": "Shift+Alt+Cmd+L",
+          "official": "Image > Auto Contrast: Cmd+Opt+Shift+L"
+        },
+        {
+          "name": "Auto Color",
+          "keys": "Shift+Cmd+B",
+          "official": "Image > Auto Color: Cmd+Shift+B; also while editing type: Faux Bold: Cmd+Shift+B"
+        },
+        {
+          "name": "Image Size…",
+          "keys": "Alt+Cmd+I",
+          "official": "Image > Image Size…: Cmd+Opt+I"
+        },
+        {
+          "name": "Canvas Size…",
+          "keys": "Alt+Cmd+C",
+          "official": "Image > Canvas Size…: Cmd+Opt+C"
+        }
+      ]
+    },
+    {
+      "group": "Filter",
+      "actions": [
+        {
+          "name": "Last Filter",
+          "keys": "Alt+Cmd+F",
+          "official": "Filter > Last Filter: Cmd+Opt+F"
+        },
+        {
+          "name": "RAW Develop Filter…",
+          "keys": "Shift+Cmd+A",
+          "official": "Filter > RAW Develop Filter…: Cmd+Shift+A"
+        },
+        {
+          "name": "Adaptive Wide Angle…",
+          "keys": "Shift+Alt+Cmd+A",
+          "official": "Filter > Adaptive Wide Angle…: Cmd+Opt+Shift+A"
+        },
+        {
+          "name": "Lens Correction…",
+          "keys": "Shift+Cmd+R",
+          "official": "Filter > Lens Correction…: Cmd+Shift+R"
+        },
+        {
+          "name": "Liquify…",
+          "keys": "Shift+Cmd+X",
+          "official": "Filter > Liquify…: Cmd+Shift+X"
+        },
+        {
+          "name": "Vanishing Point…",
+          "keys": "Alt+Cmd+V",
+          "official": "Filter > Vanishing Point…: Cmd+Opt+V"
+        }
+      ]
+    },
+    {
+      "group": "Window",
+      "actions": [
+        {
+          "name": "Actions Panel",
+          "keys": "Alt+F9",
+          "official": "Window > Actions: Opt+F9"
+        },
+        {
+          "name": "Brush Settings Panel",
+          "keys": "F5",
+          "official": "Window > Brush Settings: F5"
+        },
+        {
+          "name": "Color Panel",
+          "keys": "F6",
+          "official": "Window > Color: F6"
+        },
+        {
+          "name": "Info Panel",
+          "keys": "F8",
+          "official": "Window > Info: F8"
+        }
+      ]
+    },
+    {
+      "group": "Type",
+      "actions": [
+        {
+          "name": "Decrease Type Size",
+          "keys": "Shift+Cmd+Comma",
+          "official": "Decrease Type Size: Cmd+Shift+,"
+        },
+        {
+          "name": "Decrease Type Size by 10",
+          "keys": "Shift+Alt+Cmd+Comma",
+          "official": "Decrease Type Size by 10: Cmd+Opt+Shift+,"
+        },
+        {
+          "name": "Increase Type Size",
+          "keys": "Shift+Cmd+Period",
+          "official": "Increase Type Size: Cmd+Shift+."
+        },
+        {
+          "name": "Increase Type Size by 10",
+          "keys": "Shift+Alt+Cmd+Period",
+          "official": "Increase Type Size by 10: Cmd+Opt+Shift+."
+        },
+        {
+          "name": "Type: Strikethrough",
+          "keys": "Shift+Cmd+Slash",
+          "official": "Type editing: Strikethrough: Cmd+Shift+/"
+        },
+        {
+          "name": "Type: Hyphenate",
+          "keys": "Shift+Alt+Cmd+H",
+          "official": "Type editing: Hyphenate: Cmd+Opt+Shift+H"
+        },
+        {
+          "name": "Type: Reduce Leading",
+          "keys": "Alt+Up",
+          "official": "Type editing: Reduce Leading: Opt+Up"
+        },
+        {
+          "name": "Type: Increase Leading",
+          "keys": "Alt+Down",
+          "official": "Type editing: Increase Leading: Opt+Down"
+        },
+        {
+          "name": "Type: Reduce Leading More",
+          "keys": "Alt+Cmd+Up",
+          "official": "Type editing: Reduce Leading More: Cmd+Opt+Up"
+        },
+        {
+          "name": "Type: Increase Leading More",
+          "keys": "Alt+Cmd+Down",
+          "official": "Type editing: Increase Leading More: Cmd+Opt+Down"
+        },
+        {
+          "name": "Type: Raise Baseline",
+          "keys": "Shift+Alt+Up",
+          "official": "Type editing: Raise Baseline: Opt+Shift+Up"
+        },
+        {
+          "name": "Type: Lower Baseline",
+          "keys": "Shift+Alt+Down",
+          "official": "Type editing: Lower Baseline: Opt+Shift+Down"
+        },
+        {
+          "name": "Type: Raise Baseline More",
+          "keys": "Shift+Alt+Cmd+Up",
+          "official": "Type editing: Raise Baseline More: Cmd+Opt+Shift+Up"
+        },
+        {
+          "name": "Type: Lower Baseline More",
+          "keys": "Shift+Alt+Cmd+Down",
+          "official": "Type editing: Lower Baseline More: Cmd+Opt+Shift+Down"
+        },
+        {
+          "name": "Type: Tighten Tracking",
+          "keys": "Alt+Left",
+          "official": "Type editing: Tighten Tracking: Opt+Left"
+        },
+        {
+          "name": "Type: Loosen Tracking",
+          "keys": "Alt+Right",
+          "official": "Type editing: Loosen Tracking: Opt+Right"
+        },
+        {
+          "name": "Type: Tighten Tracking More",
+          "keys": "Alt+Cmd+Left",
+          "official": "Type editing: Tighten Tracking More: Cmd+Opt+Left"
+        },
+        {
+          "name": "Type: Loosen Tracking More",
+          "keys": "Alt+Cmd+Right",
+          "official": "Type editing: Loosen Tracking More: Cmd+Opt+Right"
+        },
+        {
+          "name": "Type: Cancel Text",
+          "keys": "Cmd+Period",
+          "official": "Type editing: Cancel Text: Cmd+."
+        }
+      ]
+    },
+    {
+      "group": "Blend modes",
+      "actions": [
+        {
+          "name": "Blend Mode Normal",
+          "keys": "Shift+Alt+N",
+          "official": "Blend mode Normal: Shift+Opt+N"
+        },
+        {
+          "name": "Blend Mode Dissolve",
+          "keys": "Shift+Alt+I",
+          "official": "Blend mode Dissolve: Shift+Opt+I"
+        },
+        {
+          "name": "Blend Mode Behind",
+          "keys": "Shift+Alt+Q",
+          "official": "Blend mode Behind: Shift+Opt+Q"
+        },
+        {
+          "name": "Blend Mode Clear",
+          "keys": "Shift+Alt+R",
+          "official": "Blend mode Clear: Shift+Opt+R"
+        },
+        {
+          "name": "Blend Mode Pass Through",
+          "keys": "Shift+Alt+P",
+          "official": "Blend mode Pass Through: Shift+Opt+P"
+        },
+        {
+          "name": "Blend Mode Darken",
+          "keys": "Shift+Alt+K",
+          "official": "Blend mode Darken: Shift+Opt+K"
+        },
+        {
+          "name": "Blend Mode Multiply",
+          "keys": "Shift+Alt+M",
+          "official": "Blend mode Multiply: Shift+Opt+M"
+        },
+        {
+          "name": "Blend Mode Color Burn",
+          "keys": "Shift+Alt+B",
+          "official": "Blend mode Color Burn: Shift+Opt+B"
+        },
+        {
+          "name": "Blend Mode Linear Burn",
+          "keys": "Shift+Alt+A",
+          "official": "Blend mode Linear Burn: Shift+Opt+A"
+        },
+        {
+          "name": "Blend Mode Lighten",
+          "keys": "Shift+Alt+G",
+          "official": "Blend mode Lighten: Shift+Opt+G"
+        },
+        {
+          "name": "Blend Mode Screen",
+          "keys": "Shift+Alt+S",
+          "official": "Blend mode Screen: Shift+Opt+S"
+        },
+        {
+          "name": "Blend Mode Color Dodge",
+          "keys": "Shift+Alt+D",
+          "official": "Blend mode Color Dodge: Shift+Opt+D"
+        },
+        {
+          "name": "Blend Mode Linear Dodge",
+          "keys": "Shift+Alt+W",
+          "official": "Blend mode Linear Dodge: Shift+Opt+W"
+        },
+        {
+          "name": "Blend Mode Overlay",
+          "keys": "Shift+Alt+O",
+          "official": "Blend mode Overlay: Shift+Opt+O"
+        },
+        {
+          "name": "Blend Mode Soft Light",
+          "keys": "Shift+Alt+F",
+          "official": "Blend mode Soft Light: Shift+Opt+F"
+        },
+        {
+          "name": "Blend Mode Hard Light",
+          "keys": "Shift+Alt+H",
+          "official": "Blend mode Hard Light: Shift+Opt+H"
+        },
+        {
+          "name": "Blend Mode Vivid Light",
+          "keys": "Shift+Alt+V",
+          "official": "Blend mode Vivid Light: Shift+Opt+V"
+        },
+        {
+          "name": "Blend Mode Linear Light",
+          "keys": "Shift+Alt+J",
+          "official": "Blend mode Linear Light: Shift+Opt+J"
+        },
+        {
+          "name": "Blend Mode Pin Light",
+          "keys": "Shift+Alt+Z",
+          "official": "Blend mode Pin Light: Shift+Opt+Z"
+        },
+        {
+          "name": "Blend Mode Hard Mix",
+          "keys": "Shift+Alt+L",
+          "official": "Blend mode Hard Mix: Shift+Opt+L"
+        },
+        {
+          "name": "Blend Mode Difference",
+          "keys": "Shift+Alt+E",
+          "official": "Blend mode Difference: Shift+Opt+E"
+        },
+        {
+          "name": "Blend Mode Exclusion",
+          "keys": "Shift+Alt+X",
+          "official": "Blend mode Exclusion: Shift+Opt+X"
+        },
+        {
+          "name": "Blend Mode Hue",
+          "keys": "Shift+Alt+U",
+          "official": "Blend mode Hue: Shift+Opt+U"
+        },
+        {
+          "name": "Blend Mode Saturation",
+          "keys": "Shift+Alt+T",
+          "official": "Blend mode Saturation: Shift+Opt+T"
+        },
+        {
+          "name": "Blend Mode Color",
+          "keys": "Shift+Alt+C",
+          "official": "Blend mode Color: Shift+Opt+C"
+        },
+        {
+          "name": "Blend Mode Luminosity",
+          "keys": "Shift+Alt+Y",
+          "official": "Blend mode Luminosity: Shift+Opt+Y"
+        },
+        {
+          "name": "Next Blend Mode",
+          "keys": "Shift+Equal",
+          "official": "Next Blend Mode: Shift+="
+        },
+        {
+          "name": "Previous Blend Mode",
+          "keys": "Shift+Minus",
+          "official": "Previous Blend Mode: Shift+-"
         }
       ]
     }

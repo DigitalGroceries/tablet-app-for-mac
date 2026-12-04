@@ -3,9 +3,10 @@
   "bundleIds": [
     "com.rawtherapee.RawTherapee"
   ],
-  "checked": "2026-12-03",
+  "checked": "2026-12-04",
   "sources": [
-    "https://rawpedia.rawtherapee.com/Keyboard_Shortcuts (Editor shortcuts; keys with Ctrl are left out because the page does not say what a Mac uses)"
+    "https://rawpedia.rawtherapee.com/Keyboard_Shortcuts (Editor shortcuts; keys with Ctrl are left out because the page does not say what a Mac uses)",
+    "https://rawpedia.rawtherapee.com/Keyboard_Shortcuts (Cross-Platform Shortcuts, all 102 rows, and Windows-Only Shortcuts, read 4 Dec 2026; the page states no Mac key for Ctrl, so Ctrl rows stay out; Alt is the Option key)"
   ],
   "groups": [
     {
@@ -19,7 +20,7 @@
         {
           "name": "Zoom Out",
           "keys": "Minus",
-          "official": "Zoom out: - or _"
+          "official": "Zoom out: - or _; also Decrease preview size: - (Editor); Decrease thumbnail size: - (File Browser)"
         },
         {
           "name": "Zoom 100%",
@@ -50,6 +51,86 @@
           "name": "Full Screen",
           "keys": "F11",
           "official": "Toggle full screen: F11"
+        },
+        {
+          "name": "Zoom to Fit",
+          "keys": "Alt+F",
+          "official": "Zoom to fit whole image: Alt+f"
+        },
+        {
+          "name": "Preview Background Color",
+          "keys": "D9",
+          "official": "Toggle background color of image preview: 9"
+        },
+        {
+          "name": "Clipped Shadows Indicator",
+          "keys": "Shift+Comma",
+          "official": "Toggle clipped shadows indicator: <"
+        },
+        {
+          "name": "Clipped Highlights Indicator",
+          "keys": "Shift+Period",
+          "official": "Toggle clipped highlights indicator: >"
+        },
+        {
+          "name": "Quick Info",
+          "keys": "I",
+          "official": "Toggle quick info (Exif info overlay): i (Editor); also Toggle thumbnail information: i (File Browser)"
+        },
+        {
+          "name": "Preview Red",
+          "keys": "R",
+          "official": "Toggle preview mode - red: r"
+        },
+        {
+          "name": "Preview Green",
+          "keys": "G",
+          "official": "Toggle preview mode - green: g"
+        },
+        {
+          "name": "Preview Blue",
+          "keys": "B",
+          "official": "Toggle preview mode - blue: b"
+        },
+        {
+          "name": "Preview Luminosity",
+          "keys": "V",
+          "official": "Toggle preview mode - luminosity: v"
+        },
+        {
+          "name": "Preview Focus Mask",
+          "keys": "Shift+F",
+          "official": "Toggle preview mode - focus mask: Shift+f"
+        },
+        {
+          "name": "Increase Preview Size",
+          "keys": "Add",
+          "official": "Increase preview size: + (Editor); also Increase thumbnail size: + (File Browser)"
+        },
+        {
+          "name": "Right Panel",
+          "keys": "Alt+L",
+          "official": "Toggle right panel visibility: Alt+l (File Browser, Editor)"
+        },
+        {
+          "name": "Filmstrip",
+          "keys": "Shift+L",
+          "official": "Toggle Filmstrip visibility: Shift+l (Filmstrip)"
+        },
+        {
+          "name": "Filmstrip Toolbar (resize)",
+          "keys": "T",
+          "official": "Toggle the visibility of the Filmstrip's toolbar and automatically resize: t"
+        },
+        {
+          "name": "Filmstrip Toolbar (no resize)",
+          "keys": "Shift+T",
+          "official": "Toggle the visibility of the Filmstrip's toolbar but do not automatically resize: Shift+t"
+        },
+        {
+          "name": "Right Panel and Filmstrip",
+          "keys": "Shift+Alt+L",
+          "official": "Toggle right panel and Filmstrip visibility: Alt+Shift+l (Editor)"
         }
       ]
     },
@@ -90,6 +171,251 @@
           "name": "Next Image",
           "keys": "F4",
           "official": "Next image: F4"
+        },
+        {
+          "name": "Rotate Left",
+          "keys": "LeftBracket",
+          "official": "Rotate open image left: [ (Editor); also Rotate selected thumbnail left: [ (File Browser)"
+        },
+        {
+          "name": "Rotate Right",
+          "keys": "RightBracket",
+          "official": "Rotate open image right: ] (Editor); also Rotate selected thumbnail right: ] (File Browser)"
+        },
+        {
+          "name": "Filmstrip Rotate Left",
+          "keys": "Alt+LeftBracket",
+          "official": "Rotate selected thumbnail left: Alt+[ (Filmstrip)"
+        },
+        {
+          "name": "Filmstrip Rotate Right",
+          "keys": "Alt+RightBracket",
+          "official": "Rotate selected thumbnail right: Alt+] (Filmstrip)"
+        },
+        {
+          "name": "Filmstrip Smaller Thumbnails",
+          "keys": "Alt+Minus",
+          "official": "Decrease thumbnail size: Alt+- (Filmstrip)"
+        },
+        {
+          "name": "Filmstrip Larger Thumbnails",
+          "keys": "Alt+Equal",
+          "official": "Increase thumbnail size: Alt++ (Filmstrip)"
+        },
+        {
+          "name": "Filmstrip Thumbnail Info",
+          "keys": "Alt+I",
+          "official": "Toggle thumbnail information: Alt+i (Filmstrip)"
+        },
+        {
+          "name": "Previous Image (from editor)",
+          "keys": "Shift+F3",
+          "official": "Navigate to the previous image relative to the image open in the Editor: Shift+F3"
+        },
+        {
+          "name": "Next Image (from editor)",
+          "keys": "Shift+F4",
+          "official": "Navigate to the next image relative to the image open in the Editor: Shift+F4"
+        },
+        {
+          "name": "Sync Filmstrip, Clear Filters",
+          "keys": "X",
+          "official": "Synchronize the Filmstrip with the Editor (clears filters): x (Filmstrip)"
+        },
+        {
+          "name": "Sync Filmstrip, Keep Filters",
+          "keys": "Y",
+          "official": "Synchronize the Filmstrip with the Editor (keeps filters): y (Filmstrip)"
+        },
+        {
+          "name": "Reset Path Box, Clear Find",
+          "keys": "Escape",
+          "official": "Resets Browse Path box to current directory. Clears Find box: Esc (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Reset Path Box, Defocus",
+          "keys": "Shift+Escape",
+          "official": "Resets Browse Path box to current directory. Does not clear Find box: Shift+Esc"
+        }
+      ]
+    },
+    {
+      "group": "Tabs",
+      "actions": [
+        {
+          "name": "Exposure Tab",
+          "keys": "Alt+E",
+          "official": "Switch to Exposure tab: Alt+e (Editor, File Browser)"
+        },
+        {
+          "name": "Detail Tab",
+          "keys": "Alt+D",
+          "official": "Switch to Detail tab: Alt+d (Editor, File Browser)"
+        },
+        {
+          "name": "Color Tab",
+          "keys": "Alt+C",
+          "official": "Switch to Color tab: Alt+c (Editor, File Browser)"
+        },
+        {
+          "name": "Advanced Tab",
+          "keys": "Alt+A",
+          "official": "Switch to Advanced tab: Alt+a (Editor, File Browser)"
+        },
+        {
+          "name": "Transform Tab",
+          "keys": "Alt+T",
+          "official": "Switch to Transform tab: Alt+t (Editor, File Browser)"
+        },
+        {
+          "name": "Raw Tab",
+          "keys": "Alt+R",
+          "official": "Switch to Raw tab: Alt+r (Editor, File Browser)"
+        },
+        {
+          "name": "Metadata Tab",
+          "keys": "Alt+M",
+          "official": "Switch to Metadata tab: Alt+m (Editor)"
+        }
+      ]
+    },
+    {
+      "group": "Edit",
+      "actions": [
+        {
+          "name": "Add Snapshot",
+          "keys": "Alt+S",
+          "official": "Add a snapshot: Alt+s"
+        },
+        {
+          "name": "Rename File",
+          "keys": "F2",
+          "official": "Rename file: F2 (File Browser/Filmstrip)"
+        }
+      ]
+    },
+    {
+      "group": "Rating and labels",
+      "actions": [
+        {
+          "name": "Rate 1 Star",
+          "keys": "Shift+D1",
+          "official": "Rank selected thumbnails with 1 star: Shift+1 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Rate 2 Stars",
+          "keys": "Shift+D2",
+          "official": "Rank selected thumbnails with 2 stars: Shift+2 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Rate 3 Stars",
+          "keys": "Shift+D3",
+          "official": "Rank selected thumbnails with 3 stars: Shift+3 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Rate 4 Stars",
+          "keys": "Shift+D4",
+          "official": "Rank selected thumbnails with 4 stars: Shift+4 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Rate 5 Stars",
+          "keys": "Shift+D5",
+          "official": "Rank selected thumbnails with 5 stars: Shift+5 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Remove Rating",
+          "keys": "Shift+D0",
+          "official": "Un-rank selected thumbnails: Shift+0 (File Browser/Filmstrip)"
+        }
+      ]
+    },
+    {
+      "group": "Filters",
+      "actions": [
+        {
+          "name": "Filter Unrated",
+          "keys": "D0",
+          "official": "Toggle filter for images without a rating: 0 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Filter 1 Star",
+          "keys": "D1",
+          "official": "Toggle filter for images with a specific rating (1): 1 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Filter 2 Stars",
+          "keys": "D2",
+          "official": "Toggle filter for images with a specific rating (2): 2 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Filter 3 Stars",
+          "keys": "D3",
+          "official": "Toggle filter for images with a specific rating (3): 3 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Filter 4 Stars",
+          "keys": "D4",
+          "official": "Toggle filter for images with a specific rating (4): 4 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Filter 5 Stars",
+          "keys": "D5",
+          "official": "Toggle filter for images with a specific rating (5): 5 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Filter Not Edited",
+          "keys": "D6",
+          "official": "Toggle filter for not edited images: 6 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Filter Edited",
+          "keys": "D7",
+          "official": "Toggle filter for edited images: 7 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Filter No Color Label",
+          "keys": "Alt+D0",
+          "official": "Toggle filter for images without a color label: Alt+0 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Filter Color Label 1",
+          "keys": "Alt+D1",
+          "official": "Toggle filter for images with a specific color label (1): Alt+1 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Filter Color Label 2",
+          "keys": "Alt+D2",
+          "official": "Toggle filter for images with a specific color label (2): Alt+2 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Filter Color Label 3",
+          "keys": "Alt+D3",
+          "official": "Toggle filter for images with a specific color label (3): Alt+3 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Filter Color Label 4",
+          "keys": "Alt+D4",
+          "official": "Toggle filter for images with a specific color label (4): Alt+4 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Filter Color Label 5",
+          "keys": "Alt+D5",
+          "official": "Toggle filter for images with a specific color label (5): Alt+5 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Filter Not Saved",
+          "keys": "Alt+D6",
+          "official": "Toggle filter for images that were not saved: Alt+6 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Filter Saved",
+          "keys": "Alt+D7",
+          "official": "Toggle filter for images that were saved: Alt+7 (File Browser/Filmstrip)"
+        },
+        {
+          "name": "Clear All Filters",
+          "keys": "D",
+          "official": "Clear all filters (ratings, color labels, (not)edited, (not)saved): d (File Browser/Filmstrip)"
         }
       ]
     }

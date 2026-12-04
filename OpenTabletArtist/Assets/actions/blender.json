@@ -1,398 +1,1316 @@
 {
-  "app": "Blender",
-  "bundleIds": [
-    "org.blenderfoundation.blender"
-  ],
-  "checked": "2026-12-04",
-  "sources": [
-    "Team/Tablet App for Mac/Blender Defaults/ (Blender's own default keymap blender_default.py with default preferences; github.com/blender/blender commit 18b3643, 4 Dec 2026)",
-    "https://github.com/blender/blender/blob/main/scripts/modules/bl_keymap_utils/platform_helpers.py (on a Mac every Ctrl shortcut also works with Cmd, except plain Ctrl with H, M, Space, W, `, . or Tab)"
-  ],
-  "groups": [
+ "app": "Blender",
+ "bundleIds": [
+  "org.blenderfoundation.blender"
+ ],
+ "checked": "2026-12-04",
+ "sources": [
+  "Team/Tablet App for Mac/Blender Defaults/ (Blender's own default keymap blender_default.py with default preferences; github.com/blender/blender commit 18b3643, 4 Dec 2026)",
+  "https://github.com/blender/blender/blob/main/scripts/modules/bl_keymap_utils/platform_helpers.py (on a Mac every Ctrl shortcut also works with Cmd, except plain Ctrl with H, M, Space, W, `, . or Tab)",
+  "https://github.com/blender/blender/blob/18b36431d843eb8b3ed8e3d0ced75a876f33b96d/scripts/presets/keyconfig/keymap_data/blender_default.py (Blender's own default keymap, read as text: km_window, km_screen, km_view3d_generic, km_view3d, km_object_mode, km_object_non_modal, km_edit_mesh, km_sculpt, km_image_paint, km_vertex_paint, km_weight_paint, km_grease_pencil_paint_mode, km_frames, km_animation, km_markers, km_dopesheet_generic, km_image_generic, km_image)",
+  "https://github.com/blender/blender/blob/18b36431d843eb8b3ed8e3d0ced75a876f33b96d/scripts/presets/keyconfig/Blender.py (default preferences: Left-click select, Spacebar = Play, tool keys immediate, not legacy)",
+  "https://github.com/blender/blender/tree/18b36431d843eb8b3ed8e3d0ced75a876f33b96d/source/blender/editors (operator names, ot->name) and scripts/startup (menu and Python operator labels)"
+ ],
+ "groups": [
+  {
+   "group": "Edit",
+   "actions": [
     {
-      "group": "Edit",
-      "actions": [
-        {
-          "name": "Undo",
-          "keys": "Cmd+Z",
-          "official": "Undo (Cmd+Z)"
-        },
-        {
-          "name": "Redo",
-          "keys": "Shift+Cmd+Z",
-          "official": "Redo (Shift+Cmd+Z)"
-        },
-        {
-          "name": "Undo History",
-          "keys": "Alt+Cmd+Z",
-          "official": "Undo History (Opt+Cmd+Z)"
-        },
-        {
-          "name": "Repeat Last",
-          "keys": "Shift+R",
-          "official": "Repeat Last (Shift+R)"
-        },
-        {
-          "name": "Adjust Last Operation",
-          "keys": "F9",
-          "official": "Adjust Last Operation (F9)"
-        },
-        {
-          "name": "Menu Search",
-          "keys": "F3",
-          "official": "Menu Search (F3)"
-        },
-        {
-          "name": "Copy Objects",
-          "keys": "Cmd+C",
-          "official": "Copy Objects (Cmd+C)"
-        },
-        {
-          "name": "Paste Objects",
-          "keys": "Cmd+V",
-          "official": "Paste Objects (Cmd+V)"
-        }
-      ]
+     "name": "Copy Objects / Strokes",
+     "keys": "Cmd+C",
+     "official": "Copy Objects; Grease Pencil Draw: Copy Strokes (Cmd+C)"
     },
     {
-      "group": "Object",
-      "actions": [
-        {
-          "name": "Toggle Edit Mode",
-          "keys": "Tab",
-          "official": "Toggle Edit Mode (Tab)"
-        },
-        {
-          "name": "Mode Pie Menu",
-          "keys": "Ctrl+Tab",
-          "official": "Mode Pie Menu (Ctrl+Tab)"
-        },
-        {
-          "name": "Move / Sculpt Grab",
-          "keys": "G",
-          "official": "Move / Sculpt Grab (G)"
-        },
-        {
-          "name": "Rotate",
-          "keys": "R",
-          "official": "Rotate (R)"
-        },
-        {
-          "name": "Scale / Sculpt Smooth",
-          "keys": "S",
-          "official": "Scale / Sculpt Smooth (S)"
-        },
-        {
-          "name": "Add Menu",
-          "keys": "Shift+A",
-          "official": "Add Menu (Shift+A)"
-        },
-        {
-          "name": "Duplicate",
-          "keys": "Shift+D",
-          "official": "Duplicate (Shift+D)"
-        },
-        {
-          "name": "Duplicate Linked",
-          "keys": "Alt+D",
-          "official": "Duplicate Linked (Opt+D)"
-        },
-        {
-          "name": "Delete",
-          "keys": "X",
-          "official": "Delete (X)"
-        },
-        {
-          "name": "Join",
-          "keys": "Cmd+J",
-          "official": "Join (Cmd+J)"
-        },
-        {
-          "name": "Apply Menu",
-          "keys": "Cmd+A",
-          "official": "Apply Menu (Cmd+A)"
-        },
-        {
-          "name": "Parent",
-          "keys": "Cmd+P",
-          "official": "Parent (Cmd+P)"
-        },
-        {
-          "name": "Snap Pie Menu",
-          "keys": "Shift+S",
-          "official": "Snap Pie Menu (Shift+S)"
-        },
-        {
-          "name": "Hide",
-          "keys": "H",
-          "official": "Hide (H)"
-        },
-        {
-          "name": "Show Hidden",
-          "keys": "Alt+H",
-          "official": "Show Hidden (Opt+H)"
-        },
-        {
-          "name": "Move to Collection / Sculpt Mask",
-          "keys": "M",
-          "official": "Move to Collection / Sculpt Mask (M)"
-        },
-        {
-          "name": "Insert Keyframe / Sculpt Inflate",
-          "keys": "I",
-          "official": "Insert Keyframe / Sculpt Inflate (I)"
-        },
-        {
-          "name": "Clear Location",
-          "keys": "Alt+G",
-          "official": "Clear Location (Opt+G)"
-        },
-        {
-          "name": "Clear Rotation",
-          "keys": "Alt+R",
-          "official": "Clear Rotation (Opt+R)"
-        },
-        {
-          "name": "Clear Scale",
-          "keys": "Alt+S",
-          "official": "Clear Scale (Opt+S)"
-        }
-      ]
+     "name": "Batch Rename",
+     "keys": "Cmd+F2",
+     "official": "Batch Rename (Cmd+F2)"
     },
     {
-      "group": "Select",
-      "actions": [
-        {
-          "name": "Select All",
-          "keys": "A",
-          "official": "Select All (A)"
-        },
-        {
-          "name": "Select None",
-          "keys": "Alt+A",
-          "official": "Select None (Opt+A)"
-        },
-        {
-          "name": "Invert Selection / Sculpt Invert Mask",
-          "keys": "Cmd+I",
-          "official": "Invert Selection / Sculpt Invert Mask (Cmd+I)"
-        },
-        {
-          "name": "Box Select",
-          "keys": "B",
-          "official": "Box Select (B)"
-        },
-        {
-          "name": "Circle Select / Sculpt Clay Strips",
-          "keys": "C",
-          "official": "Circle Select / Sculpt Clay Strips (C)"
-        },
-        {
-          "name": "Select Linked",
-          "keys": "Shift+L",
-          "official": "Select Linked (Shift+L)"
-        }
-      ]
+     "name": "Paste Objects / Vertex Menu",
+     "keys": "Cmd+V",
+     "official": "Paste Objects; Edit Mesh: Vertex menu; Grease Pencil Draw: Paste Strokes (Cmd+V)"
     },
     {
-      "group": "Sculpt",
-      "actions": [
-        {
-          "name": "Brush Size",
-          "keys": "F",
-          "official": "Brush Size (F)"
-        },
-        {
-          "name": "Brush Strength",
-          "keys": "Shift+F",
-          "official": "Brush Strength (Shift+F)"
-        },
-        {
-          "name": "Draw brush (Sculpt)",
-          "keys": "V",
-          "official": "Draw brush (Sculpt) (V)"
-        },
-        {
-          "name": "Pinch / Magnify brush (Sculpt)",
-          "keys": "P",
-          "official": "Pinch / Magnify brush (Sculpt) (P)"
-        },
-        {
-          "name": "Keying Menu / Sculpt Snake Hook",
-          "keys": "K",
-          "official": "Keying Menu / Sculpt Snake Hook (K)"
-        },
-        {
-          "name": "Clear Mask (Sculpt)",
-          "keys": "Alt+M",
-          "official": "Clear Mask (Sculpt) (Opt+M)"
-        },
-        {
-          "name": "Voxel Remesh (Sculpt)",
-          "keys": "Cmd+R",
-          "official": "Voxel Remesh (Sculpt) (Cmd+R)"
-        }
-      ]
+     "name": "Undo",
+     "keys": "Cmd+Z",
+     "official": "Undo (Cmd+Z)"
     },
     {
-      "group": "View",
-      "actions": [
-        {
-          "name": "Frame Selected",
-          "keys": "Decimal",
-          "official": "Frame Selected (Numpad .)"
-        },
-        {
-          "name": "Frame All",
-          "keys": "Home",
-          "official": "Frame All (Home)"
-        },
-        {
-          "name": "Center Cursor and Frame All",
-          "keys": "Shift+C",
-          "official": "Center Cursor and Frame All (Shift+C)"
-        },
-        {
-          "name": "Camera View",
-          "keys": "Keypad0",
-          "official": "Camera View (Numpad 0)"
-        },
-        {
-          "name": "Front View",
-          "keys": "Keypad1",
-          "official": "Front View (Numpad 1)"
-        },
-        {
-          "name": "Back View",
-          "keys": "Cmd+Keypad1",
-          "official": "Back View (Cmd+Numpad 1)"
-        },
-        {
-          "name": "Right View",
-          "keys": "Keypad3",
-          "official": "Right View (Numpad 3)"
-        },
-        {
-          "name": "Left View",
-          "keys": "Cmd+Keypad3",
-          "official": "Left View (Cmd+Numpad 3)"
-        },
-        {
-          "name": "Top View",
-          "keys": "Keypad7",
-          "official": "Top View (Numpad 7)"
-        },
-        {
-          "name": "Bottom View",
-          "keys": "Cmd+Keypad7",
-          "official": "Bottom View (Cmd+Numpad 7)"
-        },
-        {
-          "name": "Perspective / Orthographic",
-          "keys": "Keypad5",
-          "official": "Perspective / Orthographic (Numpad 5)"
-        },
-        {
-          "name": "Orbit Left",
-          "keys": "Keypad4",
-          "official": "Orbit Left (Numpad 4)"
-        },
-        {
-          "name": "Orbit Right",
-          "keys": "Keypad6",
-          "official": "Orbit Right (Numpad 6)"
-        },
-        {
-          "name": "Orbit Up",
-          "keys": "Keypad8",
-          "official": "Orbit Up (Numpad 8)"
-        },
-        {
-          "name": "Orbit Down",
-          "keys": "Keypad2",
-          "official": "Orbit Down (Numpad 2)"
-        },
-        {
-          "name": "Local View",
-          "keys": "Divide",
-          "official": "Local View (Numpad /)"
-        },
-        {
-          "name": "Shading Pie Menu",
-          "keys": "Z",
-          "official": "Shading Pie Menu (Z)"
-        },
-        {
-          "name": "Toggle Wireframe",
-          "keys": "Shift+Z",
-          "official": "Toggle Wireframe (Shift+Z)"
-        },
-        {
-          "name": "Toggle X-Ray",
-          "keys": "Alt+Z",
-          "official": "Toggle X-Ray (Opt+Z)"
-        },
-        {
-          "name": "Toolbar",
-          "keys": "T",
-          "official": "Toolbar (T)"
-        },
-        {
-          "name": "Sidebar",
-          "keys": "N",
-          "official": "Sidebar (N)"
-        },
-        {
-          "name": "Fly / Walk Navigation",
-          "keys": "Shift+Grave",
-          "official": "Fly / Walk Navigation (Shift+`)"
-        },
-        {
-          "name": "Pivot Point Pie Menu",
-          "keys": "Period",
-          "official": "Pivot Point Pie Menu (.)"
-        },
-        {
-          "name": "Orientation Pie Menu",
-          "keys": "Comma",
-          "official": "Orientation Pie Menu (,)"
-        }
-      ]
+     "name": "Cancel / Stop Playback",
+     "keys": "Escape",
+     "official": "File Browser: Cancel; Render view: Cancel; Timeline: Cancel animation playback (Esc)"
     },
     {
-      "group": "File",
-      "actions": [
-        {
-          "name": "Save",
-          "keys": "Cmd+S",
-          "official": "Save (Cmd+S)"
-        },
-        {
-          "name": "Save As",
-          "keys": "Shift+Cmd+S",
-          "official": "Save As (Shift+Cmd+S)"
-        },
-        {
-          "name": "Save Incremental",
-          "keys": "Alt+Cmd+S",
-          "official": "Save Incremental (Opt+Cmd+S)"
-        },
-        {
-          "name": "Open",
-          "keys": "Cmd+O",
-          "official": "Open (Cmd+O)"
-        },
-        {
-          "name": "Render Image",
-          "keys": "F12",
-          "official": "Render Image (F12)"
-        },
-        {
-          "name": "View Render",
-          "keys": "F11",
-          "official": "View Render (F11)"
-        }
-      ]
+     "name": "Rename Active Item / Rename Marker",
+     "keys": "F2",
+     "official": "Rename Active Item; Markers: Rename Marker (F2)"
+    },
+    {
+     "name": "Menu Search",
+     "keys": "F3",
+     "official": "Menu Search (F3)"
+    },
+    {
+     "name": "Adjust Last Operation",
+     "keys": "F9",
+     "official": "Adjust Last Operation (F9)"
+    },
+    {
+     "name": "Redo",
+     "keys": "Shift+Cmd+Z",
+     "official": "Redo (Shift+Cmd+Z)"
+    },
+    {
+     "name": "Repeat Last",
+     "keys": "Shift+R",
+     "official": "Repeat Last (Shift+R)"
     }
-  ]
+   ]
+  },
+  {
+   "group": "Object",
+   "actions": [
+    {
+     "name": "Remove from Collection / Vertex Group",
+     "keys": "Alt+Cmd+G",
+     "official": "Object: Remove from Collection; Edit Mesh: Remove from Vertex Group (Opt+Cmd+G)"
+    },
+    {
+     "name": "Duplicate Linked / Rip Edge",
+     "keys": "Alt+D",
+     "official": "Object: Duplicate Linked; Edit Mesh: Rip Edge (extend vertices) (Opt+D)"
+    },
+    {
+     "name": "Clear Location",
+     "keys": "Alt+G",
+     "official": "Clear Location (Opt+G)"
+    },
+    {
+     "name": "Show Hidden",
+     "keys": "Alt+H",
+     "official": "Show Hidden (reveal) (Opt+H)"
+    },
+    {
+     "name": "Delete Keyframe / Delete GP Frame",
+     "keys": "Alt+I",
+     "official": "Object: Delete Keyframe; Grease Pencil Draw: Delete Frame menu (Opt+I)"
+    },
+    {
+     "name": "Clear Parent / Clear Preview Range",
+     "keys": "Alt+P",
+     "official": "Object: Clear Parent; Timeline: Clear Preview Range (Opt+P)"
+    },
+    {
+     "name": "Transfer Mode",
+     "keys": "Alt+Q",
+     "official": "Transfer Mode (Opt+Q)"
+    },
+    {
+     "name": "Clear Rotation / Reload Image",
+     "keys": "Alt+R",
+     "official": "Clear Rotation; Image Editor: Reload Image (Opt+R)"
+    },
+    {
+     "name": "Clear Scale / Shrink/Fatten / Save Image",
+     "keys": "Alt+S",
+     "official": "Clear Scale; Edit Mesh: Shrink/Fatten; Image Editor: Save Image (Opt+S)"
+    },
+    {
+     "name": "Apply Menu / Skin Resize",
+     "keys": "Cmd+A",
+     "official": "Object: Apply menu; Edit Mesh: Skin Resize (Cmd+A)"
+    },
+    {
+     "name": "Subdivision Level 0",
+     "keys": "Cmd+D0",
+     "official": "Subdivision Set: level 0 (Object and Sculpt) (Cmd+0)"
+    },
+    {
+     "name": "Subdivision Level 1 / Vertex Expand",
+     "keys": "Cmd+D1",
+     "official": "Subdivision Set: level 1; Edit Mesh: Vertex select mode (expand) (Cmd+1)"
+    },
+    {
+     "name": "Subdivision Level 2 / Edge Expand",
+     "keys": "Cmd+D2",
+     "official": "Subdivision Set: level 2; Edit Mesh: Edge select mode (expand) (Cmd+2)"
+    },
+    {
+     "name": "Subdivision Level 3 / Face Expand",
+     "keys": "Cmd+D3",
+     "official": "Subdivision Set: level 3; Edit Mesh: Face select mode (expand) (Cmd+3)"
+    },
+    {
+     "name": "Subdivision Level 4",
+     "keys": "Cmd+D4",
+     "official": "Subdivision Set: level 4 (Object and Sculpt) (Cmd+4)"
+    },
+    {
+     "name": "Subdivision Level 5",
+     "keys": "Cmd+D5",
+     "official": "Subdivision Set: level 5 (Object and Sculpt) (Cmd+5)"
+    },
+    {
+     "name": "New Collection / Vertex Groups Menu",
+     "keys": "Cmd+G",
+     "official": "Object: Create New Collection; Edit Mesh: Vertex Groups menu (Cmd+G)"
+    },
+    {
+     "name": "Join",
+     "keys": "Cmd+J",
+     "official": "Join (Cmd+J)"
+    },
+    {
+     "name": "Link/Transfer Data / Select Linked",
+     "keys": "Cmd+L",
+     "official": "Object: Link/Transfer Data menu; Edit Mesh: Select Linked All (Cmd+L)"
+    },
+    {
+     "name": "Parent / Vertex Parent",
+     "keys": "Cmd+P",
+     "official": "Object: Parent; Edit Mesh: Make Vertex Parent (Cmd+P)"
+    },
+    {
+     "name": "Hide Collection / Hooks Menu",
+     "keys": "Ctrl+H",
+     "official": "Object: Hide Other Collections; Edit Mesh: Hooks menu (Ctrl+H)"
+    },
+    {
+     "name": "Mirror",
+     "keys": "Ctrl+M",
+     "official": "Mirror (Ctrl+M)"
+    },
+    {
+     "name": "Affect Only Origins",
+     "keys": "Ctrl+Period",
+     "official": "Object: Affect Only Origins on/off (Ctrl+.)"
+    },
+    {
+     "name": "Mode Pie Menu / Next Properties Tab",
+     "keys": "Ctrl+Tab",
+     "official": "3D View: Mode pie menu; Properties: Cycle Space Context (next tab); Dope Sheet: switch to Graph Editor (Ctrl+Tab)"
+    },
+    {
+     "name": "Delete (Delete key)",
+     "keys": "Delete",
+     "official": "Delete (no confirmation); Edit Mesh: Delete menu; Grease Pencil Draw: Delete menu; Markers: Delete (Delete)"
+    },
+    {
+     "name": "Move / Sculpt Grab",
+     "keys": "G",
+     "official": "Move; Sculpt: Grab brush; Markers: Move marker (G)"
+    },
+    {
+     "name": "Hide / Hide Face Set",
+     "keys": "H",
+     "official": "Hide; Sculpt: Hide active Face Set; Grease Pencil Draw: Hide layer (H)"
+    },
+    {
+     "name": "Insert Keyframe / Inset / Inflate",
+     "keys": "I",
+     "official": "Object: Insert Keyframe; Edit Mesh: Inset Faces; Sculpt: Inflate/Deflate brush; Grease Pencil Draw: Animation menu (I)"
+    },
+    {
+     "name": "Keyframe Menu / Knife / Snake Hook",
+     "keys": "K",
+     "official": "Object: Insert Keyframe menu; Edit Mesh: Knife; Sculpt: Snake Hook brush; Weight Paint: Vertex Group Locks pie (K)"
+    },
+    {
+     "name": "Move to Collection / Merge / Mask Brush",
+     "keys": "M",
+     "official": "Object: Move to Collection; Edit Mesh: Merge menu; Sculpt: Mask brush; Markers: Add Marker (M)"
+    },
+    {
+     "name": "Proportional Editing",
+     "keys": "O",
+     "official": "Proportional Editing on/off (O)"
+    },
+    {
+     "name": "Rotate / Voxel Size",
+     "keys": "R",
+     "official": "Rotate; Sculpt: Voxel Size / Dyntopo Detail Size (R)"
+    },
+    {
+     "name": "Scale / Sculpt Smooth",
+     "keys": "S",
+     "official": "Scale; Sculpt: Smooth brush (S)"
+    },
+    {
+     "name": "Add Menu / Expand Mask / Gradient",
+     "keys": "Shift+A",
+     "official": "Add menu; Sculpt: Expand Mask; Weight Paint: Linear Gradient (Shift+A)"
+    },
+    {
+     "name": "Remove from All Collections",
+     "keys": "Shift+Alt+Cmd+G",
+     "official": "Remove from All Collections (Opt+Shift+Cmd+G)"
+    },
+    {
+     "name": "Remove Selected from Active Collection",
+     "keys": "Shift+Alt+G",
+     "official": "Remove Selected from Active Collection (Opt+Shift+G)"
+    },
+    {
+     "name": "Add Selected to Active Collection",
+     "keys": "Shift+Cmd+G",
+     "official": "Add Selected to Active Object's Collection (Shift+Cmd+G)"
+    },
+    {
+     "name": "Duplicate",
+     "keys": "Shift+D",
+     "official": "Duplicate; Markers: Duplicate marker (Shift+D)"
+    },
+    {
+     "name": "Delete Globally / Delete All GP Frames",
+     "keys": "Shift+Delete",
+     "official": "Object: Delete Globally; Grease Pencil Draw: Delete Frame (all layers) (Shift+Delete)"
+    },
+    {
+     "name": "Hide Unselected / Face Set Visibility",
+     "keys": "Shift+H",
+     "official": "Hide Unselected; Sculpt: Face Set visibility toggle; Grease Pencil Draw: Hide other layers (Shift+H)"
+    },
+    {
+     "name": "Keying Set / Knife (Selected Only)",
+     "keys": "Shift+K",
+     "official": "Object: Set Active Keying Set; Edit Mesh: Knife on selected only (Shift+K)"
+    },
+    {
+     "name": "Link to Collection",
+     "keys": "Shift+M",
+     "official": "Link to Collection (Shift+M)"
+    },
+    {
+     "name": "Proportional Falloff Pie",
+     "keys": "Shift+O",
+     "official": "Proportional Editing Falloff pie menu (Shift+O)"
+    },
+    {
+     "name": "Snap Pie Menu / Stabilize Stroke",
+     "keys": "Shift+S",
+     "official": "Snap pie menu; Sculpt and paint modes: Stabilize Stroke on/off (Shift+S)"
+    },
+    {
+     "name": "Look at Surface / Scrape-Fill Brush",
+     "keys": "Shift+T",
+     "official": "Object: Look at Surface (track to axis target); Sculpt: Scrape/Fill brush (Shift+T)"
+    },
+    {
+     "name": "Delete Globally / Sample Color",
+     "keys": "Shift+X",
+     "official": "Object: Delete Globally; Sculpt and paint modes: Sample Color; Weight Paint: Sample Weight (Shift+X)"
+    },
+    {
+     "name": "Toggle Edit Mode",
+     "keys": "Tab",
+     "official": "Toggle Edit Mode (3D View and Image Editor) (Tab)"
+    },
+    {
+     "name": "Delete / Swap Colors",
+     "keys": "X",
+     "official": "Delete; Edit Mesh: Delete menu; Sculpt and paint modes: Swap Colors; Markers: Delete (X)"
+    }
+   ]
+  },
+  {
+   "group": "Select",
+   "actions": [
+    {
+     "name": "Select All / Sculpt Mask Pie",
+     "keys": "A",
+     "official": "Select All; Sculpt: Mask Edit pie menu (A)"
+    },
+    {
+     "name": "Select None / Auto-Masking Pie",
+     "keys": "Alt+A",
+     "official": "Select None; Sculpt and paint modes: Auto-Masking pie menu (Opt+A)"
+    },
+    {
+     "name": "Box Select / Box Mask / Box Erase",
+     "keys": "B",
+     "official": "Box Select; Sculpt: Box Mask; Grease Pencil Draw: Box Erase; Markers: Box Select (B)"
+    },
+    {
+     "name": "Circle Select / Sculpt Clay Strips",
+     "keys": "C",
+     "official": "Circle Select; Sculpt: Clay Strips brush (C)"
+    },
+    {
+     "name": "Select More",
+     "keys": "Cmd+Add",
+     "official": "Select More (Cmd+Numpad +)"
+    },
+    {
+     "name": "Invert Selection / Sculpt Invert Mask",
+     "keys": "Cmd+I",
+     "official": "Invert Selection; Sculpt: Invert Mask (Cmd+I)"
+    },
+    {
+     "name": "Select Less",
+     "keys": "Cmd+Subtract",
+     "official": "Select Less (Cmd+Numpad -)"
+    },
+    {
+     "name": "Select Linked under Cursor",
+     "keys": "L",
+     "official": "Edit Mesh: Select Linked (pick) (L)"
+    },
+    {
+     "name": "Select Parent / Smaller Brush",
+     "keys": "LeftBracket",
+     "official": "Object: Select Parent; Sculpt and paint modes: brush size smaller; Markers: select markers before frame ([)"
+    },
+    {
+     "name": "Select Child / Larger Brush",
+     "keys": "RightBracket",
+     "official": "Object: Select Child; Sculpt and paint modes: brush size larger; Markers: select markers after frame (])"
+    },
+    {
+     "name": "Select Next Active",
+     "keys": "Shift+Cmd+Add",
+     "official": "Edit Mesh: Select Next Active (Shift+Cmd+Numpad +)"
+    },
+    {
+     "name": "Select Previous Active",
+     "keys": "Shift+Cmd+Subtract",
+     "official": "Edit Mesh: Select Previous Active (Shift+Cmd+Numpad -)"
+    },
+    {
+     "name": "Select Grouped / Select Similar",
+     "keys": "Shift+G",
+     "official": "Object: Select Grouped; Edit Mesh: Select Similar (Shift+G)"
+    },
+    {
+     "name": "Select Linked",
+     "keys": "Shift+L",
+     "official": "Select Linked; Edit Mesh: Deselect Linked under cursor (Shift+L)"
+    },
+    {
+     "name": "Extend Selection to Parent",
+     "keys": "Shift+LeftBracket",
+     "official": "Object: Select Parent (extend) (Shift+[)"
+    },
+    {
+     "name": "Extend Selection to Child",
+     "keys": "Shift+RightBracket",
+     "official": "Object: Select Child (extend) (Shift+])"
+    },
+    {
+     "name": "Cycle Selection Tools",
+     "keys": "W",
+     "official": "Select Box tool, press again to cycle select tools; Grease Pencil Draw: Lasso Select tool (W)"
+    }
+   ]
+  },
+  {
+   "group": "Edit Mesh",
+   "actions": [
+    {
+     "name": "Extrude Menu / Stroke Method",
+     "keys": "Alt+E",
+     "official": "Edit Mesh: Extrude menu; Sculpt and paint modes: Stroke Method menu (Opt+E)"
+    },
+    {
+     "name": "Fill",
+     "keys": "Alt+F",
+     "official": "Fill (Opt+F)"
+    },
+    {
+     "name": "Tris to Quads / Previous Render Slot",
+     "keys": "Alt+J",
+     "official": "Edit Mesh: Triangles to Quads; Image Editor: previous Render Slot (Opt+J)"
+    },
+    {
+     "name": "Point Normals to Target",
+     "keys": "Alt+L",
+     "official": "Point Normals to Target (Opt+L)"
+    },
+    {
+     "name": "Normals Menu / New Image",
+     "keys": "Alt+N",
+     "official": "Edit Mesh: Normals menu; Image Editor: New Image (Opt+N)"
+    },
+    {
+     "name": "Connected Proportional / Open Image",
+     "keys": "Alt+O",
+     "official": "Edit Mesh: Connected Only proportional editing on/off; Image Editor: Open Image (Opt+O)"
+    },
+    {
+     "name": "Rip Fill",
+     "keys": "Alt+V",
+     "official": "Rip Fill (Opt+V)"
+    },
+    {
+     "name": "Dissolve Selection",
+     "keys": "Cmd+Delete",
+     "official": "Dissolve Selection (Cmd+Delete)"
+    },
+    {
+     "name": "Face Menu / Brush Angle / Weight",
+     "keys": "Cmd+F",
+     "official": "Edit Mesh: Face menu; Sculpt and paint modes: brush texture angle; Weight Paint: Weight (Cmd+F)"
+    },
+    {
+     "name": "Loop Cut / Voxel Remesh / Detail Fill",
+     "keys": "Cmd+R",
+     "official": "Edit Mesh: Loop Cut and Slide; Sculpt: Voxel Remesh or Detail Flood Fill; Image Editor: Open Cached Render (Cmd+R)"
+    },
+    {
+     "name": "Triangulate Faces / Show Seconds",
+     "keys": "Cmd+T",
+     "official": "Edit Mesh: Triangulate Faces; Timeline: Show Seconds on/off (Cmd+T)"
+    },
+    {
+     "name": "Dissolve / Fill Color / Set Weight",
+     "keys": "Cmd+X",
+     "official": "Edit Mesh: Dissolve Selection; Sculpt: Fill with color; Vertex Paint: Set Vertex Colors; Weight Paint: Set Weight (Cmd+X)"
+    },
+    {
+     "name": "Vertex Mode / Face Mask / Render Slot 1",
+     "keys": "D1",
+     "official": "Edit Mesh: Vertex select mode; paint modes: Face Selection masking; Image Editor: Render Slot 1 (1)"
+    },
+    {
+     "name": "Edge Mode / Vertex Mask / Render Slot 2",
+     "keys": "D2",
+     "official": "Edit Mesh: Edge select mode; Vertex/Weight Paint: Vertex Selection masking; Image Editor: Render Slot 2 (2)"
+    },
+    {
+     "name": "Face Mode / Bone Select / Render Slot 3",
+     "keys": "D3",
+     "official": "Edit Mesh: Face select mode; Weight Paint: Bone Selection; Image Editor: Render Slot 3 (3)"
+    },
+    {
+     "name": "Extrude",
+     "keys": "E",
+     "official": "Extrude and Move on Normals (E)"
+    },
+    {
+     "name": "Connect Vertex Path / Next Render Slot",
+     "keys": "J",
+     "official": "Edit Mesh: Connect Vertex Path; Image Editor: next Render Slot (J)"
+    },
+    {
+     "name": "Shear",
+     "keys": "Shift+Alt+Cmd+S",
+     "official": "Shear (Opt+Shift+Cmd+S)"
+    },
+    {
+     "name": "To Sphere / Save Image As",
+     "keys": "Shift+Alt+S",
+     "official": "To Sphere; Image Editor: Save As (Opt+Shift+S)"
+    },
+    {
+     "name": "Bevel Vertices",
+     "keys": "Shift+Cmd+B",
+     "official": "Bevel Vertices (Shift+Cmd+B)"
+    },
+    {
+     "name": "Vertex Mode (Extend + Expand)",
+     "keys": "Shift+Cmd+D1",
+     "official": "Vertex select mode (extend and expand) (Shift+Cmd+1)"
+    },
+    {
+     "name": "Edge Mode (Extend + Expand)",
+     "keys": "Shift+Cmd+D2",
+     "official": "Edge select mode (extend and expand) (Shift+Cmd+2)"
+    },
+    {
+     "name": "Face Mode (Extend + Expand)",
+     "keys": "Shift+Cmd+D3",
+     "official": "Face select mode (extend and expand) (Shift+Cmd+3)"
+    },
+    {
+     "name": "Select Mirror / Merge Layer",
+     "keys": "Shift+Cmd+M",
+     "official": "Edit Mesh: Select Mirror; Grease Pencil Draw: Merge layer down (Shift+Cmd+M)"
+    },
+    {
+     "name": "Recalculate Normals Inside",
+     "keys": "Shift+Cmd+N",
+     "official": "Recalculate Normals inside (Shift+Cmd+N)"
+    },
+    {
+     "name": "Offset Edge Slide",
+     "keys": "Shift+Cmd+R",
+     "official": "Offset Edge Slide (Shift+Cmd+R)"
+    },
+    {
+     "name": "Triangulate Faces (Fixed)",
+     "keys": "Shift+Cmd+T",
+     "official": "Triangulate Faces (fixed quads, clip n-gons) (Shift+Cmd+T)"
+    },
+    {
+     "name": "Vertex Select Mode (Extend)",
+     "keys": "Shift+D1",
+     "official": "Vertex select mode (extend) (Shift+1)"
+    },
+    {
+     "name": "Edge Select Mode (Extend)",
+     "keys": "Shift+D2",
+     "official": "Edge select mode (extend) (Shift+2)"
+    },
+    {
+     "name": "Face Select Mode (Extend)",
+     "keys": "Shift+D3",
+     "official": "Face select mode (extend) (Shift+3)"
+    },
+    {
+     "name": "Edge Crease / Extrapolation Mode",
+     "keys": "Shift+E",
+     "official": "Edit Mesh: Edge Crease; Dope Sheet: Extrapolation Mode (Shift+E)"
+    },
+    {
+     "name": "Recalculate Normals Outside",
+     "keys": "Shift+N",
+     "official": "Recalculate Normals outside (Shift+N)"
+    },
+    {
+     "name": "Vertex Slide",
+     "keys": "Shift+V",
+     "official": "Vertex Slide (Shift+V)"
+    },
+    {
+     "name": "Bend / Expand Face Set",
+     "keys": "Shift+W",
+     "official": "Bend; Sculpt: Expand Face Set (Shift+W)"
+    },
+    {
+     "name": "UV Mapping Menu / Active Material",
+     "keys": "U",
+     "official": "Edit Mesh: UV Mapping menu; Grease Pencil Draw: Active Material menu (U)"
+    },
+    {
+     "name": "Split / Active Layer Menu",
+     "keys": "Y",
+     "official": "Edit Mesh: Split; Grease Pencil Draw: Active Layer menu (Y)"
+    }
+   ]
+  },
+  {
+   "group": "Sculpt",
+   "actions": [
+    {
+     "name": "Shrink Face Set",
+     "keys": "Alt+Cmd+W",
+     "official": "Shrink Face Set (Opt+Cmd+W)"
+    },
+    {
+     "name": "Lower Subdivision Level",
+     "keys": "Alt+D1",
+     "official": "Subdivision level down (Opt+1)"
+    },
+    {
+     "name": "Higher Subdivision Level",
+     "keys": "Alt+D2",
+     "official": "Subdivision level up (Opt+2)"
+    },
+    {
+     "name": "Clear Mask / Split Menu",
+     "keys": "Alt+M",
+     "official": "Sculpt: Clear Mask; Edit Mesh: Split menu (Opt+M)"
+    },
+    {
+     "name": "Grow Face Set",
+     "keys": "Ctrl+W",
+     "official": "Grow Face Set (Ctrl+W)"
+    },
+    {
+     "name": "Brush Size / New Edge/Face",
+     "keys": "F",
+     "official": "Edit Mesh: New Edge/Face from Vertices; Sculpt and paint modes: Brush Size (radial control) (F)"
+    },
+    {
+     "name": "Pinch Brush / Separate / Preview Range",
+     "keys": "P",
+     "official": "Sculpt: Pinch/Magnify brush; Edit Mesh: Separate; Timeline: Set Preview Range (P)"
+    },
+    {
+     "name": "Shrink Visibility",
+     "keys": "PageDown",
+     "official": "Shrink Visibility (Page Down)"
+    },
+    {
+     "name": "Grow Visibility",
+     "keys": "PageUp",
+     "official": "Grow Visibility (Page Up)"
+    },
+    {
+     "name": "Expand Mask by Normals / Radial Grad.",
+     "keys": "Shift+Alt+A",
+     "official": "Sculpt: Expand Mask by normals; Weight Paint: Radial Gradient (Opt+Shift+A)"
+    },
+    {
+     "name": "Expand Face Set by Boundary",
+     "keys": "Shift+Alt+W",
+     "official": "Expand Face Set (boundary) (Opt+Shift+W)"
+    },
+    {
+     "name": "Brush Strength",
+     "keys": "Shift+F",
+     "official": "Brush Strength (radial control) (Shift+F)"
+    },
+    {
+     "name": "Draw Brush / Rip",
+     "keys": "V",
+     "official": "Sculpt: Draw brush; Edit Mesh: Rip (V)"
+    }
+   ]
+  },
+  {
+   "group": "Paint",
+   "actions": [
+    {
+     "name": "Brush Mask Texture Angle",
+     "keys": "Alt+Cmd+F",
+     "official": "Texture Paint: brush mask texture angle (Opt+Cmd+F)"
+    },
+    {
+     "name": "Sample Merged Color / Sample Group",
+     "keys": "Shift+Cmd+X",
+     "official": "Sample Color (merged); Weight Paint: Sample Vertex Group (Shift+Cmd+X)"
+    }
+   ]
+  },
+  {
+   "group": "Grease Pencil",
+   "actions": [
+    {
+     "name": "Edge Menu / Interpolate",
+     "keys": "Cmd+E",
+     "official": "Edit Mesh: Edge menu; Grease Pencil Draw: Interpolate (Cmd+E)"
+    },
+    {
+     "name": "Isolate Layers",
+     "keys": "Multiply",
+     "official": "Isolate Layers (Numpad *)"
+    },
+    {
+     "name": "Interpolate Sequence",
+     "keys": "Shift+Cmd+E",
+     "official": "Interpolate Sequence (Shift+Cmd+E)"
+    },
+    {
+     "name": "Paste Strokes Back",
+     "keys": "Shift+Cmd+V",
+     "official": "Paste Strokes (paste back) (Shift+Cmd+V)"
+    },
+    {
+     "name": "Insert Blank Frame",
+     "keys": "Shift+I",
+     "official": "Insert Blank Frame (Shift+I)"
+    }
+   ]
+  },
+  {
+   "group": "View",
+   "actions": [
+    {
+     "name": "Zoom In (numpad)",
+     "keys": "Add",
+     "official": "Zoom In (3D View and Image Editor) (Numpad +)"
+    },
+    {
+     "name": "Clipping Region",
+     "keys": "Alt+B",
+     "official": "Clipping Region (Opt+B)"
+    },
+    {
+     "name": "Clear Render Region",
+     "keys": "Alt+Cmd+B",
+     "official": "Clear Render Region (3D View and Image Editor) (Opt+Cmd+B)"
+    },
+    {
+     "name": "Align Active Camera to View",
+     "keys": "Alt+Cmd+Keypad0",
+     "official": "Align Active Camera to View (Opt+Cmd+Numpad 0)"
+    },
+    {
+     "name": "Toggle Fullscreen Area",
+     "keys": "Ctrl+Alt+Space",
+     "official": "Toggle Fullscreen Area (Ctrl+Opt+Space; Blender also accepts Opt+Cmd+Space, which macOS keeps for the Finder search window)"
+    },
+    {
+     "name": "Remove from Local View",
+     "keys": "Alt+Divide",
+     "official": "Remove from Local View (numpad /) (Opt+Numpad /)"
+    },
+    {
+     "name": "Remove from Local View (/ key)",
+     "keys": "Alt+Slash",
+     "official": "Remove from Local View (Opt+/)"
+    },
+    {
+     "name": "Toggle X-Ray",
+     "keys": "Alt+Z",
+     "official": "Toggle X-Ray (Opt+Z)"
+    },
+    {
+     "name": "Render Region / Bevel / Bind Camera",
+     "keys": "Cmd+B",
+     "official": "Render Region (3D View and Image Editor); Edit Mesh: Bevel; Markers: Bind Camera to Markers (Cmd+B)"
+    },
+    {
+     "name": "Frame Selected (All Regions)",
+     "keys": "Cmd+Decimal",
+     "official": "Frame Selected in all regions (Cmd+Numpad .)"
+    },
+    {
+     "name": "Zoom In",
+     "keys": "Cmd+Equal",
+     "official": "Zoom In (Cmd+=)"
+    },
+    {
+     "name": "Frame All Regions / Set Start Frame",
+     "keys": "Cmd+Home",
+     "official": "Frame All in all regions; Timeline: Set Start Frame (Cmd+Home)"
+    },
+    {
+     "name": "Set Active Object as Camera",
+     "keys": "Cmd+Keypad0",
+     "official": "Set Active Object as Camera (Cmd+Numpad 0)"
+    },
+    {
+     "name": "Back View / Image Zoom 1:1",
+     "keys": "Cmd+Keypad1",
+     "official": "Back View; Image Editor: Zoom 1:1 (Cmd+Numpad 1)"
+    },
+    {
+     "name": "Pan Down / Image Zoom 2:1",
+     "keys": "Cmd+Keypad2",
+     "official": "Pan View Down; Image Editor: Zoom 2:1 (Cmd+Numpad 2)"
+    },
+    {
+     "name": "Left View",
+     "keys": "Cmd+Keypad3",
+     "official": "Left View (Cmd+Numpad 3)"
+    },
+    {
+     "name": "Pan Left / Image Zoom 4:1",
+     "keys": "Cmd+Keypad4",
+     "official": "Pan View Left; Image Editor: Zoom 4:1 (Cmd+Numpad 4)"
+    },
+    {
+     "name": "Pan Right",
+     "keys": "Cmd+Keypad6",
+     "official": "Pan View Right (Cmd+Numpad 6)"
+    },
+    {
+     "name": "Bottom View",
+     "keys": "Cmd+Keypad7",
+     "official": "Bottom View (Cmd+Numpad 7)"
+    },
+    {
+     "name": "Pan Up / Image Zoom 8:1",
+     "keys": "Cmd+Keypad8",
+     "official": "Pan View Up; Image Editor: Zoom 8:1 (Cmd+Numpad 8)"
+    },
+    {
+     "name": "Zoom Out",
+     "keys": "Cmd+Minus",
+     "official": "Zoom Out (Cmd+-)"
+    },
+    {
+     "name": "Orientation Pie Menu",
+     "keys": "Comma",
+     "official": "Transform Orientation pie menu (,)"
+    },
+    {
+     "name": "Toggle Quad View",
+     "keys": "Ctrl+Alt+Q",
+     "official": "Toggle Quad View (Ctrl+Opt+Q)"
+    },
+    {
+     "name": "Toggle Gizmos",
+     "keys": "Ctrl+Grave",
+     "official": "Show Gizmos toggle (3D View and Image Editor) (Ctrl+`)"
+    },
+    {
+     "name": "Toggle Maximize Area",
+     "keys": "Ctrl+Space",
+     "official": "Toggle Maximize Area (Ctrl+Space)"
+    },
+    {
+     "name": "Frame Selected",
+     "keys": "Decimal",
+     "official": "Frame Selected; Image Editor: View Center (Numpad .)"
+    },
+    {
+     "name": "Local View",
+     "keys": "Divide",
+     "official": "Local View (numpad /) (Numpad /)"
+    },
+    {
+     "name": "View Pie Menu",
+     "keys": "Grave",
+     "official": "View pie menu (3D View and Image Editor) (`)"
+    },
+    {
+     "name": "Frame All",
+     "keys": "Home",
+     "official": "Frame All (in camera view: Frame Camera Bounds); Image Editor: Frame All (Home)"
+    },
+    {
+     "name": "Camera View",
+     "keys": "Keypad0",
+     "official": "Camera View (Numpad 0)"
+    },
+    {
+     "name": "Front View / Image Zoom 1:1",
+     "keys": "Keypad1",
+     "official": "Front View; Image Editor: Zoom 1:1 (Numpad 1)"
+    },
+    {
+     "name": "Orbit Down / Image Zoom 1:2",
+     "keys": "Keypad2",
+     "official": "Orbit Down; Image Editor: Zoom 1:2 (Numpad 2)"
+    },
+    {
+     "name": "Right View",
+     "keys": "Keypad3",
+     "official": "Right View (Numpad 3)"
+    },
+    {
+     "name": "Orbit Left / Image Zoom 1:4",
+     "keys": "Keypad4",
+     "official": "Orbit Left; Image Editor: Zoom 1:4 (Numpad 4)"
+    },
+    {
+     "name": "Perspective / Orthographic",
+     "keys": "Keypad5",
+     "official": "Perspective / Orthographic (Numpad 5)"
+    },
+    {
+     "name": "Orbit Right",
+     "keys": "Keypad6",
+     "official": "Orbit Right (Numpad 6)"
+    },
+    {
+     "name": "Top View",
+     "keys": "Keypad7",
+     "official": "Top View (Numpad 7)"
+    },
+    {
+     "name": "Orbit Up / Image Zoom 1:8",
+     "keys": "Keypad8",
+     "official": "Orbit Up; Image Editor: Zoom 1:8 (Numpad 8)"
+    },
+    {
+     "name": "Orbit Opposite",
+     "keys": "Keypad9",
+     "official": "Orbit 180 degrees (opposite side) (Numpad 9)"
+    },
+    {
+     "name": "Sidebar",
+     "keys": "N",
+     "official": "Sidebar (3D View, Image Editor, Dope Sheet) (N)"
+    },
+    {
+     "name": "Pivot Point Pie Menu",
+     "keys": "Period",
+     "official": "Pivot Point pie menu (3D View and Image Editor) (.)"
+    },
+    {
+     "name": "Dolly In (numpad)",
+     "keys": "Shift+Add",
+     "official": "Dolly View in (Shift+Numpad +)"
+    },
+    {
+     "name": "Toggle Overlays",
+     "keys": "Shift+Alt+Z",
+     "official": "Show Overlays on/off (3D View and Image Editor) (Opt+Shift+Z)"
+    },
+    {
+     "name": "Zoom Region",
+     "keys": "Shift+B",
+     "official": "Zoom to Border (3D View and Image Editor) (Shift+B)"
+    },
+    {
+     "name": "Center Cursor, Frame All / Crease Polish",
+     "keys": "Shift+C",
+     "official": "Center Cursor and Frame All; Sculpt: Crease Polish brush; Image Editor: Cursor to Center View (Shift+C)"
+    },
+    {
+     "name": "Dolly In",
+     "keys": "Shift+Cmd+Equal",
+     "official": "Dolly View in (Shift+Cmd+=)"
+    },
+    {
+     "name": "Align Back to Active",
+     "keys": "Shift+Cmd+Keypad1",
+     "official": "Align View to Active: Back (Shift+Cmd+Numpad 1)"
+    },
+    {
+     "name": "Align Left to Active",
+     "keys": "Shift+Cmd+Keypad3",
+     "official": "Align View to Active: Left (Shift+Cmd+Numpad 3)"
+    },
+    {
+     "name": "Align Bottom to Active",
+     "keys": "Shift+Cmd+Keypad7",
+     "official": "Align View to Active: Bottom (Shift+Cmd+Numpad 7)"
+    },
+    {
+     "name": "Dolly Out",
+     "keys": "Shift+Cmd+Minus",
+     "official": "Dolly View out (Shift+Cmd+-)"
+    },
+    {
+     "name": "Snapping Panel / Previous Context",
+     "keys": "Ctrl+Shift+Tab",
+     "official": "3D View: Snapping panel; Properties: previous tab (Ctrl+Shift+Tab; Blender also accepts Shift+Cmd+Tab, which macOS keeps for app switching)"
+    },
+    {
+     "name": "Fly / Walk Navigation",
+     "keys": "Shift+Grave",
+     "official": "Fly / Walk Navigation (Shift+`)"
+    },
+    {
+     "name": "Align Front to Active / Zoom 1:1",
+     "keys": "Shift+Keypad1",
+     "official": "Align View to Active: Front; Image Editor: Zoom 1:1 (Shift+Numpad 1)"
+    },
+    {
+     "name": "Align Right to Active",
+     "keys": "Shift+Keypad3",
+     "official": "Align View to Active: Right (Shift+Numpad 3)"
+    },
+    {
+     "name": "Roll Left / Image Zoom 4:1",
+     "keys": "Shift+Keypad4",
+     "official": "Roll View Left; Image Editor: Zoom 4:1 (Shift+Numpad 4)"
+    },
+    {
+     "name": "Roll Right",
+     "keys": "Shift+Keypad6",
+     "official": "Roll View Right (Shift+Numpad 6)"
+    },
+    {
+     "name": "Align Top to Active",
+     "keys": "Shift+Keypad7",
+     "official": "Align View to Active: Top (Shift+Numpad 7)"
+    },
+    {
+     "name": "Dolly Out (numpad)",
+     "keys": "Shift+Subtract",
+     "official": "Dolly View out (Shift+Numpad -)"
+    },
+    {
+     "name": "Toggle Snapping",
+     "keys": "Shift+Tab",
+     "official": "Snap on/off (Shift+Tab)"
+    },
+    {
+     "name": "Toggle Wireframe",
+     "keys": "Shift+Z",
+     "official": "Toggle Wireframe shading (Shift+Z)"
+    },
+    {
+     "name": "Local View (/ key)",
+     "keys": "Slash",
+     "official": "Local View (/)"
+    },
+    {
+     "name": "Zoom Out (numpad)",
+     "keys": "Subtract",
+     "official": "Zoom Out (3D View and Image Editor) (Numpad -)"
+    },
+    {
+     "name": "Toolbar",
+     "keys": "T",
+     "official": "Toolbar (3D View and Image Editor) (T)"
+    },
+    {
+     "name": "Shading Pie Menu",
+     "keys": "Z",
+     "official": "Shading pie menu (Z)"
+    }
+   ]
+  },
+  {
+   "group": "Timeline",
+   "actions": [
+    {
+     "name": "Set End Frame",
+     "keys": "Cmd+End",
+     "official": "Set End Frame (Cmd+End)"
+    },
+    {
+     "name": "Jump Back (Time Delta)",
+     "keys": "Cmd+Left",
+     "official": "Jump Time by Delta: back (Cmd+Left)"
+    },
+    {
+     "name": "Jump Forward (Time Delta)",
+     "keys": "Cmd+Right",
+     "official": "Jump Time by Delta: forward (Cmd+Right)"
+    },
+    {
+     "name": "Jump to Next Keyframe",
+     "keys": "Down",
+     "official": "Jump to Keyframe: next (Down)"
+    },
+    {
+     "name": "Previous Frame",
+     "keys": "Left",
+     "official": "Frame Offset: previous frame (Left)"
+    },
+    {
+     "name": "Next Frame",
+     "keys": "Right",
+     "official": "Frame Offset: next frame (Right)"
+    },
+    {
+     "name": "Play Animation in Reverse",
+     "keys": "Shift+Cmd+Space",
+     "official": "Play Animation in reverse (Shift+Cmd+Space)"
+    },
+    {
+     "name": "Jump to Start",
+     "keys": "Shift+Left",
+     "official": "Jump to Endpoint: start (Shift+Left)"
+    },
+    {
+     "name": "Jump to End",
+     "keys": "Shift+Right",
+     "official": "Jump to Endpoint: end (Shift+Right)"
+    },
+    {
+     "name": "Play Animation",
+     "keys": "Space",
+     "official": "Play Animation (Space)"
+    },
+    {
+     "name": "Jump to Previous Keyframe",
+     "keys": "Up",
+     "official": "Jump to Keyframe: previous (Up)"
+    }
+   ]
+  },
+  {
+   "group": "Image Editor",
+   "actions": [
+    {
+     "name": "Render Slot 4",
+     "keys": "D4",
+     "official": "Image Editor: Render Slot 4 (4)"
+    },
+    {
+     "name": "Render Slot 5",
+     "keys": "D5",
+     "official": "Image Editor: Render Slot 5 (5)"
+    },
+    {
+     "name": "Render Slot 6",
+     "keys": "D6",
+     "official": "Image Editor: Render Slot 6 (6)"
+    },
+    {
+     "name": "Render Slot 7",
+     "keys": "D7",
+     "official": "Image Editor: Render Slot 7 (7)"
+    },
+    {
+     "name": "Render Slot 8",
+     "keys": "D8",
+     "official": "Image Editor: Render Slot 8 (8)"
+    },
+    {
+     "name": "Render Slot 9",
+     "keys": "D9",
+     "official": "Image Editor: Render Slot 9 (9)"
+    },
+    {
+     "name": "Frame All Fit",
+     "keys": "Shift+Home",
+     "official": "Image Editor: Frame All Fit (Shift+Home)"
+    },
+    {
+     "name": "Image Zoom 2:1 (Shift)",
+     "keys": "Shift+Keypad2",
+     "official": "Image Editor: Zoom 2:1 (Shift+Numpad 2)"
+    },
+    {
+     "name": "Image Zoom 8:1 (Shift)",
+     "keys": "Shift+Keypad8",
+     "official": "Image Editor: Zoom 8:1 (Shift+Numpad 8)"
+    }
+   ]
+  },
+  {
+   "group": "Window",
+   "actions": [
+    {
+     "name": "Fallback Tool Pie / Face Sets Pie",
+     "keys": "Alt+W",
+     "official": "Fallback Tool pie menu; Sculpt: Face Sets Edit pie (Opt+W)"
+    },
+    {
+     "name": "Preferences",
+     "keys": "Cmd+Comma",
+     "official": "Preferences (Cmd+,)"
+    },
+    {
+     "name": "Next Workspace",
+     "keys": "Cmd+PageDown",
+     "official": "Cycle Workspace: next (Cmd+Page Down)"
+    },
+    {
+     "name": "Previous Workspace",
+     "keys": "Cmd+PageUp",
+     "official": "Cycle Workspace: previous (Cmd+Page Up)"
+    },
+    {
+     "name": "View Online Manual",
+     "keys": "F1",
+     "official": "Online Manual for the item under the cursor (F1)"
+    },
+    {
+     "name": "Quick Favorites Menu",
+     "keys": "Q",
+     "official": "Quick Favorites menu (Q)"
+    },
+    {
+     "name": "Switch to File Browser",
+     "keys": "Shift+F1",
+     "official": "Editor type: File Browser (Shift+F1)"
+    },
+    {
+     "name": "Switch to Image Editor",
+     "keys": "Shift+F10",
+     "official": "Editor type: Image Editor (cycles with UV Editor) (Shift+F10)"
+    },
+    {
+     "name": "Switch to Text Editor",
+     "keys": "Shift+F11",
+     "official": "Editor type: Text Editor (Shift+F11)"
+    },
+    {
+     "name": "Switch to Dope Sheet",
+     "keys": "Shift+F12",
+     "official": "Editor type: Dope Sheet (cycles with Timeline) (Shift+F12)"
+    },
+    {
+     "name": "Switch to Movie Clip Editor",
+     "keys": "Shift+F2",
+     "official": "Editor type: Movie Clip Editor (Shift+F2)"
+    },
+    {
+     "name": "Switch to Node Editor",
+     "keys": "Shift+F3",
+     "official": "Editor type: Node Editor (cycles node editors) (Shift+F3)"
+    },
+    {
+     "name": "Switch to Python Console",
+     "keys": "Shift+F4",
+     "official": "Editor type: Python Console (Shift+F4)"
+    },
+    {
+     "name": "Switch to 3D Viewport",
+     "keys": "Shift+F5",
+     "official": "Editor type: 3D Viewport (Shift+F5)"
+    },
+    {
+     "name": "Switch to Graph Editor",
+     "keys": "Shift+F6",
+     "official": "Editor type: Graph Editor (cycles with Drivers) (Shift+F6)"
+    },
+    {
+     "name": "Switch to Properties",
+     "keys": "Shift+F7",
+     "official": "Editor type: Properties (Shift+F7)"
+    },
+    {
+     "name": "Switch to Video Sequencer",
+     "keys": "Shift+F8",
+     "official": "Editor type: Video Sequencer (Shift+F8)"
+    },
+    {
+     "name": "Switch to Outliner",
+     "keys": "Shift+F9",
+     "official": "Editor type: Outliner (Shift+F9)"
+    },
+    {
+     "name": "Toolbar / Brush Asset Shelf",
+     "keys": "Shift+Space",
+     "official": "Toolbar; Sculpt, Texture/Vertex/Weight Paint and Grease Pencil Draw: brush asset shelf popup (Shift+Space)"
+    }
+   ]
+  },
+  {
+   "group": "File",
+   "actions": [
+    {
+     "name": "Render Sequencer Scene Animation",
+     "keys": "Alt+Cmd+F12",
+     "official": "Render Animation of the sequencer scene (Opt+Cmd+F12)"
+    },
+    {
+     "name": "Save Incremental",
+     "keys": "Alt+Cmd+S",
+     "official": "Save Incremental (Opt+Cmd+S)"
+    },
+    {
+     "name": "Render Sequencer Scene Image",
+     "keys": "Alt+F12",
+     "official": "Render Image of the sequencer scene (Opt+F12)"
+    },
+    {
+     "name": "View Animation",
+     "keys": "Cmd+F11",
+     "official": "Play Rendered Animation (Cmd+F11)"
+    },
+    {
+     "name": "Render Animation",
+     "keys": "Cmd+F12",
+     "official": "Render Animation (Cmd+F12)"
+    },
+    {
+     "name": "New File Menu",
+     "keys": "Cmd+N",
+     "official": "New File menu (Cmd+N)"
+    },
+    {
+     "name": "Open",
+     "keys": "Cmd+O",
+     "official": "Open (Cmd+O)"
+    },
+    {
+     "name": "Save",
+     "keys": "Cmd+S",
+     "official": "Save (Cmd+S)"
+    },
+    {
+     "name": "Execute File Browser",
+     "keys": "Enter",
+     "official": "File Browser: Execute (confirm) (Return)"
+    },
+    {
+     "name": "View Render",
+     "keys": "F11",
+     "official": "View Render (F11)"
+    },
+    {
+     "name": "Render Image",
+     "keys": "F12",
+     "official": "Render Image (F12)"
+    },
+    {
+     "name": "File Context Menu",
+     "keys": "F4",
+     "official": "File Context Menu (F4)"
+    },
+    {
+     "name": "Open Recent Menu",
+     "keys": "Shift+Cmd+O",
+     "official": "Open Recent menu (Shift+Cmd+O)"
+    },
+    {
+     "name": "Save As",
+     "keys": "Shift+Cmd+S",
+     "official": "Save As (Shift+Cmd+S)"
+    }
+   ]
+  }
+ ]
 }

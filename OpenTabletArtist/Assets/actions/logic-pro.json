@@ -1,64 +1,2756 @@
 {
-  "app": "Logic Pro",
-  "bundleIds": [ "com.apple.logic10" ],
-  "checked": "2026-12-02",
-  "sources": [
-    "https://support.apple.com/guide/logicpro/lgcp02bf31b6/mac (Key commands for Global Commands in Logic Pro for Mac, U.S. default preset)",
-    "https://support.apple.com/guide/logicpro/lgcp1dbd67ab/mac (Undo and redo edits in Logic Pro for Mac)",
-    "https://support.apple.com/guide/logicpro/lgcpc79f5bcd/mac (Zoom tracks in Logic Pro: Zoom Focused Track, Control-Z)"
-  ],
-  "groups": [
-    { "group": "Transport", "actions": [
-      { "name": "Play / Stop", "keys": "Space", "official": "Play or Stop" },
-      { "name": "Record", "keys": "R", "official": "Record" },
-      { "name": "Go to Beginning", "keys": "Enter", "official": "Go to Beginning (Return)" },
-      { "name": "Rewind one bar", "keys": "Comma", "official": "Rewind" },
-      { "name": "Forward one bar", "keys": "Period", "official": "Forward" },
-      { "name": "Fast Rewind", "keys": "Shift+Comma", "official": "Fast Rewind" },
-      { "name": "Fast Forward", "keys": "Shift+Period", "official": "Fast Forward" },
-      { "name": "Play from Selection", "keys": "Shift+Space", "official": "Play from Selection" },
-      { "name": "Go to Left Locator", "keys": "Ctrl+Shift+Comma", "official": "Go to Left Locator" },
-      { "name": "Go to Right Locator", "keys": "Ctrl+Shift+Period", "official": "Go to Right Locator" },
-      { "name": "Go to Position…", "keys": "Slash", "official": "Go to Position" },
-      { "name": "Discard Recording", "keys": "Cmd+Period", "official": "Discard Recording and Return to Last Play Position" }
-    ]},
-    { "group": "Cycle and click", "actions": [
-      { "name": "Cycle on/off", "keys": "C", "official": "Toggle Cycle Mode" },
-      { "name": "Cycle the selection", "keys": "U", "official": "Set Rounded Locators/Loop by Regions/Events/Marquee and Enable Cycle/Loop" },
-      { "name": "Metronome on/off", "keys": "K", "official": "Toggle Metronome Click" },
-      { "name": "Count-in on/off", "keys": "Shift+K", "official": "Toggle Count-in" },
-      { "name": "Autopunch on/off", "keys": "Ctrl+Alt+Cmd+P", "official": "Toggle Autopunch Mode" }
-    ]},
-    { "group": "Markers", "actions": [
-      { "name": "Create Marker", "keys": "Alt+Quote", "official": "Create Marker" },
-      { "name": "Previous Marker", "keys": "Alt+Comma", "official": "Go to Previous Marker and Set Locators" },
-      { "name": "Next Marker", "keys": "Alt+Period", "official": "Go to Next Marker and Set Locators" }
-    ]},
-    { "group": "Tracks", "actions": [
-      { "name": "Previous Track", "keys": "Up", "official": "Select Previous Track" },
-      { "name": "Next Track", "keys": "Down", "official": "Select Next Track" },
-      { "name": "Mute Track", "keys": "M", "official": "Toggle Channel Strip Mute" },
-      { "name": "Solo Track", "keys": "S", "official": "Toggle Channel Strip Solo" },
-      { "name": "Input Monitoring", "keys": "Ctrl+I", "official": "Toggle Channel Strip Input Monitoring" },
-      { "name": "Zoom Focused Track", "keys": "Ctrl+Z", "official": "View > Zoom Focused Track" },
-      { "name": "Next Patch", "keys": "RightBracket", "official": "Next Patch, Plug-in Setting or Sampler Instrument" },
-      { "name": "Previous Patch", "keys": "LeftBracket", "official": "Previous Patch, Plug-in Setting or Sampler Instrument" }
-    ]},
-    { "group": "Edit", "actions": [
-      { "name": "Undo", "keys": "Cmd+Z", "official": "Edit > Undo" },
-      { "name": "Redo", "keys": "Shift+Cmd+Z", "official": "Edit > Redo" },
-      { "name": "Undo History", "keys": "Alt+Cmd+Z", "official": "Edit > Undo History" },
-      { "name": "Save", "keys": "Cmd+S", "official": "Save" }
-    ]},
-    { "group": "Windows", "actions": [
-      { "name": "Mixer", "keys": "X", "official": "Show/Hide Mixer" },
-      { "name": "Smart Controls", "keys": "Y", "official": "Show/Hide Smart Controls" },
-      { "name": "Piano Roll", "keys": "P", "official": "Show/Hide Piano Roll" },
-      { "name": "Score Editor", "keys": "N", "official": "Show/Hide Score Editor" },
-      { "name": "Browser", "keys": "B", "official": "Show/Hide Browser" },
-      { "name": "Audio File Editor", "keys": "W", "official": "Show/Hide Audio File Editor" },
-      { "name": "Plug-in Windows", "keys": "V", "official": "Show/Hide All Plug-in Windows" },
-      { "name": "Play Surface", "keys": "Cmd+K", "official": "Show/Hide Play Surface" }
-    ]}
-  ]
+ "app": "Logic Pro",
+ "bundleIds": [
+  "com.apple.logic10"
+ ],
+ "checked": "2026-12-04",
+ "sources": [
+  "https://support.apple.com/guide/logicpro/lgcp02bf31b6/mac (Key commands for Global Commands in Logic Pro for Mac, U.S. default preset)",
+  "https://support.apple.com/guide/logicpro/lgcp1dbd67ab/mac (Undo and redo edits in Logic Pro for Mac)",
+  "https://support.apple.com/guide/logicpro/lgcpc79f5bcd/mac (Zoom tracks in Logic Pro: Zoom Focused Track, Control-Z)",
+  "https://support.apple.com/guide/logicpro/lgcp02bf31b6/mac (Logic Pro User Guide for Mac: Key commands for Global Commands, U.S. default preset)",
+  "https://support.apple.com/guide/logicpro/lgcp3bc760d6/mac (Key commands for Global Control Surfaces Commands)",
+  "https://support.apple.com/guide/logicpro/lgcp665bbccc/mac (Key commands for Various Windows)",
+  "https://support.apple.com/guide/logicpro/lgcp7afa650a/mac (Key commands for Windows Showing Audio Files)",
+  "https://support.apple.com/guide/logicpro/lgcpe8314fe2/mac (Key commands for Main Window Tracks and Various Editors)",
+  "https://support.apple.com/guide/logicpro/lgcp205eef3d/mac (Key commands for Various Editors)",
+  "https://support.apple.com/guide/logicpro/lgcp267f63a1/mac (Key commands for Views Showing Time Ruler)",
+  "https://support.apple.com/guide/logicpro/lgcp771facc4/mac (Key commands for Views Showing Automation)",
+  "https://support.apple.com/guide/logicpro/lgcpb99be9c5/mac (Key commands for Main Window Tracks)",
+  "https://support.apple.com/guide/logicpro/lgcp221018cf/mac (Key commands for Live Loops Grid)",
+  "https://support.apple.com/guide/logicpro/lgcp2dc3f212/mac (Key commands for Mixer)",
+  "https://support.apple.com/guide/logicpro/lgcpbaed502c/mac (Key commands for MIDI Environment)",
+  "https://support.apple.com/guide/logicpro/lgcpfa34642b/mac (Key commands for Piano Roll)",
+  "https://support.apple.com/guide/logicpro/lgcpe96f8c91/mac (Key commands for Score Editor)",
+  "https://support.apple.com/guide/logicpro/lgcp359efbac/mac (Key commands for Event Editor)",
+  "https://support.apple.com/guide/logicpro/lgcp07d08878/mac (Key commands for Step Editor)",
+  "https://support.apple.com/guide/logicpro/lgcp1d6a34a9/mac (Key commands for Step Sequencer)",
+  "https://support.apple.com/guide/logicpro/lgcp338f38f7/mac (Key commands for Project Audio)",
+  "https://support.apple.com/guide/logicpro/lgcpfd2cc3d1/mac (Key commands for Audio File Editor)",
+  "https://support.apple.com/guide/logicpro/lgcp9ee9193b/mac (Key commands for Smart Tempo Editor)",
+  "https://support.apple.com/guide/logicpro/lgcp9ade2ff5/mac (Key commands for Browser)",
+  "https://support.apple.com/guide/logicpro/lgcp8142940c/mac (Key commands for Sampler)",
+  "https://support.apple.com/guide/logicpro/lgcp1a968d53/mac (Key commands for Drum Machine Designer: no default keys)",
+  "https://support.apple.com/guide/logicpro/lgcp4fe41fb3/mac (Key commands for Step Input Keyboard)",
+  "https://support.apple.com/guide/logicpro/lgcp7e241e00/mac (Key commands for Smart Controls)",
+  "https://support.apple.com/guide/logicpro/lgcp0182c4e5/mac (Key commands for Tool Menu: keys used while the Tool menu is open)",
+  "https://support.apple.com/guide/logicpro/lgcp52d803d7/mac (Key commands for Control Surface Install Window: no default keys)"
+ ],
+ "groups": [
+  {
+   "group": "Transport",
+   "actions": [
+    {
+     "name": "Play / Stop",
+     "keys": "Space",
+     "official": "Play or Stop; Step Input Keyboard: Rest (Space)"
+    },
+    {
+     "name": "Record",
+     "keys": "R",
+     "official": "Record"
+    },
+    {
+     "name": "Go to Beginning",
+     "keys": "Enter",
+     "official": "Go to Beginning (Return); Live Loops Grid: Trigger Cells or Scene (Return); Browser: New Track with Selected Item (Return)"
+    },
+    {
+     "name": "Rewind one bar",
+     "keys": "Comma",
+     "official": "Rewind; Step Input Keyboard: Velocity 96 (f) (,)"
+    },
+    {
+     "name": "Forward one bar",
+     "keys": "Period",
+     "official": "Forward; Step Input Keyboard: Velocity 112 (ff) (.)"
+    },
+    {
+     "name": "Fast Rewind",
+     "keys": "Shift+Comma",
+     "official": "Fast Rewind"
+    },
+    {
+     "name": "Fast Forward",
+     "keys": "Shift+Period",
+     "official": "Fast Forward"
+    },
+    {
+     "name": "Play from Selection",
+     "keys": "Shift+Space",
+     "official": "Play from Selection"
+    },
+    {
+     "name": "Go to Left Locator",
+     "keys": "Ctrl+Shift+Comma",
+     "official": "Go to Left Locator; Score Editor: Insert: Crescendo (Ctrl+Shift+,)"
+    },
+    {
+     "name": "Go to Right Locator",
+     "keys": "Ctrl+Shift+Period",
+     "official": "Go to Right Locator; Score Editor: Insert: Decrescendo (Ctrl+Shift+.)"
+    },
+    {
+     "name": "Go to Position…",
+     "keys": "Slash",
+     "official": "Go to Position; Step Input Keyboard: Velocity 127 (fff) (/)"
+    },
+    {
+     "name": "Discard Recording",
+     "keys": "Cmd+Period",
+     "official": "Discard Recording and Return to Last Play Position"
+    },
+    {
+     "name": "Record/Record Toggle",
+     "keys": "Multiply",
+     "official": "Record/Record Toggle (Num *)"
+    },
+    {
+     "name": "Record Into Cell",
+     "keys": "Alt+R",
+     "official": "Record Into Cell (Opt+R)"
+    },
+    {
+     "name": "Flashback Capture / Live Record",
+     "keys": "Shift+R",
+     "official": "Global Commands: Flashback Capture as Recording (Shift+R); Step Sequencer: Live Record (Shift+R)"
+    },
+    {
+     "name": "Pause",
+     "keys": "Decimal",
+     "official": "Pause (Num .)"
+    },
+    {
+     "name": "Stop",
+     "keys": "Keypad0",
+     "official": "Stop (Num 0)"
+    },
+    {
+     "name": "Preview Selection Processing",
+     "keys": "Alt+Shift+Space",
+     "official": "Preview Selection-Based Processing (Opt+Shift+Space)"
+    },
+    {
+     "name": "Forward by Transient",
+     "keys": "Ctrl+Period",
+     "official": "Forward by Transient (Ctrl+.)"
+    },
+    {
+     "name": "Rewind by Transient",
+     "keys": "Ctrl+Comma",
+     "official": "Rewind by Transient (Ctrl+,)"
+    },
+    {
+     "name": "Go to Selection Start",
+     "keys": "Ctrl+Home",
+     "official": "Go to Selection Start (Ctrl+Home)"
+    },
+    {
+     "name": "Go to Selection End",
+     "keys": "Ctrl+End",
+     "official": "Go to Selection End (Ctrl+End)"
+    },
+    {
+     "name": "Go to End of Last Region",
+     "keys": "Alt+Enter",
+     "official": "Global Commands: Go to End of Last Region (Opt+Return); Live Loops Grid: Queue Cell/Scene Playback (Opt+Return)"
+    },
+    {
+     "name": "Free Tempo Recording",
+     "keys": "Ctrl+Alt+Cmd+R",
+     "official": "Free Tempo Recording (Ctrl+Opt+Cmd+R)"
+    },
+    {
+     "name": "Stop All Cells / Replace Patch",
+     "keys": "Cmd+Enter",
+     "official": "Global Commands: Stop All Cells (Cmd+Return); Browser: Replace Patch (Cmd+Return)"
+    }
+   ]
+  },
+  {
+   "group": "Cycle and click",
+   "actions": [
+    {
+     "name": "Cycle on/off",
+     "keys": "C",
+     "official": "Toggle Cycle Mode; Step Input Keyboard: Velocity 16 (ppp) (C)"
+    },
+    {
+     "name": "Cycle the selection",
+     "keys": "U",
+     "official": "Set Rounded Locators/Loop by Regions/Events/Marquee and Enable Cycle/Loop; Step Input Keyboard: Note “A#” (U)"
+    },
+    {
+     "name": "Metronome on/off",
+     "keys": "K",
+     "official": "Toggle Metronome Click"
+    },
+    {
+     "name": "Count-in on/off",
+     "keys": "Shift+K",
+     "official": "Toggle Count-in"
+    },
+    {
+     "name": "Autopunch on/off",
+     "keys": "Ctrl+Alt+Cmd+P",
+     "official": "Toggle Autopunch Mode"
+    },
+    {
+     "name": "Punch In Locator by Playhead",
+     "keys": "Ctrl+Alt+Cmd+I",
+     "official": "Set Punch In Locator by Playhead (Ctrl+Opt+Cmd+I)"
+    },
+    {
+     "name": "Punch In Locator, Rounded",
+     "keys": "Ctrl+Alt+Shift+Cmd+I",
+     "official": "Set Punch In Locator by Rounded Playhead (Ctrl+Opt+Shift+Cmd+I)"
+    },
+    {
+     "name": "Punch Out Locator by Playhead",
+     "keys": "Ctrl+Alt+Cmd+O",
+     "official": "Set Punch Out Locator by Playhead (Ctrl+Opt+Cmd+O)"
+    },
+    {
+     "name": "Punch Out Locator, Rounded",
+     "keys": "Ctrl+Alt+Shift+Cmd+O",
+     "official": "Set Punch Out Locator Point by Rounded Playhead (Ctrl+Opt+Shift+Cmd+O)"
+    },
+    {
+     "name": "Locators by Selection + Cycle",
+     "keys": "Cmd+U",
+     "official": "Set Locators/Loop by Regions/Events/Marquee and Enable Cycle/Loop (Cmd+U)"
+    },
+    {
+     "name": "Skip Cycle",
+     "keys": "KeypadEqual",
+     "official": "Skip Cycle (Num =)"
+    },
+    {
+     "name": "Move Locators Forward by Cycle",
+     "keys": "Shift+Cmd+Period",
+     "official": "Move Locators Forward by Cycle Length / Loop Forward by Loop Length (Shift+Cmd+.)"
+    },
+    {
+     "name": "Move Locators Back by Cycle",
+     "keys": "Shift+Cmd+Comma",
+     "official": "Move Locators Backwards by Cycle Length / Loop Backwards by Loop Length (Shift+Cmd+,)"
+    },
+    {
+     "name": "Double Cycle/Loop Length",
+     "keys": "Alt+Shift+Cmd+Period",
+     "official": "Double Cycle/Loop Length (Opt+Shift+Cmd+.)"
+    },
+    {
+     "name": "Halve Cycle/Loop Length",
+     "keys": "Alt+Shift+Cmd+Comma",
+     "official": "Halve Cycle/Loop Length (Opt+Shift+Cmd+,)"
+    },
+    {
+     "name": "Toggle Replace",
+     "keys": "Divide",
+     "official": "Toggle Replace (Num /)"
+    },
+    {
+     "name": "Toggle Cycle Preview / Show/Hide Cables",
+     "keys": "Ctrl+C",
+     "official": "Global Commands: Toggle Cycle Preview (Ctrl+C); MIDI Environment: Show/Hide Cables (Ctrl+C); Step Editor: Copy Lane (Ctrl+C); Step Sequencer: Copy Row (Ctrl+C)"
+    }
+   ]
+  },
+  {
+   "group": "Markers",
+   "actions": [
+    {
+     "name": "Create Marker",
+     "keys": "Alt+Quote",
+     "official": "Create Marker"
+    },
+    {
+     "name": "Previous Marker",
+     "keys": "Alt+Comma",
+     "official": "Go to Previous Marker and Set Locators"
+    },
+    {
+     "name": "Next Marker",
+     "keys": "Alt+Period",
+     "official": "Go to Next Marker and Set Locators"
+    },
+    {
+     "name": "Create Marker Without Rounding",
+     "keys": "Ctrl+Alt+Quote",
+     "official": "Create Marker Without Rounding (Ctrl+Opt+')"
+    },
+    {
+     "name": "Create Marker for Selection",
+     "keys": "Alt+Shift+Quote",
+     "official": "Create Marker for Region/Marquee Selection (Opt+Shift+')"
+    },
+    {
+     "name": "Delete Marker",
+     "keys": "Alt+Backspace",
+     "official": "Delete Marker (Opt+Delete)"
+    },
+    {
+     "name": "Locators by Marker + Cycle",
+     "keys": "Ctrl+Alt+C",
+     "official": "Global Commands: Set Locators by Marker and Enable Cycle (Ctrl+Opt+C); Step Sequencer: Set Global Edit Mode to Chance (Ctrl+Opt+C)"
+    },
+    {
+     "name": "Locators by Previous Marker + Cycle",
+     "keys": "Ctrl+Alt+Comma",
+     "official": "Set Locators by Previous Marker and Enable Cycle (Ctrl+Opt+,)"
+    },
+    {
+     "name": "Locators by Next Marker + Cycle",
+     "keys": "Ctrl+Alt+Period",
+     "official": "Set Locators by Next Marker and Enable Cycle (Ctrl+Opt+.)"
+    },
+    {
+     "name": "Go to Marker Number",
+     "keys": "Alt+Slash",
+     "official": "Go to Marker Number (Opt+/)"
+    },
+    {
+     "name": "Rename Marker",
+     "keys": "Shift+Quote",
+     "official": "Rename Marker (Shift+')"
+    },
+    {
+     "name": "Go to Marker Number 1",
+     "keys": "Keypad1",
+     "official": "Go to Marker Number 1 (Num 1)"
+    },
+    {
+     "name": "Go to Marker Number 2",
+     "keys": "Keypad2",
+     "official": "Go to Marker Number 2 (Num 2)"
+    },
+    {
+     "name": "Go to Marker Number 3",
+     "keys": "Keypad3",
+     "official": "Go to Marker Number 3 (Num 3)"
+    },
+    {
+     "name": "Go to Marker Number 4",
+     "keys": "Keypad4",
+     "official": "Go to Marker Number 4 (Num 4)"
+    },
+    {
+     "name": "Go to Marker Number 5",
+     "keys": "Keypad5",
+     "official": "Go to Marker Number 5 (Num 5)"
+    },
+    {
+     "name": "Go to Marker Number 6",
+     "keys": "Keypad6",
+     "official": "Go to Marker Number 6 (Num 6)"
+    },
+    {
+     "name": "Go to Marker Number 7",
+     "keys": "Keypad7",
+     "official": "Go to Marker Number 7 (Num 7)"
+    },
+    {
+     "name": "Go to Marker Number 8",
+     "keys": "Keypad8",
+     "official": "Go to Marker Number 8 (Num 8)"
+    },
+    {
+     "name": "Go to Marker Number 9",
+     "keys": "Keypad9",
+     "official": "Go to Marker Number 9 (Num 9)"
+    },
+    {
+     "name": "Go to Marker Number 10",
+     "keys": "Ctrl+Keypad0",
+     "official": "Global Commands: Go to Marker Number 10 (Ctrl+Num 0); Windows Showing Audio Files: Toggle Snap Edits to Zero Crossings (Ctrl+Num 0)"
+    },
+    {
+     "name": "Go to Marker Number 11",
+     "keys": "Ctrl+Keypad1",
+     "official": "Go to Marker Number 11 (Ctrl+Num 1)"
+    },
+    {
+     "name": "Go to Marker Number 12",
+     "keys": "Ctrl+Keypad2",
+     "official": "Go to Marker Number 12 (Ctrl+Num 2)"
+    },
+    {
+     "name": "Go to Marker Number 13",
+     "keys": "Ctrl+Keypad3",
+     "official": "Go to Marker Number 13 (Ctrl+Num 3)"
+    },
+    {
+     "name": "Go to Marker Number 14",
+     "keys": "Ctrl+Keypad4",
+     "official": "Go to Marker Number 14 (Ctrl+Num 4)"
+    },
+    {
+     "name": "Go to Marker Number 15",
+     "keys": "Ctrl+Keypad5",
+     "official": "Go to Marker Number 15 (Ctrl+Num 5)"
+    },
+    {
+     "name": "Go to Marker Number 16",
+     "keys": "Ctrl+Keypad6",
+     "official": "Go to Marker Number 16 (Ctrl+Num 6)"
+    },
+    {
+     "name": "Go to Marker Number 17",
+     "keys": "Ctrl+Keypad7",
+     "official": "Go to Marker Number 17 (Ctrl+Num 7)"
+    },
+    {
+     "name": "Go to Marker Number 18",
+     "keys": "Ctrl+Keypad8",
+     "official": "Go to Marker Number 18 (Ctrl+Num 8)"
+    },
+    {
+     "name": "Go to Marker Number 19",
+     "keys": "Ctrl+Keypad9",
+     "official": "Go to Marker Number 19 (Ctrl+Num 9)"
+    }
+   ]
+  },
+  {
+   "group": "Tracks",
+   "actions": [
+    {
+     "name": "Previous Track",
+     "keys": "Up",
+     "official": "Select Previous Track; Live Loops Grid: Select Next Upper Cell, or Previous Track (Up); MIDI Environment: Select Next Object Above (Up); Score Editor: Previous Staff (Up); Event Editor: Select Previous Event (Up); Step Editor: Select Previous Lane (Up); Step Sequencer: Select Step Above (Up); Project Audio: Select Previous Audio File (Up); Smart Tempo Editor: Zoom All (Up)"
+    },
+    {
+     "name": "Next Track",
+     "keys": "Down",
+     "official": "Select Next Track; Live Loops Grid: Select Next Lower Cell, or Next Track (Down); MIDI Environment: Select Next Object Below (Down); Score Editor: Next Staff (Down); Event Editor: Select Next Event (Down); Step Editor: Select Next Lane (Down); Step Sequencer: Select Step Below (Down); Project Audio: Select Next Audio File (Down); Smart Tempo Editor: Center around Playhead (Down)"
+    },
+    {
+     "name": "Mute Track",
+     "keys": "M",
+     "official": "Toggle Channel Strip Mute; Smart Tempo Editor: Toggle Metronome Click - Smart Tempo Editor (M); Step Input Keyboard: Velocity 80 (mf) (M)"
+    },
+    {
+     "name": "Solo Track",
+     "keys": "S",
+     "official": "Toggle Channel Strip Solo; Step Input Keyboard: Note “D” (S)"
+    },
+    {
+     "name": "Input Monitoring",
+     "keys": "Ctrl+I",
+     "official": "Toggle Channel Strip Input Monitoring; Score Editor: Defeat Interpretation (Ctrl+I); Project Audio: Import Region Information (Ctrl+I); Audio File Editor: Fade In (Ctrl+I)"
+    },
+    {
+     "name": "Zoom Focused Track",
+     "keys": "Ctrl+Z",
+     "official": "View > Zoom Focused Track; Sampler: New Zone (Ctrl+Z)"
+    },
+    {
+     "name": "Next Patch",
+     "keys": "RightBracket",
+     "official": "Next Patch, Plug-in Setting or Sampler Instrument"
+    },
+    {
+     "name": "Previous Patch",
+     "keys": "LeftBracket",
+     "official": "Previous Patch, Plug-in Setting or Sampler Instrument"
+    },
+    {
+     "name": "Solo Tracks of Selected Regions",
+     "keys": "Ctrl+S",
+     "official": "Global Commands: Engage Solo Tracks (Channel Strips) of Selected Regions/Cells (Ctrl+S); MIDI Environment: Cable serially (Ctrl+S)"
+    },
+    {
+     "name": "Clear/Recall Solo",
+     "keys": "Alt+S",
+     "official": "Clear/Recall Solo (Opt+S)"
+    },
+    {
+     "name": "Mute Off for All / Mute Row",
+     "keys": "Ctrl+Shift+M",
+     "official": "Global Commands: Mute Off for All (Ctrl+Shift+M); Step Sequencer: Mute Row (Ctrl+Shift+M)"
+    },
+    {
+     "name": "Next Channel Strip Setting",
+     "keys": "Shift+RightBracket",
+     "official": "Next Channel Strip Setting of Focused Track (Shift+])"
+    },
+    {
+     "name": "Previous Channel Strip Setting",
+     "keys": "Shift+LeftBracket",
+     "official": "Previous Channel Strip Setting of Focused Track (Shift+[)"
+    },
+    {
+     "name": "Copy Channel Strip Setting",
+     "keys": "Alt+Cmd+C",
+     "official": "Copy Channel Strip Setting (Opt+Cmd+C)"
+    },
+    {
+     "name": "Paste Channel Strip Setting",
+     "keys": "Alt+Cmd+V",
+     "official": "Paste Channel Strip Setting (Opt+Cmd+V)"
+    },
+    {
+     "name": "Channel Strip Format (mono/stereo)",
+     "keys": "Ctrl+Shift+S",
+     "official": "Global Commands: Toggle Channel Strip Format (mono/stereo) (Ctrl+Shift+S); Step Sequencer: Solo Row (Ctrl+Shift+S)"
+    },
+    {
+     "name": "Toggle Activation of All Tracks",
+     "keys": "Ctrl+Alt+Shift+A",
+     "official": "Toggle Activation of All Tracks (Ctrl+Opt+Shift+A)"
+    },
+    {
+     "name": "New Tracks / Create Lane / New Mapping",
+     "keys": "Alt+Cmd+N",
+     "official": "Main Window Tracks and Various Editors: New Tracks (Opt+Cmd+N); Step Editor: Create Lane (Opt+Cmd+N); Sampler: New Mapping (Opt+Cmd+N)"
+    },
+    {
+     "name": "New Audio Track",
+     "keys": "Alt+Cmd+A",
+     "official": "New Audio Track (Opt+Cmd+A)"
+    },
+    {
+     "name": "New Software Instrument Track",
+     "keys": "Alt+Cmd+S",
+     "official": "Main Window Tracks and Various Editors: New Software Instrument Track (Opt+Cmd+S); Audio File Editor: Save Selection As (Opt+Cmd+S)"
+    },
+    {
+     "name": "New Session Player SI Track",
+     "keys": "Alt+Cmd+P",
+     "official": "New Session Player SI Track (Opt+Cmd+P)"
+    },
+    {
+     "name": "New External MIDI Track / Crop Sample",
+     "keys": "Alt+Cmd+X",
+     "official": "Main Window Tracks and Various Editors: New External MIDI Track (Opt+Cmd+X); Sampler: Crop Sample (Opt+Cmd+X)"
+    },
+    {
+     "name": "New Track with Duplicate Settings",
+     "keys": "Cmd+D",
+     "official": "Main Window Tracks and Various Editors: New Track with Duplicate Settings (Cmd+D); Event Editor: Duplicate Event and Numerical Edit (Cmd+D); Step Sequencer: Duplicate Row with Next Assignment (Cmd+D); Sampler: Duplicate Group (Cmd+D)"
+    },
+    {
+     "name": "New Track, Duplicate Settings + Content",
+     "keys": "Alt+Shift+Cmd+D",
+     "official": "New Track with Duplicate Settings and Content (Opt+Shift+Cmd+D)"
+    },
+    {
+     "name": "New Track with Next Channel",
+     "keys": "Ctrl+Enter",
+     "official": "New Track with Next Channel / MIDI Channel (Ctrl+Return)"
+    },
+    {
+     "name": "New Track, Same Channel Strip",
+     "keys": "Ctrl+Shift+Enter",
+     "official": "New Track with Same Channel Strip/Instrument (Ctrl+Shift+Return)"
+    },
+    {
+     "name": "Delete Track / Delete Layer / Delete Row",
+     "keys": "Cmd+Backspace",
+     "official": "Main Window Tracks and Various Editors: Delete Track (Cmd+Delete); MIDI Environment: Delete Layer (Cmd+Delete); Step Editor: Delete Lane (Cmd+Delete); Step Sequencer: Delete Row (Cmd+Delete); Project Audio: Delete Files (Cmd+Delete); Browser: Clear Applied Tags (Cmd+Delete)"
+    },
+    {
+     "name": "Delete unused Tracks",
+     "keys": "Alt+Cmd+Backspace",
+     "official": "Main Window Tracks and Various Editors: Delete unused Tracks (Opt+Cmd+Delete); Main Window Tracks: Reset Individual Track Zoom (Opt+Cmd+Delete); Step Sequencer: Clear Current Edit Mode Values for Row (Opt+Cmd+Delete)"
+    },
+    {
+     "name": "Search and Select Track",
+     "keys": "Ctrl+Cmd+T",
+     "official": "Search and Select Track (Ctrl+Cmd+T)"
+    },
+    {
+     "name": "Open Track Stack / Show Subrows for Row",
+     "keys": "Ctrl+Cmd+Right",
+     "official": "Main Window Tracks and Various Editors: Open Track Stack (Ctrl+Cmd+Right); Step Sequencer: Show Subrows for Row (Ctrl+Cmd+Right)"
+    },
+    {
+     "name": "Close Track Stack / Hide Subrows for Row",
+     "keys": "Ctrl+Cmd+Left",
+     "official": "Main Window Tracks and Various Editors: Close Track Stack (Ctrl+Cmd+Left); Step Sequencer: Hide Subrows for Row (Ctrl+Cmd+Left)"
+    },
+    {
+     "name": "Pack Take Folder",
+     "keys": "Ctrl+Shift+Cmd+F",
+     "official": "Pack Take Folder (Ctrl+Shift+Cmd+F)"
+    },
+    {
+     "name": "Unpack Take Folder to Existing",
+     "keys": "Ctrl+Cmd+U",
+     "official": "Unpack Take Folder to Existing Tracks (Ctrl+Cmd+U)"
+    },
+    {
+     "name": "Unpack Take Folder to New Tracks",
+     "keys": "Ctrl+Shift+Cmd+U",
+     "official": "Unpack Take Folder to New Tracks (Ctrl+Shift+Cmd+U)"
+    },
+    {
+     "name": "Un/disclose Take Folder",
+     "keys": "Alt+F",
+     "official": "Un/disclose Take Folder (Opt+F)"
+    },
+    {
+     "name": "Flatten Take Folder/Cell",
+     "keys": "Alt+Shift+U",
+     "official": "Flatten Take Folder/Cell (Opt+Shift+U)"
+    },
+    {
+     "name": "Flatten and Merge Take Folder",
+     "keys": "Alt+U",
+     "official": "Flatten and Merge Take Folder/Cell (Opt+U)"
+    },
+    {
+     "name": "Rename Take or Comp",
+     "keys": "Shift+T",
+     "official": "Main Window Tracks: Rename Take or Comp (Shift+T); Piano Roll: Toggle Time Handles (Shift+T)"
+    },
+    {
+     "name": "Delete Take or Comp",
+     "keys": "Alt+Shift+Backspace",
+     "official": "Delete Take or Comp (Opt+Shift+Delete)"
+    },
+    {
+     "name": "Quick Swipe Comping Mode",
+     "keys": "Alt+Q",
+     "official": "Toggle Take Folder Quick Swipe Comping Mode (Opt+Q)"
+    },
+    {
+     "name": "Select Previous Take or Comp",
+     "keys": "Shift+Cmd+Up",
+     "official": "Select Previous Take or Comp (Shift+Cmd+Up)"
+    },
+    {
+     "name": "Select Next Take or Comp",
+     "keys": "Shift+Cmd+Down",
+     "official": "Select Next Take or Comp (Shift+Cmd+Down)"
+    },
+    {
+     "name": "Create Track Stack",
+     "keys": "Shift+Cmd+D",
+     "official": "Create Track Stack (Shift+Cmd+D)"
+    },
+    {
+     "name": "Create Folder Stack",
+     "keys": "Shift+Cmd+F",
+     "official": "Create Folder Stack (Shift+Cmd+F)"
+    },
+    {
+     "name": "Create Summing Stack",
+     "keys": "Shift+Cmd+G",
+     "official": "Create Summing Stack (Shift+Cmd+G)"
+    },
+    {
+     "name": "Flatten Stack",
+     "keys": "Shift+Cmd+U",
+     "official": "Flatten Stack (Shift+Cmd+U)"
+    },
+    {
+     "name": "Bounce Tracks in Place",
+     "keys": "Ctrl+Cmd+B",
+     "official": "Bounce Tracks in Place (Ctrl+Cmd+B)"
+    },
+    {
+     "name": "Drum Replacement/Doubling",
+     "keys": "Ctrl+D",
+     "official": "Main Window Tracks: Drum Replacement/Doubling (Ctrl+D); Score Editor: Default Beams (Ctrl+D); Audio File Editor: Remove DC Offset (Ctrl+D); Smart Tempo Editor: Set Downbeat to Playhead Position (Ctrl+D)"
+    },
+    {
+     "name": "Hide/Show Selected Tracks",
+     "keys": "Ctrl+H",
+     "official": "Hide/Show Selected Tracks (Ctrl+H)"
+    },
+    {
+     "name": "Unhide All Tracks",
+     "keys": "Ctrl+Shift+H",
+     "official": "Unhide All Tracks (Ctrl+Shift+H)"
+    },
+    {
+     "name": "Toggle Hide View / Step Note A",
+     "keys": "H",
+     "official": "Main Window Tracks: Toggle Hide View (H); Step Input Keyboard: Note “A” (H)"
+    },
+    {
+     "name": "Toggle Track On",
+     "keys": "Alt+M",
+     "official": "Toggle Track On (Opt+M)"
+    },
+    {
+     "name": "Toggle Track Record Enable / Add Region",
+     "keys": "Ctrl+R",
+     "official": "Main Window Tracks: Toggle Track Record Enable (Ctrl+R); Project Audio: Add Region (Ctrl+R); Audio File Editor: Create New Region (Ctrl+R)"
+    },
+    {
+     "name": "Rename Track / Rename Row",
+     "keys": "Shift+Enter",
+     "official": "Main Window Tracks: Rename Track (Shift+Return); Step Sequencer: Rename Row (Shift+Return); Project Audio: Rename (Shift+Return)"
+    },
+    {
+     "name": "Move Regions to Focused Track / Trim",
+     "keys": "Ctrl+Shift+T",
+     "official": "Main Window Tracks: Move Selected Regions to Focused Track (Ctrl+Shift+T); Audio File Editor: Trim (Ctrl+Shift+T)"
+    },
+    {
+     "name": "New Track Alternative",
+     "keys": "Ctrl+Alt+Cmd+N",
+     "official": "New Track Alternative (Ctrl+Opt+Cmd+N)"
+    },
+    {
+     "name": "Duplicate Track Alternative",
+     "keys": "Ctrl+Alt+Cmd+D",
+     "official": "Main Window Tracks: Duplicate Track Alternative (Ctrl+Opt+Cmd+D); Step Sequencer: Store as Default Pattern Template (Ctrl+Opt+Cmd+D)"
+    },
+    {
+     "name": "Delete Inactive Track Alternatives",
+     "keys": "Ctrl+Alt+Cmd+Delete",
+     "official": "Delete Inactive Track Alternatives (Ctrl+Opt+Cmd+Fwd Delete)"
+    },
+    {
+     "name": "Rename Track Alternative",
+     "keys": "Ctrl+Alt+Cmd+Enter",
+     "official": "Rename Track Alternative (Ctrl+Opt+Cmd+Return)"
+    },
+    {
+     "name": "Show Inactive Track Alternatives",
+     "keys": "Ctrl+Alt+A",
+     "official": "Main Window Tracks: Show/Hide Inactive Track Alternatives (Ctrl+Opt+A); Step Sequencer: Set Global Edit Mode to Step Rate (Ctrl+Opt+A)"
+    },
+    {
+     "name": "Activate Next Track Alternative",
+     "keys": "Ctrl+Alt+Up",
+     "official": "Main Window Tracks: Activate Next Track Alternative (Ctrl+Opt+Up); Score Editor: Stems: Up (Ctrl+Opt+Up)"
+    },
+    {
+     "name": "Activate Previous Track Alternative",
+     "keys": "Ctrl+Alt+Down",
+     "official": "Main Window Tracks: Activate Previous Track Alternative (Ctrl+Opt+Down); Score Editor: Stems: Down (Ctrl+Opt+Down); Audio File Editor: Go to Region Anchor (Ctrl+Opt+Down)"
+    },
+    {
+     "name": "Trigger Focused Scene",
+     "keys": "Alt+Cmd+Enter",
+     "official": "Trigger Focused Scene (Opt+Cmd+Return)"
+    },
+    {
+     "name": "Retrigger Cells or Focused Scene",
+     "keys": "Ctrl+Cmd+Enter",
+     "official": "Retrigger Selected Cells or Focused Scene (Ctrl+Cmd+Return)"
+    },
+    {
+     "name": "Performance Recording On/Off / Page View",
+     "keys": "Ctrl+P",
+     "official": "Live Loops Grid: Enable Performance Recording On/Off (Ctrl+P); MIDI Environment: Protect Cabling/Positions (Ctrl+P); Score Editor: Page View (Ctrl+P); Step Sequencer: Set Row Playback Mode to Ping Pong (Ctrl+P); Audio File Editor: Time and Pitch Machine (Ctrl+P)"
+    },
+    {
+     "name": "Unpack Take Cell to Existing Scenes",
+     "keys": "Ctrl+Alt+Cmd+U",
+     "official": "Unpack Take Cell to Existing Scenes (Ctrl+Opt+Cmd+U)"
+    },
+    {
+     "name": "Unpack Take Cell to New Scenes",
+     "keys": "Ctrl+Alt+Shift+Cmd+U",
+     "official": "Unpack Take Cell to New Scenes (Ctrl+Opt+Shift+Cmd+U)"
+    },
+    {
+     "name": "Toggle Grid Horizontal Zoom",
+     "keys": "Ctrl+Alt+Z",
+     "official": "Live Loops Grid: Toggle Grid Horizontal Zoom (Ctrl+Opt+Z); Sampler: Horizontal Autozoom (Ctrl+Opt+Z)"
+    }
+   ]
+  },
+  {
+   "group": "Edit",
+   "actions": [
+    {
+     "name": "Undo",
+     "keys": "Cmd+Z",
+     "official": "Edit > Undo"
+    },
+    {
+     "name": "Redo",
+     "keys": "Shift+Cmd+Z",
+     "official": "Edit > Redo"
+    },
+    {
+     "name": "Undo History",
+     "keys": "Alt+Cmd+Z",
+     "official": "Edit > Undo History; Main Window Tracks: Toggle Individual Track Zoom (Opt+Cmd+Z)"
+    },
+    {
+     "name": "Save",
+     "keys": "Cmd+S",
+     "official": "Save"
+    },
+    {
+     "name": "Note Repeat",
+     "keys": "Ctrl+Alt+Enter",
+     "official": "Note Repeat (Ctrl+Opt+Return)"
+    },
+    {
+     "name": "Spot Erase",
+     "keys": "Ctrl+Alt+Backspace",
+     "official": "Spot Erase (Ctrl+Opt+Delete)"
+    },
+    {
+     "name": "Plug-in Undo",
+     "keys": "Ctrl+Cmd+Z",
+     "official": "Plug-in Undo (Ctrl+Cmd+Z)"
+    },
+    {
+     "name": "Plug-in Redo",
+     "keys": "Ctrl+Shift+Cmd+Z",
+     "official": "Plug-in Redo (Ctrl+Shift+Cmd+Z)"
+    },
+    {
+     "name": "Set Nudge Value to Bar",
+     "keys": "Ctrl+Alt+M",
+     "official": "Set Nudge Value to Bar (Ctrl+Opt+M)"
+    },
+    {
+     "name": "Set Nudge Value to Beat",
+     "keys": "Ctrl+Alt+B",
+     "official": "Set Nudge Value to Beat (Ctrl+Opt+B)"
+    },
+    {
+     "name": "Set Nudge Value to Division",
+     "keys": "Ctrl+Alt+D",
+     "official": "Set Nudge Value to Division (Ctrl+Opt+D)"
+    },
+    {
+     "name": "Set Nudge Value to Tick / Edit Mode Tie",
+     "keys": "Ctrl+Alt+T",
+     "official": "Global Commands: Set Nudge Value to Tick (Ctrl+Opt+T); Step Sequencer: Set Global Edit Mode to Tie (Ctrl+Opt+T)"
+    },
+    {
+     "name": "Set Nudge Value to SMPTE Frame",
+     "keys": "Ctrl+Alt+F",
+     "official": "Global Commands: Set Nudge Value to SMPTE Frame (Ctrl+Opt+F); Step Sequencer: Set Global Edit Mode to Start Offset (Ctrl+Opt+F)"
+    },
+    {
+     "name": "Set Nudge Value to 0.5 SMPTE Frame",
+     "keys": "Ctrl+Alt+H",
+     "official": "Set Nudge Value to 0.5 SMPTE Frame (Ctrl+Opt+H)"
+    },
+    {
+     "name": "Set Nudge Value to Sample",
+     "keys": "Ctrl+Alt+S",
+     "official": "Global Commands: Set Nudge Value to Sample (Ctrl+Opt+S); Step Sequencer: Set Global Edit Mode to Steps On/Off (Ctrl+Opt+S)"
+    },
+    {
+     "name": "Set Nudge Value to 1 ms",
+     "keys": "Ctrl+Alt+D1",
+     "official": "Set Nudge Value to 1 ms (Ctrl+Opt+1)"
+    },
+    {
+     "name": "Set Nudge Value to 10 ms",
+     "keys": "Ctrl+Alt+D0",
+     "official": "Set Nudge Value to 10 ms (Ctrl+Opt+0)"
+    },
+    {
+     "name": "Sustain inserted notes",
+     "keys": "Minus",
+     "official": "Global Commands: Sustain inserted notes (-); Various Windows: Decrease Last Clicked Parameter by 1 (-)"
+    },
+    {
+     "name": "Undo History (window)",
+     "keys": "Ctrl+Alt+Cmd+Z",
+     "official": "Undo History (Ctrl+Opt+Cmd+Z)"
+    },
+    {
+     "name": "Cut",
+     "keys": "Cmd+X",
+     "official": "Cut (Cmd+X)"
+    },
+    {
+     "name": "Copy",
+     "keys": "Cmd+C",
+     "official": "Copy (Cmd+C)"
+    },
+    {
+     "name": "Paste",
+     "keys": "Cmd+V",
+     "official": "Paste (Cmd+V)"
+    },
+    {
+     "name": "Select All",
+     "keys": "Cmd+A",
+     "official": "Select All (Cmd+A)"
+    },
+    {
+     "name": "Deselect All",
+     "keys": "Shift+D",
+     "official": "Deselect All (Shift+D)"
+    },
+    {
+     "name": "Invert Selection",
+     "keys": "Shift+I",
+     "official": "Various Windows: Invert Selection (Shift+I); MIDI Environment: Define Custom Bank Messages (Shift+I)"
+    },
+    {
+     "name": "Show Tool Menu / Tap Tempo",
+     "keys": "T",
+     "official": "Various Windows: Show Tool Menu (T); Smart Tempo Editor: Tap Tempo - Smart Tempo Editor (T); Step Input Keyboard: Note “F#” (T)"
+    },
+    {
+     "name": "Next Tool or Edit Mode",
+     "keys": "Alt+PageDown",
+     "official": "Set Next Tool or Edit Mode (Opt+Page Down)"
+    },
+    {
+     "name": "Previous Tool or Edit Mode",
+     "keys": "Alt+PageUp",
+     "official": "Set Previous Tool or Edit Mode (Opt+Page Up)"
+    },
+    {
+     "name": "Toggle MIDI Out (Note Preview)",
+     "keys": "Alt+O",
+     "official": "Toggle MIDI Out (Note Preview) (Opt+O)"
+    },
+    {
+     "name": "Toggle MIDI In (Step Record)",
+     "keys": "Alt+I",
+     "official": "Toggle MIDI In (Step Record) (Opt+I)"
+    },
+    {
+     "name": "Increase Last Clicked Value by 1",
+     "keys": "Equal",
+     "official": "Increase Last Clicked Parameter by 1 (=)"
+    },
+    {
+     "name": "Increase Last Clicked Value by 10",
+     "keys": "Shift+Equal",
+     "official": "Increase Last Clicked Parameter by 10 (Shift+=)"
+    },
+    {
+     "name": "Decrease Last Clicked Value by 10",
+     "keys": "Shift+Minus",
+     "official": "Decrease Last Clicked Parameter by 10 (Shift+-)"
+    },
+    {
+     "name": "Preview / Play/Stop Preview",
+     "keys": "Alt+Space",
+     "official": "Various Windows: Preview (Opt+Space); Browser: Splay/Stop Preview (Opt+Space); Sampler: Preview Selected Zone (Opt+Space)"
+    },
+    {
+     "name": "Search and Add Plug-in",
+     "keys": "Ctrl+Cmd+P",
+     "official": "Search and Add Plug-in (Ctrl+Cmd+P)"
+    }
+   ]
+  },
+  {
+   "group": "Windows",
+   "actions": [
+    {
+     "name": "Mixer",
+     "keys": "X",
+     "official": "Show/Hide Mixer; Step Input Keyboard: Octave + 1 (X)"
+    },
+    {
+     "name": "Smart Controls",
+     "keys": "Y",
+     "official": "Show/Hide Smart Controls; Step Input Keyboard: Note “G#” (Y)"
+    },
+    {
+     "name": "Piano Roll",
+     "keys": "P",
+     "official": "Show/Hide Piano Roll"
+    },
+    {
+     "name": "Score Editor",
+     "keys": "N",
+     "official": "Show/Hide Score Editor; Step Input Keyboard: Velocity 64 (mp) (N)"
+    },
+    {
+     "name": "Browser",
+     "keys": "B",
+     "official": "Show/Hide Browser; Step Input Keyboard: Velocity 48 (p) (B)"
+    },
+    {
+     "name": "Audio File Editor",
+     "keys": "W",
+     "official": "Show/Hide Audio File Editor; Step Input Keyboard: Note “C#” (W)"
+    },
+    {
+     "name": "Plug-in Windows",
+     "keys": "V",
+     "official": "Show/Hide All Plug-in Windows; Step Input Keyboard: Velocity 32 (pp) (V)"
+    },
+    {
+     "name": "Play Surface",
+     "keys": "Cmd+K",
+     "official": "Show/Hide Play Surface"
+    },
+    {
+     "name": "Recall Screenset 1 / Step 1/1 Note",
+     "keys": "D1",
+     "official": "Global Commands: Recall Screenset 1 (1); Step Input Keyboard: 1/1 Note (1)"
+    },
+    {
+     "name": "Recall Screenset 2 / Double Tempo",
+     "keys": "D2",
+     "official": "Global Commands: Recall Screenset 2 (2); Smart Tempo Editor: Double Tempo (2); Step Input Keyboard: 1/2 Note (2)"
+    },
+    {
+     "name": "Recall Screenset 3 / Step 1/4 Note",
+     "keys": "D3",
+     "official": "Global Commands: Recall Screenset 3 (3); Step Input Keyboard: 1/4 Note (3)"
+    },
+    {
+     "name": "Recall Screenset 4 / Step 1/8 Note",
+     "keys": "D4",
+     "official": "Global Commands: Recall Screenset 4 (4); Step Input Keyboard: 1/8 Note (4)"
+    },
+    {
+     "name": "Recall Screenset 5 / Half Tempo",
+     "keys": "D5",
+     "official": "Global Commands: Recall Screenset 5 (5); Smart Tempo Editor: Half Tempo (5); Step Input Keyboard: 1/16 Note (5)"
+    },
+    {
+     "name": "Recall Screenset 6 / Step 1/32 Note",
+     "keys": "D6",
+     "official": "Global Commands: Recall Screenset 6 (6); Step Input Keyboard: 1/32 Note (6)"
+    },
+    {
+     "name": "Recall Screenset 7 / Step 1/64 Note",
+     "keys": "D7",
+     "official": "Global Commands: Recall Screenset 7 (7); Step Input Keyboard: 1/64 Note (7)"
+    },
+    {
+     "name": "Recall Screenset 8 / Step 1/128 Note",
+     "keys": "D8",
+     "official": "Global Commands: Recall Screenset 8 (8); Step Input Keyboard: 1/128 Note (8)"
+    },
+    {
+     "name": "Recall Screenset 9 / Step Triplets",
+     "keys": "D9",
+     "official": "Global Commands: Recall Screenset 9 (9); Step Input Keyboard: Triplets On/Off (9)"
+    },
+    {
+     "name": "Recall Screenset 1x",
+     "keys": "Ctrl+D1",
+     "official": "Recall Screenset 1x (Ctrl+1)"
+    },
+    {
+     "name": "Recall Screenset 2x",
+     "keys": "Ctrl+D2",
+     "official": "Recall Screenset 2x (Ctrl+2)"
+    },
+    {
+     "name": "Recall Screenset 3x",
+     "keys": "Ctrl+D3",
+     "official": "Recall Screenset 3x (Ctrl+3)"
+    },
+    {
+     "name": "Recall Screenset 4x",
+     "keys": "Ctrl+D4",
+     "official": "Recall Screenset 4x (Ctrl+4)"
+    },
+    {
+     "name": "Recall Screenset 5x",
+     "keys": "Ctrl+D5",
+     "official": "Recall Screenset 5x (Ctrl+5)"
+    },
+    {
+     "name": "Recall Screenset 6x",
+     "keys": "Ctrl+D6",
+     "official": "Recall Screenset 6x (Ctrl+6)"
+    },
+    {
+     "name": "Recall Screenset 7x",
+     "keys": "Ctrl+D7",
+     "official": "Recall Screenset 7x (Ctrl+7)"
+    },
+    {
+     "name": "Recall Screenset 8x",
+     "keys": "Ctrl+D8",
+     "official": "Recall Screenset 8x (Ctrl+8)"
+    },
+    {
+     "name": "Recall Screenset 9x",
+     "keys": "Ctrl+D9",
+     "official": "Recall Screenset 9x (Ctrl+9)"
+    },
+    {
+     "name": "Region Inspector Float",
+     "keys": "Alt+Shift+R",
+     "official": "Region Inspector Float (Opt+Shift+R)"
+    },
+    {
+     "name": "Open Settings",
+     "keys": "Cmd+Comma",
+     "official": "Open Settings (Cmd+,)"
+    },
+    {
+     "name": "Open Automation Settings",
+     "keys": "Alt+A",
+     "official": "Open Automation Settings (Opt+A)"
+    },
+    {
+     "name": "Open Event List",
+     "keys": "Cmd+D7",
+     "official": "Open Event List (Cmd+7)"
+    },
+    {
+     "name": "Open Main Window",
+     "keys": "Cmd+D1",
+     "official": "Open Main Window (Cmd+1)"
+    },
+    {
+     "name": "Open Mixer",
+     "keys": "Cmd+D2",
+     "official": "Open Mixer (Cmd+2)"
+    },
+    {
+     "name": "Open Score Editor",
+     "keys": "Cmd+D5",
+     "official": "Open Score Editor (Cmd+5)"
+    },
+    {
+     "name": "Open Step Sequencer",
+     "keys": "Cmd+D3",
+     "official": "Open Step Sequencer (Cmd+3)"
+    },
+    {
+     "name": "Open Transform",
+     "keys": "Cmd+D9",
+     "official": "Open Transform (Cmd+9)"
+    },
+    {
+     "name": "Open Piano Roll",
+     "keys": "Cmd+D4",
+     "official": "Open Piano Roll (Cmd+4)"
+    },
+    {
+     "name": "Open Environment",
+     "keys": "Cmd+D0",
+     "official": "Open Environment (Cmd+0)"
+    },
+    {
+     "name": "Open Project Audio",
+     "keys": "Cmd+D8",
+     "official": "Open Project Audio (Cmd+8)"
+    },
+    {
+     "name": "Open Audio File Editor",
+     "keys": "Cmd+D6",
+     "official": "Open Audio File Editor (Cmd+6)"
+    },
+    {
+     "name": "Show/Hide Event Float",
+     "keys": "Alt+E",
+     "official": "Show/Hide Event Float (Opt+E)"
+    },
+    {
+     "name": "Show/Hide Staff Style Window",
+     "keys": "Ctrl+Alt+Shift+S",
+     "official": "Show/Hide Staff Style Window (Ctrl+Opt+Shift+S)"
+    },
+    {
+     "name": "Show/Hide Score Sets Window",
+     "keys": "Ctrl+Alt+Shift+I",
+     "official": "Show/Hide Score Sets Window (Ctrl+Opt+Shift+I)"
+    },
+    {
+     "name": "Show/Hide Step Input Keyboard",
+     "keys": "Alt+Cmd+K",
+     "official": "Show/Hide Step Input Keyboard (Opt+Cmd+K)"
+    },
+    {
+     "name": "Search in Browser",
+     "keys": "Cmd+F",
+     "official": "Search in Browser (Cmd+F)"
+    },
+    {
+     "name": "Show/Hide Assistant",
+     "keys": "Alt+Cmd+Slash",
+     "official": "Show/Hide Assistant (Opt+Cmd+/)"
+    },
+    {
+     "name": "Show/Hide Quick Help",
+     "keys": "Shift+Slash",
+     "official": "Show/Hide Quick Help (Shift+/)"
+    },
+    {
+     "name": "Show Detailed Help",
+     "keys": "Cmd+Slash",
+     "official": "Show Detailed Help (Cmd+/)"
+    },
+    {
+     "name": "Open in External Sample Editor",
+     "keys": "Shift+W",
+     "official": "Open in External Sample Editor (Shift+W)"
+    },
+    {
+     "name": "Open Tempo List",
+     "keys": "Alt+Shift+T",
+     "official": "Open Tempo List (Opt+Shift+T)"
+    },
+    {
+     "name": "Open Key Command Assignments",
+     "keys": "Alt+K",
+     "official": "Open Key Command Assignments (Opt+K)"
+    },
+    {
+     "name": "Show/Hide Colors",
+     "keys": "Alt+C",
+     "official": "Show/Hide Colors (Opt+C)"
+    },
+    {
+     "name": "Enter/Exit Full Screen",
+     "keys": "Ctrl+Cmd+F",
+     "official": "Enter/Exit Full Screen (Ctrl+Cmd+F)"
+    },
+    {
+     "name": "Close Window",
+     "keys": "Cmd+W",
+     "official": "Close Window (Cmd+W)"
+    },
+    {
+     "name": "Cycle Through Windows",
+     "keys": "Cmd+Grave",
+     "official": "Cycle Through Windows (Cmd+`)"
+    },
+    {
+     "name": "Cycle Through Windows (backwards)",
+     "keys": "Shift+Cmd+Grave",
+     "official": "Cycle Through Windows (counterclockwise) (Shift+Cmd+`)"
+    },
+    {
+     "name": "Cycle Through Window Views",
+     "keys": "Tab",
+     "official": "Global Commands: Cycle Through Window Views (Tab); Main Window Tracks: Move to next chord in chord group or create new chord after the last chord (Tab)"
+    },
+    {
+     "name": "Cycle Through Window Views (back)",
+     "keys": "Shift+Tab",
+     "official": "Global Commands: Cycle Through Window Views (counterclockwise) (Shift+Tab); Main Window Tracks: Move to previous chord in chord group when Edit Chord dialog is open (Shift+Tab)"
+    },
+    {
+     "name": "Minimize Window",
+     "keys": "Cmd+M",
+     "official": "Minimize Window (Cmd+M)"
+    },
+    {
+     "name": "Minimize All Windows",
+     "keys": "Alt+Cmd+M",
+     "official": "Minimize All Windows (Opt+Cmd+M)"
+    },
+    {
+     "name": "Zoom Window",
+     "keys": "Ctrl+Cmd+M",
+     "official": "Zoom Window (Ctrl+Cmd+M)"
+    },
+    {
+     "name": "Open Controller Assignments",
+     "keys": "Alt+Shift+K",
+     "official": "Open Controller Assignments (Opt+Shift+K)"
+    },
+    {
+     "name": "Learn new Controller Assignment",
+     "keys": "Cmd+L",
+     "official": "Learn new Controller Assignment (Cmd+L)"
+    },
+    {
+     "name": "Show/Hide Local Inspector",
+     "keys": "Alt+Shift+I",
+     "official": "Show/Hide Local Inspector (Opt+Shift+I)"
+    },
+    {
+     "name": "Show/Hide Global Tracks / Step Note G",
+     "keys": "G",
+     "official": "Views Showing Time Ruler: Show/Hide Global Tracks (G); Step Input Keyboard: Note “G” (G)"
+    },
+    {
+     "name": "Configure Global Tracks",
+     "keys": "Alt+G",
+     "official": "Configure Global Tracks (Opt+G)"
+    },
+    {
+     "name": "Show Single Global Track",
+     "keys": "Ctrl+Alt+Cmd+G",
+     "official": "Show Single Global Track On/Off (Ctrl+Opt+Cmd+G)"
+    },
+    {
+     "name": "Show/Hide Arrangement Track",
+     "keys": "Shift+Cmd+A",
+     "official": "Show/Hide Arrangement Track (Shift+Cmd+A)"
+    },
+    {
+     "name": "Show/Hide Marker Track",
+     "keys": "Shift+Cmd+K",
+     "official": "Show/Hide Marker Track (Shift+Cmd+K)"
+    },
+    {
+     "name": "Show/Hide Movie Track",
+     "keys": "Shift+Cmd+O",
+     "official": "Show/Hide Movie Track (Shift+Cmd+O)"
+    },
+    {
+     "name": "Show/Hide Tempo Track / Save Template",
+     "keys": "Shift+Cmd+T",
+     "official": "Views Showing Time Ruler: Show/Hide Tempo Track (Shift+Cmd+T); Step Sequencer: Save Template (Shift+Cmd+T)"
+    },
+    {
+     "name": "Show/Hide Chord Track",
+     "keys": "Shift+Cmd+C",
+     "official": "Show/Hide Chord Track (Shift+Cmd+C)"
+    },
+    {
+     "name": "Show/Hide Beat Mapping Track",
+     "keys": "Shift+Cmd+B",
+     "official": "Show/Hide Beat Mapping Track (Shift+Cmd+B)"
+    },
+    {
+     "name": "Show/Hide Marker Track Only",
+     "keys": "Quote",
+     "official": "Views Showing Time Ruler: Show/Hide Marker Track Only ('); Step Sequencer: Toggle Selected Step (')"
+    },
+    {
+     "name": "Live Loops Grid / Tracks View",
+     "keys": "L",
+     "official": "Switch between Live Loops Grid and Tracks View (L)"
+    },
+    {
+     "name": "Show Live Loops Grid and Tracks",
+     "keys": "Alt+L",
+     "official": "Show Both, Live Loops Grid and Tracks View (Opt+L)"
+    },
+    {
+     "name": "Show/Hide Toolbar",
+     "keys": "Ctrl+Alt+Cmd+T",
+     "official": "Show/Hide Toolbar (Ctrl+Opt+Cmd+T)"
+    },
+    {
+     "name": "Configure Track Header",
+     "keys": "Alt+T",
+     "official": "Configure Track Header (Opt+T)"
+    },
+    {
+     "name": "Show/Hide Editor / Step Note D#",
+     "keys": "E",
+     "official": "Main Window Tracks: Show/Hide Editor (E); Step Input Keyboard: Note “D#” (E)"
+    },
+    {
+     "name": "Show/Hide Note Pad",
+     "keys": "Ctrl+Shift+P",
+     "official": "Show/Hide Note Pad (Ctrl+Shift+P)"
+    },
+    {
+     "name": "Show/Hide List Editors / Step Note E",
+     "keys": "D",
+     "official": "Main Window Tracks: Show/Hide List Editors (D); Smart Tempo Editor: Tap Tempo (Downbeat) (D); Step Input Keyboard: Note “E” (D)"
+    },
+    {
+     "name": "Show/Hide Project Files",
+     "keys": "O",
+     "official": "Show/Hide Project Files (O)"
+    },
+    {
+     "name": "Show/Hide Output Track",
+     "keys": "Shift+Cmd+M",
+     "official": "Show/Hide Output Track (Shift+Cmd+M)"
+    },
+    {
+     "name": "Toggle Alignment Guides",
+     "keys": "Alt+Cmd+G",
+     "official": "Toggle Alignment Guides (Opt+Cmd+G)"
+    }
+   ]
+  },
+  {
+   "group": "File",
+   "actions": [
+    {
+     "name": "Open Movie",
+     "keys": "Alt+Cmd+O",
+     "official": "Open Movie (Opt+Cmd+O)"
+    },
+    {
+     "name": "Hide Other Apps",
+     "keys": "Alt+Cmd+H",
+     "official": "Hide Others (Opt+Cmd+H)"
+    },
+    {
+     "name": "New Empty Project",
+     "keys": "Shift+Cmd+N",
+     "official": "New Empty Project (Shift+Cmd+N)"
+    },
+    {
+     "name": "New from Template",
+     "keys": "Cmd+N",
+     "official": "New from Template (Cmd+N)"
+    },
+    {
+     "name": "Open Project",
+     "keys": "Cmd+O",
+     "official": "Open (Cmd+O)"
+    },
+    {
+     "name": "Project Settings",
+     "keys": "Alt+P",
+     "official": "Project Settings (Opt+P)"
+    },
+    {
+     "name": "Close Project",
+     "keys": "Alt+Cmd+W",
+     "official": "Close Project (Opt+Cmd+W)"
+    },
+    {
+     "name": "Save Project as",
+     "keys": "Shift+Cmd+S",
+     "official": "Save Project as (Shift+Cmd+S)"
+    },
+    {
+     "name": "Print",
+     "keys": "Cmd+P",
+     "official": "Print (Cmd+P)"
+    },
+    {
+     "name": "Import / View Info",
+     "keys": "Cmd+I",
+     "official": "Global Commands: Import (Cmd+I); Browser: View Info (Cmd+I)"
+    },
+    {
+     "name": "Export Selection as MIDI File",
+     "keys": "Alt+Cmd+E",
+     "official": "Export Selection as MIDI File (Opt+Cmd+E)"
+    },
+    {
+     "name": "Export Track as Audio File",
+     "keys": "Cmd+E",
+     "official": "Export Track as Audio File (Cmd+E)"
+    },
+    {
+     "name": "Export All Tracks as Audio Files",
+     "keys": "Shift+Cmd+E",
+     "official": "Export All Tracks as Audio Files (Shift+Cmd+E)"
+    },
+    {
+     "name": "Import Audio File",
+     "keys": "Shift+Cmd+I",
+     "official": "Import Audio File (Shift+Cmd+I)"
+    },
+    {
+     "name": "Bounce Project",
+     "keys": "Cmd+B",
+     "official": "Bounce (Cmd+B)"
+    }
+   ]
+  },
+  {
+   "group": "Automation",
+   "actions": [
+    {
+     "name": "Automation Off/Read (selected)",
+     "keys": "Ctrl+Cmd+O",
+     "official": "Toggle Selected Tracks or Channel Strips Automation Off/Read (Ctrl+Cmd+O)"
+    },
+    {
+     "name": "Automation Latch/Read (selected)",
+     "keys": "Ctrl+Cmd+A",
+     "official": "Toggle Selected Tracks or Channel Strips Automation Latch/Read (Ctrl+Cmd+A)"
+    },
+    {
+     "name": "All Tracks Automation Off",
+     "keys": "Ctrl+Shift+Cmd+O",
+     "official": "Set All Tracks to Automation Off (Ctrl+Shift+Cmd+O)"
+    },
+    {
+     "name": "All Tracks Automation Read",
+     "keys": "Ctrl+Shift+Cmd+R",
+     "official": "Set All Tracks to Automation Read (Ctrl+Shift+Cmd+R)"
+    },
+    {
+     "name": "All Tracks Automation Touch",
+     "keys": "Ctrl+Shift+Cmd+T",
+     "official": "Set All Tracks to Automation Touch (Ctrl+Shift+Cmd+T)"
+    },
+    {
+     "name": "All Tracks Automation Latch",
+     "keys": "Ctrl+Shift+Cmd+L",
+     "official": "Set All Tracks to Automation Latch (Ctrl+Shift+Cmd+L)"
+    },
+    {
+     "name": "Track Automation Event List",
+     "keys": "Ctrl+Cmd+E",
+     "official": "Track Automation Event List (Ctrl+Cmd+E)"
+    },
+    {
+     "name": "Toggle Automation Quick Access",
+     "keys": "Ctrl+Alt+Cmd+A",
+     "official": "Toggle Automation Quick Access (Ctrl+Opt+Cmd+A)"
+    },
+    {
+     "name": "Show/Hide Automation / Average Tempo",
+     "keys": "A",
+     "official": "Main Window Tracks and Various Editors: Show/Hide Automation (A); Main Window Tracks: Hide/Show Track Automation (A); Smart Tempo Editor: Set Average Tempo for Selection (A); Step Input Keyboard: Note “C” (A)"
+    },
+    {
+     "name": "Automation: Cycle Used Parameters",
+     "keys": "Cmd+Y",
+     "official": "Automation: Cycle Through Used Parameters (Cmd+Y)"
+    },
+    {
+     "name": "Automation: Display Off",
+     "keys": "Shift+Cmd+Y",
+     "official": "Automation: Display Off (Shift+Cmd+Y)"
+    },
+    {
+     "name": "1 Automation Point at Region Borders",
+     "keys": "Ctrl+Shift+Cmd+D1",
+     "official": "Create 1 Track Automation Point at Region Borders (Ctrl+Shift+Cmd+1)"
+    },
+    {
+     "name": "2 Automation Points at Region Borders",
+     "keys": "Ctrl+Shift+Cmd+D2",
+     "official": "Create 2 Track Automation Points at Region Borders (Ctrl+Shift+Cmd+2)"
+    },
+    {
+     "name": "1 Automation Point, Every Border",
+     "keys": "Ctrl+Cmd+D1",
+     "official": "Create 1 Track Automation Point at Every Region Border (Ctrl+Cmd+1)"
+    },
+    {
+     "name": "2 Automation Points, Every Border",
+     "keys": "Ctrl+Cmd+D2",
+     "official": "Create 2 Track Automation Points at Every Region Border (Ctrl+Cmd+2)"
+    },
+    {
+     "name": "Delete Redundant Automation Points",
+     "keys": "Ctrl+Backspace",
+     "official": "Main Window Tracks: Delete Redundant Automation Points (Ctrl+Delete); MIDI Environment: Clear Cables only (Ctrl+Delete); Step Sequencer: Clear Step (Ctrl+Delete); Audio File Editor: Silence (Ctrl+Delete); Step Input Keyboard: Delete - Step Input (Ctrl+Delete)"
+    },
+    {
+     "name": "Delete Visible Automation / Clear Row",
+     "keys": "Ctrl+Cmd+Backspace",
+     "official": "Main Window Tracks: Delete Visible Automation on Selected Track (Ctrl+Cmd+Delete); Step Sequencer: Clear Row (Ctrl+Cmd+Delete)"
+    },
+    {
+     "name": "Delete All Automation on Track",
+     "keys": "Ctrl+Shift+Cmd+Backspace",
+     "official": "Main Window Tracks: Delete All Automation on Selected Track (Ctrl+Shift+Cmd+Delete); Step Sequencer: Clear Pattern (Ctrl+Shift+Cmd+Delete)"
+    },
+    {
+     "name": "Delete Orphaned Automation",
+     "keys": "Ctrl+Shift+Backspace",
+     "official": "Main Window Tracks: Delete Orphaned Automation on Selected Track (Ctrl+Shift+Delete); Piano Roll: Reset Brush Pattern (Ctrl+Shift+Delete); Score Editor: Reset Note Attributes (Ctrl+Shift+Delete)"
+    },
+    {
+     "name": "Visible Region Data to Automation",
+     "keys": "Ctrl+Cmd+Up",
+     "official": "Move Visible Region Data to Track Automation (Ctrl+Cmd+Up)"
+    },
+    {
+     "name": "Visible Automation to Region",
+     "keys": "Ctrl+Cmd+Down",
+     "official": "Move Visible Track Automation to Region (Ctrl+Cmd+Down)"
+    },
+    {
+     "name": "All Region Data to Automation",
+     "keys": "Ctrl+Shift+Cmd+Up",
+     "official": "Move All Region Data to Track Automation (Ctrl+Shift+Cmd+Up)"
+    },
+    {
+     "name": "All Track Automation to Region",
+     "keys": "Ctrl+Shift+Cmd+Down",
+     "official": "Move All Track Automation to Region (Ctrl+Shift+Cmd+Down)"
+    }
+   ]
+  },
+  {
+   "group": "Mixer",
+   "actions": [
+    {
+     "name": "Enable/Disable Groups",
+     "keys": "Shift+G",
+     "official": "Enable/Disable Groups (Shift+G)"
+    },
+    {
+     "name": "Show/Hide Groups Window",
+     "keys": "Alt+Shift+G",
+     "official": "Show/Hide Groups Window (Opt+Shift+G)"
+    },
+    {
+     "name": "Create Group for Selected Tracks",
+     "keys": "Ctrl+Cmd+G",
+     "official": "Global Commands: Create Group for Selected Channel Strips/Tracks (Ctrl+Cmd+G); Project Audio: Create Group (Ctrl+Cmd+G)"
+    },
+    {
+     "name": "Toggle Hide Group 1",
+     "keys": "Ctrl+Shift+D1",
+     "official": "Toggle Hide Group 1 (Ctrl+Shift+1)"
+    },
+    {
+     "name": "Toggle Hide Group 2",
+     "keys": "Ctrl+Shift+D2",
+     "official": "Toggle Hide Group 2 (Ctrl+Shift+2)"
+    },
+    {
+     "name": "Toggle Hide Group 3",
+     "keys": "Ctrl+Shift+D3",
+     "official": "Toggle Hide Group 3 (Ctrl+Shift+3)"
+    },
+    {
+     "name": "Toggle Hide Group 4",
+     "keys": "Ctrl+Shift+D4",
+     "official": "Toggle Hide Group 4 (Ctrl+Shift+4)"
+    },
+    {
+     "name": "Toggle Hide Group 5",
+     "keys": "Ctrl+Shift+D5",
+     "official": "Toggle Hide Group 5 (Ctrl+Shift+5)"
+    },
+    {
+     "name": "Toggle Hide Group 6",
+     "keys": "Ctrl+Shift+D6",
+     "official": "Toggle Hide Group 6 (Ctrl+Shift+6)"
+    },
+    {
+     "name": "Toggle Hide Group 7",
+     "keys": "Ctrl+Shift+D7",
+     "official": "Toggle Hide Group 7 (Ctrl+Shift+7)"
+    },
+    {
+     "name": "Toggle Hide Group 8",
+     "keys": "Ctrl+Shift+D8",
+     "official": "Toggle Hide Group 8 (Ctrl+Shift+8)"
+    },
+    {
+     "name": "Toggle Hide Group 9",
+     "keys": "Ctrl+Shift+D9",
+     "official": "Toggle Hide Group 9 (Ctrl+Shift+9)"
+    },
+    {
+     "name": "Cycle Mixer Modes / Step Octave +2",
+     "keys": "Shift+X",
+     "official": "Mixer: Cycle Through Mixer Modes (Single, Track, All) (Shift+X); Step Input Keyboard: Octave + 2 (Shift+X)"
+    },
+    {
+     "name": "Tracks for Channel Strips",
+     "keys": "Ctrl+T",
+     "official": "Mixer: Create Tracks for Selected Channel Strips (Ctrl+T); Audio File Editor: Toggle Transient Editing Mode (Ctrl+T)"
+    },
+    {
+     "name": "Show/Hide Long Faders",
+     "keys": "Ctrl+Shift+L",
+     "official": "Show/Hide Long Faders (Ctrl+Shift+L)"
+    },
+    {
+     "name": "Show/Hide Grouping",
+     "keys": "Ctrl+Shift+G",
+     "official": "Show/Hide Grouping (Ctrl+Shift+G)"
+    },
+    {
+     "name": "Show/Hide Track Icon / Invert",
+     "keys": "Ctrl+Shift+I",
+     "official": "Mixer: Show/Hide Track Icon (Ctrl+Shift+I); Score Editor: Force Interpretation (Ctrl+Shift+I); Audio File Editor: Invert (Ctrl+Shift+I)"
+    },
+    {
+     "name": "Show/Hide VCA / Paste to New Row",
+     "keys": "Ctrl+Shift+V",
+     "official": "Mixer: Show/Hide VCA (Ctrl+Shift+V); Step Sequencer: Paste to New Row (Ctrl+Shift+V)"
+    },
+    {
+     "name": "Show/Hide Track Number",
+     "keys": "Ctrl+Shift+X",
+     "official": "Show/Hide Track Number (Ctrl+Shift+X)"
+    },
+    {
+     "name": "Show/Hide Notes",
+     "keys": "Ctrl+Shift+N",
+     "official": "Mixer: Show/Hide Notes (Ctrl+Shift+N); Score Editor: Hide/Show Instrument Names (Ctrl+Shift+N)"
+    },
+    {
+     "name": "Channel Strip User Default",
+     "keys": "Ctrl+Shift+U",
+     "official": "Apply Channel Strip Configuration User Default (Ctrl+Shift+U)"
+    },
+    {
+     "name": "Sends on Faders",
+     "keys": "Ctrl+Alt+Cmd+S",
+     "official": "Sends on Faders - Cycle Through Sends (Ctrl+Opt+Cmd+S)"
+    }
+   ]
+  },
+  {
+   "group": "Zoom and navigation",
+   "actions": [
+    {
+     "name": "Zoom Horizontal Out",
+     "keys": "Cmd+Left",
+     "official": "Zoom Horizontal Out (Cmd+Left)"
+    },
+    {
+     "name": "Zoom Horizontal In",
+     "keys": "Cmd+Right",
+     "official": "Zoom Horizontal In (Cmd+Right)"
+    },
+    {
+     "name": "Zoom Vertical Out",
+     "keys": "Cmd+Up",
+     "official": "Zoom Vertical Out (Cmd+Up)"
+    },
+    {
+     "name": "Zoom Vertical In",
+     "keys": "Cmd+Down",
+     "official": "Zoom Vertical In (Cmd+Down)"
+    },
+    {
+     "name": "Recall Zoom 1",
+     "keys": "Ctrl+Alt+Cmd+D1",
+     "official": "Recall Zoom 1 (Ctrl+Opt+Cmd+1)"
+    },
+    {
+     "name": "Recall Zoom 2",
+     "keys": "Ctrl+Alt+Cmd+D2",
+     "official": "Recall Zoom 2 (Ctrl+Opt+Cmd+2)"
+    },
+    {
+     "name": "Recall Zoom 3",
+     "keys": "Ctrl+Alt+Cmd+D3",
+     "official": "Recall Zoom 3 (Ctrl+Opt+Cmd+3)"
+    },
+    {
+     "name": "Save as Zoom 1",
+     "keys": "Ctrl+Alt+Shift+Cmd+D1",
+     "official": "Save as Zoom 1 (Ctrl+Opt+Shift+Cmd+1)"
+    },
+    {
+     "name": "Save as Zoom 2",
+     "keys": "Ctrl+Alt+Shift+Cmd+D2",
+     "official": "Save as Zoom 2 (Ctrl+Opt+Shift+Cmd+2)"
+    },
+    {
+     "name": "Save as Zoom 3",
+     "keys": "Ctrl+Alt+Shift+Cmd+D3",
+     "official": "Save as Zoom 3 (Ctrl+Opt+Shift+Cmd+3)"
+    },
+    {
+     "name": "Zoom to Fit Locators",
+     "keys": "Ctrl+Shift+Z",
+     "official": "Zoom to Fit Locators, Store Navigation Snapshot (Ctrl+Shift+Z)"
+    },
+    {
+     "name": "Zoom to Fit Selection or All",
+     "keys": "Z",
+     "official": "Various Windows: Toggle Zoom to Fit Selection or All Contents (Z); Step Input Keyboard: Octave - 1 (Z)"
+    },
+    {
+     "name": "Store Navigation Snapshot",
+     "keys": "Shift+Z",
+     "official": "Various Windows: Store Navigation Snapshot (Shift+Z); Step Input Keyboard: Octave - 2 (Shift+Z)"
+    },
+    {
+     "name": "Navigation: Back",
+     "keys": "Alt+Z",
+     "official": "Navigation: Back (Opt+Z)"
+    },
+    {
+     "name": "Navigation: Forward",
+     "keys": "Alt+Shift+Z",
+     "official": "Navigation: Forward (Opt+Shift+Z)"
+    },
+    {
+     "name": "Page Up / Region to Selection",
+     "keys": "PageUp",
+     "official": "Various Windows: Page Up (Page Up); Audio File Editor: Region -> Selection (Page Up)"
+    },
+    {
+     "name": "Page Down / Selection to Region",
+     "keys": "PageDown",
+     "official": "Various Windows: Page Down (Page Down); Audio File Editor: Selection -> Region (Page Down)"
+    },
+    {
+     "name": "Page Left",
+     "keys": "Home",
+     "official": "Page Left (Home)"
+    },
+    {
+     "name": "Page Right",
+     "keys": "End",
+     "official": "Page Right (End)"
+    },
+    {
+     "name": "Catch Playhead Position",
+     "keys": "Grave",
+     "official": "Various Windows: Catch Playhead Position (`); Step Input Keyboard: Chord Mode (`)"
+    },
+    {
+     "name": "Secondary Ruler",
+     "keys": "Ctrl+Alt+Shift+R",
+     "official": "Secondary Ruler (Ctrl+Opt+Shift+R)"
+    },
+    {
+     "name": "Scroll in Play",
+     "keys": "Ctrl+Grave",
+     "official": "Scroll in Play (Ctrl+`)"
+    },
+    {
+     "name": "Individual Track Zoom In",
+     "keys": "Alt+Cmd+Down",
+     "official": "Main Window Tracks: Individual Track Zoom In (Opt+Cmd+Down); Score Editor: Stem End: Move Down (Opt+Cmd+Down)"
+    },
+    {
+     "name": "Individual Track Zoom Out",
+     "keys": "Alt+Cmd+Up",
+     "official": "Main Window Tracks: Individual Track Zoom Out (Opt+Cmd+Up); Score Editor: Stem End: Move Up (Opt+Cmd+Up)"
+    },
+    {
+     "name": "Reset Track Zoom for All Tracks",
+     "keys": "Alt+Shift+Cmd+Backspace",
+     "official": "Main Window Tracks: Individual Track Zoom Reset for All Tracks (Opt+Shift+Cmd+Delete); Step Sequencer: Clear Current Edit Mode Values for All Rows (Opt+Shift+Cmd+Delete)"
+    },
+    {
+     "name": "Waveform Vertical Zoom Out",
+     "keys": "Cmd+Minus",
+     "official": "Waveform Vertical Zoom Out (Cmd+-)"
+    },
+    {
+     "name": "Waveform Vertical Zoom In",
+     "keys": "Cmd+Equal",
+     "official": "Waveform Vertical Zoom In (Cmd+=)"
+    }
+   ]
+  },
+  {
+   "group": "Regions and editing",
+   "actions": [
+    {
+     "name": "Show Files in Finder",
+     "keys": "Shift+Cmd+R",
+     "official": "Windows Showing Audio Files: Show Files in Finder (Shift+Cmd+R); Step Sequencer: Randomize Current Edit Mode Values for Selected Rows (Shift+Cmd+R)"
+    },
+    {
+     "name": "Add to Tracks",
+     "keys": "Cmd+Semicolon",
+     "official": "Add to Tracks (Cmd+;)"
+    },
+    {
+     "name": "Remove Silence / Explode Polyphony",
+     "keys": "Ctrl+X",
+     "official": "Windows Showing Audio Files: Remove Silence from Audio Region (Ctrl+X); Score Editor: Explode Polyphony (Ctrl+X)"
+    },
+    {
+     "name": "Selection-based Processing",
+     "keys": "Alt+Shift+P",
+     "official": "Show/Hide Selection-based Processing (Opt+Shift+P)"
+    },
+    {
+     "name": "Apply Selection Processing Again",
+     "keys": "Ctrl+Alt+P",
+     "official": "Windows Showing Audio Files: Apply Selection-based Processing Again (Ctrl+Opt+P); Step Sequencer: Set Pattern Playback Mode to Ping Pong (Ctrl+Opt+P)"
+    },
+    {
+     "name": "Select All Following",
+     "keys": "Shift+F",
+     "official": "Main Window Tracks and Various Editors: Select All Following (Shift+F); Mixer: Select Auxiliary Channel Strips (Shift+F)"
+    },
+    {
+     "name": "Select Following, Same Track/Pitch",
+     "keys": "Ctrl+Shift+F",
+     "official": "Select All Following of Same Track/Pitch (Ctrl+Shift+F)"
+    },
+    {
+     "name": "Select All Inside Locators",
+     "keys": "Shift+L",
+     "official": "Select All Inside Locators (Shift+L)"
+    },
+    {
+     "name": "Select Overlapped Regions/Events",
+     "keys": "Shift+O",
+     "official": "Main Window Tracks and Various Editors: Select Overlapped Regions/Events (Shift+O); Mixer: Select Output Channel Strips (Shift+O)"
+    },
+    {
+     "name": "Select Equal Regions/Events",
+     "keys": "Shift+E",
+     "official": "Main Window Tracks and Various Editors: Select Equal Regions/Events (Shift+E); Mixer: Select MIDI Channel Strips (Shift+E)"
+    },
+    {
+     "name": "Select Similar Regions/Events",
+     "keys": "Shift+S",
+     "official": "Main Window Tracks and Various Editors: Select Similar Regions/Events (Shift+S); Mixer: Select Instrument Channel Strips (Shift+S); Audio File Editor: Search Silence (Shift+S)"
+    },
+    {
+     "name": "Select Same Subpositions / Search Peak",
+     "keys": "Shift+P",
+     "official": "Main Window Tracks and Various Editors: Select Same Subpositions (Shift+P); Live Loops Grid: Select Playing Cells (Shift+P); Audio File Editor: Search Peak (Shift+P)"
+    },
+    {
+     "name": "Select Muted Regions/Cells/Events",
+     "keys": "Shift+M",
+     "official": "Main Window Tracks and Various Editors: Select Muted Regions/Cells/Events (Shift+M); Mixer: Select Muted Channel Strips (Shift+M)"
+    },
+    {
+     "name": "Select Same-Colored Regions",
+     "keys": "Shift+C",
+     "official": "Main Window Tracks and Various Editors: Select Same-Colored Regions/Cells/Events (Shift+C); Mixer: Select Same-Colored Channel Strips (Shift+C)"
+    },
+    {
+     "name": "Select First / Marquee Left",
+     "keys": "Shift+Home",
+     "official": "Select First, or Shift Marquee Selection Left (Shift+Home)"
+    },
+    {
+     "name": "Select Last / Marquee Right",
+     "keys": "Shift+End",
+     "official": "Select Last, or Shift Marquee Selection Right (Shift+End)"
+    },
+    {
+     "name": "Select Previous Region/Event",
+     "keys": "Left",
+     "official": "Main Window Tracks and Various Editors: Select Previous Region/Cell/Event or Move Marquee End (or Marquee Point) to Previous Transient (Left); Main Window Tracks: Select Previous Region/Cell on Focused Track (Left); Mixer: Select Previous (Left) Channel Strip (Left); MIDI Environment: Select Next Object Left (Left); Step Sequencer: Select Previous Step (Left); Audio File Editor: Set Selection End to Previous Transient (Left); Smart Tempo Editor: Scroll Left (Left); Step Input Keyboard: Step Backward (Left)"
+    },
+    {
+     "name": "Select Next Region/Event / Scroll Right",
+     "keys": "Right",
+     "official": "Main Window Tracks and Various Editors: Select Next Region/Cell/Event or Move Marquee End (or Marquee Point) to Next Transient (Right); Main Window Tracks: Select Next Region/Cell on Focused Track (Right); Mixer: Select Next (Right) Channel Strip (Right); MIDI Environment: Select Next Object Right (Right); Step Sequencer: Select Next Step (Right); Audio File Editor: Set Selection End to Next Transient (Right); Smart Tempo Editor: Scroll Right (Right); Step Input Keyboard: Step Forward (Right)"
+    },
+    {
+     "name": "Toggle Previous Region/Event",
+     "keys": "Shift+Left",
+     "official": "Main Window Tracks and Various Editors: Toggle Previous Region/Cell/Event or Move Marquee Start (or Extend Marquee Selection) to Previous Transient (Shift+Left); MIDI Environment: Select Cable Origin (Shift+Left); Step Sequencer: Extend Selection Left (Shift+Left); Audio File Editor: Set Selection Start to Previous Transient (Shift+Left); Smart Tempo Editor: Select from Start to Playhead (Shift+Left)"
+    },
+    {
+     "name": "Toggle Next Region/Event",
+     "keys": "Shift+Right",
+     "official": "Main Window Tracks and Various Editors: Toggle Next Region/Cell/Event or Move Marquee Start (or Extend Marquee Selection) to Next Transient (Shift+Right); MIDI Environment: Select Cable Destination (Shift+Right); Step Sequencer: Extend Selection Down (right) (Shift+Right); Audio File Editor: Set Selection Start to Next Transient (Shift+Right); Smart Tempo Editor: Select from Playhead to End (Shift+Right)"
+    },
+    {
+     "name": "Scroll to Selection",
+     "keys": "Shift+Grave",
+     "official": "Scroll to Selection (Shift+`)"
+    },
+    {
+     "name": "Loop Regions On/Off",
+     "keys": "Ctrl+L",
+     "official": "Loop Regions/Cells/Folder On/Off (Ctrl+L)"
+    },
+    {
+     "name": "Flex On/Off / Explode Folders",
+     "keys": "Ctrl+F",
+     "official": "Main Window Tracks and Various Editors: Flex On/Off (Ctrl+F); Score Editor: Explode Folders (Ctrl+F); Project Audio: Add Audio File (Ctrl+F); Sampler: Load or Replace Audio File (Ctrl+F)"
+    },
+    {
+     "name": "Reverse On/Off / Hide/Show Page Rulers",
+     "keys": "Ctrl+Shift+R",
+     "official": "Main Window Tracks and Various Editors: Reverse On/Off (Ctrl+Shift+R); Score Editor: Hide/Show Page Rulers (Ctrl+Shift+R); Event Editor: Relative Position (Ctrl+Shift+R); Audio File Editor: Reverse (Ctrl+Shift+R)"
+    },
+    {
+     "name": "Quantize Selection / Step Quantize",
+     "keys": "Q",
+     "official": "Main Window Tracks and Various Editors: Quantize Selected Regions/Cells/Events (Q); Step Input Keyboard: Quantize note starts On/Off (Q)"
+    },
+    {
+     "name": "Dequantize",
+     "keys": "Alt+Cmd+Q",
+     "official": "Dequantize (Opt+Cmd+Q)"
+    },
+    {
+     "name": "Delete Duplicated MIDI Events",
+     "keys": "Alt+D",
+     "official": "Delete Duplicated MIDI Events (Opt+D)"
+    },
+    {
+     "name": "Paste Replace",
+     "keys": "Shift+Cmd+V",
+     "official": "Paste Replace (Shift+Cmd+V)"
+    },
+    {
+     "name": "Repeat Regions/Events / Repeat Step",
+     "keys": "Cmd+R",
+     "official": "Main Window Tracks and Various Editors: Repeat Regions/Cells/Events (Cmd+R); Step Sequencer: Repeat Step (Cmd+R)"
+    },
+    {
+     "name": "Optimal Region Lengths by Bar",
+     "keys": "Ctrl+Backslash",
+     "official": "Main Window Tracks and Various Editors: Set Optimal Region/Cell Lengths Rounded by Bar (Ctrl+\\); Step Sequencer: Set Row Playback Mode to Shuffle (Ctrl+\\)"
+    },
+    {
+     "name": "Convert to MIDI Region",
+     "keys": "Ctrl+Alt+Cmd+M",
+     "official": "Convert to MIDI Region/Cell (Ctrl+Opt+Cmd+M)"
+    },
+    {
+     "name": "Join Regions/Notes",
+     "keys": "Cmd+J",
+     "official": "Join Regions/Notes (Cmd+J)"
+    },
+    {
+     "name": "Split at Locators or Marquee",
+     "keys": "Alt+Cmd+T",
+     "official": "Split Regions/Events at Locators or Marquee Selection (Opt+Cmd+T)"
+    },
+    {
+     "name": "Split at Playhead",
+     "keys": "Cmd+T",
+     "official": "Split Regions/Events at Playhead Position (Cmd+T)"
+    },
+    {
+     "name": "Transpose +1 Semitone / Object move up",
+     "keys": "Alt+Up",
+     "official": "Main Window Tracks and Various Editors: Transpose KeySignature/Chord/Region/Event +1 Semitone, Nudge Automation Up 1 Step or Move Marquee Top Up 1 Track (Opt+Up); MIDI Environment: Object move up (Opt+Up); Project Audio: Hide All Regions (Opt+Up)"
+    },
+    {
+     "name": "Transpose -1 Semitone / Object move down",
+     "keys": "Alt+Down",
+     "official": "Main Window Tracks and Various Editors: Transpose KeySignature/Chord/Region/Event -1 Semitone, Nudge Automation Down 1 Step or Move Marquee Top Down 1 Track (Opt+Down); MIDI Environment: Object move down (Opt+Down); Project Audio: Show All Regions (Opt+Down)"
+    },
+    {
+     "name": "Transpose +12 Semitones",
+     "keys": "Alt+Shift+Up",
+     "official": "Main Window Tracks and Various Editors: Transpose Region/Event +12 Semitone, Nudge Automation Up 10 Steps or Move Marquee Bottom Up 1 Track (Opt+Shift+Up); MIDI Environment: Object Height -1 Pixel (Opt+Shift+Up); Step Sequencer: Transpose +1 Octave (Opt+Shift+Up)"
+    },
+    {
+     "name": "Transpose -12 Semitones",
+     "keys": "Alt+Shift+Down",
+     "official": "Main Window Tracks and Various Editors: Transpose Region/Event -12 Semitone, Nudge Automation Down 10 Steps or Move Marquee Bottom Down 1 Track (Opt+Shift+Down); MIDI Environment: Object Height +1 Pixel (Opt+Shift+Down); Step Sequencer: Transpose -1 Octave (Opt+Shift+Down)"
+    },
+    {
+     "name": "Move to Playhead (Pickup Clock)",
+     "keys": "Semicolon",
+     "official": "Move Region/Event to Playhead Position (Pickup Clock) (;)"
+    },
+    {
+     "name": "Pickup Clock+",
+     "keys": "Shift+Semicolon",
+     "official": "Move Region/Event to Playhead Position and Select Next Region/Event (Pickup Clock+) (Shift+;)"
+    },
+    {
+     "name": "Region Start to Playhead",
+     "keys": "Cmd+LeftBracket",
+     "official": "Set Region/Event/Marquee Start to Playhead Position (Cmd+[)"
+    },
+    {
+     "name": "Region End to Playhead",
+     "keys": "Cmd+RightBracket",
+     "official": "Set Region/Event/Marquee End to Playhead Position (Cmd+])"
+    },
+    {
+     "name": "Nudge Right / Select Next Scene",
+     "keys": "Alt+Right",
+     "official": "Main Window Tracks and Various Editors: Nudge Region/Event/Marquee Position Right by Nudge Value (Opt+Right); Live Loops Grid: Select Next Scene (Opt+Right); MIDI Environment: Object move right (Opt+Right); Audio File Editor: Go to Next Transient (Opt+Right); Smart Tempo Editor: Extend Last Tempo in Selection to End (Opt+Right); Sampler: Shift Selected Zones/Groups Right (Opt+Right)"
+    },
+    {
+     "name": "Nudge Left / Select Previous Scene",
+     "keys": "Alt+Left",
+     "official": "Main Window Tracks and Various Editors: Nudge Region/Event/Marquee Position Left by Nudge Value (Opt+Left); Live Loops Grid: Select Previous Scene (Opt+Left); MIDI Environment: Object move left (Opt+Left); Audio File Editor: Go to Previous Transient (Opt+Left); Smart Tempo Editor: Extend First Tempo in Selection to Beginning (Opt+Left); Sampler: Shift Selected Zones/Groups Left (Opt+Left)"
+    },
+    {
+     "name": "Nudge Length Right",
+     "keys": "Alt+Shift+Right",
+     "official": "Main Window Tracks and Various Editors: Nudge Region/Event/Marquee Length Right by Nudge Value (Opt+Shift+Right); MIDI Environment: Object Width +1 Pixel (Opt+Shift+Right); Step Sequencer: Rotate Values for Current Edit Mode Right (Opt+Shift+Right); Sampler: Shift Selected Zones/Groups Right (Zones incl. Root Key) (Opt+Shift+Right)"
+    },
+    {
+     "name": "Nudge Length Left",
+     "keys": "Alt+Shift+Left",
+     "official": "Main Window Tracks and Various Editors: Nudge Region/Event/Marquee Length Left by Nudge Value (Opt+Shift+Left); MIDI Environment: Object Width -1 Pixel (Opt+Shift+Left); Step Sequencer: Rotate Values for Current Edit Mode Left (Opt+Shift+Left); Sampler: Shift Selected Zones/Groups Left (Zones incl. Root Key) (Opt+Shift+Left)"
+    },
+    {
+     "name": "Slip Right by Nudge Value",
+     "keys": "Ctrl+Alt+Right",
+     "official": "Main Window Tracks and Various Editors: Slip Right by Nudge Value (Ctrl+Opt+Right); Audio File Editor: Go to Region End (Ctrl+Opt+Right)"
+    },
+    {
+     "name": "Slip Left by Nudge Value",
+     "keys": "Ctrl+Alt+Left",
+     "official": "Main Window Tracks and Various Editors: Slip Left by Nudge Value (Ctrl+Opt+Left); Audio File Editor: Go to Region Start (Ctrl+Opt+Left)"
+    },
+    {
+     "name": "Rotate Right by Nudge Value",
+     "keys": "Ctrl+Alt+Cmd+Right",
+     "official": "Main Window Tracks and Various Editors: Rotate Right by Nudge Value (Ctrl+Opt+Cmd+Right); Score Editor: Nudge Position Right (Ctrl+Opt+Cmd+Right); Step Sequencer: Rotate Pattern Right (Ctrl+Opt+Cmd+Right)"
+    },
+    {
+     "name": "Rotate Left by Nudge Value",
+     "keys": "Ctrl+Alt+Cmd+Left",
+     "official": "Main Window Tracks and Various Editors: Rotate Left by Nudge Value (Ctrl+Opt+Cmd+Left); Score Editor: Nudge Position Left (Ctrl+Opt+Cmd+Left); Step Sequencer: Rotate Pattern Left (Ctrl+Opt+Cmd+Left)"
+    },
+    {
+     "name": "Mute Notes/Regions On/Off",
+     "keys": "Ctrl+M",
+     "official": "Mute Notes/Regions/Cells/Folders On/Off (Ctrl+M)"
+    },
+    {
+     "name": "Unlock SMPTE Position",
+     "keys": "Cmd+PageUp",
+     "official": "Main Window Tracks and Various Editors: Unlock SMPTE Position (Cmd+Page Up); Live Loops Grid: Copy Playing Cells Here (Cmd+Page Up)"
+    },
+    {
+     "name": "Lock SMPTE Position / Insert Empty Scene",
+     "keys": "Cmd+PageDown",
+     "official": "Main Window Tracks and Various Editors: Lock SMPTE Position (Cmd+Page Down); Live Loops Grid: Insert Empty Scene (Cmd+Page Down)"
+    },
+    {
+     "name": "Toggle Snap to Grid / Toggle Snap Mode",
+     "keys": "Cmd+G",
+     "official": "Main Window Tracks and Various Editors: Toggle Snap to Grid (Cmd+G); Sampler: Toggle Snap Mode (Cmd+G)"
+    },
+    {
+     "name": "Shuffle Left",
+     "keys": "Alt+LeftBracket",
+     "official": "Shuffle Left (Opt+[)"
+    },
+    {
+     "name": "Shuffle Right",
+     "keys": "Alt+RightBracket",
+     "official": "Shuffle Right (Opt+])"
+    },
+    {
+     "name": "Create Time Signature Change",
+     "keys": "Ctrl+Alt+Shift+T",
+     "official": "Create Time Signature Change (Ctrl+Opt+Shift+T)"
+    },
+    {
+     "name": "Create Key Signature Change",
+     "keys": "Ctrl+Alt+Shift+K",
+     "official": "Create Key Signature Change (Ctrl+Opt+Shift+K)"
+    },
+    {
+     "name": "Select Same Channels",
+     "keys": "Shift+H",
+     "official": "Select Same Channels (Shift+H)"
+    },
+    {
+     "name": "Select Same Articulation",
+     "keys": "Shift+A",
+     "official": "Various Editors: Select Same Articulation (Shift+A); Mixer: Select Audio Channel Strips (Shift+A)"
+    },
+    {
+     "name": "Trim Note End, Remove Overlaps",
+     "keys": "Backslash",
+     "official": "Various Editors: Trim Note End to Remove Overlaps to Following Notes (8 Ticks Gap) (\\); Main Window Tracks: Remove Overlaps (\\)"
+    },
+    {
+     "name": "Trim Note End to Following Notes",
+     "keys": "Shift+Backslash",
+     "official": "Various Editors: Trim Note End to Following Notes (8 Ticks Gap) (Shift+\\); Main Window Tracks: Trim Region End to Next Region (Shift+\\)"
+    },
+    {
+     "name": "Select Highest Notes",
+     "keys": "Shift+Up",
+     "official": "Various Editors: Select Highest Notes (Shift+Up); Main Window Tracks: Extend Track Selection Up (Shift+Up); Live Loops Grid: Extend Cell, or Track Selection Up (Shift+Up); Step Sequencer: Extend Selection Up (Shift+Up)"
+    },
+    {
+     "name": "Select Lowest Notes",
+     "keys": "Shift+Down",
+     "official": "Various Editors: Select Lowest Notes (Shift+Down); Main Window Tracks: Extend Track Selection Down (Shift+Down); Live Loops Grid: Extend Cell, or Track Selection Down (Shift+Down); Step Sequencer: Extend Selection Down (Shift+Down)"
+    },
+    {
+     "name": "Event Position as Time or Bars",
+     "keys": "Ctrl+Alt+R",
+     "official": "Various Editors: Show Event Position and Length as Time or Bars/Beats (Ctrl+Opt+R); Step Sequencer: Set Global Edit Mode to Note Repeat (Ctrl+Opt+R)"
+    },
+    {
+     "name": "Transpose Chords +1 Semitone",
+     "keys": "Alt+Shift+Cmd+Up",
+     "official": "Transpose Chords +1 Semitone (Opt+Shift+Cmd+Up)"
+    },
+    {
+     "name": "Transpose Chords -1 Semitone",
+     "keys": "Alt+Shift+Cmd+Down",
+     "official": "Transpose Chords –1 Semitone (Opt+Shift+Cmd+Down)"
+    },
+    {
+     "name": "Bounce Regions in Place / Backup Files",
+     "keys": "Ctrl+B",
+     "official": "Main Window Tracks: Bounce Regions/Cells in Place (Ctrl+B); Score Editor: Beam Selected Notes (Ctrl+B); Project Audio: Backup Files (Ctrl+B); Audio File Editor: Create Backup (Ctrl+B)"
+    },
+    {
+     "name": "Convert Alias to a Region Copy",
+     "keys": "Ctrl+A",
+     "official": "Main Window Tracks: Convert Alias to a Region Copy (Ctrl+A); Step Editor: Toggle Auto Define (Ctrl+A); Audio File Editor: Lock Position in Track when Moving Anchor (Ctrl+A)"
+    },
+    {
+     "name": "Select All Aliases of Region",
+     "keys": "Alt+Shift+A",
+     "official": "Select All Aliases of Region (Opt+Shift+A)"
+    },
+    {
+     "name": "Audio Crossfade Options for Merge",
+     "keys": "Alt+X",
+     "official": "Main Window Tracks: Audio Crossfade Options for Merge (Opt+X); Mixer: Configure Channel Strip Components (Opt+X)"
+    },
+    {
+     "name": "Apply Default Crossfade",
+     "keys": "Ctrl+Alt+X",
+     "official": "Apply Default Crossfade (Ctrl+Opt+X)"
+    },
+    {
+     "name": "Apply Last Edited Fade Again",
+     "keys": "Alt+Shift+X",
+     "official": "Apply Last Edited Fade Again (Opt+Shift+X)"
+    },
+    {
+     "name": "Join Regions per Tracks / Fill Cell",
+     "keys": "J",
+     "official": "Main Window Tracks: Join Regions per Tracks / Fill Cell (J); Step Input Keyboard: Note “B” (J)"
+    },
+    {
+     "name": "Cut Section Between Locators (Global)",
+     "keys": "Ctrl+Cmd+X",
+     "official": "Cut Section Between Locators (Global) (Ctrl+Cmd+X)"
+    },
+    {
+     "name": "Insert Silence Between Locators",
+     "keys": "Ctrl+Cmd+I",
+     "official": "Insert Silence Between Locators (Global) (Ctrl+Cmd+I)"
+    },
+    {
+     "name": "Insert Section at Playhead (Global)",
+     "keys": "Ctrl+Cmd+V",
+     "official": "Insert Section at Playhead (Global) (Ctrl+Cmd+V)"
+    },
+    {
+     "name": "Repeat Section Between Locators",
+     "keys": "Ctrl+Cmd+R",
+     "official": "Repeat Section Between Locators (Global) (Ctrl+Cmd+R)"
+    },
+    {
+     "name": "Cut Sections of Arrangement Markers",
+     "keys": "Alt+Cmd+Delete",
+     "official": "Cut Sections of Selected Arrangement Markers (Opt+Cmd+Fwd Delete)"
+    },
+    {
+     "name": "Insert Scenes at Playhead",
+     "keys": "Cmd+End",
+     "official": "Insert Scenes at Playhead (Cmd+End)"
+    },
+    {
+     "name": "Move Region to Recorded Position",
+     "keys": "Alt+Shift+Cmd+R",
+     "official": "Main Window Tracks: Move Region to Recorded Position (Opt+Shift+Cmd+R); Step Sequencer: Randomize Current Edit Mode Values for Selected Steps (Opt+Shift+Cmd+R)"
+    },
+    {
+     "name": "Convert Regions to New Regions",
+     "keys": "Alt+Cmd+R",
+     "official": "Main Window Tracks: Convert Regions to New Regions (Opt+Cmd+R); Step Sequencer: Randomize Current Edit Mode Values for All Rows (Opt+Cmd+R)"
+    },
+    {
+     "name": "Convert Regions to New Audio Files",
+     "keys": "Alt+Cmd+F",
+     "official": "Convert Regions to New Audio Files (Opt+Cmd+F)"
+    },
+    {
+     "name": "Convert Regions to New Sampler Track",
+     "keys": "Ctrl+E",
+     "official": "Main Window Tracks: Convert Regions to New Sampler Track (Ctrl+E); Project Audio: Export Region Information (Ctrl+E)"
+    },
+    {
+     "name": "Time Stretch Region to Locators",
+     "keys": "Alt+Cmd+L",
+     "official": "Main Window Tracks: Time Stretch Region Length to Locators (Opt+Cmd+L); Step Sequencer: Learn (Add) (Opt+Cmd+L)"
+    },
+    {
+     "name": "Time Stretch Region to Nearest Bar",
+     "keys": "Alt+Cmd+B",
+     "official": "Time Stretch Region Length to Nearest Bar (Opt+Cmd+B)"
+    },
+    {
+     "name": "Normalize Region/Cell Gain",
+     "keys": "Ctrl+Alt+G",
+     "official": "Main Window Tracks: Normalize Region/Cell Gain (Ctrl+Opt+G); Step Sequencer: Set Global Edit Mode to Gate (Ctrl+Opt+G)"
+    },
+    {
+     "name": "Apply Normalize Gain Again / Change Gain",
+     "keys": "Ctrl+G",
+     "official": "Main Window Tracks: Apply Normalize Region/Cell Gain Again (Ctrl+G); Audio File Editor: Change Gain (Ctrl+G); Sampler: New Group (Ctrl+G)"
+    },
+    {
+     "name": "Add Region to Loop Library",
+     "keys": "Ctrl+Shift+O",
+     "official": "Main Window Tracks: Add Region/Cell to Loop Library (Ctrl+Shift+O); Smart Controls: Cycle Through Subviews (Ctrl+Shift+O)"
+    },
+    {
+     "name": "Apply Region Parameters Permanently",
+     "keys": "Ctrl+N",
+     "official": "Main Window Tracks: Apply All Region/Cell Parameters Permanently (Ctrl+N); Mixer: Create New Auxiliary Channel Strip (Ctrl+N); Audio File Editor: Normalize (Ctrl+N)"
+    },
+    {
+     "name": "Apply Quantization Permanently",
+     "keys": "Ctrl+Q",
+     "official": "Apply Quantization Permanently (Ctrl+Q)"
+    },
+    {
+     "name": "Convert Loops to Regions",
+     "keys": "Ctrl+Cmd+L",
+     "official": "Convert Loops to Regions (Ctrl+Cmd+L)"
+    },
+    {
+     "name": "Trim Regions to Fill within Locators",
+     "keys": "Alt+Backslash",
+     "official": "Trim Regions to Fill within Locators (Opt+\\)"
+    },
+    {
+     "name": "Crop Regions Outside Locators",
+     "keys": "Cmd+Backslash",
+     "official": "Crop Regions/Cells outside Locators/Playable Range or Marquee Selection (Cmd+\\)"
+    },
+    {
+     "name": "Copy to Live Loops Scene",
+     "keys": "Cmd+Home",
+     "official": "Copy to Live Loops Scene (Cmd+Home)"
+    },
+    {
+     "name": "Show/Hide Flex Pitch/Time / Step Note F",
+     "keys": "F",
+     "official": "Main Window Tracks: Show/Hide Flex Pitch/Time (F); Step Input Keyboard: Note “F” (F)"
+    },
+    {
+     "name": "Trim Start to Previous Transient",
+     "keys": "Ctrl+Shift+LeftBracket",
+     "official": "Trim Region Start to Previous Transient (Ctrl+Shift+[)"
+    },
+    {
+     "name": "Trim Start to Next Transient",
+     "keys": "Ctrl+Shift+RightBracket",
+     "official": "Trim Region Start to Next Transient (Ctrl+Shift+])"
+    },
+    {
+     "name": "Trim End to Previous Transient",
+     "keys": "Ctrl+LeftBracket",
+     "official": "Main Window Tracks: Trim Region End to Previous Transient (Ctrl+[); Step Sequencer: Set Row Playback Mode to Reverse (Ctrl+[)"
+    },
+    {
+     "name": "Trim End to Next Transient",
+     "keys": "Ctrl+RightBracket",
+     "official": "Main Window Tracks: Trim Region End to Next Transient (Ctrl+]); Step Sequencer: Set Row Playback Mode to Forward (Ctrl+])"
+    },
+    {
+     "name": "Rename Regions",
+     "keys": "Shift+N",
+     "official": "Rename Regions/Cells/Scenes (Shift+N)"
+    },
+    {
+     "name": "Name Regions by Track Name",
+     "keys": "Alt+Shift+N",
+     "official": "Name Regions/Cells by Track Name (Opt+Shift+N)"
+    },
+    {
+     "name": "Name Tracks by Region Name",
+     "keys": "Alt+Shift+Cmd+N",
+     "official": "Name Tracks by Region/Cell Name (Opt+Shift+Cmd+N)"
+    },
+    {
+     "name": "Color Regions by Track Color",
+     "keys": "Alt+Shift+C",
+     "official": "Color Regions/Cells by Track Color (Opt+Shift+C)"
+    },
+    {
+     "name": "Color Tracks by Region Color",
+     "keys": "Alt+Shift+Cmd+C",
+     "official": "Color Tracks by Region/Cell Color (Opt+Shift+Cmd+C)"
+    }
+   ]
+  },
+  {
+   "group": "Editors",
+   "actions": [
+    {
+     "name": "Select Unused Instruments",
+     "keys": "Shift+U",
+     "official": "MIDI Environment: Select Unused Instruments (Shift+U); Project Audio: Select Unused (Shift+U)"
+    },
+    {
+     "name": "Send Selected Fader Values / Paste Lane",
+     "keys": "Ctrl+V",
+     "official": "MIDI Environment: Send Selected Fader Values (Ctrl+V); Step Editor: Paste Lane (Ctrl+V); Step Sequencer: Paste Row (Ctrl+V)"
+    },
+    {
+     "name": "Define Brush Pattern",
+     "keys": "Ctrl+Shift+B",
+     "official": "Define Brush Pattern and Set Brush Tool (Ctrl+Shift+B)"
+    },
+    {
+     "name": "Go to Page",
+     "keys": "Ctrl+Slash",
+     "official": "Go to Page (Ctrl+/)"
+    },
+    {
+     "name": "Paste Multiple",
+     "keys": "Alt+Shift+Cmd+V",
+     "official": "Paste Multiple (Opt+Shift+Cmd+V)"
+    },
+    {
+     "name": "Force Syncopation",
+     "keys": "Ctrl+Shift+Y",
+     "official": "Force Syncopation (Ctrl+Shift+Y)"
+    },
+    {
+     "name": "Defeat Syncopation",
+     "keys": "Ctrl+Y",
+     "official": "Score Editor: Defeat Syncopation (Ctrl+Y); Step Sequencer: Set Row Playback Mode to Pendulum (Ctrl+Y)"
+    },
+    {
+     "name": "Ties: Up",
+     "keys": "Ctrl+Alt+Shift+Up",
+     "official": "Ties: Up (Ctrl+Opt+Shift+Up)"
+    },
+    {
+     "name": "Ties: Down",
+     "keys": "Ctrl+Alt+Shift+Down",
+     "official": "Ties: Down (Ctrl+Opt+Shift+Down)"
+    },
+    {
+     "name": "Unbeam Selected Notes",
+     "keys": "Ctrl+U",
+     "official": "Score Editor: Unbeam Selected Notes (Ctrl+U); Step Sequencer: Set Row Playback Mode to Wander (Ctrl+U)"
+    },
+    {
+     "name": "Enharmonic Shift Sharp / Step Sharp",
+     "keys": "Shift+D3",
+     "official": "Score Editor: Enharmonic Shift: # (Shift+3); Step Input Keyboard: Next note will be sharp (Shift+3)"
+    },
+    {
+     "name": "Enharmonic Shift Flat / Step Flat",
+     "keys": "Shift+B",
+     "official": "Score Editor: Enharmonic Shift: b (Shift+B); Step Input Keyboard: Next note will be flat (Shift+B)"
+    },
+    {
+     "name": "MIDI Channels from Score Split",
+     "keys": "Ctrl+Shift+C",
+     "official": "Assign MIDI Channels Based on Score Split (Ctrl+Shift+C)"
+    },
+    {
+     "name": "Nudge Position Up",
+     "keys": "Ctrl+Alt+Cmd+Up",
+     "official": "Nudge Position Up (Ctrl+Opt+Cmd+Up)"
+    },
+    {
+     "name": "Nudge Position Down",
+     "keys": "Ctrl+Alt+Cmd+Down",
+     "official": "Nudge Position Down (Ctrl+Opt+Cmd+Down)"
+    },
+    {
+     "name": "Settings: Global Format",
+     "keys": "Ctrl+Alt+Shift+F",
+     "official": "Settings: Global Format (Ctrl+Opt+Shift+F)"
+    },
+    {
+     "name": "Settings: Numbers and Names",
+     "keys": "Ctrl+Alt+Shift+N",
+     "official": "Settings: Numbers and Names (Ctrl+Opt+Shift+N)"
+    },
+    {
+     "name": "Settings: Guitar Tablature",
+     "keys": "Ctrl+Alt+Shift+G",
+     "official": "Settings: Guitar Tablature (Ctrl+Opt+Shift+G)"
+    },
+    {
+     "name": "Settings: Chords and Grids",
+     "keys": "Ctrl+Alt+Shift+C",
+     "official": "Settings: Chords and Grids (Ctrl+Opt+Shift+C)"
+    },
+    {
+     "name": "Settings: Clefs and Signatures",
+     "keys": "Ctrl+Alt+Shift+L",
+     "official": "Settings: Clefs and Signatures (Ctrl+Opt+Shift+L)"
+    },
+    {
+     "name": "Settings: Extended Layout",
+     "keys": "Ctrl+Alt+Shift+X",
+     "official": "Settings: Extended Layout (Ctrl+Opt+Shift+X)"
+    },
+    {
+     "name": "Settings: MIDI Meaning",
+     "keys": "Ctrl+Alt+Shift+M",
+     "official": "Settings: MIDI Meaning (Ctrl+Opt+Shift+M)"
+    },
+    {
+     "name": "Settings: Score Colors",
+     "keys": "Ctrl+Alt+Shift+O",
+     "official": "Settings: Score Colors (Ctrl+Opt+Shift+O)"
+    },
+    {
+     "name": "Clear main finger",
+     "keys": "Ctrl+Alt+Shift+Backspace",
+     "official": "Clear main finger (Ctrl+Opt+Shift+Delete)"
+    },
+    {
+     "name": "Set main finger 1",
+     "keys": "Ctrl+Alt+Shift+D1",
+     "official": "Set main finger 1 (Ctrl+Opt+Shift+1)"
+    },
+    {
+     "name": "Set main finger 2",
+     "keys": "Ctrl+Alt+Shift+D2",
+     "official": "Set main finger 2 (Ctrl+Opt+Shift+2)"
+    },
+    {
+     "name": "Set main finger 3",
+     "keys": "Ctrl+Alt+Shift+D3",
+     "official": "Set main finger 3 (Ctrl+Opt+Shift+3)"
+    },
+    {
+     "name": "Set main finger 4",
+     "keys": "Ctrl+Alt+Shift+D4",
+     "official": "Set main finger 4 (Ctrl+Opt+Shift+4)"
+    },
+    {
+     "name": "Set main finger 5",
+     "keys": "Ctrl+Alt+Shift+D5",
+     "official": "Set main finger 5 (Ctrl+Opt+Shift+5)"
+    },
+    {
+     "name": "Length as Absolute Position",
+     "keys": "Ctrl+Shift+A",
+     "official": "Length as Absolute Position (Ctrl+Shift+A)"
+    },
+    {
+     "name": "Articulation",
+     "keys": "Ctrl+Shift+D",
+     "official": "Articulation (Ctrl+Shift+D)"
+    },
+    {
+     "name": "Copy Value to All Following Events",
+     "keys": "Shift+V",
+     "official": "Copy Value to All Following Events (Shift+V)"
+    },
+    {
+     "name": "Show/Hide Pattern Browser",
+     "keys": "Alt+Shift+B",
+     "official": "Show/Hide Pattern Browser (Opt+Shift+B)"
+    },
+    {
+     "name": "Paste Steps",
+     "keys": "Alt+Shift+V",
+     "official": "Paste Steps (Opt+Shift+V)"
+    },
+    {
+     "name": "Paste Row Settings",
+     "keys": "Ctrl+Alt+Shift+V",
+     "official": "Paste Row Settings (Ctrl+Opt+Shift+V)"
+    },
+    {
+     "name": "Delete Unused Rows",
+     "keys": "Shift+Cmd+Backspace",
+     "official": "Delete Unused Rows (Shift+Cmd+Delete)"
+    },
+    {
+     "name": "Revert to Default Pattern",
+     "keys": "Ctrl+Alt+Shift+D",
+     "official": "Revert to Default Pattern Template (Ctrl+Opt+Shift+D)"
+    },
+    {
+     "name": "Mono Mode",
+     "keys": "Ctrl+Shift+Cmd+M",
+     "official": "Mono Mode (Ctrl+Shift+Cmd+M)"
+    },
+    {
+     "name": "Select Next Pattern Page",
+     "keys": "Alt+Grave",
+     "official": "Select Next Pattern Page (Opt+`)"
+    },
+    {
+     "name": "Save Pattern",
+     "keys": "Shift+Cmd+P",
+     "official": "Save Pattern (Shift+Cmd+P)"
+    },
+    {
+     "name": "Pattern Playback Forward",
+     "keys": "Ctrl+Alt+RightBracket",
+     "official": "Set Pattern Playback Mode to Forward (Ctrl+Opt+])"
+    },
+    {
+     "name": "Pattern Playback Reverse",
+     "keys": "Ctrl+Alt+LeftBracket",
+     "official": "Set Pattern Playback Mode to Reverse (Ctrl+Opt+[)"
+    },
+    {
+     "name": "Pattern Playback Shuffle",
+     "keys": "Ctrl+Alt+Backslash",
+     "official": "Set Pattern Playback Mode to Shuffle (Ctrl+Opt+\\)"
+    },
+    {
+     "name": "Pattern Playback Pendulum",
+     "keys": "Ctrl+Alt+Y",
+     "official": "Set Pattern Playback Mode to Pendulum (Ctrl+Opt+Y)"
+    },
+    {
+     "name": "Pattern Playback Wander",
+     "keys": "Ctrl+Alt+U",
+     "official": "Set Pattern Playback Mode to Wander (Ctrl+Opt+U)"
+    },
+    {
+     "name": "Pattern Playback Random",
+     "keys": "Ctrl+Alt+J",
+     "official": "Set Pattern Playback Mode to Random (Ctrl+Opt+J)"
+    },
+    {
+     "name": "Row Playback Random",
+     "keys": "Ctrl+J",
+     "official": "Set Row Playback Mode to Random (Ctrl+J)"
+    },
+    {
+     "name": "Rotate Row Right",
+     "keys": "Alt+Cmd+Right",
+     "official": "Step Sequencer: Rotate Row Right (Opt+Cmd+Right); Audio File Editor: Selection Start and End to Next Transient and Play (Opt+Cmd+Right)"
+    },
+    {
+     "name": "Rotate Row Left",
+     "keys": "Alt+Cmd+Left",
+     "official": "Step Sequencer: Rotate Row Left (Opt+Cmd+Left); Audio File Editor: Selection Start and End to Previous Transient and Play (Opt+Cmd+Left)"
+    },
+    {
+     "name": "Increment Loop Start for Row",
+     "keys": "Ctrl+Alt+Equal",
+     "official": "Increment Loop Start for Row (Ctrl+Opt+=)"
+    },
+    {
+     "name": "Decrement Loop Start for Row",
+     "keys": "Ctrl+Alt+Minus",
+     "official": "Decrement Loop Start for Row (Ctrl+Opt+-)"
+    },
+    {
+     "name": "Increment Loop End for Row",
+     "keys": "Alt+Cmd+Equal",
+     "official": "Increment Loop End for Row (Opt+Cmd+=)"
+    },
+    {
+     "name": "Decrement Loop End for Row",
+     "keys": "Alt+Cmd+Minus",
+     "official": "Decrement Loop End for Row (Opt+Cmd+-)"
+    },
+    {
+     "name": "Show Subrows for All Rows",
+     "keys": "Ctrl+Shift+Cmd+Right",
+     "official": "Show Subrows for All Rows (Ctrl+Shift+Cmd+Right)"
+    },
+    {
+     "name": "Hide Subrows for All Rows",
+     "keys": "Ctrl+Shift+Cmd+Left",
+     "official": "Hide Subrows for All Rows (Ctrl+Shift+Cmd+Left)"
+    },
+    {
+     "name": "Edit Mode Velocity/Value",
+     "keys": "Ctrl+Alt+V",
+     "official": "Set Global Edit Mode to Velocity/Value (Ctrl+Opt+V)"
+    },
+    {
+     "name": "Edit Mode Note",
+     "keys": "Ctrl+Alt+N",
+     "official": "Set Global Edit Mode to Note (Ctrl+Opt+N)"
+    },
+    {
+     "name": "Edit Mode Octave",
+     "keys": "Ctrl+Alt+O",
+     "official": "Set Global Edit Mode to Octave (Ctrl+Opt+O)"
+    },
+    {
+     "name": "Edit Mode Loop Start/End",
+     "keys": "Ctrl+Alt+L",
+     "official": "Set Global Edit Mode to Loop Start/End (Ctrl+Opt+L)"
+    },
+    {
+     "name": "Edit Mode Skip",
+     "keys": "Ctrl+Alt+K",
+     "official": "Set Global Edit Mode to Skip (Ctrl+Opt+K)"
+    },
+    {
+     "name": "Increment Pattern Step Rate",
+     "keys": "Ctrl+Shift+Equal",
+     "official": "Increment Pattern Step Rate (Ctrl+Shift+=)"
+    },
+    {
+     "name": "Decrement Pattern Step Rate",
+     "keys": "Ctrl+Shift+Minus",
+     "official": "Decrement Pattern Step Rate (Ctrl+Shift+-)"
+    },
+    {
+     "name": "Increment Row Step Rate",
+     "keys": "Ctrl+Equal",
+     "official": "Step Sequencer: Increment Row Step Rate (Ctrl+=); Audio File Editor: Increase Number of Transients (Ctrl+=)"
+    },
+    {
+     "name": "Decrement Row Step Rate",
+     "keys": "Ctrl+Minus",
+     "official": "Step Sequencer: Decrement Row Step Rate (Ctrl+-); Audio File Editor: Decrease Number of Transients (Ctrl+-)"
+    },
+    {
+     "name": "Optimize Files / Fade Out",
+     "keys": "Ctrl+O",
+     "official": "Project Audio: Optimize Files (Ctrl+O); Audio File Editor: Fade Out (Ctrl+O); Sampler: Load Multiple Audio Files (Ctrl+O)"
+    },
+    {
+     "name": "Copy/Convert Files",
+     "keys": "Ctrl+K",
+     "official": "Copy/Convert Files (Ctrl+K)"
+    },
+    {
+     "name": "Play/Stop All",
+     "keys": "Ctrl+Alt+Cmd+Space",
+     "official": "Play/Stop All (Ctrl+Opt+Cmd+Space)"
+    },
+    {
+     "name": "Play/Stop Region",
+     "keys": "Ctrl+Shift+Space",
+     "official": "Play/Stop Region (Ctrl+Shift+Space)"
+    },
+    {
+     "name": "Play/Stop Region to Anchor",
+     "keys": "Ctrl+Shift+Left",
+     "official": "Play/Stop Region to Anchor (Ctrl+Shift+Left)"
+    },
+    {
+     "name": "Play/Stop Region from Anchor",
+     "keys": "Ctrl+Shift+Right",
+     "official": "Play/Stop Region from Anchor (Ctrl+Shift+Right)"
+    },
+    {
+     "name": "Revert to Backup",
+     "keys": "Ctrl+Alt+Cmd+B",
+     "official": "Revert to Backup (Ctrl+Opt+Cmd+B)"
+    },
+    {
+     "name": "Selection to Previous Transient",
+     "keys": "Shift+Cmd+Left",
+     "official": "Selection Start and End to Previous Transient (Shift+Cmd+Left)"
+    },
+    {
+     "name": "Selection to Next Transient",
+     "keys": "Shift+Cmd+Right",
+     "official": "Selection Start and End to Next Transient (Shift+Cmd+Right)"
+    },
+    {
+     "name": "Select All Previous Samples",
+     "keys": "Ctrl+Alt+Shift+Left",
+     "official": "Select All Previous Samples (Ctrl+Opt+Shift+Left)"
+    },
+    {
+     "name": "Select All Following Samples",
+     "keys": "Ctrl+Alt+Shift+Right",
+     "official": "Select All Following Samples (Ctrl+Opt+Shift+Right)"
+    },
+    {
+     "name": "Keyboard/Group/Zone View",
+     "keys": "Alt+V",
+     "official": "Toggle Keyboard/Group/Zone View (Opt+V)"
+    },
+    {
+     "name": "Open in Audio File Editor",
+     "keys": "Ctrl+W",
+     "official": "Open in Audio File Editor (Ctrl+W)"
+    },
+    {
+     "name": "Crop Loop",
+     "keys": "Alt+Shift+Cmd+X",
+     "official": "Crop Loop (Opt+Shift+Cmd+X)"
+    },
+    {
+     "name": "Vertical Autozoom",
+     "keys": "Ctrl+Alt+Shift+Z",
+     "official": "Vertical Autozoom (Ctrl+Opt+Shift+Z)"
+    },
+    {
+     "name": "Automap using Current Root Note",
+     "keys": "Ctrl+Shift+E",
+     "official": "Automap using Current Root Note (Ctrl+Shift+E)"
+    },
+    {
+     "name": "Step Dotted Notes",
+     "keys": "D0",
+     "official": "Dotted note values On/Off (0)"
+    }
+   ]
+  }
+ ]
 }

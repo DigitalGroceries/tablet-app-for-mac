@@ -3,9 +3,13 @@
   "bundleIds": [
     "com.mcneel.rhinoceros.8"
   ],
-  "checked": "2026-12-03",
+  "checked": "2026-12-04",
   "sources": [
-    "https://docs.mcneel.com/rhino/8mac/help/en-us/user_interface/shortcuts.htm (Rhino 8 for Mac, Keyboard and mouse shortcuts; view keys only - its other defaults are not listed there)"
+    "https://docs.mcneel.com/rhino/8mac/help/en-us/user_interface/shortcuts.htm (Rhino 8 for Mac, Keyboard and mouse shortcuts; view keys only - its other defaults are not listed there)",
+    "https://docs.mcneel.com/rhino/8mac/help/en-us/commandlist/command_list.htm (Rhino 8 for Mac help, full command list with each command's Shortcut column, read 4 Dec 2026)",
+    "https://docs.mcneel.com/rhino/8mac/help/en-us/commands/cut.htm (Rhino 8 for Mac: Cut / CopyToClipboard / Paste; Paste works with CMD+V)",
+    "https://docs.mcneel.com/rhino/8mac/help/en-us/commands/setmaximizedviewport.htm (Rhino 8 for Mac: Ctrl(CMD)+F1 Top, F2 Front, F3 Right, F4 Perspective)",
+    "https://www.rhino3d.com/kb/rhino-mac-keyboardshortcuts/ (McNeel KB, Keyboard Shortcuts in Rhino for Mac: Undo View Change = Home, Command Search = Cmd+K)"
   ],
   "groups": [
     {
@@ -70,6 +74,271 @@
           "name": "Dolly Out",
           "keys": "Cmd+PageDown",
           "official": "Ctrl (Cmd) + PageDn: pan perspective views out"
+        },
+        {
+          "name": "Tilt View Left",
+          "keys": "Cmd+Shift+PageUp",
+          "official": "Tilt View (Cmd+Shift+Page Up)"
+        },
+        {
+          "name": "Tilt View Right",
+          "keys": "Cmd+Shift+PageDown",
+          "official": "Tilt View (Cmd+Shift+Page Down)"
+        },
+        {
+          "name": "Lens Length Longer",
+          "keys": "Shift+PageUp",
+          "official": "Adjust camera lens length: Telephoto (Shift+Page Up)"
+        },
+        {
+          "name": "Lens Length Shorter",
+          "keys": "Shift+PageDown",
+          "official": "Adjust camera lens length: Wide angle (Shift+Page Down)"
+        },
+        {
+          "name": "Undo View Change",
+          "keys": "Home",
+          "official": "UndoView (Home)"
+        },
+        {
+          "name": "Redo View Change",
+          "keys": "End",
+          "official": "RedoView (End)"
+        },
+        {
+          "name": "Zoom (window)",
+          "keys": "Cmd+Shift+W",
+          "official": "Zoom (Cmd+Shift+W)"
+        },
+        {
+          "name": "Maximize Viewport",
+          "keys": "Cmd+Alt+M",
+          "official": "MaxViewport (Cmd+Opt+M)"
+        },
+        {
+          "name": "Next Viewport",
+          "keys": "Ctrl+Grave",
+          "official": "NextViewport (Ctrl+`)"
+        },
+        {
+          "name": "Maximize Top viewport",
+          "keys": "Cmd+F1",
+          "official": "SetMaximizedViewport Top (Cmd+F1)"
+        },
+        {
+          "name": "Maximize Front viewport",
+          "keys": "Cmd+F2",
+          "official": "SetMaximizedViewport Front (Cmd+F2)"
+        },
+        {
+          "name": "Maximize Right viewport",
+          "keys": "Cmd+F3",
+          "official": "SetMaximizedViewport Right (Cmd+F3)"
+        },
+        {
+          "name": "Maximize Perspective viewport",
+          "keys": "Cmd+F4",
+          "official": "SetMaximizedViewport Perspective (Cmd+F4)"
+        },
+        {
+          "name": "Show Camera",
+          "keys": "F6",
+          "official": "Camera (F6)"
+        }
+      ]
+    },
+    {
+      "group": "File",
+      "actions": [
+        {
+          "name": "New",
+          "keys": "Cmd+N",
+          "official": "New (Cmd+N)"
+        },
+        {
+          "name": "Open",
+          "keys": "Cmd+O",
+          "official": "Open (Cmd+O)"
+        },
+        {
+          "name": "Save",
+          "keys": "Cmd+S",
+          "official": "Save (Cmd+S)"
+        },
+        {
+          "name": "Print",
+          "keys": "Cmd+P",
+          "official": "Print (Cmd+P)"
+        },
+        {
+          "name": "Insert Block Instance",
+          "keys": "Cmd+I",
+          "official": "Insert (Cmd+I)"
+        }
+      ]
+    },
+    {
+      "group": "Edit",
+      "actions": [
+        {
+          "name": "Undo",
+          "keys": "Cmd+Z",
+          "official": "Undo (Cmd+Z)"
+        },
+        {
+          "name": "Redo",
+          "keys": "Cmd+Y",
+          "official": "Redo (Cmd+Y)"
+        },
+        {
+          "name": "Cut",
+          "keys": "Cmd+X",
+          "official": "Cut (Cmd+X)"
+        },
+        {
+          "name": "Copy",
+          "keys": "Cmd+C",
+          "official": "CopyToClipboard (Cmd+C)"
+        },
+        {
+          "name": "Paste",
+          "keys": "Cmd+V",
+          "official": "Paste (Cmd+V)"
+        },
+        {
+          "name": "Select All",
+          "keys": "Cmd+A",
+          "official": "SelAll (Cmd+A)"
+        },
+        {
+          "name": "Group",
+          "keys": "Cmd+G",
+          "official": "Group (Cmd+G)"
+        },
+        {
+          "name": "Ungroup",
+          "keys": "Cmd+Shift+G",
+          "official": "Ungroup (Cmd+Shift+G)"
+        },
+        {
+          "name": "Create Block Definition",
+          "keys": "Cmd+B",
+          "official": "Block (Cmd+B)"
+        },
+        {
+          "name": "Join",
+          "keys": "Cmd+J",
+          "official": "Join (Cmd+J)"
+        },
+        {
+          "name": "Trim",
+          "keys": "Cmd+T",
+          "official": "Trim (Cmd+T)"
+        },
+        {
+          "name": "Split",
+          "keys": "Cmd+Shift+T",
+          "official": "Split (Cmd+Shift+T)"
+        },
+        {
+          "name": "Find Text",
+          "keys": "Cmd+F",
+          "official": "FindText (Cmd+F)"
+        }
+      ]
+    },
+    {
+      "group": "Visibility",
+      "actions": [
+        {
+          "name": "Hide",
+          "keys": "Cmd+Shift+I",
+          "official": "Hide (Cmd+Shift+I)"
+        },
+        {
+          "name": "Show",
+          "keys": "Cmd+Shift+J",
+          "official": "Show (Cmd+Shift+J)"
+        },
+        {
+          "name": "Show Selected",
+          "keys": "Cmd+Shift+H",
+          "official": "ShowSelected (Cmd+Shift+H)"
+        },
+        {
+          "name": "Lock",
+          "keys": "Cmd+L",
+          "official": "Lock (Cmd+L)"
+        },
+        {
+          "name": "Unlock",
+          "keys": "Cmd+Alt+L",
+          "official": "Unlock (Cmd+Opt+L)"
+        },
+        {
+          "name": "Unlock Selected",
+          "keys": "Cmd+Shift+L",
+          "official": "UnlockSelected (Cmd+Shift+L)"
+        },
+        {
+          "name": "Control Points On",
+          "keys": "F10",
+          "official": "PointsOn (F10)"
+        },
+        {
+          "name": "Control Points On (Cmd)",
+          "keys": "Cmd+F10",
+          "official": "PointsOn (Cmd+F10)"
+        },
+        {
+          "name": "Control Points Off",
+          "keys": "Cmd+F11",
+          "official": "PointsOff (Cmd+F11)"
+        }
+      ]
+    },
+    {
+      "group": "Tools and panels",
+      "actions": [
+        {
+          "name": "Help Topics",
+          "keys": "F1",
+          "official": "Help (F1)"
+        },
+        {
+          "name": "Command History",
+          "keys": "F2",
+          "official": "CommandHistory (F2)"
+        },
+        {
+          "name": "Object Properties",
+          "keys": "F3",
+          "official": "Properties (F3)"
+        },
+        {
+          "name": "Selection Filter toggle",
+          "keys": "F5",
+          "official": "SelectionFilterToggle (F5)"
+        },
+        {
+          "name": "Grid on/off",
+          "keys": "F7",
+          "official": "Grid (F7)"
+        },
+        {
+          "name": "Ortho on/off",
+          "keys": "F8",
+          "official": "Ortho (F8)"
+        },
+        {
+          "name": "Grid Snap on/off",
+          "keys": "F9",
+          "official": "Snap (F9)"
+        },
+        {
+          "name": "Command Search",
+          "keys": "Cmd+K",
+          "official": "Command Search (Cmd+K)"
         }
       ]
     }

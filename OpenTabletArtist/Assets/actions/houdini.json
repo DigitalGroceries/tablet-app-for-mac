@@ -7,7 +7,9 @@
   "sources": [
     "https://www.sidefx.com/docs/houdini/start/hotkeys.html (SideFX Houdini 22.0 docs, Hotkey quick reference, read 4 Dec 2026)",
     "https://www.sidefx.com/docs/houdini/basics/macosx.html (SideFX: MacOS notes)",
-    "Team/Tablet App for Mac/Houdini Defaults/SOURCE.md"
+    "Team/Tablet App for Mac/Houdini Defaults/SOURCE.md",
+    "https://www.sidefx.com/docs/houdini/network/shortcuts.html (SideFX Houdini docs, Network editor keyboard and mouse shortcuts, read 4 Dec 2026)",
+    "https://www.sidefx.com/docs/houdini/basics/macosx.html (SideFX: \"Most hotkeys that use Ctrl on Windows instead use Cmd on macOS\"; Backspace and Del are swapped on macOS)"
   ],
   "groups": [
     {
@@ -39,9 +41,9 @@
           "official": "Scale (E)"
         },
         {
-          "name": "Node-specific handles",
+          "name": "Node-specific handles / Go inside node",
           "keys": "Enter",
-          "official": "Node-specific handles (Enter)"
+          "official": "Node-specific handles (Enter) / Go inside node (Return)"
         },
         {
           "name": "View tool",
@@ -92,6 +94,16 @@
           "name": "Select nothing",
           "keys": "Shift+N",
           "official": "Select nothing (Shift+N)"
+        },
+        {
+          "name": "Select particles",
+          "keys": "D6",
+          "official": "Select particles (6)"
+        },
+        {
+          "name": "Select dynamics",
+          "keys": "D7",
+          "official": "Select dynamics (7)"
         }
       ]
     },
@@ -212,6 +224,171 @@
           "name": "Close all tabs",
           "keys": "Alt+Slash",
           "official": "Close all tabs (Opt+/)"
+        },
+        {
+          "name": "Scene view (Alt+9)",
+          "keys": "Alt+D9",
+          "official": "Scene view (Opt+9)"
+        }
+      ]
+    },
+    {
+      "group": "Network editor",
+      "actions": [
+        {
+          "name": "Show all nodes",
+          "keys": "H",
+          "official": "Show all nodes (H)"
+        },
+        {
+          "name": "Show selected nodes",
+          "keys": "G",
+          "official": "Show selected nodes (G)"
+        },
+        {
+          "name": "Add File node",
+          "keys": "Equal",
+          "official": "Add File node (=)"
+        },
+        {
+          "name": "Add network box",
+          "keys": "Shift+O",
+          "official": "Add network box / Put selected items in network box (Shift+O)"
+        },
+        {
+          "name": "Add sticky note",
+          "keys": "Shift+P",
+          "official": "Add sticky note (Shift+P)"
+        },
+        {
+          "name": "Floating parameter editor",
+          "keys": "P",
+          "official": "Toggle floating parameter editor (P)"
+        },
+        {
+          "name": "Network hierarchy tree",
+          "keys": "Shift+W",
+          "official": "Toggle network hierarchy tree (Shift+W)"
+        },
+        {
+          "name": "Network overview",
+          "keys": "O",
+          "official": "Toggle network overview (O)"
+        },
+        {
+          "name": "Color palette",
+          "keys": "C",
+          "official": "Toggle color palette (C)"
+        },
+        {
+          "name": "Shape palette",
+          "keys": "Z",
+          "official": "Toggle shape palette (Z)"
+        },
+        {
+          "name": "Go up a level",
+          "keys": "U",
+          "official": "Go up a level (U)"
+        },
+        {
+          "name": "Return to quick mark 1",
+          "keys": "Shift+D1",
+          "official": "Return to quick mark 1 (Shift+1)"
+        },
+        {
+          "name": "Return to quick mark 2",
+          "keys": "Shift+D2",
+          "official": "Return to quick mark 2 (Shift+2)"
+        },
+        {
+          "name": "Return to quick mark 3",
+          "keys": "Shift+D3",
+          "official": "Return to quick mark 3 (Shift+3)"
+        },
+        {
+          "name": "Return to quick mark 4",
+          "keys": "Shift+D4",
+          "official": "Return to quick mark 4 (Shift+4)"
+        },
+        {
+          "name": "Return to quick mark 5",
+          "keys": "Shift+D5",
+          "official": "Return to quick mark 5 (Shift+5)"
+        },
+        {
+          "name": "Previous network view",
+          "keys": "Grave",
+          "official": "Go to previous view (`)"
+        },
+        {
+          "name": "Select upstream node",
+          "keys": "PageUp",
+          "official": "Select upstream node (Page Up)"
+        },
+        {
+          "name": "Select downstream node",
+          "keys": "PageDown",
+          "official": "Select downstream node (Page Down)"
+        },
+        {
+          "name": "Select previous sibling",
+          "keys": "Shift+PageUp",
+          "official": "Select previous sibling (Shift+Page Up)"
+        },
+        {
+          "name": "Select next sibling",
+          "keys": "Shift+PageDown",
+          "official": "Select next sibling (Shift+Page Down)"
+        },
+        {
+          "name": "Align nodes",
+          "keys": "Shift+A",
+          "official": "Align nodes (Shift+A)"
+        },
+        {
+          "name": "Distribute nodes",
+          "keys": "Alt+A",
+          "official": "Distribute nodes (Opt+A)"
+        },
+        {
+          "name": "Bypass flag",
+          "keys": "Q",
+          "official": "Bypass flag (Q)"
+        },
+        {
+          "name": "Bypass flag (B)",
+          "keys": "B",
+          "official": "Bypass flag (B)"
+        },
+        {
+          "name": "Minimize notes/boxes",
+          "keys": "Shift+J",
+          "official": "Minimize selected notes/boxes (Shift+J)"
+        },
+        {
+          "name": "Restore notes/boxes",
+          "keys": "Shift+K",
+          "official": "De-minimize selected notes/boxes (Shift+K)"
+        },
+        {
+          "name": "Shrink network box to fit",
+          "keys": "Shift+M",
+          "official": "Shrink network box to fit (Shift+M)"
+        },
+        {
+          "name": "Find nodes",
+          "keys": "Slash",
+          "official": "Open find dialog (/)"
+        },
+        {
+          "name": "Find next match",
+          "keys": "Shift+Period",
+          "official": "Next match (>)"
+        },
+        {
+          "name": "Find previous match",
+          "keys": "Shift+Comma",
+          "official": "Previous match (<)"
         }
       ]
     }

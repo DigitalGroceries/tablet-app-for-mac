@@ -126,11 +126,12 @@ public class RingActionsTests
         Assert.DoesNotContain(lines, t => t.StartsWith("Marker   ("));
 
         // Digital Groceries 3 Dec 2026: "if the Stop command exist anywhere in Logic let the app show text explaining" why a mode can't have it.
-        box.Text = "Stop";
+        // (V33 #317: with Logic's full list "Stop" now also finds real pairs, such as Play/Stop Region to / from Anchor, so a single-only word is used.)
+        box.Text = "Record";
         for (int i = 0; i < 6; i++) { Avalonia.Threading.Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
         var none = panel.GetLogicalDescendants().OfType<TextBlock>().Single(t => t.Name == KeyActionSearch.NothingName);
         Assert.True(none.IsVisible);
-        Assert.Equal("\"Play / Stop\" is a single action, so a ring mode can't use it: a mode needs a pair, one action for each turning direction. The Centre button can: choose it in \"Logic Pro actions…\" beside Centre button.", none.Text);
+        Assert.Equal("\"Record\" is a single action, so a ring mode can't use it: a mode needs a pair, one action for each turning direction. The Centre button can: choose it in \"Logic Pro actions…\" beside Centre button.", none.Text);
 
         // Words the application has nowhere keep the usual line.
         box.Text = "zzzzqq";

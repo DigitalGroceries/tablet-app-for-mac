@@ -3,23 +3,24 @@
   "bundleIds": [
     "com.autodesk.dls.streamer.scriptapp.Autodesk-Fusion"
   ],
-  "checked": "2026-12-03",
+  "checked": "2026-12-04",
   "sources": [
-    "https://help.autodesk.com/cloudhelp/ENU/Fusion-GetStarted/files/GUID-F0491540-0324-470A-B651-2238D0EFAC30.htm (Fusion keyboard shortcuts reference, macOS column)"
+    "https://help.autodesk.com/cloudhelp/ENU/Fusion-GetStarted/files/GUID-F0491540-0324-470A-B651-2238D0EFAC30.htm (Fusion keyboard shortcuts reference, macOS column)",
+    "https://help.autodesk.com/view/fusion360/ENU/?guid=GUID-F0491540-0324-470A-B651-2238D0EFAC30 (Fusion Help, Fusion keyboard shortcuts reference, all workspaces, macOS Key Combination column, read 4 Dec 2026 in Chrome)"
   ],
   "groups": [
     {
       "group": "Design",
       "actions": [
         {
-          "name": "Extrude",
+          "name": "Extrude / Study Settings / Errors",
           "keys": "E",
-          "official": "Extrude: E"
+          "official": "Extrude: E / Study Settings / Settings (E) / Manual Explode (E) / Errors (E)"
         },
         {
-          "name": "Hole",
+          "name": "Hole / Thermal Loads",
           "keys": "H",
-          "official": "Hole: H"
+          "official": "Hole: H / Thermal Loads (H)"
         },
         {
           "name": "Press Pull",
@@ -27,19 +28,19 @@
           "official": "Press Pull: Q"
         },
         {
-          "name": "Fillet",
+          "name": "Fillet / Force / Flip Board",
           "keys": "F",
-          "official": "Model Fillet: F"
+          "official": "Model Fillet: F / Fan / Force (F) / Flip Board (F)"
         },
         {
-          "name": "Move",
+          "name": "Move / Transform Components",
           "keys": "M",
-          "official": "Move: M"
+          "official": "Move: M / Transform Components (M)"
         },
         {
-          "name": "Toggle Visibility",
+          "name": "Toggle Visibility / Value",
           "keys": "V",
-          "official": "Toggle Visibility: V"
+          "official": "Toggle Visibility: V / Value (V)"
         },
         {
           "name": "Joint",
@@ -47,9 +48,39 @@
           "official": "Joint: J"
         },
         {
-          "name": "Appearance",
+          "name": "Appearance / Ambient Temperature",
           "keys": "A",
-          "official": "Appearance: A"
+          "official": "Appearance: A / Ambient Temperature (A) / Place Component (A)"
+        },
+        {
+          "name": "Display Component Colors",
+          "keys": "Shift+N",
+          "official": "Display Component Colors (Shift+N)"
+        },
+        {
+          "name": "Model Toolbox / Shortcut Dialog",
+          "keys": "S",
+          "official": "Model Toolbox (S) / Shortcut Dialog (S)"
+        },
+        {
+          "name": "Compute All",
+          "keys": "Cmd+B",
+          "official": "Compute All (Command+B)"
+        },
+        {
+          "name": "As-built Joint",
+          "keys": "Shift+J",
+          "official": "As-built Joint (Shift+J)"
+        },
+        {
+          "name": "Scripts and Add-Ins",
+          "keys": "Shift+S",
+          "official": "Scripts and Add-Ins (Shift+S)"
+        },
+        {
+          "name": "Delete",
+          "keys": "Delete",
+          "official": "Delete (Del)"
         }
       ]
     },
@@ -57,34 +88,34 @@
       "group": "Sketch",
       "actions": [
         {
-          "name": "Line",
+          "name": "Line / Structural Loads",
           "keys": "L",
-          "official": "Line: L"
+          "official": "Line: L / Structural Loads (L)"
         },
         {
-          "name": "Rectangle",
+          "name": "Rectangle / Manual Route / Net",
           "keys": "R",
-          "official": "2-point Rectangle: R"
+          "official": "2-point Rectangle: R / Manual Route (R) / Net (R)"
         },
         {
-          "name": "Circle",
+          "name": "Circle / Structural Constraints / Change",
           "keys": "C",
-          "official": "Center Diameter Circle: C"
+          "official": "Center Diameter Circle: C / Structural Constraints (C) / Center Mark (C) / Change (C)"
         },
         {
-          "name": "Trim",
+          "name": "Trim / Temperature Thresholds / Text",
           "keys": "T",
-          "official": "Trim: T"
+          "official": "Trim: T / Temperature Thresholds (T) / Text (T)"
         },
         {
-          "name": "Offset",
+          "name": "Offset / Pad",
           "keys": "O",
-          "official": "Offset: O"
+          "official": "Offset: O / Pad (O)"
         },
         {
-          "name": "Project",
+          "name": "Project / Publish Video / Projected View",
           "keys": "P",
-          "official": "Project: P"
+          "official": "Project: P / Publish Video (P) / Projected View (P) / Pin (P) / SMD (P)"
         },
         {
           "name": "Construction",
@@ -155,6 +186,331 @@
           "name": "ViewCube",
           "keys": "Cmd+Alt+V",
           "official": "Show/Hide ViewCube: Option+Command+V"
+        },
+        {
+          "name": "Show/Hide Comments",
+          "keys": "Alt+Cmd+A",
+          "official": "Show/Hide Comments (Option+Command+A)"
+        },
+        {
+          "name": "Show/Hide Text Commands",
+          "keys": "Alt+Cmd+C",
+          "official": "Show/Hide Text Commands (Option+Command+C)"
+        },
+        {
+          "name": "Show/Hide Navigation bar",
+          "keys": "Alt+Cmd+N",
+          "official": "Show/Hide Navigation bar (Option+Command+N)"
+        },
+        {
+          "name": "Show/Hide Data Panel",
+          "keys": "Alt+Cmd+P",
+          "official": "Show/Hide Data Panel (Option+Command+P)"
+        },
+        {
+          "name": "Reset to Default Layout",
+          "keys": "Alt+Cmd+R",
+          "official": "Reset to Default Layout (Option+Command+R)"
+        },
+        {
+          "name": "Copy",
+          "keys": "Cmd+C",
+          "official": "Copy (Command+C)"
+        },
+        {
+          "name": "Paste",
+          "keys": "Cmd+V",
+          "official": "Paste (Command+V)"
+        },
+        {
+          "name": "Cut",
+          "keys": "Cmd+X",
+          "official": "Cut (Command+X)"
+        }
+      ]
+    },
+    {
+      "group": "File",
+      "actions": [
+        {
+          "name": "New Design",
+          "keys": "Cmd+N",
+          "official": "New Design (Command+N)"
+        },
+        {
+          "name": "Open",
+          "keys": "Cmd+O",
+          "official": "Open (Command+O)"
+        },
+        {
+          "name": "Recovery Save",
+          "keys": "Cmd+Shift+S",
+          "official": "Recovery Save (Command+Shift+S)"
+        }
+      ]
+    },
+    {
+      "group": "Mesh and Form",
+      "actions": [
+        {
+          "name": "Expand to Face Group",
+          "keys": "Alt+G",
+          "official": "Expand to Face Group (Alt+G)"
+        },
+        {
+          "name": "Expand to Connected",
+          "keys": "Alt+C",
+          "official": "Expand to Connected (Alt+C)"
+        },
+        {
+          "name": "Invert (mesh selection)",
+          "keys": "Alt+N",
+          "official": "Invert (Alt+N)"
+        },
+        {
+          "name": "Grow Selection",
+          "keys": "Shift+Up",
+          "official": "Grow Selection (Shift+Up Arrow)"
+        },
+        {
+          "name": "Shrink Selection",
+          "keys": "Shift+Down",
+          "official": "Shrink Selection (Shift+Down Arrow)"
+        },
+        {
+          "name": "Toggle Box mode",
+          "keys": "Ctrl+D1",
+          "official": "Toggle Box mode (Control+1)"
+        },
+        {
+          "name": "Toggle Control Frame mode",
+          "keys": "Ctrl+D2",
+          "official": "Toggle Control Frame mode (Control+2)"
+        },
+        {
+          "name": "Toggle Smooth mode",
+          "keys": "Ctrl+D3",
+          "official": "Toggle Smooth mode (Control+3)"
+        },
+        {
+          "name": "Loop selection",
+          "keys": "Ctrl+P",
+          "official": "Loop selection (Control+P)"
+        },
+        {
+          "name": "Loop grow selection",
+          "keys": "Ctrl+O",
+          "official": "Loop grow selection (Control+O)"
+        },
+        {
+          "name": "Ring selection",
+          "keys": "Ctrl+L",
+          "official": "Ring selection (Control+L)"
+        },
+        {
+          "name": "Ring grow selection",
+          "keys": "Ctrl+K",
+          "official": "Ring grow selection (Control+K)"
+        },
+        {
+          "name": "Ring shrink selection",
+          "keys": "Ctrl+J",
+          "official": "Ring shrink selection (Control+J)"
+        },
+        {
+          "name": "Previous U",
+          "keys": "Ctrl+Cmd+Left",
+          "official": "Previous U (Control+Command+Left Arrow)"
+        },
+        {
+          "name": "Next U",
+          "keys": "Ctrl+Cmd+Right",
+          "official": "Next U (Control+Command+Right Arrow)"
+        },
+        {
+          "name": "Previous V",
+          "keys": "Ctrl+Cmd+Down",
+          "official": "Previous V (Control+Command+Down Arrow)"
+        },
+        {
+          "name": "Next V",
+          "keys": "Ctrl+Cmd+Up",
+          "official": "Next V (Control+Command+Up Arrow)"
+        },
+        {
+          "name": "Range selection",
+          "keys": "Ctrl+M",
+          "official": "Range selection (Control+M)"
+        },
+        {
+          "name": "Invert selection (Form)",
+          "keys": "Ctrl+N",
+          "official": "Invert selection (Control+N)"
+        },
+        {
+          "name": "Feature selection",
+          "keys": "Ctrl+H",
+          "official": "Feature selection (Control+H)"
+        }
+      ]
+    },
+    {
+      "group": "Workspaces",
+      "actions": [
+        {
+          "name": "New Study / Name",
+          "keys": "N",
+          "official": "New Generative Study / New Simulation Study (N) / Name (N)"
+        },
+        {
+          "name": "Auto Explode All Levels / Ripup",
+          "keys": "U",
+          "official": "Auto Explode All Levels (U) / Ripup (U)"
+        },
+        {
+          "name": "View (Animation) / Results View",
+          "keys": "Cmd+R",
+          "official": "View (Command+R) / Results View (Command+R) / Route Diff Pair (Command+R)"
+        },
+        {
+          "name": "DOF View / Duplicate / DRC",
+          "keys": "Cmd+D",
+          "official": "DOF View (Command+D) / Duplicate (Command+D) / DRC (Command+D)"
+        },
+        {
+          "name": "Groups View / Generate Toolpath",
+          "keys": "Cmd+G",
+          "official": "Groups View (Command+G) / Generate Toolpath (Command+G)"
+        },
+        {
+          "name": "Model View / Show Log",
+          "keys": "Cmd+L",
+          "official": "Model View (Command+L) / Show Log (Command+L)"
+        },
+        {
+          "name": "Balloon / Bus",
+          "keys": "B",
+          "official": "Balloon (B) / Bus (B)"
+        }
+      ]
+    },
+    {
+      "group": "Electronics",
+      "actions": [
+        {
+          "name": "Activate command line",
+          "keys": "Slash",
+          "official": "Activate command line (/)"
+        },
+        {
+          "name": "Delete (Electronics)",
+          "keys": "Backspace",
+          "official": "Delete (Backspace)"
+        },
+        {
+          "name": "ERC",
+          "keys": "Cmd+E",
+          "official": "ERC (Command+E)"
+        },
+        {
+          "name": "Grid",
+          "keys": "G",
+          "official": "Grid (G)"
+        },
+        {
+          "name": "Label",
+          "keys": "Shift+L",
+          "official": "Label (Shift+L)"
+        },
+        {
+          "name": "New Device",
+          "keys": "Alt+Cmd+D3",
+          "official": "New Device (Option+Command+3)"
+        },
+        {
+          "name": "New Footprint",
+          "keys": "Alt+Cmd+D2",
+          "official": "New Footprint (Option+Command+2)"
+        },
+        {
+          "name": "New Symbol",
+          "keys": "Alt+Cmd+D1",
+          "official": "New Symbol (Option+Command+1)"
+        },
+        {
+          "name": "Package 3D Create",
+          "keys": "Alt+Cmd+D4",
+          "official": "Package 3D Create (Option+Command+4)"
+        },
+        {
+          "name": "Pad Array",
+          "keys": "Shift+O",
+          "official": "Pad Array (Shift+O)"
+        },
+        {
+          "name": "PCB 3D View",
+          "keys": "Cmd+D3",
+          "official": "PCB 3D View (Command+3)"
+        },
+        {
+          "name": "Pin Array / SMD Array",
+          "keys": "Shift+P",
+          "official": "Pin Array (Shift+P) / SMD Array (Shift+P)"
+        },
+        {
+          "name": "Ripup All Polygons",
+          "keys": "Alt+Shift+P",
+          "official": "Ripup All Polygons (Option+Shift+P)"
+        },
+        {
+          "name": "Route Multi",
+          "keys": "Shift+R",
+          "official": "Route Multi (Shift+R)"
+        },
+        {
+          "name": "Run Script",
+          "keys": "Alt+Shift+S",
+          "official": "Run Script (Option+Shift+S)"
+        },
+        {
+          "name": "Run ULP",
+          "keys": "Shift+U",
+          "official": "Run ULP (Shift+U)"
+        },
+        {
+          "name": "Stop",
+          "keys": "Escape",
+          "official": "Stop (ESC)"
+        },
+        {
+          "name": "Switch Sch Doc",
+          "keys": "Cmd+D1",
+          "official": "Switch Sch Doc (Command+1)"
+        },
+        {
+          "name": "Switch PCB Doc",
+          "keys": "Cmd+D2",
+          "official": "Switch PCB Doc (Command+2)"
+        },
+        {
+          "name": "Next Layer",
+          "keys": "Cmd+Down",
+          "official": "Switch to Next Layer (Command+Down Arrow)"
+        },
+        {
+          "name": "Previous Layer",
+          "keys": "Cmd+Up",
+          "official": "Switch to Previous Layer (Command+Up Arrow)"
+        },
+        {
+          "name": "Via",
+          "keys": "Alt+V",
+          "official": "Via (Option+V)"
+        },
+        {
+          "name": "Zoom to Fit",
+          "keys": "F6",
+          "official": "Zoom to Fit (F6)"
         }
       ]
     }

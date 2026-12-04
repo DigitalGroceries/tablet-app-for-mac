@@ -1,56 +1,1418 @@
 {
-  "app": "Cubase",
-  "bundleIds": [ "com.steinberg.cubase15" ],
-  "checked": "2026-12-02",
-  "sources": [
-    "https://steinberg.help/ (Cubase Pro 15.0.30 Operation Manual, Digital Groceries' copy: Default Key Commands - Transport, Edit, File, Zoom, Devices, Navigate; 'Ctrl/Cmd' = Cmd on macOS, 'Alt/Opt' = Opt)"
-  ],
-  "groups": [
-    { "group": "Transport", "actions": [
-      { "name": "Play / Stop", "keys": "Space", "official": "Start/Stop: Space" },
-      { "name": "Record", "keys": "Multiply", "official": "Record: Num *" },
-      { "name": "Stop", "keys": "Keypad0", "official": "Stop: Num 0" },
-      { "name": "Rewind", "keys": "Subtract", "official": "Rewind: Num -" },
-      { "name": "Forward", "keys": "Add", "official": "Forward: Num +" },
-      { "name": "Fast Rewind", "keys": "Shift+Subtract", "official": "Fast Rewind: Shift - Num -" },
-      { "name": "Fast Forward", "keys": "Shift+Add", "official": "Fast Forward: Shift - Num +" },
-      { "name": "Go to Project Start", "keys": "Decimal", "official": "Go to Project Start: Num ." },
-      { "name": "Go to Left Locator", "keys": "Keypad1", "official": "Go to Left Locator: Num 1" },
-      { "name": "Go to Right Locator", "keys": "Keypad2", "official": "Go to Right Locator: Num 2" },
-      { "name": "Play Selection", "keys": "Alt+Space", "official": "Play Selection Range: Alt/Opt - Space" }
-    ]},
-    { "group": "Cycle and click", "actions": [
-      { "name": "Cycle on/off", "keys": "Divide", "official": "Cycle: Num /" },
-      { "name": "Metronome on/off", "keys": "C", "official": "Activate Metronome: C" },
-      { "name": "Punch In on/off", "keys": "I", "official": "Activate Punch In: I" },
-      { "name": "Punch Out on/off", "keys": "O", "official": "Activate Punch Out: O" },
-      { "name": "Locators to Selection", "keys": "P", "official": "Locators to Selection: P" },
-      { "name": "Loop Selection", "keys": "Alt+P", "official": "Loop Selection: Alt/Opt - P" }
-    ]},
-    { "group": "Markers", "actions": [
-      { "name": "Previous Marker", "keys": "Shift+B", "official": "Locate Previous Marker: Shift - B" },
-      { "name": "Next Marker", "keys": "Shift+N", "official": "Locate Next Marker: Shift - N" }
-    ]},
-    { "group": "Tracks", "actions": [
-      { "name": "Previous Track", "keys": "Up", "official": "Navigate - Up: Up Arrow" },
-      { "name": "Next Track", "keys": "Down", "official": "Navigate - Down: Down Arrow" },
-      { "name": "Record Enable", "keys": "R", "official": "Record Enable: R" },
-      { "name": "Mute", "keys": "M", "official": "Mute: M" },
-      { "name": "Solo", "keys": "S", "official": "Solo: S" },
-      { "name": "MixConsole", "keys": "F3", "official": "Devices - MixConsole: F3" }
-    ]},
-    { "group": "Edit", "actions": [
-      { "name": "Undo", "keys": "Cmd+Z", "official": "Undo: Ctrl/Cmd - Z" },
-      { "name": "Redo", "keys": "Cmd+Shift+Z", "official": "Redo: Ctrl/Cmd - Shift - Z" },
-      { "name": "Split at Cursor", "keys": "Alt+X", "official": "Split At Cursor: Alt/Opt - X" },
-      { "name": "Snap on/off", "keys": "J", "official": "Snap On/Off: J" },
-      { "name": "Save", "keys": "Cmd+S", "official": "Save: Ctrl/Cmd - S" }
-    ]},
-    { "group": "Zoom", "actions": [
-      { "name": "Zoom In", "keys": "H", "official": "Zoom In: H" },
-      { "name": "Zoom Out", "keys": "G", "official": "Zoom Out: G" },
-      { "name": "Zoom Full", "keys": "Shift+F", "official": "Zoom Full: Shift - F" },
-      { "name": "Zoom to Selection", "keys": "Alt+S", "official": "Zoom to Selection: Alt/Opt - S" }
-    ]}
-  ]
+ "app": "Cubase",
+ "bundleIds": [
+  "com.steinberg.cubase15"
+ ],
+ "checked": "2026-12-04",
+ "sources": [
+  "https://steinberg.help/ (Cubase Pro 15.0.30 Operation Manual, Digital Groceries' copy: Default Key Commands - Transport, Edit, File, Zoom, Devices, Navigate; 'Ctrl/Cmd' = Cmd on macOS, 'Alt/Opt' = Opt)",
+  "https://steinberg.help/ (Cubase Pro 15.0.30 Operation Manual, local PDF copy Recording/Manuals & Know How/Cubase/Cubase_Pro_15_0_Operation_Manual_en.pdf: Key Commands > Default Key Commands, pages 1560-1574, ALL categories; 'Ctrl/Cmd' = Cmd and 'Alt/Opt' = Opt on macOS, a plain 'Ctrl' stays Control; read 2026-12-04)"
+ ],
+ "groups": [
+  {
+   "group": "Transport",
+   "actions": [
+    {
+     "name": "Play / Stop",
+     "keys": "Space",
+     "official": "Start/Stop: Space"
+    },
+    {
+     "name": "Record",
+     "keys": "Multiply",
+     "official": "Record: Num *"
+    },
+    {
+     "name": "Stop",
+     "keys": "Keypad0",
+     "official": "Stop: Num 0"
+    },
+    {
+     "name": "Rewind",
+     "keys": "Subtract",
+     "official": "Rewind: Num -"
+    },
+    {
+     "name": "Forward",
+     "keys": "Add",
+     "official": "Forward: Num +"
+    },
+    {
+     "name": "Fast Rewind",
+     "keys": "Shift+Subtract",
+     "official": "Fast Rewind: Shift - Num -"
+    },
+    {
+     "name": "Fast Forward",
+     "keys": "Shift+Add",
+     "official": "Fast Forward: Shift - Num +"
+    },
+    {
+     "name": "Go to Project Start",
+     "keys": "Decimal",
+     "official": "Go to Project Start: Num ."
+    },
+    {
+     "name": "Go to Left Locator",
+     "keys": "Keypad1",
+     "official": "Go to Left Locator: Num 1"
+    },
+    {
+     "name": "Go to Right Locator",
+     "keys": "Keypad2",
+     "official": "Go to Right Locator: Num 2"
+    },
+    {
+     "name": "Play Selection",
+     "keys": "Alt+Space",
+     "official": "Play Selection Range: Alt/Opt - Space"
+    },
+    {
+     "name": "Activate External Sync",
+     "keys": "Alt+Shift+T",
+     "official": "Activate External Sync (Opt+Shift+T)"
+    },
+    {
+     "name": "Enter Left Locator",
+     "keys": "Shift+L",
+     "official": "Enter Left Locator (Shift+L)"
+    },
+    {
+     "name": "Enter Locator Range Duration",
+     "keys": "Shift+D",
+     "official": "Enter Locator Range Duration (Shift+D)"
+    },
+    {
+     "name": "Enter Project Cursor Position",
+     "keys": "Shift+P",
+     "official": "Enter Project Cursor Position (Shift+P)"
+    },
+    {
+     "name": "Enter Punch In Position",
+     "keys": "Shift+I",
+     "official": "Enter Punch In Position (Shift+I)"
+    },
+    {
+     "name": "Enter Punch Out Position",
+     "keys": "Shift+O",
+     "official": "Enter Punch Out Position (Shift+O)"
+    },
+    {
+     "name": "Enter Right Locator",
+     "keys": "Shift+R",
+     "official": "Enter Right Locator (Shift+R)"
+    },
+    {
+     "name": "Exchange Time Formats",
+     "keys": "Period",
+     "official": "Exchange Time Formats (.)"
+    },
+    {
+     "name": "Locate Next Event",
+     "keys": "N",
+     "official": "Locate Next Event (N)"
+    },
+    {
+     "name": "Locate Next Hitpoint",
+     "keys": "Alt+N",
+     "official": "Locate Next Hitpoint (Opt+N)"
+    },
+    {
+     "name": "Locate Previous Event",
+     "keys": "B",
+     "official": "Locate Previous Event (B)"
+    },
+    {
+     "name": "Locate Previous Hitpoint",
+     "keys": "Alt+B",
+     "official": "Locate Previous Hitpoint (Opt+B)"
+    },
+    {
+     "name": "Locate Selection Start",
+     "keys": "L",
+     "official": "Locate Selection Start (L)"
+    },
+    {
+     "name": "Loop Selection Solo",
+     "keys": "Alt+Shift+P",
+     "official": "Loop Selection Solo (Opt+Shift+P)"
+    },
+    {
+     "name": "Nudge Cursor Left",
+     "keys": "Cmd+Subtract",
+     "official": "Nudge Cursor Left (Cmd+Num -)"
+    },
+    {
+     "name": "Nudge Cursor Right",
+     "keys": "Cmd+Add",
+     "official": "Nudge Cursor Right (Cmd+Num +)"
+    },
+    {
+     "name": "Play Selection Solo",
+     "keys": "Alt+Cmd+Space",
+     "official": "Play Selection Solo (Opt+Cmd+Space)"
+    },
+    {
+     "name": "Recall Cycle Marker 1",
+     "keys": "Shift+Keypad1",
+     "official": "Recall Cycle Marker 1 (Shift+Num 1)"
+    },
+    {
+     "name": "Recall Cycle Marker 2",
+     "keys": "Shift+Keypad2",
+     "official": "Recall Cycle Marker 2 (Shift+Num 2)"
+    },
+    {
+     "name": "Recall Cycle Marker 3",
+     "keys": "Shift+Keypad3",
+     "official": "Recall Cycle Marker 3 (Shift+Num 3)"
+    },
+    {
+     "name": "Recall Cycle Marker 4",
+     "keys": "Shift+Keypad4",
+     "official": "Recall Cycle Marker 4 (Shift+Num 4)"
+    },
+    {
+     "name": "Recall Cycle Marker 5",
+     "keys": "Shift+Keypad5",
+     "official": "Recall Cycle Marker 5 (Shift+Num 5)"
+    },
+    {
+     "name": "Recall Cycle Marker 6",
+     "keys": "Shift+Keypad6",
+     "official": "Recall Cycle Marker 6 (Shift+Num 6)"
+    },
+    {
+     "name": "Recall Cycle Marker 7",
+     "keys": "Shift+Keypad7",
+     "official": "Recall Cycle Marker 7 (Shift+Num 7)"
+    },
+    {
+     "name": "Recall Cycle Marker 8",
+     "keys": "Shift+Keypad8",
+     "official": "Recall Cycle Marker 8 (Shift+Num 8)"
+    },
+    {
+     "name": "Recall Cycle Marker 9",
+     "keys": "Shift+Keypad9",
+     "official": "Recall Cycle Marker 9 (Shift+Num 9)"
+    },
+    {
+     "name": "Left Locator to Project Cursor",
+     "keys": "Cmd+Keypad1",
+     "official": "Set Left Locator to Project Cursor Position (Cmd+Num 1)"
+    },
+    {
+     "name": "Set Marker 1",
+     "keys": "Cmd+D1",
+     "official": "Set Marker 1 (Cmd+1)"
+    },
+    {
+     "name": "Set Marker 2",
+     "keys": "Cmd+D2",
+     "official": "Set Marker 2 (Cmd+2)"
+    },
+    {
+     "name": "Set Marker 3",
+     "keys": "Cmd+Keypad3",
+     "official": "Set Marker 3 (Cmd+Num 3)"
+    },
+    {
+     "name": "Set Marker 4",
+     "keys": "Cmd+Keypad4",
+     "official": "Set Marker 4 (Cmd+Num 4)"
+    },
+    {
+     "name": "Set Marker 5",
+     "keys": "Cmd+Keypad5",
+     "official": "Set Marker 5 (Cmd+Num 5)"
+    },
+    {
+     "name": "Set Marker 6",
+     "keys": "Cmd+Keypad6",
+     "official": "Set Marker 6 (Cmd+Num 6)"
+    },
+    {
+     "name": "Set Marker 7",
+     "keys": "Cmd+Keypad7",
+     "official": "Set Marker 7 (Cmd+Num 7)"
+    },
+    {
+     "name": "Set Marker 8",
+     "keys": "Cmd+Keypad8",
+     "official": "Set Marker 8 (Cmd+Num 8)"
+    },
+    {
+     "name": "Set Marker 9",
+     "keys": "Cmd+Keypad9",
+     "official": "Set Marker 9 (Cmd+Num 9)"
+    },
+    {
+     "name": "Set Marker 3 (3)",
+     "keys": "Cmd+D3",
+     "official": "Set Marker 3 (Cmd 3) (Cmd+3)"
+    },
+    {
+     "name": "Set Marker 4 (4)",
+     "keys": "Cmd+D4",
+     "official": "Set Marker 4 (Cmd 4) (Cmd+4)"
+    },
+    {
+     "name": "Set Marker 5 (5)",
+     "keys": "Cmd+D5",
+     "official": "Set Marker 5 (Cmd 5) (Cmd+5)"
+    },
+    {
+     "name": "Set Marker 6 (6)",
+     "keys": "Cmd+D6",
+     "official": "Set Marker 6 (Cmd 6) (Cmd+6)"
+    },
+    {
+     "name": "Set Marker 7 (7)",
+     "keys": "Cmd+D7",
+     "official": "Set Marker 7 (Cmd 7) (Cmd+7)"
+    },
+    {
+     "name": "Set Marker 8 (8)",
+     "keys": "Cmd+D8",
+     "official": "Set Marker 8 (Cmd 8) (Cmd+8)"
+    },
+    {
+     "name": "Set Marker 9 (9)",
+     "keys": "Cmd+D9",
+     "official": "Set Marker 9 (Cmd 9) (Cmd+9)"
+    },
+    {
+     "name": "Right Locator to Project Cursor",
+     "keys": "Cmd+Keypad2",
+     "official": "Set Right Locator to Project Cursor Position (Cmd+Num 2)"
+    },
+    {
+     "name": "To Marker 1",
+     "keys": "Shift+D1",
+     "official": "To Marker 1 (Shift+1)"
+    },
+    {
+     "name": "To Marker 2",
+     "keys": "Shift+D2",
+     "official": "To Marker 2 (Shift+2)"
+    },
+    {
+     "name": "To Marker 3",
+     "keys": "Keypad3",
+     "official": "To Marker 3 (Num 3)"
+    },
+    {
+     "name": "To Marker 4",
+     "keys": "Keypad4",
+     "official": "To Marker 4 (Num 4)"
+    },
+    {
+     "name": "To Marker 5",
+     "keys": "Keypad5",
+     "official": "To Marker 5 (Num 5)"
+    },
+    {
+     "name": "To Marker 6",
+     "keys": "Keypad6",
+     "official": "To Marker 6 (Num 6)"
+    },
+    {
+     "name": "To Marker 7",
+     "keys": "Keypad7",
+     "official": "To Marker 7 (Num 7)"
+    },
+    {
+     "name": "To Marker 8",
+     "keys": "Keypad8",
+     "official": "To Marker 8 (Num 8)"
+    },
+    {
+     "name": "To Marker 9",
+     "keys": "Keypad9",
+     "official": "To Marker 9 (Num 9)"
+    },
+    {
+     "name": "To Marker 3 (Shift 3)",
+     "keys": "Shift+D3",
+     "official": "To Marker 3 (Shift 3) (Shift+3)"
+    },
+    {
+     "name": "To Marker 4 (Shift 4)",
+     "keys": "Shift+D4",
+     "official": "To Marker 4 (Shift 4) (Shift+4)"
+    },
+    {
+     "name": "To Marker 5 (Shift 5)",
+     "keys": "Shift+D5",
+     "official": "To Marker 5 (Shift 5) (Shift+5)"
+    },
+    {
+     "name": "To Marker 6 (Shift 6)",
+     "keys": "Shift+D6",
+     "official": "To Marker 6 (Shift 6) (Shift+6)"
+    },
+    {
+     "name": "To Marker 7 (Shift 7)",
+     "keys": "Shift+D7",
+     "official": "To Marker 7 (Shift 7) (Shift+7)"
+    },
+    {
+     "name": "To Marker 8 (Shift 8)",
+     "keys": "Shift+D8",
+     "official": "To Marker 8 (Shift 8) (Shift+8)"
+    },
+    {
+     "name": "To Marker 9 (Shift 9)",
+     "keys": "Shift+D9",
+     "official": "To Marker 9 (Shift 9) (Shift+9)"
+    }
+   ]
+  },
+  {
+   "group": "Cycle and click",
+   "actions": [
+    {
+     "name": "Cycle on/off",
+     "keys": "Divide",
+     "official": "Cycle: Num /"
+    },
+    {
+     "name": "Metronome on/off",
+     "keys": "C",
+     "official": "Activate Metronome: C"
+    },
+    {
+     "name": "Punch In on/off",
+     "keys": "I",
+     "official": "Activate Punch In: I"
+    },
+    {
+     "name": "Punch Out on/off",
+     "keys": "O",
+     "official": "Activate Punch Out: O"
+    },
+    {
+     "name": "Locators to Selection",
+     "keys": "P",
+     "official": "Locators to Selection: P"
+    },
+    {
+     "name": "Loop Selection",
+     "keys": "Alt+P",
+     "official": "Loop Selection: Alt/Opt - P"
+    }
+   ]
+  },
+  {
+   "group": "Markers",
+   "actions": [
+    {
+     "name": "Previous Marker",
+     "keys": "Shift+B",
+     "official": "Locate Previous Marker: Shift - B"
+    },
+    {
+     "name": "Next Marker",
+     "keys": "Shift+N",
+     "official": "Locate Next Marker: Shift - N"
+    }
+   ]
+  },
+  {
+   "group": "Tracks",
+   "actions": [
+    {
+     "name": "Previous Track",
+     "keys": "Up",
+     "official": "Navigate - Up: Up Arrow"
+    },
+    {
+     "name": "Next Track",
+     "keys": "Down",
+     "official": "Navigate - Down: Down Arrow"
+    },
+    {
+     "name": "Record Enable",
+     "keys": "R",
+     "official": "Record Enable: R"
+    },
+    {
+     "name": "Mute",
+     "keys": "M",
+     "official": "Mute: M"
+    },
+    {
+     "name": "Solo",
+     "keys": "S",
+     "official": "Solo: S"
+    },
+    {
+     "name": "MixConsole",
+     "keys": "F3",
+     "official": "Devices - MixConsole: F3"
+    },
+    {
+     "name": "Add Track",
+     "keys": "T",
+     "official": "Add Track (T)"
+    },
+    {
+     "name": "Duplicate Track Version",
+     "keys": "Shift+Cmd+D",
+     "official": "Duplicate Version (Shift+Cmd+D)"
+    },
+    {
+     "name": "New Track Version",
+     "keys": "Shift+Cmd+N",
+     "official": "New Version (Shift+Cmd+N)"
+    },
+    {
+     "name": "Next Track Version",
+     "keys": "Shift+Cmd+H",
+     "official": "Next Version (Shift+Cmd+H)"
+    },
+    {
+     "name": "Previous Track Version",
+     "keys": "Shift+Cmd+G",
+     "official": "Previous Version (Shift+Cmd+G)"
+    }
+   ]
+  },
+  {
+   "group": "Edit",
+   "actions": [
+    {
+     "name": "Undo",
+     "keys": "Cmd+Z",
+     "official": "Undo: Ctrl/Cmd - Z"
+    },
+    {
+     "name": "Redo",
+     "keys": "Cmd+Shift+Z",
+     "official": "Redo: Ctrl/Cmd - Shift - Z"
+    },
+    {
+     "name": "Split at Cursor",
+     "keys": "Alt+X",
+     "official": "Split At Cursor: Alt/Opt - X"
+    },
+    {
+     "name": "Snap on/off",
+     "keys": "J",
+     "official": "Snap On/Off: J"
+    },
+    {
+     "name": "Save",
+     "keys": "Cmd+S",
+     "official": "Save: Ctrl/Cmd - S"
+    },
+    {
+     "name": "Activate/Deactivate Object",
+     "keys": "Alt+A",
+     "official": "Activate/Deactivate Focused Object (Opt+A)"
+    },
+    {
+     "name": "Auto-Scroll On/Off",
+     "keys": "F",
+     "official": "Auto-Scroll On/Off (F)"
+    },
+    {
+     "name": "Copy",
+     "keys": "Cmd+C",
+     "official": "Copy (Cmd+C)"
+    },
+    {
+     "name": "Cut",
+     "keys": "Cmd+X",
+     "official": "Cut (Cmd+X)"
+    },
+    {
+     "name": "Cut Time",
+     "keys": "Shift+Cmd+X",
+     "official": "Cut Time (Shift+Cmd+X)"
+    },
+    {
+     "name": "Delete",
+     "keys": "Backspace",
+     "official": "Delete (Delete)"
+    },
+    {
+     "name": "Delete (forward delete)",
+     "keys": "Delete",
+     "official": "Delete (Delete key) (Fwd Delete)"
+    },
+    {
+     "name": "Delete Time",
+     "keys": "Shift+Backspace",
+     "official": "Delete Time (Shift+Delete)"
+    },
+    {
+     "name": "Duplicate",
+     "keys": "Cmd+D",
+     "official": "Duplicate (Cmd+D)"
+    },
+    {
+     "name": "Enter Tempo",
+     "keys": "Shift+T",
+     "official": "Enter Tempo (Shift+T)"
+    },
+    {
+     "name": "Enter Time Signature",
+     "keys": "Shift+C",
+     "official": "Enter Time Signature (Shift+C)"
+    },
+    {
+     "name": "Expand/Reduce",
+     "keys": "Alt+E",
+     "official": "Expand/Reduce (Opt+E)"
+    },
+    {
+     "name": "Find Track/Channel",
+     "keys": "Cmd+F",
+     "official": "Find Track/Channel (Cmd+F)"
+    },
+    {
+     "name": "Group",
+     "keys": "Cmd+G",
+     "official": "Group (Cmd+G)"
+    },
+    {
+     "name": "Group Editing On/Off",
+     "keys": "K",
+     "official": "Group Editing on Selected Tracks On/Off (K)"
+    },
+    {
+     "name": "Insert Silence",
+     "keys": "Shift+Cmd+E",
+     "official": "Insert Silence (Shift+Cmd+E)"
+    },
+    {
+     "name": "Invert",
+     "keys": "Alt+F",
+     "official": "Invert (Opt+F)"
+    },
+    {
+     "name": "Invert Selection",
+     "keys": "Alt+Cmd+I",
+     "official": "Invert Selection (Opt+Cmd+I)"
+    },
+    {
+     "name": "Left Selection Side to Cursor",
+     "keys": "E",
+     "official": "Left Selection Side to Cursor (E)"
+    },
+    {
+     "name": "Lock",
+     "keys": "Shift+Cmd+L",
+     "official": "Lock (Shift+Cmd+L)"
+    },
+    {
+     "name": "Move Event Start to Cursor",
+     "keys": "Cmd+L",
+     "official": "Move Event Start/Range Start to Cursor (Cmd+L)"
+    },
+    {
+     "name": "Move Events to Front",
+     "keys": "U",
+     "official": "Move Events to Front (U)"
+    },
+    {
+     "name": "Mute Events",
+     "keys": "Shift+M",
+     "official": "Mute Events (Shift+M)"
+    },
+    {
+     "name": "Mute/Unmute Objects",
+     "keys": "Alt+M",
+     "official": "Mute/Unmute Objects (Opt+M)"
+    },
+    {
+     "name": "Open Event Editor",
+     "keys": "Cmd+E",
+     "official": "Open (Cmd+E)"
+    },
+    {
+     "name": "Paste",
+     "keys": "Cmd+V",
+     "official": "Paste (Cmd+V)"
+    },
+    {
+     "name": "Paste at Origin",
+     "keys": "Alt+V",
+     "official": "Paste at Origin (Opt+V)"
+    },
+    {
+     "name": "Paste Relative to Cursor",
+     "keys": "Shift+V",
+     "official": "Paste Relative to Cursor (Shift+V)"
+    },
+    {
+     "name": "Paste Time",
+     "keys": "Shift+Cmd+V",
+     "official": "Paste Time (Shift+Cmd+V)"
+    },
+    {
+     "name": "Primary Parameter: Decrease",
+     "keys": "Shift+Cmd+Down",
+     "official": "Primary Parameter: Decrease (Shift+Cmd+Down)"
+    },
+    {
+     "name": "Primary Parameter: Increase",
+     "keys": "Shift+Cmd+Up",
+     "official": "Primary Parameter: Increase (Shift+Cmd+Up)"
+    },
+    {
+     "name": "Rename First Selected Track",
+     "keys": "Alt+F2",
+     "official": "Rename First Selected Track (Opt+F2)"
+    },
+    {
+     "name": "Rename Selected Events",
+     "keys": "F2",
+     "official": "Rename Selected Events (F2)"
+    },
+    {
+     "name": "Repeat",
+     "keys": "Cmd+K",
+     "official": "Repeat (Cmd+K)"
+    },
+    {
+     "name": "Right Selection Side to Cursor",
+     "keys": "D",
+     "official": "Right Selection Side to Cursor (D)"
+    },
+    {
+     "name": "Secondary Parameter: Decrease",
+     "keys": "Shift+Cmd+Left",
+     "official": "Secondary Parameter: Decrease (Shift+Cmd+Left)"
+    },
+    {
+     "name": "Secondary Parameter: Increase",
+     "keys": "Shift+Cmd+Right",
+     "official": "Secondary Parameter: Increase (Shift+Cmd+Right)"
+    },
+    {
+     "name": "Select All",
+     "keys": "Cmd+A",
+     "official": "Select All (Cmd+A)"
+    },
+    {
+     "name": "Select None",
+     "keys": "Shift+Cmd+A",
+     "official": "Select None (Shift+Cmd+A)"
+    },
+    {
+     "name": "Split Range",
+     "keys": "Shift+X",
+     "official": "Split Range (Shift+X)"
+    },
+    {
+     "name": "Stationary Cursor",
+     "keys": "Alt+C",
+     "official": "Stationary Cursor (Opt+C)"
+    },
+    {
+     "name": "Ungroup",
+     "keys": "Cmd+U",
+     "official": "Ungroup (Cmd+U)"
+    },
+    {
+     "name": "Unlock",
+     "keys": "Shift+Cmd+U",
+     "official": "Unlock (Shift+Cmd+U)"
+    },
+    {
+     "name": "Unmute Events",
+     "keys": "Shift+U",
+     "official": "Unmute Events (Shift+U)"
+    },
+    {
+     "name": "Write Automation (track)",
+     "keys": "W",
+     "official": "Write (W)"
+    },
+    {
+     "name": "Undo MixConsole Step",
+     "keys": "Alt+Z",
+     "official": "Undo MixConsole Step (Opt+Z)"
+    },
+    {
+     "name": "Redo MixConsole Step",
+     "keys": "Alt+Shift+Z",
+     "official": "Redo MixConsole Step (Opt+Shift+Z)"
+    }
+   ]
+  },
+  {
+   "group": "Zoom",
+   "actions": [
+    {
+     "name": "Zoom In",
+     "keys": "H",
+     "official": "Zoom In: H"
+    },
+    {
+     "name": "Zoom Out",
+     "keys": "G",
+     "official": "Zoom Out: G"
+    },
+    {
+     "name": "Zoom Full",
+     "keys": "Shift+F",
+     "official": "Zoom Full: Shift - F"
+    },
+    {
+     "name": "Zoom to Selection",
+     "keys": "Alt+S",
+     "official": "Zoom to Selection: Alt/Opt - S"
+    },
+    {
+     "name": "Zoom In Waveform Vertically",
+     "keys": "Alt+H",
+     "official": "Zoom In On Waveform Vertically (Opt+H)"
+    },
+    {
+     "name": "Zoom In Tracks",
+     "keys": "Cmd+Down",
+     "official": "Zoom In Tracks (Cmd+Down)"
+    },
+    {
+     "name": "Zoom In Vertically",
+     "keys": "Shift+H",
+     "official": "Zoom In Vertically (Shift+H)"
+    },
+    {
+     "name": "Zoom Out Waveform Vertically",
+     "keys": "Alt+G",
+     "official": "Zoom Out Of Waveform Vertically (Opt+G)"
+    },
+    {
+     "name": "Zoom Out Tracks",
+     "keys": "Cmd+Up",
+     "official": "Zoom Out Tracks (Cmd+Up)"
+    },
+    {
+     "name": "Zoom Out Vertically",
+     "keys": "Shift+G",
+     "official": "Zoom Out Vertically (Shift+G)"
+    },
+    {
+     "name": "Zoom to Event",
+     "keys": "Shift+E",
+     "official": "Zoom to Event (Shift+E)"
+    },
+    {
+     "name": "Zoom Tracks Exclusive",
+     "keys": "Z",
+     "official": "Zoom Tracks Exclusive (Z)"
+    }
+   ]
+  },
+  {
+   "group": "Project",
+   "actions": [
+    {
+     "name": "Adjust Fades to Range",
+     "keys": "A",
+     "official": "Adjust Fades to Range (A)"
+    },
+    {
+     "name": "Auto-Grid",
+     "keys": "Shift+Q",
+     "official": "Auto-Grid (Shift+Q)"
+    },
+    {
+     "name": "Crossfade",
+     "keys": "X",
+     "official": "Crossfade (X)"
+    },
+    {
+     "name": "Automation Panel",
+     "keys": "F6",
+     "official": "Open Panel (F6)"
+    },
+    {
+     "name": "Read Automation All Tracks",
+     "keys": "Alt+R",
+     "official": "Read Automation for All Tracks On/Off (Opt+R)"
+    },
+    {
+     "name": "Write Automation All Tracks",
+     "keys": "Alt+W",
+     "official": "Write Automation for All Tracks On/Off (Opt+W)"
+    },
+    {
+     "name": "Show/Hide Chord Pads",
+     "keys": "Shift+Cmd+C",
+     "official": "Show/Hide Chord Pads (Shift+Cmd+C)"
+    },
+    {
+     "name": "Direct Offline Processing",
+     "keys": "F7",
+     "official": "Direct Offline Processing (F7)"
+    },
+    {
+     "name": "Show/Hide Controller Lanes",
+     "keys": "Alt+L",
+     "official": "Show/Hide Controller Lanes (Opt+L)"
+    },
+    {
+     "name": "Project Colors",
+     "keys": "Alt+Shift+S",
+     "official": "Colors (Opt+Shift+S)"
+    },
+    {
+     "name": "Open Markers",
+     "keys": "Cmd+M",
+     "official": "Open Markers (Cmd+M)"
+    },
+    {
+     "name": "Open Pool",
+     "keys": "Cmd+P",
+     "official": "Open Pool (Cmd+P)"
+    },
+    {
+     "name": "Open Tempo Track Editor",
+     "keys": "Cmd+T",
+     "official": "Open Tempo Track Editor (Cmd+T)"
+    },
+    {
+     "name": "Remove Selected Tracks",
+     "keys": "Shift+Delete",
+     "official": "Remove Selected Tracks (Shift+Fwd Delete)"
+    },
+    {
+     "name": "Set Track/Event Color",
+     "keys": "Alt+Shift+C",
+     "official": "Set Track/Event Color (Opt+Shift+C)"
+    },
+    {
+     "name": "Project Setup",
+     "keys": "Shift+S",
+     "official": "Setup (Shift+S)"
+    },
+    {
+     "name": "Tap Tempo",
+     "keys": "Shift+Space",
+     "official": "Tap Tempo (Shift+Space)"
+    },
+    {
+     "name": "Quantize",
+     "keys": "Q",
+     "official": "Quantize (Q)"
+    },
+    {
+     "name": "Insert Length 1/1",
+     "keys": "Alt+D1",
+     "official": "Insert Length 1/1 (Opt+1)"
+    },
+    {
+     "name": "Insert Length 1/2",
+     "keys": "Alt+D2",
+     "official": "Insert Length 1/2 (Opt+2)"
+    },
+    {
+     "name": "Insert Length 1/4",
+     "keys": "Alt+D3",
+     "official": "Insert Length 1/4 (Opt+3)"
+    },
+    {
+     "name": "Insert Length 1/8",
+     "keys": "Alt+D4",
+     "official": "Insert Length 1/8 (Opt+4)"
+    },
+    {
+     "name": "Insert Length 1/16",
+     "keys": "Alt+D5",
+     "official": "Insert Length 1/16 (Opt+5)"
+    },
+    {
+     "name": "Insert Length 1/32",
+     "keys": "Alt+D6",
+     "official": "Insert Length 1/32 (Opt+6)"
+    },
+    {
+     "name": "Insert Length 1/64",
+     "keys": "Alt+D7",
+     "official": "Insert Length 1/64 (Opt+7)"
+    },
+    {
+     "name": "Insert Length 1/128",
+     "keys": "Alt+D8",
+     "official": "Insert Length 1/128 (Opt+8)"
+    },
+    {
+     "name": "Insert Length Dotted",
+     "keys": "Alt+Period",
+     "official": "Toggle Dotted (Opt+.)"
+    },
+    {
+     "name": "Insert Length Triplet",
+     "keys": "Alt+Comma",
+     "official": "Toggle Triplet (Opt+,)"
+    }
+   ]
+  },
+  {
+   "group": "Windows",
+   "actions": [
+    {
+     "name": "Audio Connections",
+     "keys": "F4",
+     "official": "Audio Connections (F4)"
+    },
+    {
+     "name": "Audio Performance Monitor",
+     "keys": "F12",
+     "official": "Audio Performance Monitor (F12)"
+    },
+    {
+     "name": "MixConsole in Project Window",
+     "keys": "Alt+F3",
+     "official": "MixConsole in Project Window (Opt+F3)"
+    },
+    {
+     "name": "On-Screen Keyboard",
+     "keys": "Alt+K",
+     "official": "On-Screen Keyboard (Opt+K)"
+    },
+    {
+     "name": "Video Player",
+     "keys": "F8",
+     "official": "Video Player (F8)"
+    },
+    {
+     "name": "VST Instruments",
+     "keys": "F11",
+     "official": "VST Instruments (F11)"
+    },
+    {
+     "name": "Edit In-Place",
+     "keys": "Shift+Cmd+I",
+     "official": "Edit In-Place (Shift+Cmd+I)"
+    },
+    {
+     "name": "Open Score Editor",
+     "keys": "Cmd+R",
+     "official": "Open Score Editor (Cmd+R)"
+    },
+    {
+     "name": "Open/Close Editor",
+     "keys": "Enter",
+     "official": "Open/Close Editor (Return)"
+    },
+    {
+     "name": "Show/Hide Left Zone",
+     "keys": "Alt+Cmd+L",
+     "official": "Show/Hide Left Zone (Opt+Cmd+L)"
+    },
+    {
+     "name": "Show/Hide Left Zone (Opt+I)",
+     "keys": "Alt+I",
+     "official": "Show/Hide Left Zone (Alt/Opt - I) (Opt+I)"
+    },
+    {
+     "name": "Show/Hide Channel Zone",
+     "keys": "Alt+Cmd+C",
+     "official": "Show/Hide Channel (Opt+Cmd+C)"
+    },
+    {
+     "name": "Show/Hide Right Zone",
+     "keys": "Alt+Cmd+R",
+     "official": "Show/Hide Right Zone (Opt+Cmd+R)"
+    },
+    {
+     "name": "Show/Hide Lower Zone",
+     "keys": "Alt+Cmd+E",
+     "official": "Show/Hide Lower Zone (Opt+Cmd+E)"
+    },
+    {
+     "name": "Show/Hide Lower Zone (Opt+Cmd+B)",
+     "keys": "Alt+Cmd+B",
+     "official": "Show/Hide Lower Zone (Ctrl/Cmd - Alt/Opt - B) (Opt+Cmd+B)"
+    },
+    {
+     "name": "Show/Hide Transport Zone",
+     "keys": "Alt+Cmd+T",
+     "official": "Show/Hide Transport Zone (Opt+Cmd+T)"
+    },
+    {
+     "name": "Show Previous Tab",
+     "keys": "Alt+Cmd+Left",
+     "official": "Show Previous Tab (Opt+Cmd+Left)"
+    },
+    {
+     "name": "Show Next Tab",
+     "keys": "Alt+Cmd+Right",
+     "official": "Show Next Tab (Opt+Cmd+Right)"
+    },
+    {
+     "name": "Show Previous Page",
+     "keys": "Alt+Cmd+Up",
+     "official": "Show Previous Page (Opt+Cmd+Up)"
+    },
+    {
+     "name": "Show Next Page",
+     "keys": "Alt+Cmd+Down",
+     "official": "Show Next Page (Opt+Cmd+Down)"
+    },
+    {
+     "name": "Show/Hide Info Line",
+     "keys": "Cmd+I",
+     "official": "Show/Hide Info Line (Cmd+I)"
+    },
+    {
+     "name": "Show/Hide Overview",
+     "keys": "Alt+O",
+     "official": "Show/Hide Overview (Opt+O)"
+    }
+   ]
+  },
+  {
+   "group": "File",
+   "actions": [
+    {
+     "name": "Close",
+     "keys": "Cmd+W",
+     "official": "Close (Cmd+W)"
+    },
+    {
+     "name": "New Project",
+     "keys": "Cmd+N",
+     "official": "New (Cmd+N)"
+    },
+    {
+     "name": "Open Project",
+     "keys": "Cmd+O",
+     "official": "Open (Cmd+O)"
+    },
+    {
+     "name": "Save As",
+     "keys": "Shift+Cmd+S",
+     "official": "Save As (Shift+Cmd+S)"
+    },
+    {
+     "name": "Save New Version",
+     "keys": "Alt+Cmd+S",
+     "official": "Save New Version (Opt+Cmd+S)"
+    }
+   ]
+  },
+  {
+   "group": "Navigate and nudge",
+   "actions": [
+    {
+     "name": "Focus Confirm",
+     "keys": "Alt+Shift+Space",
+     "official": "Confirm (Opt+Shift+Space)"
+    },
+    {
+     "name": "Focus Edit",
+     "keys": "Alt+Cmd+Enter",
+     "official": "Edit (Opt+Cmd+Return)"
+    },
+    {
+     "name": "Focus Next",
+     "keys": "Tab",
+     "official": "Next (Tab)"
+    },
+    {
+     "name": "Focus Previous",
+     "keys": "Shift+Tab",
+     "official": "Previous (Shift+Tab)"
+    },
+    {
+     "name": "Navigate Add Down",
+     "keys": "Shift+Down",
+     "official": "Add Down (Shift+Down)"
+    },
+    {
+     "name": "Navigate Add Left",
+     "keys": "Shift+Left",
+     "official": "Add Left (Shift+Left)"
+    },
+    {
+     "name": "Navigate Add Right",
+     "keys": "Shift+Right",
+     "official": "Add Right (Shift+Right)"
+    },
+    {
+     "name": "Navigate Add Up",
+     "keys": "Shift+Up",
+     "official": "Add Up (Shift+Up)"
+    },
+    {
+     "name": "Navigate Bottom",
+     "keys": "End",
+     "official": "Bottom (End)"
+    },
+    {
+     "name": "Navigate Page Down / Show Next Page",
+     "keys": "PageDown",
+     "official": "Navigate: Page Down (Page Down); Window Zones: Show Next Page (Page Down) (Page Down)"
+    },
+    {
+     "name": "Navigate Left",
+     "keys": "Left",
+     "official": "Left (Left)"
+    },
+    {
+     "name": "Navigate Right",
+     "keys": "Right",
+     "official": "Right (Right)"
+    },
+    {
+     "name": "Toggle Selection",
+     "keys": "Cmd+Space",
+     "official": "Toggle Selection (Cmd+Space)"
+    },
+    {
+     "name": "Navigate Top",
+     "keys": "Home",
+     "official": "Top (Home)"
+    },
+    {
+     "name": "Navigate Page Up / Show Previous Page",
+     "keys": "PageUp",
+     "official": "Navigate: Page Up (Page Up); Window Zones: Show Previous Page (Page Up) (Page Up)"
+    },
+    {
+     "name": "Nudge Left",
+     "keys": "Cmd+Left",
+     "official": "Left (Cmd+Left)"
+    },
+    {
+     "name": "Nudge Right",
+     "keys": "Cmd+Right",
+     "official": "Right (Cmd+Right)"
+    },
+    {
+     "name": "Nudge Bottom Down",
+     "keys": "Alt+Down",
+     "official": "Nudge Bottom Down (Opt+Down)"
+    },
+    {
+     "name": "Nudge Bottom Up",
+     "keys": "Alt+Shift+Up",
+     "official": "Nudge Bottom Up (Opt+Shift+Up)"
+    },
+    {
+     "name": "Nudge End Left",
+     "keys": "Alt+Shift+Left",
+     "official": "Nudge End Left (Opt+Shift+Left)"
+    },
+    {
+     "name": "Nudge End Right",
+     "keys": "Alt+Right",
+     "official": "Nudge End Right (Opt+Right)"
+    },
+    {
+     "name": "Nudge Start Left",
+     "keys": "Alt+Left",
+     "official": "Nudge Start Left (Opt+Left)"
+    },
+    {
+     "name": "Nudge Start Right",
+     "keys": "Alt+Shift+Right",
+     "official": "Nudge Start Right (Opt+Shift+Right)"
+    },
+    {
+     "name": "Nudge Top Down",
+     "keys": "Alt+Shift+Down",
+     "official": "Nudge Top Down (Opt+Shift+Down)"
+    },
+    {
+     "name": "Nudge Top Up",
+     "keys": "Alt+Up",
+     "official": "Nudge Top Up (Opt+Up)"
+    }
+   ]
+  },
+  {
+   "group": "Media and workspaces",
+   "actions": [
+    {
+     "name": "Open MediaBay",
+     "keys": "F5",
+     "official": "Open MediaBay (F5)"
+    },
+    {
+     "name": "MediaBay Attribute Inspector",
+     "keys": "Ctrl+Alt+Keypad6",
+     "official": "Open/Close Attribute Inspector (Ctrl+Opt+Num 6)"
+    },
+    {
+     "name": "MediaBay Favorites",
+     "keys": "Ctrl+Alt+Keypad8",
+     "official": "Open/Close Favorites (Ctrl+Opt+Num 8)"
+    },
+    {
+     "name": "MediaBay File Browser",
+     "keys": "Ctrl+Alt+Keypad4",
+     "official": "Open/Close File Browser (Ctrl+Opt+Num 4)"
+    },
+    {
+     "name": "MediaBay Filters",
+     "keys": "Ctrl+Alt+Keypad5",
+     "official": "Open/Close Filters (Ctrl+Opt+Num 5)"
+    },
+    {
+     "name": "MediaBay Previewer",
+     "keys": "Ctrl+Alt+Keypad2",
+     "official": "Open/Close Previewer (Ctrl+Opt+Num 2)"
+    },
+    {
+     "name": "Preview Cycle On/Off",
+     "keys": "Shift+Divide",
+     "official": "Preview Cycle On/Off (Shift+Num /)"
+    },
+    {
+     "name": "Preview Stop",
+     "keys": "Shift+Keypad0",
+     "official": "Preview Stop (Shift+Num 0)"
+    },
+    {
+     "name": "Search MediaBay",
+     "keys": "Shift+F5",
+     "official": "Search MediaBay (Shift+F5)"
+    },
+    {
+     "name": "New Workspace",
+     "keys": "Cmd+Keypad0",
+     "official": "New (Cmd+Num 0)"
+    },
+    {
+     "name": "No Workspace",
+     "keys": "Alt+Keypad0",
+     "official": "No Workspace (Opt+Num 0)"
+    },
+    {
+     "name": "Update Workspace",
+     "keys": "Alt+U",
+     "official": "Update Workspace (Opt+U)"
+    },
+    {
+     "name": "Workspace 1",
+     "keys": "Alt+Keypad1",
+     "official": "Workspace 1 (Opt+Num 1)"
+    },
+    {
+     "name": "Workspace 2",
+     "keys": "Alt+Keypad2",
+     "official": "Workspace 2 (Opt+Num 2)"
+    },
+    {
+     "name": "Workspace 3",
+     "keys": "Alt+Keypad3",
+     "official": "Workspace 3 (Opt+Num 3)"
+    },
+    {
+     "name": "Workspace 4",
+     "keys": "Alt+Keypad4",
+     "official": "Workspace 4 (Opt+Num 4)"
+    },
+    {
+     "name": "Workspace 5",
+     "keys": "Alt+Keypad5",
+     "official": "Workspace 5 (Opt+Num 5)"
+    },
+    {
+     "name": "Workspace 6",
+     "keys": "Alt+Keypad6",
+     "official": "Workspace 6 (Opt+Num 6)"
+    },
+    {
+     "name": "Workspace 7",
+     "keys": "Alt+Keypad7",
+     "official": "Workspace 7 (Opt+Num 7)"
+    },
+    {
+     "name": "Workspace 8",
+     "keys": "Alt+Keypad8",
+     "official": "Workspace 8 (Opt+Num 8)"
+    },
+    {
+     "name": "Workspace 9",
+     "keys": "Alt+Keypad9",
+     "official": "Workspace 9 (Opt+Num 9)"
+    },
+    {
+     "name": "Workspace X",
+     "keys": "Alt+Cmd+Keypad0",
+     "official": "Workspace X (Opt+Cmd+Num 0)"
+    }
+   ]
+  },
+  {
+   "group": "Tools",
+   "actions": [
+    {
+     "name": "Combine Selection Tools",
+     "keys": "Alt+Shift+D1",
+     "official": "Combine Selection Tools On/Off (Opt+Shift+1)"
+    },
+    {
+     "name": "Draw Tool",
+     "keys": "D8",
+     "official": "Draw Tool (8)"
+    },
+    {
+     "name": "Drumstick Tool",
+     "keys": "D0",
+     "official": "Drumstick Tool (0)"
+    },
+    {
+     "name": "Erase Tool",
+     "keys": "D5",
+     "official": "Erase Tool (5)"
+    },
+    {
+     "name": "Glue Tool",
+     "keys": "D4",
+     "official": "Glue Tool (4)"
+    },
+    {
+     "name": "Mute Tool",
+     "keys": "D7",
+     "official": "Mute Tool (7)"
+    },
+    {
+     "name": "Next Tool",
+     "keys": "F10",
+     "official": "Next Tool (F10)"
+    },
+    {
+     "name": "Object Selection Tool",
+     "keys": "D1",
+     "official": "Object Selection Tool (1)"
+    },
+    {
+     "name": "Play Tool",
+     "keys": "D9",
+     "official": "Play Tool (9)"
+    },
+    {
+     "name": "Previous Tool",
+     "keys": "F9",
+     "official": "Previous Tool (F9)"
+    },
+    {
+     "name": "Range Selection Tool",
+     "keys": "D2",
+     "official": "Range Selection Tool (2)"
+    },
+    {
+     "name": "Split Tool",
+     "keys": "D3",
+     "official": "Split Tool (3)"
+    },
+    {
+     "name": "Zoom Tool",
+     "keys": "D6",
+     "official": "Zoom Tool (6)"
+    }
+   ]
+  }
+ ]
 }

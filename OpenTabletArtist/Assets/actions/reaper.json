@@ -1,132 +1,943 @@
 {
-  "app": "REAPER",
-  "bundleIds": [
-    "com.cockos.reaper"
-  ],
-  "checked": "2026-12-02",
-  "sources": [
-    "https://www.reaper.fm/userguide.php (REAPER 7.79 User Guide, Digital Groceries' copy ReaperUserGuide779a.pdf: 2.3, 2.6, 2.15, 2.18, 3.x, 9.x, 15.x; Windows keys, 'Mac users ... substitute Cmd for Ctrl and Opt for Alt')"
-  ],
-  "groups": [
+ "app": "REAPER",
+ "bundleIds": [
+  "com.cockos.reaper"
+ ],
+ "checked": "2026-12-04",
+ "sources": [
+  "https://www.reaper.fm/userguide.php (REAPER 7.79 User Guide, Digital Groceries' copy ReaperUserGuide779a.pdf: 2.3, 2.6, 2.15, 2.18, 3.x, 9.x, 15.x; Windows keys, 'Mac users ... substitute Cmd for Ctrl and Opt for Alt')",
+  "https://www.reaper.fm/userguide.php (Up and Running: A REAPER User Guide v7.79, local copy Recording/Manuals & Know How/Reaper/ReaperUserGuide779a.pdf, read in full for default keys: 1.x, 2.1-2.19, 3.x, 5.x, 7.x, 8.x, 9.2-9.16, 10.x, 12.x, 13.16-13.21, 14.x, 18.x, 19.x, 20.x; Windows keys, 2.6 'Mac users: remember you should substitute Cmd for Ctrl and Opt for Alt'; 1.28 full screen 'in OS/X by Cmd F11'; read 2026-12-04)"
+ ],
+ "groups": [
+  {
+   "group": "Transport",
+   "actions": [
     {
-      "group": "Transport",
-      "actions": [
-        {
-          "name": "Play / Stop",
-          "keys": "Space",
-          "official": "Stop (or Spacebar) - 2.15 Managing the Play Cursor"
-        },
-        {
-          "name": "Pause",
-          "keys": "Enter",
-          "official": "Pause (or Enter) - 2.15"
-        },
-        {
-          "name": "Record",
-          "keys": "Cmd+R",
-          "official": "Record: Ctrl R (Mac: Cmd R)"
-        },
-        {
-          "name": "Go to Start",
-          "keys": "Home",
-          "official": "Press Home or W to rewind to the start"
-        },
-        {
-          "name": "Repeat on/off",
-          "keys": "R",
-          "official": "Pressing the R key toggles this repeat function"
-        }
-      ]
+     "name": "Play / Stop",
+     "keys": "Space",
+     "official": "Stop (or Spacebar) - 2.15 Managing the Play Cursor"
     },
     {
-      "group": "Markers",
-      "actions": [
-        {
-          "name": "Previous Marker",
-          "keys": "LeftBracket",
-          "official": "Go to previous marker: ["
-        },
-        {
-          "name": "Next Marker",
-          "keys": "RightBracket",
-          "official": "Go to next marker: ]"
-        },
-        {
-          "name": "Insert Marker",
-          "keys": "M",
-          "official": "Insert marker at current position: M"
-        }
-      ]
+     "name": "Pause",
+     "keys": "Enter",
+     "official": "Pause (or Enter) - 2.15"
     },
     {
-      "group": "Tracks",
-      "actions": [
-        {
-          "name": "Previous Track",
-          "keys": "Cmd+Alt+Up",
-          "official": "Go to previous track: Ctrl Alt Up (Mac: Cmd Opt Up)"
-        },
-        {
-          "name": "Next Track",
-          "keys": "Cmd+Alt+Down",
-          "official": "Go to next track: Ctrl Alt Down (Mac: Cmd Opt Down)"
-        },
-        {
-          "name": "Mixer",
-          "keys": "Cmd+M",
-          "official": "Toggle display of mixer: Ctrl M (Mac: Cmd M)"
-        }
-      ]
+     "name": "Record",
+     "keys": "Cmd+R",
+     "official": "Record: Ctrl R (Mac: Cmd R); FX chain window: Replace FX (Cmd+R)"
     },
     {
-      "group": "Edit",
-      "actions": [
-        {
-          "name": "Undo",
-          "keys": "Cmd+Z",
-          "official": "Undo: Ctrl Z (Mac: Cmd Z)"
-        },
-        {
-          "name": "Redo",
-          "keys": "Cmd+Shift+Z",
-          "official": "Redo: Ctrl Shift Z (Mac: Cmd Shift Z)"
-        },
-        {
-          "name": "Split Item",
-          "keys": "S",
-          "official": "Split item at edit or play cursor: S"
-        },
-        {
-          "name": "Save",
-          "keys": "Cmd+S",
-          "official": "Save Project: Ctrl S (Mac: Cmd S)"
-        }
-      ]
+     "name": "Go to Start",
+     "keys": "Home",
+     "official": "Press Home or W to rewind to the start"
     },
     {
-      "group": "Zoom",
-      "actions": [
-        {
-          "name": "Zoom In",
-          "keys": "Up",
-          "official": "Zoom in (horizontally): + (plus) or up arrow"
-        },
-        {
-          "name": "Zoom Out",
-          "keys": "Down",
-          "official": "Zoom out (horizontally): - (minus) or down arrow"
-        },
-        {
-          "name": "Zoom to Time Selection",
-          "keys": "Cmd+PageUp",
-          "official": "Zoom to Time Selection: Ctrl PageUp (Mac: Cmd PageUp)"
-        },
-        {
-          "name": "Zoom to Project",
-          "keys": "Cmd+PageDown",
-          "official": "Zoom back to Project: Ctrl PageDown (Mac: Cmd PageDown)"
-        }
-      ]
+     "name": "Repeat on/off",
+     "keys": "R",
+     "official": "Pressing the R key toggles this repeat function"
+    },
+    {
+     "name": "Go to Start (W)",
+     "keys": "W",
+     "official": "Go to Start (W) (W)"
+    },
+    {
+     "name": "Go Back a Little",
+     "keys": "Cmd+Left",
+     "official": "Go Back a Little (Cmd+Left)"
+    },
+    {
+     "name": "Go Forward a Little",
+     "keys": "Cmd+Right",
+     "official": "Go Forward a Little (Cmd+Right)"
+    },
+    {
+     "name": "Play Skipping Time Selection",
+     "keys": "Alt+Space",
+     "official": "Play, Skipping Loop Selection (Opt+Space)"
+    },
+    {
+     "name": "Jump To",
+     "keys": "Cmd+J",
+     "official": "Jump To (Go To) (Cmd+J)"
+    },
+    {
+     "name": "Show/Hide Transport",
+     "keys": "Alt+Cmd+T",
+     "official": "Transport Bar (Opt+Cmd+T)"
     }
-  ]
+   ]
+  },
+  {
+   "group": "Markers",
+   "actions": [
+    {
+     "name": "Previous Marker",
+     "keys": "LeftBracket",
+     "official": "Go to previous marker: ["
+    },
+    {
+     "name": "Next Marker",
+     "keys": "RightBracket",
+     "official": "Go to next marker: ]"
+    },
+    {
+     "name": "Insert Marker",
+     "keys": "M",
+     "official": "Insert marker at current position: M"
+    },
+    {
+     "name": "Insert Named Marker",
+     "keys": "Shift+M",
+     "official": "Insert Marker (prompt for name) (Shift+M)"
+    },
+    {
+     "name": "Create Region from Selection",
+     "keys": "Shift+R",
+     "official": "Create Region from Selection (Shift+R)"
+    },
+    {
+     "name": "Go to Marker 1",
+     "keys": "D1",
+     "official": "Go to Marker 1 (1)"
+    },
+    {
+     "name": "Go to Marker 2",
+     "keys": "D2",
+     "official": "Go to Marker 2 (2)"
+    },
+    {
+     "name": "Go to Marker 3",
+     "keys": "D3",
+     "official": "Go to Marker 3 (3)"
+    },
+    {
+     "name": "Go to Marker 4",
+     "keys": "D4",
+     "official": "Go to Marker 4 (4)"
+    },
+    {
+     "name": "Go to Marker 5",
+     "keys": "D5",
+     "official": "Go to Marker 5 (5)"
+    },
+    {
+     "name": "Go to Marker 6",
+     "keys": "D6",
+     "official": "Go to Marker 6 (6)"
+    },
+    {
+     "name": "Go to Marker 7",
+     "keys": "D7",
+     "official": "Go to Marker 7 (7)"
+    },
+    {
+     "name": "Go to Marker 8",
+     "keys": "D8",
+     "official": "Go to Marker 8 (8)"
+    },
+    {
+     "name": "Go to Marker 9",
+     "keys": "D9",
+     "official": "Go to Marker 9 (9)"
+    },
+    {
+     "name": "Go to Marker 10",
+     "keys": "D0",
+     "official": "Go to Marker 10 (0)"
+    },
+    {
+     "name": "Move/Create Marker 1",
+     "keys": "Cmd+D1",
+     "official": "Move/Create Marker 1 (Cmd+1)"
+    },
+    {
+     "name": "Move/Create Marker 2",
+     "keys": "Cmd+D2",
+     "official": "Move/Create Marker 2 (Cmd+2)"
+    },
+    {
+     "name": "Move/Create Marker 3",
+     "keys": "Cmd+D3",
+     "official": "Move/Create Marker 3 (Cmd+3)"
+    },
+    {
+     "name": "Move/Create Marker 4",
+     "keys": "Cmd+D4",
+     "official": "Move/Create Marker 4 (Cmd+4)"
+    },
+    {
+     "name": "Move/Create Marker 5",
+     "keys": "Cmd+D5",
+     "official": "Move/Create Marker 5 (Cmd+5)"
+    },
+    {
+     "name": "Move/Create Marker 6",
+     "keys": "Cmd+D6",
+     "official": "Move/Create Marker 6 (Cmd+6)"
+    },
+    {
+     "name": "Move/Create Marker 7",
+     "keys": "Cmd+D7",
+     "official": "Move/Create Marker 7 (Cmd+7)"
+    },
+    {
+     "name": "Move/Create Marker 8",
+     "keys": "Cmd+D8",
+     "official": "Move/Create Marker 8 (Cmd+8)"
+    },
+    {
+     "name": "Move/Create Marker 9",
+     "keys": "Cmd+D9",
+     "official": "Move/Create Marker 9 (Cmd+9)"
+    },
+    {
+     "name": "Move/Create Marker 10",
+     "keys": "Cmd+D0",
+     "official": "Move/Create Marker 10 (Cmd+0)"
+    }
+   ]
+  },
+  {
+   "group": "Tracks",
+   "actions": [
+    {
+     "name": "Previous Track",
+     "keys": "Cmd+Alt+Up",
+     "official": "Go to previous track: Ctrl Alt Up (Mac: Cmd Opt Up)"
+    },
+    {
+     "name": "Next Track",
+     "keys": "Cmd+Alt+Down",
+     "official": "Go to next track: Ctrl Alt Down (Mac: Cmd Opt Down)"
+    },
+    {
+     "name": "Mixer",
+     "keys": "Cmd+M",
+     "official": "Toggle display of mixer: Ctrl M (Mac: Cmd M)"
+    },
+    {
+     "name": "Insert New Track",
+     "keys": "Cmd+T",
+     "official": "Insert New Track (Cmd+T)"
+    },
+    {
+     "name": "Delete Track / Item",
+     "keys": "Delete",
+     "official": "Delete Track (Fwd Delete)"
+    },
+    {
+     "name": "Select All (tracks/items)",
+     "keys": "Cmd+A",
+     "official": "Main window: Select All (Cmd+A); MIDI Editor: Select All Notes (Cmd+A)"
+    },
+    {
+     "name": "Minimize All Track Heights",
+     "keys": "Grave",
+     "official": "Minimise / Restore Height of All Tracks (`)"
+    },
+    {
+     "name": "Maximize All Track Heights",
+     "keys": "Shift+Grave",
+     "official": "Main window: Maximise / Restore Height of All Tracks (Shift+`); MIDI Editor: Show All Channels (remove note filter) (Shift+`)"
+    },
+    {
+     "name": "Expand Selected Track, Minimize Others",
+     "keys": "Shift+D1",
+     "official": "Main window: Expand Selected Track Height, Minimise Others (Shift+1); MIDI Editor: Show Only Channel 1 (Shift+1)"
+    },
+    {
+     "name": "Minimize All Tracks / Show Channel 2",
+     "keys": "Shift+D2",
+     "official": "Main window: Minimise All Tracks (Shift+2); MIDI Editor: Show Only Channel 2 (Shift+2)"
+    },
+    {
+     "name": "All Tracks Taller / Zoom In Vertically",
+     "keys": "PageUp",
+     "official": "Main window: All Tracks to Same Height and Size Up (Page Up); MIDI Editor: Zoom In Vertically (Page Up)"
+    },
+    {
+     "name": "All Tracks Shorter / Zoom Out Vertically",
+     "keys": "PageDown",
+     "official": "Main window: All Tracks to Same Height and Size Down (Page Down); MIDI Editor: Zoom Out Vertically (Page Down)"
+    },
+    {
+     "name": "Volume Envelope",
+     "keys": "V",
+     "official": "Toggle Volume Envelope (V)"
+    }
+   ]
+  },
+  {
+   "group": "Edit",
+   "actions": [
+    {
+     "name": "Undo",
+     "keys": "Cmd+Z",
+     "official": "Undo: Ctrl Z (Mac: Cmd Z)"
+    },
+    {
+     "name": "Redo",
+     "keys": "Cmd+Shift+Z",
+     "official": "Redo: Ctrl Shift Z (Mac: Cmd Shift Z)"
+    },
+    {
+     "name": "Split Item",
+     "keys": "S",
+     "official": "Split item at edit or play cursor: S"
+    },
+    {
+     "name": "Save",
+     "keys": "Cmd+S",
+     "official": "Save Project: Ctrl S (Mac: Cmd S); FX chain window: Save FX Chain (Cmd+S)"
+    },
+    {
+     "name": "Cut / Cut Notes",
+     "keys": "Cmd+X",
+     "official": "Main window: Cut (Cmd+X); MIDI Editor: Cut Notes (Cmd+X)"
+    },
+    {
+     "name": "Copy / Copy Notes",
+     "keys": "Cmd+C",
+     "official": "Main window: Copy (Cmd+C); MIDI Editor: Copy Notes (Cmd+C)"
+    },
+    {
+     "name": "Paste / Paste Notes",
+     "keys": "Cmd+V",
+     "official": "Main window: Paste (Cmd+V); MIDI Editor: Paste Notes (Cmd+V)"
+    },
+    {
+     "name": "Snap On/Off",
+     "keys": "Alt+S",
+     "official": "Snap On/Off (Opt+S)"
+    },
+    {
+     "name": "Snap/Grid Settings",
+     "keys": "Alt+L",
+     "official": "Snap/Grid Settings (Opt+L)"
+    },
+    {
+     "name": "Cycle Ripple Editing Mode",
+     "keys": "Alt+P",
+     "official": "Ripple Editing Mode (cycle) (Opt+P)"
+    },
+    {
+     "name": "Auto-Crossfade On/Off",
+     "keys": "Alt+X",
+     "official": "Auto-Crossfade On/Off (Opt+X)"
+    },
+    {
+     "name": "Locking On/Off",
+     "keys": "L",
+     "official": "Locking On/Off (L)"
+    },
+    {
+     "name": "Lock Settings",
+     "keys": "Shift+L",
+     "official": "Lock Settings (Shift+L)"
+    },
+    {
+     "name": "Item Grouping On/Off",
+     "keys": "Alt+Shift+G",
+     "official": "Item Grouping On/Off (Opt+Shift+G)"
+    },
+    {
+     "name": "Create Measure from Time Selection",
+     "keys": "Alt+Shift+C",
+     "official": "Create Measure from Time Selection (detect tempo) (Opt+Shift+C)"
+    },
+    {
+     "name": "Tempo/Time Signature Marker",
+     "keys": "Shift+C",
+     "official": "Insert Tempo/Time Signature Marker (Shift+C)"
+    },
+    {
+     "name": "Move Envelope Points Left",
+     "keys": "Keypad4",
+     "official": "Envelopes: Move Envelope Points Left (Num 4); MIDI Editor: Move Edit Cursor Left by One Grid Unit (Num 4) (Num 4)"
+    },
+    {
+     "name": "Move Envelope Points Right",
+     "keys": "Keypad6",
+     "official": "Envelopes: Move Envelope Points Right (Num 6); MIDI Editor: Move Edit Cursor Right by One Grid Unit (Num 6) (Num 6)"
+    },
+    {
+     "name": "Raise Envelope in Time Selection",
+     "keys": "Shift+Cmd+Up",
+     "official": "Raise Envelope in Time Selection (Shift+Cmd+Up)"
+    },
+    {
+     "name": "Lower Envelope in Time Selection",
+     "keys": "Shift+Cmd+Down",
+     "official": "Lower Envelope in Time Selection (Shift+Cmd+Down)"
+    }
+   ]
+  },
+  {
+   "group": "Zoom",
+   "actions": [
+    {
+     "name": "Zoom In",
+     "keys": "Up",
+     "official": "Zoom in (horizontally): + (plus) or up arrow; FX chain window: Previous FX in Chain (Up)"
+    },
+    {
+     "name": "Zoom Out",
+     "keys": "Down",
+     "official": "Zoom out (horizontally): - (minus) or down arrow; FX chain window: Next FX in Chain (Down)"
+    },
+    {
+     "name": "Zoom to Time Selection",
+     "keys": "Cmd+PageUp",
+     "official": "Zoom to Time Selection: Ctrl PageUp (Mac: Cmd PageUp)"
+    },
+    {
+     "name": "Zoom to Project",
+     "keys": "Cmd+PageDown",
+     "official": "Zoom back to Project: Ctrl PageDown (Mac: Cmd PageDown)"
+    },
+    {
+     "name": "Zoom In (+) / Zoom In Horizontally",
+     "keys": "Add",
+     "official": "Main window: Zoom In (+) (+); MIDI Editor: Zoom In Horizontally (+)"
+    },
+    {
+     "name": "Zoom Out (-) / Zoom Out Horizontally",
+     "keys": "Minus",
+     "official": "Main window: Zoom Out (-); MIDI Editor: Zoom Out Horizontally (-)"
+    },
+    {
+     "name": "Zoom to Time Selection (Num +)",
+     "keys": "Cmd+Add",
+     "official": "Zoom to Time Selection (Ctrl Num +) (Cmd+Num +)"
+    },
+    {
+     "name": "Scroll View Down",
+     "keys": "Alt+Down",
+     "official": "Main window: Scroll View Down (Opt+Down); MIDI Editor: Scroll Vertically Down (Opt+Down)"
+    },
+    {
+     "name": "Scroll View Up / Scroll Vertically Up",
+     "keys": "Alt+Up",
+     "official": "Main window: Scroll View Up (Opt+Up); MIDI Editor: Scroll Vertically Up (Opt+Up)"
+    },
+    {
+     "name": "Scroll View Left",
+     "keys": "Alt+Left",
+     "official": "Main window: Scroll View Left (Opt+Left); MIDI Editor: Scroll Horizontally Left (Opt+Left)"
+    },
+    {
+     "name": "Scroll View Right",
+     "keys": "Alt+Right",
+     "official": "Main window: Scroll View Right (Opt+Right); MIDI Editor: Scroll Horizontally Right (Opt+Right)"
+    }
+   ]
+  },
+  {
+   "group": "File",
+   "actions": [
+    {
+     "name": "Open Project",
+     "keys": "Cmd+O",
+     "official": "Open Project (Cmd+O)"
+    },
+    {
+     "name": "New Project",
+     "keys": "Cmd+N",
+     "official": "New Project (Cmd+N)"
+    },
+    {
+     "name": "New Project Tab",
+     "keys": "Alt+Cmd+N",
+     "official": "New Project Tab (Opt+Cmd+N)"
+    },
+    {
+     "name": "Project Settings",
+     "keys": "Alt+Enter",
+     "official": "Project Settings (Opt+Return)"
+    },
+    {
+     "name": "Preferences",
+     "keys": "Cmd+P",
+     "official": "Preferences (Cmd+P)"
+    },
+    {
+     "name": "Render to File",
+     "keys": "Alt+Cmd+R",
+     "official": "Render (Opt+Cmd+R)"
+    },
+    {
+     "name": "Save New Version",
+     "keys": "Alt+Shift+Cmd+S",
+     "official": "Save New Version of Project (Opt+Shift+Cmd+S)"
+    },
+    {
+     "name": "Key Bindings and Mouse Modifiers",
+     "keys": "Shift+F1",
+     "official": "Help: Key Bindings and Mouse Modifiers (Shift+F1)"
+    }
+   ]
+  },
+  {
+   "group": "Windows",
+   "actions": [
+    {
+     "name": "Full Screen",
+     "keys": "Cmd+F11",
+     "official": "Toggle Full Screen (Cmd+F11)"
+    },
+    {
+     "name": "Show/Hide Master Track",
+     "keys": "Alt+Cmd+M",
+     "official": "Master Track (Opt+Cmd+M)"
+    },
+    {
+     "name": "Routing Matrix",
+     "keys": "Alt+R",
+     "official": "Routing Matrix (Opt+R)"
+    },
+    {
+     "name": "Navigator",
+     "keys": "Alt+Cmd+V",
+     "official": "Navigator (Opt+Cmd+V)"
+    },
+    {
+     "name": "FX Browser",
+     "keys": "Shift+F",
+     "official": "FX Browser (Shift+F)"
+    },
+    {
+     "name": "Performance Meter",
+     "keys": "Alt+Cmd+P",
+     "official": "Performance Meter (Opt+Cmd+P)"
+    },
+    {
+     "name": "Show/Hide Docker",
+     "keys": "Alt+D",
+     "official": "Docker (Opt+D)"
+    },
+    {
+     "name": "Undo History",
+     "keys": "Alt+Cmd+Z",
+     "official": "Undo History (Opt+Cmd+Z)"
+    },
+    {
+     "name": "Big Clock",
+     "keys": "Alt+C",
+     "official": "Big Clock (Opt+C)"
+    },
+    {
+     "name": "Media Explorer",
+     "keys": "Alt+Cmd+X",
+     "official": "Media Explorer (Opt+Cmd+X)"
+    },
+    {
+     "name": "Virtual MIDI Keyboard",
+     "keys": "Alt+B",
+     "official": "Virtual MIDI Keyboard (Opt+B)"
+    },
+    {
+     "name": "Track Grouping Matrix",
+     "keys": "Alt+Cmd+G",
+     "official": "Track Grouping Matrix (Opt+Cmd+G)"
+    },
+    {
+     "name": "Screensets Window",
+     "keys": "Cmd+E",
+     "official": "Screensets/Layouts Window (Cmd+E)"
+    },
+    {
+     "name": "Load Track View Screenset 1",
+     "keys": "F4",
+     "official": "Load Track View Screenset 1 (F4)"
+    },
+    {
+     "name": "Load Track View Screenset 2",
+     "keys": "F5",
+     "official": "Load Track View Screenset 2 (F5)"
+    },
+    {
+     "name": "Load Track View Screenset 3",
+     "keys": "F6",
+     "official": "Load Track View Screenset 3 (F6)"
+    },
+    {
+     "name": "Save Track View Screenset 1",
+     "keys": "Shift+F4",
+     "official": "Save Track View Screenset 1 (Shift+F4)"
+    },
+    {
+     "name": "Save Track View Screenset 2",
+     "keys": "Shift+F5",
+     "official": "Save Track View Screenset 2 (Shift+F5)"
+    },
+    {
+     "name": "Save Track View Screenset 3",
+     "keys": "Shift+F6",
+     "official": "Save Track View Screenset 3 (Shift+F6)"
+    },
+    {
+     "name": "Load Window Screenset 1",
+     "keys": "F7",
+     "official": "Load Window Screenset 1 (F7)"
+    },
+    {
+     "name": "Load Window Screenset 2",
+     "keys": "F8",
+     "official": "Load Window Screenset 2 (F8)"
+    },
+    {
+     "name": "Load Window Screenset 3",
+     "keys": "F9",
+     "official": "Load Window Screenset 3 (F9)"
+    },
+    {
+     "name": "Save Window Screenset 1",
+     "keys": "Shift+F7",
+     "official": "Save Window Screenset 1 (Shift+F7)"
+    },
+    {
+     "name": "Save Window Screenset 2",
+     "keys": "Shift+F8",
+     "official": "Save Window Screenset 2 (Shift+F8)"
+    },
+    {
+     "name": "Save Window Screenset 3",
+     "keys": "Shift+F9",
+     "official": "Save Window Screenset 3 (Shift+F9)"
+    },
+    {
+     "name": "Show/Hide Video Window",
+     "keys": "Shift+Cmd+V",
+     "official": "Video Window (Shift+Cmd+V)"
+    },
+    {
+     "name": "Video Processor Help",
+     "keys": "F1",
+     "official": "Video Processor Help (F1)"
+    }
+   ]
+  },
+  {
+   "group": "Items and takes",
+   "actions": [
+    {
+     "name": "Split at Time Selection",
+     "keys": "Shift+S",
+     "official": "Split Items at Time Selection or Razor Edit (Shift+S)"
+    },
+    {
+     "name": "Item Properties / Rename FX",
+     "keys": "F2",
+     "official": "Main window: Item Properties (F2); FX chain window: Rename FX (F2)"
+    },
+    {
+     "name": "Item Source Properties / Note Properties",
+     "keys": "Cmd+F2",
+     "official": "Main window: Item Source Properties (Cmd+F2); MIDI Editor: Note Properties (Cmd+F2)"
+    },
+    {
+     "name": "Group Items",
+     "keys": "G",
+     "official": "Group Items (G)"
+    },
+    {
+     "name": "Remove Item from Group",
+     "keys": "U",
+     "official": "Remove Item from Group (U)"
+    },
+    {
+     "name": "Next Take",
+     "keys": "T",
+     "official": "Next Take (T)"
+    },
+    {
+     "name": "Previous Take",
+     "keys": "Shift+T",
+     "official": "Previous Take (Shift+T)"
+    },
+    {
+     "name": "Delete Active Take",
+     "keys": "X",
+     "official": "Delete Active Take (X)"
+    },
+    {
+     "name": "Crop to Active Take",
+     "keys": "Alt+Shift+T",
+     "official": "Crop to Active Take (Opt+Shift+T)"
+    },
+    {
+     "name": "Show All Takes (lanes)",
+     "keys": "Cmd+L",
+     "official": "Show All Takes in Lanes On/Off (Cmd+L)"
+    },
+    {
+     "name": "Show Take FX Chain",
+     "keys": "Shift+E",
+     "official": "Take FX Chain (Shift+E)"
+    },
+    {
+     "name": "Nudge Items Left",
+     "keys": "Keypad1",
+     "official": "Nudge Items Left (Num 1) (Num 1)"
+    },
+    {
+     "name": "Nudge Items Right",
+     "keys": "Keypad3",
+     "official": "Nudge Items Right (Num 3) (Num 3)"
+    },
+    {
+     "name": "Pitch Down One Semitone / Show Channel 9",
+     "keys": "Shift+D9",
+     "official": "Main window: Pitch Down One Semitone (Shift+9); MIDI Editor: Show Only Channel 9 (Shift+9)"
+    },
+    {
+     "name": "Pitch Down One Cent / Show Channel 7",
+     "keys": "Shift+D7",
+     "official": "Main window: Pitch Down One Cent (Shift+7); MIDI Editor: Show Only Channel 7 (Shift+7)"
+    },
+    {
+     "name": "Pitch Up One Semitone / Show Channel 10",
+     "keys": "Shift+D0",
+     "official": "Main window: Pitch Up One Semitone (Shift+0); MIDI Editor: Show Only Channel 10 (Shift+0)"
+    },
+    {
+     "name": "Pitch Up One Cent / Show Channel 8",
+     "keys": "Shift+D8",
+     "official": "Main window: Pitch Up One Cent (Shift+8); MIDI Editor: Show Only Channel 8 (Shift+8)"
+    },
+    {
+     "name": "Add Stretch Marker at Cursor",
+     "keys": "Shift+W",
+     "official": "Add Stretch Marker at Cursor (Shift+W)"
+    },
+    {
+     "name": "Next Transient",
+     "keys": "Tab",
+     "official": "Move Cursor to Next Transient in Item (Tab)"
+    },
+    {
+     "name": "Previous Transient",
+     "keys": "Shift+Tab",
+     "official": "Move Cursor to Previous Transient in Item (Shift+Tab)"
+    },
+    {
+     "name": "Open in MIDI Editor",
+     "keys": "Alt+Cmd+E",
+     "official": "Open in MIDI Editor (Opt+Cmd+E)"
+    },
+    {
+     "name": "Open Inline MIDI Editor",
+     "keys": "E",
+     "official": "Open Inline MIDI Editor (E)"
+    }
+   ]
+  },
+  {
+   "group": "Time selection",
+   "actions": [
+    {
+     "name": "Nudge Time Selection Left",
+     "keys": "Comma",
+     "official": "Nudge Time Selection Left (,)"
+    },
+    {
+     "name": "Nudge Time Selection Right",
+     "keys": "Period",
+     "official": "Nudge Time Selection Right (.)"
+    },
+    {
+     "name": "Extend Time Selection Left",
+     "keys": "Cmd+Comma",
+     "official": "Extend Time Selection Left (Cmd+,)"
+    },
+    {
+     "name": "Shrink Time Selection from Right",
+     "keys": "Alt+Cmd+Comma",
+     "official": "Shrink Time Selection from Right (Opt+Cmd+,)"
+    },
+    {
+     "name": "Extend Time Selection Right",
+     "keys": "Alt+Cmd+Period",
+     "official": "Extend Time Selection Right (Opt+Cmd+.)"
+    },
+    {
+     "name": "Move Time Selection Left by Its Length",
+     "keys": "Shift+Comma",
+     "official": "Move Time Selection Left by Its Length (Shift+,)"
+    },
+    {
+     "name": "Move Time Selection Right by Its Length",
+     "keys": "Shift+Period",
+     "official": "Move Time Selection Right by Its Length (Shift+.)"
+    },
+    {
+     "name": "Copy Items in Time Selection",
+     "keys": "Shift+Cmd+C",
+     "official": "Copy Items in Time Selection (Shift+Cmd+C)"
+    },
+    {
+     "name": "Remove Time Selection",
+     "keys": "Escape",
+     "official": "Remove Time Selection (Esc)"
+    },
+    {
+     "name": "Create Time Selection Leftwards",
+     "keys": "Shift+Left",
+     "official": "Main window: Create Time Selection Leftwards (Shift+Left); MIDI Editor: Move Edit Cursor Left by One Pixel (Shift+Left)"
+    },
+    {
+     "name": "Create Time Selection Rightwards",
+     "keys": "Shift+Right",
+     "official": "Main window: Create Time Selection Rightwards (Shift+Right); MIDI Editor: Move Edit Cursor Right by One Pixel (Shift+Right)"
+    }
+   ]
+  },
+  {
+   "group": "FX",
+   "actions": [
+    {
+     "name": "MIDI Panic (all notes off)",
+     "keys": "F3",
+     "official": "Main window: All MIDI Notes Off (Panic) (F3); MIDI Editor: All MIDI Notes Off (Panic) (F3)"
+    },
+    {
+     "name": "Bypass FX",
+     "keys": "Cmd+B",
+     "official": "Bypass FX (Cmd+B)"
+    },
+    {
+     "name": "Offline FX",
+     "keys": "Alt+Cmd+B",
+     "official": "Offline FX (Opt+Cmd+B)"
+    }
+   ]
+  },
+  {
+   "group": "MIDI editor",
+   "actions": [
+    {
+     "name": "Insert Note at Edit Cursor",
+     "keys": "I",
+     "official": "Insert Note at Edit Cursor (I)"
+    },
+    {
+     "name": "Move Edit Cursor Right by Grid",
+     "keys": "Right",
+     "official": "Move Edit Cursor Right by Grid (Right)"
+    },
+    {
+     "name": "Move Edit Cursor Left by Grid",
+     "keys": "Left",
+     "official": "Move Edit Cursor Left by Grid (Left)"
+    },
+    {
+     "name": "Edit Cursor Right by Grid (Num 6)",
+     "keys": "Cmd+Keypad6",
+     "official": "Move Edit Cursor Right by Grid (Ctrl Num 6) (Cmd+Num 6)"
+    },
+    {
+     "name": "Edit Cursor Left by Grid (Num 4)",
+     "keys": "Cmd+Keypad4",
+     "official": "Move Edit Cursor Left by Grid (Ctrl Num 4) (Cmd+Num 4)"
+    },
+    {
+     "name": "Edit Cursor Right by Pixel (Num 6)",
+     "keys": "Alt+Cmd+Keypad6",
+     "official": "Move Edit Cursor Right by Pixel (Ctrl Alt Num 6) (Opt+Cmd+Num 6)"
+    },
+    {
+     "name": "Edit Cursor Left by Pixel (Num 4)",
+     "keys": "Alt+Cmd+Keypad4",
+     "official": "Move Edit Cursor Left by Pixel (Ctrl Alt Num 4) (Opt+Cmd+Num 4)"
+    },
+    {
+     "name": "Notes Down One Octave",
+     "keys": "Alt+Keypad2",
+     "official": "Move Selected Notes Down One Octave (Opt+Num 2)"
+    },
+    {
+     "name": "Notes Down One Semitone",
+     "keys": "Keypad2",
+     "official": "Move Selected Notes Down One Semitone (Num 2)"
+    },
+    {
+     "name": "Notes Up One Octave",
+     "keys": "Alt+Keypad8",
+     "official": "Move Selected Notes Up One Octave (Opt+Num 8)"
+    },
+    {
+     "name": "Notes Up One Semitone",
+     "keys": "Keypad8",
+     "official": "Move Selected Notes Up One Semitone (Num 8)"
+    },
+    {
+     "name": "Edit Cursor Left by Pixel (Opt Num 4)",
+     "keys": "Alt+Keypad4",
+     "official": "Move Edit Cursor Left by One Pixel (Alt Num 4) (Opt+Num 4)"
+    },
+    {
+     "name": "Edit Cursor Right by Pixel (Opt Num 6)",
+     "keys": "Alt+Keypad6",
+     "official": "Move Edit Cursor Right by One Pixel (Alt Num 6) (Opt+Num 6)"
+    },
+    {
+     "name": "Notes Up One Semitone (Cmd+Up)",
+     "keys": "Cmd+Up",
+     "official": "Move Notes Up One Semitone (Cmd+Up)"
+    },
+    {
+     "name": "Notes Down One Semitone (Cmd+Down)",
+     "keys": "Cmd+Down",
+     "official": "Move Notes Down One Semitone (Cmd+Down)"
+    },
+    {
+     "name": "Show Channel 3",
+     "keys": "Shift+D3",
+     "official": "Show Only Channel 3 (Shift+3)"
+    },
+    {
+     "name": "Show Channel 4",
+     "keys": "Shift+D4",
+     "official": "Show Only Channel 4 (Shift+4)"
+    },
+    {
+     "name": "Show Channel 5",
+     "keys": "Shift+D5",
+     "official": "Show Only Channel 5 (Shift+5)"
+    },
+    {
+     "name": "Show Channel 6",
+     "keys": "Shift+D6",
+     "official": "Show Only Channel 6 (Shift+6)"
+    },
+    {
+     "name": "Mute/Unmute Notes",
+     "keys": "Alt+M",
+     "official": "Mute/Unmute Notes (Opt+M)"
+    },
+    {
+     "name": "Mode: Piano Roll",
+     "keys": "Alt+D1",
+     "official": "Mode: Piano Roll (Opt+1)"
+    },
+    {
+     "name": "Mode: Named Notes",
+     "keys": "Alt+D2",
+     "official": "Mode: Named Notes (Opt+2)"
+    },
+    {
+     "name": "Mode: Event List",
+     "keys": "Alt+D3",
+     "official": "Mode: Event List (Opt+3)"
+    },
+    {
+     "name": "Mode: Musical Notation",
+     "keys": "Alt+D4",
+     "official": "Mode: Musical Notation (Opt+4)"
+    }
+   ]
+  }
+ ]
 }

@@ -6,7 +6,8 @@
   "checked": "2026-12-04",
   "sources": [
     "https://support.maxon.net/hc/en-us/articles/31517029697820-What-are-the-keyboard-shortcuts-in-Cinema-4D (Maxon Knowledge Base, Cinema 4D 2026 defaults, macOS column, read 4 Dec 2026)",
-    "Team/Tablet App for Mac/Cinema 4D Defaults/SOURCE.md"
+    "Team/Tablet App for Mac/Cinema 4D Defaults/SOURCE.md",
+    "https://support.maxon.net/hc/en-us/articles/31517029697820-What-are-the-keyboard-shortcuts-in-Cinema-4D (Maxon: \"On macOS, use these keys in place of the Windows keys: CTRL becomes Command (CMD), ALT becomes Option, BACKSPACE becomes Delete, SHIFT stays Shift\"; all sections read 4 Dec 2026)"
   ],
   "groups": [
     {
@@ -38,9 +39,9 @@
           "official": "Commander (Shift+C)"
         },
         {
-          "name": "Active tool / Selection tool",
+          "name": "Active tool / Selection tool / PV Play",
           "keys": "Space",
-          "official": "Active tool / Selection tool (Space)"
+          "official": "Active tool / Selection tool (Space) / Play Forwards (Space in the Timeline) / Play Forwards - Picture Viewer (Space)"
         },
         {
           "name": "Last two tools",
@@ -48,9 +49,9 @@
           "official": "Last two tools (Shift+Space)"
         },
         {
-          "name": "General pop-up menu",
+          "name": "General pop-up menu / Vertex Map Mode",
           "keys": "V",
-          "official": "General pop-up menu (V)"
+          "official": "General pop-up menu (V) / Vertex Map mode - Structure Manager (V)"
         },
         {
           "name": "Modeling pop-up menu",
@@ -58,14 +59,29 @@
           "official": "Modeling pop-up menu (Opt+Cmd+V)"
         },
         {
-          "name": "Snapping pop-up menu",
+          "name": "Snapping pop-up menu / Points Mode",
           "keys": "P",
-          "official": "Snapping pop-up menu (P)"
+          "official": "Snapping pop-up menu (P) / Points mode - Structure Manager (P)"
         },
         {
           "name": "Project Settings",
           "keys": "Cmd+D",
           "official": "Project Settings (Cmd+D)"
+        },
+        {
+          "name": "Delete (forward delete key)",
+          "keys": "Delete",
+          "official": "Delete (Fwd Delete; Windows Delete)"
+        },
+        {
+          "name": "Preferences / Browser Preferences",
+          "keys": "Cmd+E",
+          "official": "Open Preferences (Cmd+E) / Browser Preferences (Cmd+E)"
+        },
+        {
+          "name": "Help for item under cursor",
+          "keys": "Cmd+F1",
+          "official": "Open help for the item under the cursor (Cmd+F1)"
         }
       ]
     },
@@ -78,9 +94,9 @@
           "official": "Move tool (E)"
         },
         {
-          "name": "Rotate tool",
+          "name": "Rotate tool / Region",
           "keys": "R",
-          "official": "Rotate tool (R)"
+          "official": "Rotate tool (R) / Region Tool (R)"
         },
         {
           "name": "Scale tool",
@@ -98,9 +114,9 @@
           "official": "Brush Selection (9)"
         },
         {
-          "name": "Rectangle Selection",
+          "name": "Rectangle Selection / Zero Angle",
           "keys": "D0",
-          "official": "Rectangle Selection (0)"
+          "official": "Rectangle Selection (0) / Zero Angle (Tangent) (0)"
         },
         {
           "name": "Last modeling mode",
@@ -108,24 +124,24 @@
           "official": "Last modeling mode (Enter)"
         },
         {
-          "name": "Make Editable",
+          "name": "Make Editable / Add Nodes / Clamp",
           "keys": "C",
-          "official": "Make Editable (C)"
+          "official": "Make Editable (C) / Add Nodes (C) / Clamp (C)"
         },
         {
-          "name": "Enable Axis",
+          "name": "Enable Axis / Arrange Nodes",
           "keys": "L",
-          "official": "Enable Axis (L)"
+          "official": "Enable Axis (L) / Arrange Selected Nodes (L) / Zero Length (Tangent) (L)"
         },
         {
-          "name": "World / Object coordinates",
+          "name": "World / Object coordinates / Wireframe",
           "keys": "W",
-          "official": "World / Object coordinates (W)"
+          "official": "World / Object coordinates (W) / Toggle wireframe - Sculpting (W)"
         },
         {
-          "name": "Lock X-Axis",
+          "name": "Lock X-Axis / Frame Snapping",
           "keys": "X",
-          "official": "Lock X-Axis (X)"
+          "official": "Lock X-Axis (X) / Enable Frame Snapping (X)"
         },
         {
           "name": "Lock Y-Axis",
@@ -138,9 +154,9 @@
           "official": "Lock Z-Axis (Z)"
         },
         {
-          "name": "Enable Snap",
+          "name": "Enable Snap / Downstream Nodes",
           "keys": "Shift+S",
-          "official": "Enable Snap (Shift+S)"
+          "official": "Enable Snap (Shift+S) / Select Downstream Nodes (Shift+S)"
         },
         {
           "name": "Enable Quantizing",
@@ -158,19 +174,39 @@
           "official": "Extrude (D)"
         },
         {
-          "name": "Inset",
+          "name": "Inset / Set Preview Start",
           "keys": "I",
-          "official": "Inset (I)"
+          "official": "Inset (I) / Set as Preview Start (I)"
         },
         {
-          "name": "Bridge",
+          "name": "Bridge / Break Tangents / Set as B",
           "keys": "B",
-          "official": "Bridge (B)"
+          "official": "Bridge (B) / Break Tangents (B) / Set as B (B)"
         },
         {
           "name": "Weight Subdivision Surface",
           "keys": "Period",
-          "official": "Weight Subdivision Surface (.)"
+          "official": "Weight Subdivision Surface (.) / Brush size larger (.)"
+        },
+        {
+          "name": "Locked Workplane",
+          "keys": "Shift+X",
+          "official": "Locked Workplane (Shift+X)"
+        },
+        {
+          "name": "Modeling Settings",
+          "keys": "Shift+M",
+          "official": "Modeling Settings (Shift+M)"
+        },
+        {
+          "name": "Dissolve",
+          "keys": "Cmd+Backspace",
+          "official": "Dissolve (Cmd+Delete)"
+        },
+        {
+          "name": "Melt",
+          "keys": "Alt+Backspace",
+          "official": "Melt (Opt+Delete)"
         }
       ]
     },
@@ -188,9 +224,9 @@
           "official": "Deselect All (Shift+Cmd+A)"
         },
         {
-          "name": "Group Objects",
+          "name": "Group Objects / Group Nodes",
           "keys": "Alt+G",
-          "official": "Group Objects (Opt+G)"
+          "official": "Group Objects (Opt+G) / Group Nodes (Opt+G)"
         }
       ]
     },
@@ -198,19 +234,19 @@
       "group": "View",
       "actions": [
         {
-          "name": "Frame Selected Elements",
+          "name": "Frame Selected Elements / Swap A/B",
           "keys": "S",
-          "official": "Frame Selected Elements (S)"
+          "official": "Frame Selected Elements (S) / Scroll to Selection (S) / Swap A and B (S)"
         },
         {
-          "name": "Frame Selected Objects",
+          "name": "Frame Selected Objects / Current Frame",
           "keys": "O",
-          "official": "Frame Selected Objects (O)"
+          "official": "Frame Selected Objects (O) / Go to Current Frame (O) / Set as Preview End (O) / Polygons mode - Structure Manager (O)"
         },
         {
-          "name": "Frame Geometry",
+          "name": "Frame Geometry / Frame All / Auto Zoom",
           "keys": "H",
-          "official": "Frame Geometry (H)"
+          "official": "Frame Geometry (H) / Frame All (H) / Auto Zoom Mode (H) / Texture View: show all (H)"
         },
         {
           "name": "Undo View",
@@ -253,9 +289,39 @@
           "official": "Axis handles on/off (Opt+D)"
         },
         {
-          "name": "Redraw the viewport",
+          "name": "Redraw the viewport / Auto Tangents",
           "keys": "A",
-          "official": "Redraw the viewport (A)"
+          "official": "Redraw the viewport (A) / Auto Tangents (A) / Set as A (A)"
+        },
+        {
+          "name": "Frame Selected Elements (Opt) / Soft",
+          "keys": "Alt+S",
+          "official": "Frame selected elements (Opt+S) / Center Selected (Opt+S) / Soft (Opt+S)"
+        },
+        {
+          "name": "Frame Selected Objects (Opt) / Ease Out",
+          "keys": "Alt+O",
+          "official": "Frame selected objects (Opt+O) / Ease Out (Opt+O)"
+        },
+        {
+          "name": "Frame Geometry (Opt)",
+          "keys": "Alt+H",
+          "official": "Frame the whole geometry (Opt+H) / Frame Preview Range (Opt+H)"
+        },
+        {
+          "name": "Configure Viewport",
+          "keys": "Shift+V",
+          "official": "Configure the viewport (Shift+V)"
+        },
+        {
+          "name": "Configure All Viewports",
+          "keys": "Alt+V",
+          "official": "Configure all viewports (Opt+V)"
+        },
+        {
+          "name": "Isoline Editing / Automatic Mode",
+          "keys": "Alt+A",
+          "official": "Isoline editing (Opt+A) / Automatic Mode (Opt+A)"
         }
       ]
     },
@@ -293,29 +359,89 @@
           "official": "Go to Start (Shift+F)"
         },
         {
-          "name": "Go to End",
+          "name": "Go to End / Ungroup",
           "keys": "Shift+G",
-          "official": "Go to End (Shift+G)"
+          "official": "Go to End (Shift+G) / Ungroup Objects / Ungroup Nodes (Shift+G)"
         },
         {
-          "name": "Previous Frame",
+          "name": "Previous Frame / Previous Image",
           "keys": "F",
-          "official": "Previous Frame (F)"
+          "official": "Previous Frame (F) / Go to Previous Image (F)"
         },
         {
-          "name": "Next Frame",
+          "name": "Next Frame / Next Image",
           "keys": "G",
-          "official": "Next Frame (G)"
+          "official": "Next Frame (G) / Go to Next Image (G)"
         },
         {
-          "name": "Previous Key",
+          "name": "Previous Key / Search Bar / Asset Search",
           "keys": "Cmd+F",
-          "official": "Previous Key (Cmd+F)"
+          "official": "Previous Key (Cmd+F) / Show Search Bar (Cmd+F) / Full-Screen Mode - Picture Viewer (Cmd+F) / Asset Browser Search (Cmd+F)"
         },
         {
-          "name": "Next Key",
+          "name": "Next Key / Group In Scaffold",
           "keys": "Cmd+G",
-          "official": "Next Key (Cmd+G)"
+          "official": "Next Key (Cmd+G) / Group In Scaffold (Cmd+G)"
+        },
+        {
+          "name": "Preview Range Start",
+          "keys": "Shift+I",
+          "official": "Set the preview range start (Shift+I)"
+        },
+        {
+          "name": "Preview Range End",
+          "keys": "Shift+O",
+          "official": "Set the preview range end (Shift+O)"
+        },
+        {
+          "name": "Key/F-Curve/Motion Mode",
+          "keys": "Tab",
+          "official": "Switch between Key, F-Curve and Motion mode (Tab)"
+        },
+        {
+          "name": "Go to First Key",
+          "keys": "Cmd+P",
+          "official": "Go to First Key (Cmd+P)"
+        },
+        {
+          "name": "Go to First Marker",
+          "keys": "Shift+Cmd+P",
+          "official": "Go to First Marker (Shift+Cmd+P)"
+        },
+        {
+          "name": "Previous Marker",
+          "keys": "Shift+P",
+          "official": "Go to Previous Marker (Shift+P)"
+        },
+        {
+          "name": "Next Marker / Previous Element",
+          "keys": "Shift+N",
+          "official": "Go to Next Marker (Shift+N) / Jump to the previous selected element (Shift+N)"
+        },
+        {
+          "name": "Ripple Edit",
+          "keys": "Alt+R",
+          "official": "Ripple Edit (Opt+R)"
+        },
+        {
+          "name": "Linear Interpolation",
+          "keys": "Alt+L",
+          "official": "Linear (Opt+L)"
+        },
+        {
+          "name": "Step Interpolation",
+          "keys": "Alt+T",
+          "official": "Step (Opt+T)"
+        },
+        {
+          "name": "Ease Ease",
+          "keys": "Alt+E",
+          "official": "Ease Ease (Opt+E)"
+        },
+        {
+          "name": "Ease In",
+          "keys": "Alt+I",
+          "official": "Ease In (Opt+I)"
         }
       ]
     },
@@ -341,6 +467,21 @@
           "name": "Make Preview",
           "keys": "Alt+B",
           "official": "Make Preview (Opt+B)"
+        },
+        {
+          "name": "Team Render to Picture Viewer",
+          "keys": "Shift+Cmd+R",
+          "official": "Team Render to Picture Viewer (Shift+Cmd+R)"
+        },
+        {
+          "name": "Previous Image (arrow)",
+          "keys": "Left",
+          "official": "Go to Previous Image (Left Arrow)"
+        },
+        {
+          "name": "Next Image (arrow)",
+          "keys": "Right",
+          "official": "Go to Next Image (Right Arrow)"
         }
       ]
     },
@@ -348,24 +489,24 @@
       "group": "File",
       "actions": [
         {
-          "name": "New Project",
+          "name": "New Project / New Material / New Script",
           "keys": "Cmd+N",
-          "official": "New Project (Cmd+N)"
+          "official": "New Project (Cmd+N) / New default material (Cmd+N) / New Script (Cmd+N)"
         },
         {
-          "name": "Open",
+          "name": "Open / Last Key / Open Image",
           "keys": "Cmd+O",
-          "official": "Open (Cmd+O)"
+          "official": "Open (Cmd+O) / Go to Last Key (Cmd+O) / Open Image - Picture Viewer (Cmd+O) / Open Script (Cmd+O)"
         },
         {
-          "name": "Save Project",
+          "name": "Save Project / Save Script",
           "keys": "Cmd+S",
-          "official": "Save Project (Cmd+S)"
+          "official": "Save Project (Cmd+S) / Save Script (Cmd+S)"
         },
         {
-          "name": "Save Project As",
+          "name": "Save Project As / Save Image As",
           "keys": "Shift+Cmd+S",
-          "official": "Save Project As (Shift+Cmd+S)"
+          "official": "Save Project As (Shift+Cmd+S) / Save Image As - Picture Viewer (Shift+Cmd+S) / Save Script As (Shift+Cmd+S)"
         },
         {
           "name": "Save Incremental",
@@ -386,6 +527,21 @@
           "name": "Attribute Manager",
           "keys": "Shift+F5",
           "official": "Attribute Manager (Shift+F5)"
+        },
+        {
+          "name": "Merge / Load Materials / Import ASCII",
+          "keys": "Shift+Cmd+O",
+          "official": "Merge (Shift+Cmd+O) / Load Materials (Shift+Cmd+O) / Go to Last Marker (Shift+Cmd+O) / Import ASCII Data (Shift+Cmd+O)"
+        },
+        {
+          "name": "Close Project",
+          "keys": "Cmd+F4",
+          "official": "Close Project (Cmd+F4)"
+        },
+        {
+          "name": "Close All Projects",
+          "keys": "Shift+Cmd+F4",
+          "official": "Close All Projects (Shift+Cmd+F4)"
         }
       ]
     },
@@ -431,6 +587,201 @@
           "name": "Paint pressure higher",
           "keys": "Cmd+RightBracket",
           "official": "Paint pressure higher (Cmd+])"
+        },
+        {
+          "name": "Brush smaller (comma)",
+          "keys": "Comma",
+          "official": "Brush size smaller (,)"
+        },
+        {
+          "name": "Symmetry Plane X",
+          "keys": "Alt+X",
+          "official": "Toggle Symmetry Plane X (Opt+X)"
+        },
+        {
+          "name": "Symmetry Plane Y",
+          "keys": "Alt+Y",
+          "official": "Toggle Symmetry Plane Y (Opt+Y)"
+        },
+        {
+          "name": "Symmetry Plane Z",
+          "keys": "Alt+Z",
+          "official": "Toggle Symmetry Plane Z (Opt+Z)"
+        },
+        {
+          "name": "Rotate Brush Left",
+          "keys": "Alt+LeftBracket",
+          "official": "Rotate the brush counterclockwise (Opt+[)"
+        },
+        {
+          "name": "Rotate Brush Right",
+          "keys": "Alt+RightBracket",
+          "official": "Rotate the brush clockwise (Opt+])"
+        },
+        {
+          "name": "Non-Uniform Scale",
+          "keys": "Shift+T",
+          "official": "Non-Uniform Scale (Shift+T)"
+        },
+        {
+          "name": "UV Transform",
+          "keys": "Cmd+T",
+          "official": "UV Transform (Cmd+T)"
+        }
+      ]
+    },
+    {
+      "group": "Managers",
+      "actions": [
+        {
+          "name": "Node Editor",
+          "keys": "Shift+Alt+F2",
+          "official": "Node Editor (Shift+Opt+F2)"
+        },
+        {
+          "name": "Timeline (Dope Sheet)",
+          "keys": "Shift+F3",
+          "official": "Timeline (Dope Sheet) (Shift+F3)"
+        },
+        {
+          "name": "Timeline (F-Curve)",
+          "keys": "Shift+Alt+F3",
+          "official": "Timeline (F-Curve) (Shift+Opt+F3)"
+        },
+        {
+          "name": "Layer Manager",
+          "keys": "Shift+F4",
+          "official": "Layer Manager (Shift+F4)"
+        },
+        {
+          "name": "Picture Viewer",
+          "keys": "Shift+F6",
+          "official": "Picture Viewer (Shift+F6)"
+        },
+        {
+          "name": "Coordinate Manager",
+          "keys": "Shift+F7",
+          "official": "Coordinate Manager (Shift+F7)"
+        },
+        {
+          "name": "Asset Browser",
+          "keys": "Shift+F8",
+          "official": "Asset Browser (Shift+F8)"
+        },
+        {
+          "name": "Structure Manager",
+          "keys": "Shift+F9",
+          "official": "Structure Manager (Shift+F9)"
+        },
+        {
+          "name": "Console",
+          "keys": "Shift+F10",
+          "official": "Console (Shift+F10)"
+        },
+        {
+          "name": "Script Manager",
+          "keys": "Shift+F11",
+          "official": "Script Manager (Shift+F11)"
+        },
+        {
+          "name": "Command Manager",
+          "keys": "Shift+F12",
+          "official": "Command Manager (Shift+F12)"
+        },
+        {
+          "name": "Close window under cursor",
+          "keys": "Cmd+W",
+          "official": "Close the window under the cursor (Cmd+W)"
+        },
+        {
+          "name": "Rename Asset",
+          "keys": "Shift+Enter",
+          "official": "Rename the selected asset (Shift+Return)"
+        },
+        {
+          "name": "UVWs Mode",
+          "keys": "U",
+          "official": "UVWs mode - Structure Manager (U)"
+        },
+        {
+          "name": "Next Element",
+          "keys": "N",
+          "official": "Jump to the next selected element (N)"
+        },
+        {
+          "name": "Page Up",
+          "keys": "PageUp",
+          "official": "Jump one page up - Structure Manager (Page Up)"
+        },
+        {
+          "name": "Page Down",
+          "keys": "PageDown",
+          "official": "Jump one page down - Structure Manager (Page Down)"
+        },
+        {
+          "name": "Jump to Start",
+          "keys": "Home",
+          "official": "Jump to the start - Structure Manager (Home)"
+        },
+        {
+          "name": "Jump to End",
+          "keys": "End",
+          "official": "Jump to the end - Structure Manager (End)"
+        }
+      ]
+    },
+    {
+      "group": "Object Manager",
+      "actions": [
+        {
+          "name": "Parent Generator / Record State",
+          "keys": "Q",
+          "official": "Toggle Parent Generator (Q) / Record Current State (Q) / Show or hide the stencil (Q)"
+        },
+        {
+          "name": "Show Filter",
+          "keys": "Cmd+U",
+          "official": "Show Filter (Cmd+U)"
+        },
+        {
+          "name": "Scene Information",
+          "keys": "Cmd+I",
+          "official": "Scene Information (Cmd+I)"
+        }
+      ]
+    },
+    {
+      "group": "Materials and nodes",
+      "actions": [
+        {
+          "name": "New PBR Material",
+          "keys": "Shift+Cmd+N",
+          "official": "New PBR Material (Shift+Cmd+N)"
+        },
+        {
+          "name": "New Node Material",
+          "keys": "Alt+Cmd+N",
+          "official": "New Node Material (Opt+Cmd+N)"
+        },
+        {
+          "name": "Arrange All Nodes",
+          "keys": "Shift+L",
+          "official": "Arrange All Nodes (Shift+L)"
+        },
+        {
+          "name": "Zoom In",
+          "keys": "Add",
+          "official": "Zoom in (+)"
+        },
+        {
+          "name": "Zoom Out",
+          "keys": "Minus",
+          "official": "Zoom out (-)"
+        },
+        {
+          "name": "New Note",
+          "keys": "Cmd+Slash",
+          "official": "New Note (Cmd+/)"
         }
       ]
     }

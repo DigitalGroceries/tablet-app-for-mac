@@ -1,423 +1,837 @@
 {
-  "app": "Corel Painter",
-  "bundleIds": [
-    "com.corel.Painter*"
-  ],
-  "checked": "2026-12-04",
-  "sources": [
-    "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Toolbox-Commands.html (Corel Painter Help, keyboard shortcuts; the File, Edit, Canvas, Layers, Select, Window, Brush tools and Other commands pages beside it, macOS column)",
-    "Team/Tablet App for Mac/Corel Painter Defaults/SOURCE.md (read 4 Dec 2026)"
-  ],
-  "groups": [
+ "app": "Corel Painter",
+ "bundleIds": [
+  "com.corel.Painter*"
+ ],
+ "checked": "2026-12-04",
+ "sources": [
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Toolbox-Commands.html (Corel Painter Help, keyboard shortcuts; the File, Edit, Canvas, Layers, Select, Window, Brush tools and Other commands pages beside it, macOS column)",
+  "Team/Tablet App for Mac/Corel Painter Defaults/SOURCE.md (read 4 Dec 2026)",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-File-Menu-Commands.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Edit-Menu-Commands.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Canvas-Menu-Commands.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Layers-Menu-Commands.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Select-Menu-Commands.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Shapes-Menu-Commands.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Effects-Menu-Commands.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Window-Menu-Commands.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Help-Menu-Commands.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Panel-Commands.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Screen-Navigation.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Panel-Navigation.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Panel-Menu-Commands.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Brush-Tools.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Selection-Tools.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Adjuster-Tools.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Shape-Tools.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Layer-Selection-Tools.html",
+  "https://product.corel.com/help/Painter/540111155/Corel-Painter-en/Corel-Painter-Other-Commands.html"
+ ],
+ "groups": [
+  {
+   "group": "Edit",
+   "actions": [
     {
-      "group": "Edit",
-      "actions": [
-        {
-          "name": "Undo",
-          "keys": "Cmd+Z",
-          "official": "Undo (Cmd+Z)"
-        },
-        {
-          "name": "Redo",
-          "keys": "Cmd+Y",
-          "official": "Redo (Cmd+Y)"
-        },
-        {
-          "name": "Fade",
-          "keys": "Shift+Cmd+F",
-          "official": "Fade (Shift+Cmd+F)"
-        },
-        {
-          "name": "Cut",
-          "keys": "Cmd+X",
-          "official": "Cut (Cmd+X)"
-        },
-        {
-          "name": "Copy",
-          "keys": "Cmd+C",
-          "official": "Copy (Cmd+C)"
-        },
-        {
-          "name": "Copy merged",
-          "keys": "Alt+Cmd+C",
-          "official": "Copy merged (Opt+Cmd+C)"
-        },
-        {
-          "name": "Paste",
-          "keys": "Shift+Cmd+V",
-          "official": "Paste (Shift+Cmd+V)"
-        },
-        {
-          "name": "Paste in place",
-          "keys": "Cmd+V",
-          "official": "Paste in place (Cmd+V)"
-        },
-        {
-          "name": "Fill",
-          "keys": "Cmd+F",
-          "official": "Fill (Cmd+F)"
-        },
-        {
-          "name": "Free transform",
-          "keys": "Alt+Cmd+T",
-          "official": "Free transform (Opt+Cmd+T)"
-        },
-        {
-          "name": "Transform duplicate",
-          "keys": "Shift+Alt+Cmd+T",
-          "official": "Transform duplicate (Shift+Opt+Cmd+T)"
-        }
-      ]
+     "name": "Undo",
+     "keys": "Cmd+Z",
+     "official": "Undo (Cmd+Z)"
     },
     {
-      "group": "Tools",
-      "actions": [
-        {
-          "name": "Magnifier",
-          "keys": "M",
-          "official": "Magnifier (M)"
-        },
-        {
-          "name": "Grabber",
-          "keys": "G",
-          "official": "Grabber (G)"
-        },
-        {
-          "name": "Rotate Page",
-          "keys": "E",
-          "official": "Rotate Page (E)"
-        },
-        {
-          "name": "Divine Proportion",
-          "keys": "Comma",
-          "official": "Divine Proportion (,)"
-        },
-        {
-          "name": "Layout Grid",
-          "keys": "Slash",
-          "official": "Layout Grid (/)"
-        },
-        {
-          "name": "Perspective Guides",
-          "keys": "Period",
-          "official": "Perspective Guides (.)"
-        },
-        {
-          "name": "Crop",
-          "keys": "C",
-          "official": "Crop (C)"
-        },
-        {
-          "name": "Brush (Freehand line)",
-          "keys": "B",
-          "official": "Brush (Freehand line) (B)"
-        },
-        {
-          "name": "Brush (Straight line)",
-          "keys": "V",
-          "official": "Brush (Straight line) (V)"
-        },
-        {
-          "name": "Paint Bucket",
-          "keys": "K",
-          "official": "Paint Bucket (K)"
-        },
-        {
-          "name": "Dropper",
-          "keys": "D",
-          "official": "Dropper (D)"
-        },
-        {
-          "name": "Dodge",
-          "keys": "Minus",
-          "official": "Dodge (-)"
-        },
-        {
-          "name": "Burn",
-          "keys": "Equal",
-          "official": "Burn (=)"
-        },
-        {
-          "name": "Cloner",
-          "keys": "Semicolon",
-          "official": "Cloner (;)"
-        },
-        {
-          "name": "Rubber Stamp",
-          "keys": "Quote",
-          "official": "Rubber Stamp (')"
-        },
-        {
-          "name": "Eraser",
-          "keys": "N",
-          "official": "Eraser (N)"
-        },
-        {
-          "name": "Rectangular selection",
-          "keys": "R",
-          "official": "Rectangular selection (R)"
-        },
-        {
-          "name": "Oval selection",
-          "keys": "O",
-          "official": "Oval selection (O)"
-        },
-        {
-          "name": "Lasso",
-          "keys": "L",
-          "official": "Lasso (L)"
-        },
-        {
-          "name": "Polygonal selection",
-          "keys": "Shift+L",
-          "official": "Polygonal selection (Shift+L)"
-        },
-        {
-          "name": "Magic wand",
-          "keys": "W",
-          "official": "Magic wand (W)"
-        },
-        {
-          "name": "Layer adjuster",
-          "keys": "F",
-          "official": "Layer adjuster (F)"
-        },
-        {
-          "name": "Selection adjuster",
-          "keys": "S",
-          "official": "Selection adjuster (S)"
-        },
-        {
-          "name": "Shape selection",
-          "keys": "H",
-          "official": "Shape selection (H)"
-        },
-        {
-          "name": "Pen",
-          "keys": "P",
-          "official": "Pen (P)"
-        },
-        {
-          "name": "Quick curve",
-          "keys": "Q",
-          "official": "Quick curve (Q)"
-        },
-        {
-          "name": "Text",
-          "keys": "T",
-          "official": "Text (T)"
-        },
-        {
-          "name": "Rectangular shape",
-          "keys": "I",
-          "official": "Rectangular shape (I)"
-        },
-        {
-          "name": "Oval shape",
-          "keys": "J",
-          "official": "Oval shape (J)"
-        }
-      ]
+     "name": "Redo",
+     "keys": "Cmd+Y",
+     "official": "Redo (Cmd+Y)"
     },
     {
-      "group": "Brush and colours",
-      "actions": [
-        {
-          "name": "Increase brush size",
-          "keys": "RightBracket",
-          "official": "Increase brush size (])"
-        },
-        {
-          "name": "Decrease brush size",
-          "keys": "LeftBracket",
-          "official": "Decrease brush size ([)"
-        },
-        {
-          "name": "Swap colors",
-          "keys": "Shift+S",
-          "official": "Swap colors (Shift+S)"
-        },
-        {
-          "name": "Main / additional color",
-          "keys": "Shift+X",
-          "official": "Main / additional color (Shift+X)"
-        },
-        {
-          "name": "Use Clone Color",
-          "keys": "Shift+Cmd+Y",
-          "official": "Use Clone Color (Shift+Cmd+Y)"
-        },
-        {
-          "name": "Add color to color set",
-          "keys": "Shift+Cmd+T",
-          "official": "Add color to color set (Shift+Cmd+T)"
-        }
-      ]
+     "name": "Fade",
+     "keys": "Shift+Cmd+F",
+     "official": "Fade (Shift+Cmd+F)"
     },
     {
-      "group": "Layers",
-      "actions": [
-        {
-          "name": "New layer",
-          "keys": "Shift+Cmd+N",
-          "official": "New layer (Shift+Cmd+N)"
-        },
-        {
-          "name": "Group",
-          "keys": "Cmd+G",
-          "official": "Group (Cmd+G)"
-        },
-        {
-          "name": "Ungroup",
-          "keys": "Cmd+U",
-          "official": "Ungroup (Cmd+U)"
-        },
-        {
-          "name": "Collapse",
-          "keys": "Cmd+E",
-          "official": "Collapse (Cmd+E)"
-        },
-        {
-          "name": "Collapse all visible layers",
-          "keys": "Shift+Cmd+E",
-          "official": "Collapse all visible layers (Shift+Cmd+E)"
-        },
-        {
-          "name": "Delete layer",
-          "keys": "Cmd+Backspace",
-          "official": "Delete layer (Cmd+Backspace)"
-        }
-      ]
+     "name": "Cut",
+     "keys": "Cmd+X",
+     "official": "Cut (Cmd+X)"
     },
     {
-      "group": "Select",
-      "actions": [
-        {
-          "name": "Select All",
-          "keys": "Cmd+A",
-          "official": "Select All (Cmd+A)"
-        },
-        {
-          "name": "Select None",
-          "keys": "Cmd+D",
-          "official": "Select None (Cmd+D)"
-        },
-        {
-          "name": "Invert selection",
-          "keys": "Cmd+I",
-          "official": "Invert selection (Cmd+I)"
-        },
-        {
-          "name": "Reselect",
-          "keys": "Shift+Cmd+D",
-          "official": "Reselect (Shift+Cmd+D)"
-        },
-        {
-          "name": "Hide marquee",
-          "keys": "Shift+Cmd+H",
-          "official": "Hide marquee (Shift+Cmd+H)"
-        }
-      ]
+     "name": "Copy",
+     "keys": "Cmd+C",
+     "official": "Copy (Cmd+C)"
     },
     {
-      "group": "View",
-      "actions": [
-        {
-          "name": "Zoom in",
-          "keys": "Cmd+Equal",
-          "official": "Zoom in (Cmd++)"
-        },
-        {
-          "name": "Zoom out",
-          "keys": "Cmd+Minus",
-          "official": "Zoom out (Cmd+-)"
-        },
-        {
-          "name": "Zoom to fit",
-          "keys": "Cmd+D0",
-          "official": "Zoom to fit (Cmd+0)"
-        },
-        {
-          "name": "Actual size",
-          "keys": "Alt+Cmd+D0",
-          "official": "Actual size (Opt+Cmd+0)"
-        },
-        {
-          "name": "Show/Hide panels",
-          "keys": "Tab",
-          "official": "Show/Hide panels (Tab)"
-        },
-        {
-          "name": "Hide panels",
-          "keys": "Shift+Tab",
-          "official": "Hide panels (Shift+Tab)"
-        },
-        {
-          "name": "Tracing paper",
-          "keys": "Cmd+T",
-          "official": "Tracing paper (Cmd+T)"
-        },
-        {
-          "name": "Show/Hide rulers",
-          "keys": "Cmd+R",
-          "official": "Show/Hide rulers (Cmd+R)"
-        },
-        {
-          "name": "Mirror Mode",
-          "keys": "Alt+Cmd+M",
-          "official": "Mirror Mode (Opt+Cmd+M)"
-        },
-        {
-          "name": "Kaleidoscope Mode",
-          "keys": "Cmd+K",
-          "official": "Kaleidoscope Mode (Cmd+K)"
-        },
-        {
-          "name": "Show/Hide guides",
-          "keys": "Cmd+Semicolon",
-          "official": "Show/Hide guides (Cmd+;)"
-        }
-      ]
+     "name": "Copy merged",
+     "keys": "Alt+Cmd+C",
+     "official": "Copy merged (Opt+Cmd+C)"
     },
     {
-      "group": "File",
-      "actions": [
-        {
-          "name": "New",
-          "keys": "Cmd+N",
-          "official": "New (Cmd+N)"
-        },
-        {
-          "name": "Open",
-          "keys": "Cmd+O",
-          "official": "Open (Cmd+O)"
-        },
-        {
-          "name": "Save",
-          "keys": "Cmd+S",
-          "official": "Save (Cmd+S)"
-        },
-        {
-          "name": "Save as",
-          "keys": "Shift+Cmd+S",
-          "official": "Save as (Shift+Cmd+S)"
-        },
-        {
-          "name": "Iterative save",
-          "keys": "Alt+Cmd+S",
-          "official": "Iterative save (Opt+Cmd+S)"
-        },
-        {
-          "name": "Resize canvas",
-          "keys": "Shift+Cmd+R",
-          "official": "Resize canvas (Shift+Cmd+R)"
-        },
-        {
-          "name": "Close",
-          "keys": "Cmd+W",
-          "official": "Close (Cmd+W)"
-        }
-      ]
+     "name": "Paste",
+     "keys": "Shift+Cmd+V",
+     "official": "Paste (Shift+Cmd+V)"
+    },
+    {
+     "name": "Paste in place",
+     "keys": "Cmd+V",
+     "official": "Paste in place (Cmd+V)"
+    },
+    {
+     "name": "Fill",
+     "keys": "Cmd+F",
+     "official": "Fill (Cmd+F)"
+    },
+    {
+     "name": "Free transform / Transform tool",
+     "keys": "Alt+Cmd+T",
+     "official": "Edit: Free transform (Opt+Cmd+T); Toolbox: Transform tool (Option+Command+T)"
+    },
+    {
+     "name": "Transform duplicate",
+     "keys": "Shift+Alt+Cmd+T",
+     "official": "Transform duplicate (Shift+Opt+Cmd+T)"
     }
-  ]
+   ]
+  },
+  {
+   "group": "Tools",
+   "actions": [
+    {
+     "name": "Magnifier",
+     "keys": "M",
+     "official": "Magnifier (M)"
+    },
+    {
+     "name": "Grabber",
+     "keys": "G",
+     "official": "Grabber (G)"
+    },
+    {
+     "name": "Rotate Page",
+     "keys": "E",
+     "official": "Rotate Page (E)"
+    },
+    {
+     "name": "Divine Proportion",
+     "keys": "Comma",
+     "official": "Divine Proportion (,)"
+    },
+    {
+     "name": "Layout Grid",
+     "keys": "Slash",
+     "official": "Layout Grid (/)"
+    },
+    {
+     "name": "Perspective Guides",
+     "keys": "Period",
+     "official": "Perspective Guides (.)"
+    },
+    {
+     "name": "Crop",
+     "keys": "C",
+     "official": "Crop (C)"
+    },
+    {
+     "name": "Brush (Freehand line)",
+     "keys": "B",
+     "official": "Brush (Freehand line) (B)"
+    },
+    {
+     "name": "Brush (Straight line)",
+     "keys": "V",
+     "official": "Brush (Straight line) (V)"
+    },
+    {
+     "name": "Paint Bucket",
+     "keys": "K",
+     "official": "Paint Bucket (K)"
+    },
+    {
+     "name": "Dropper",
+     "keys": "D",
+     "official": "Dropper (D)"
+    },
+    {
+     "name": "Dodge",
+     "keys": "Minus",
+     "official": "Dodge (-)"
+    },
+    {
+     "name": "Burn",
+     "keys": "Equal",
+     "official": "Burn (=)"
+    },
+    {
+     "name": "Cloner",
+     "keys": "Semicolon",
+     "official": "Cloner (;)"
+    },
+    {
+     "name": "Rubber Stamp / Mirror tool",
+     "keys": "Quote",
+     "official": "Rubber Stamp ('); Symmetry: Mirror tool (')"
+    },
+    {
+     "name": "Eraser",
+     "keys": "N",
+     "official": "Eraser (N)"
+    },
+    {
+     "name": "Rectangular selection",
+     "keys": "R",
+     "official": "Rectangular selection (R)"
+    },
+    {
+     "name": "Oval selection",
+     "keys": "O",
+     "official": "Oval selection (O)"
+    },
+    {
+     "name": "Lasso",
+     "keys": "L",
+     "official": "Lasso (L)"
+    },
+    {
+     "name": "Polygonal selection",
+     "keys": "Shift+L",
+     "official": "Polygonal selection (Shift+L)"
+    },
+    {
+     "name": "Magic wand",
+     "keys": "W",
+     "official": "Magic wand (W)"
+    },
+    {
+     "name": "Layer adjuster",
+     "keys": "F",
+     "official": "Layer adjuster (F)"
+    },
+    {
+     "name": "Selection adjuster",
+     "keys": "S",
+     "official": "Selection adjuster (S)"
+    },
+    {
+     "name": "Shape selection",
+     "keys": "H",
+     "official": "Shape selection (H)"
+    },
+    {
+     "name": "Pen",
+     "keys": "P",
+     "official": "Pen (P)"
+    },
+    {
+     "name": "Quick curve",
+     "keys": "Q",
+     "official": "Quick curve (Q)"
+    },
+    {
+     "name": "Text",
+     "keys": "T",
+     "official": "Text (T)"
+    },
+    {
+     "name": "Rectangular shape",
+     "keys": "I",
+     "official": "Rectangular shape (I)"
+    },
+    {
+     "name": "Oval shape",
+     "keys": "J",
+     "official": "Oval shape (J)"
+    },
+    {
+     "name": "Scissors",
+     "keys": "Z",
+     "official": "Scissors (Z)"
+    },
+    {
+     "name": "Add point",
+     "keys": "A",
+     "official": "Add point (A)"
+    },
+    {
+     "name": "Convert point",
+     "keys": "Y",
+     "official": "Convert point (Y)"
+    },
+    {
+     "name": "Remove point",
+     "keys": "X",
+     "official": "Remove point (X)"
+    },
+    {
+     "name": "Kaleidoscope tool",
+     "keys": "Shift+Quote",
+     "official": "Kaleidoscope tool (Shift+')"
+    }
+   ]
+  },
+  {
+   "group": "Brush and colours",
+   "actions": [
+    {
+     "name": "Increase brush size",
+     "keys": "RightBracket",
+     "official": "Increase brush size (])"
+    },
+    {
+     "name": "Decrease brush size",
+     "keys": "LeftBracket",
+     "official": "Decrease brush size ([)"
+    },
+    {
+     "name": "Swap colors / Main-additional color",
+     "keys": "Shift+S",
+     "official": "Other commands: Swap colors (Shift+S); Colors panel: Toggle between main and additional colors (Shift+S)"
+    },
+    {
+     "name": "Main / additional color",
+     "keys": "Shift+X",
+     "official": "Main / additional color (Shift+X)"
+    },
+    {
+     "name": "Use Clone Color",
+     "keys": "Shift+Cmd+Y",
+     "official": "Use Clone Color (Shift+Cmd+Y)"
+    },
+    {
+     "name": "Add color to color set",
+     "keys": "Shift+Cmd+T",
+     "official": "Add color to color set (Shift+Cmd+T)"
+    },
+    {
+     "name": "Unconstrained draw",
+     "keys": "Shift+D1",
+     "official": "Unconstrained draw (Shift+1)"
+    },
+    {
+     "name": "Draw outside",
+     "keys": "Shift+D2",
+     "official": "Draw outside (Shift+2)"
+    },
+    {
+     "name": "Draw inside",
+     "keys": "Shift+D3",
+     "official": "Draw inside (Shift+3)"
+    },
+    {
+     "name": "Load nozzle",
+     "keys": "Cmd+L",
+     "official": "Load nozzle (Cmd+L)"
+    },
+    {
+     "name": "Standard colors",
+     "keys": "Shift+O",
+     "official": "Colors panel: Standard colors (Shift+O)"
+    },
+    {
+     "name": "Use clone color (Colors panel)",
+     "keys": "U",
+     "official": "Colors panel: Use clone color (U)"
+    },
+    {
+     "name": "Toggle pinned temporal color selector",
+     "keys": "Alt+Cmd+D1",
+     "official": "Toggle pinned temporal color selector (Opt+Cmd+1)"
+    },
+    {
+     "name": "Clear channel",
+     "keys": "Shift+Cmd+U",
+     "official": "Channels panel: Clear (Shift+Cmd+U)"
+    },
+    {
+     "name": "Adjust opacity (1)",
+     "keys": "D1",
+     "official": "Adjust opacity in 10% increments (1) - brush tools and Layer adjuster"
+    },
+    {
+     "name": "Adjust opacity (2)",
+     "keys": "D2",
+     "official": "Adjust opacity in 10% increments (2) - brush tools and Layer adjuster"
+    },
+    {
+     "name": "Adjust opacity (3)",
+     "keys": "D3",
+     "official": "Adjust opacity in 10% increments (3) - brush tools and Layer adjuster"
+    },
+    {
+     "name": "Adjust opacity (4)",
+     "keys": "D4",
+     "official": "Adjust opacity in 10% increments (4) - brush tools and Layer adjuster"
+    },
+    {
+     "name": "Adjust opacity (5)",
+     "keys": "D5",
+     "official": "Adjust opacity in 10% increments (5) - brush tools and Layer adjuster"
+    },
+    {
+     "name": "Adjust opacity (6)",
+     "keys": "D6",
+     "official": "Adjust opacity in 10% increments (6) - brush tools and Layer adjuster"
+    },
+    {
+     "name": "Adjust opacity (7)",
+     "keys": "D7",
+     "official": "Adjust opacity in 10% increments (7) - brush tools and Layer adjuster"
+    },
+    {
+     "name": "Adjust opacity (8)",
+     "keys": "D8",
+     "official": "Adjust opacity in 10% increments (8) - brush tools and Layer adjuster"
+    },
+    {
+     "name": "Adjust opacity (9)",
+     "keys": "D9",
+     "official": "Adjust opacity in 10% increments (9) - brush tools and Layer adjuster"
+    },
+    {
+     "name": "Adjust opacity (0)",
+     "keys": "D0",
+     "official": "Adjust opacity in 10% increments (0) - brush tools and Layer adjuster"
+    }
+   ]
+  },
+  {
+   "group": "Layers",
+   "actions": [
+    {
+     "name": "New layer",
+     "keys": "Shift+Cmd+N",
+     "official": "New layer (Shift+Cmd+N)"
+    },
+    {
+     "name": "Group",
+     "keys": "Cmd+G",
+     "official": "Group (Cmd+G)"
+    },
+    {
+     "name": "Ungroup",
+     "keys": "Cmd+U",
+     "official": "Ungroup (Cmd+U)"
+    },
+    {
+     "name": "Collapse",
+     "keys": "Cmd+E",
+     "official": "Collapse (Cmd+E)"
+    },
+    {
+     "name": "Collapse visible / Equalize / Gradient",
+     "keys": "Shift+Cmd+E",
+     "official": "Layers: Collapse all visible layers (Cmd+Shift+E); Effects: Tonal Control, Equalize (Shift+Cmd+E); Gradients panel: Edit gradient (Cmd+Shift+E)"
+    },
+    {
+     "name": "Delete layer",
+     "keys": "Cmd+Backspace",
+     "official": "Delete layer (Cmd+Backspace)"
+    },
+    {
+     "name": "Select all layers",
+     "keys": "Shift+Cmd+D1",
+     "official": "Select all layers (Shift+Cmd+1)"
+    },
+    {
+     "name": "Dry digital watercolor",
+     "keys": "Shift+Cmd+L",
+     "official": "Dry digital watercolor (Shift+Cmd+L)"
+    },
+    {
+     "name": "Select none (layers)",
+     "keys": "Shift+Cmd+D2",
+     "official": "Select none (Shift+Cmd+2)"
+    },
+    {
+     "name": "Select all layers (Layer adjuster)",
+     "keys": "Shift+Alt+Cmd+A",
+     "official": "Layer adjuster: Select all layers (Cmd+Shift+Opt+A)"
+    },
+    {
+     "name": "Deselect layers (Layer adjuster)",
+     "keys": "Shift+Alt+Cmd+D",
+     "official": "Layer adjuster: Deselect layers (Cmd+Shift+Opt+D)"
+    },
+    {
+     "name": "Layer attributes dialog",
+     "keys": "Enter",
+     "official": "Layer adjuster: Attribute dialog box for current layer (Enter)"
+    }
+   ]
+  },
+  {
+   "group": "Select",
+   "actions": [
+    {
+     "name": "Select All",
+     "keys": "Cmd+A",
+     "official": "Select All (Cmd+A)"
+    },
+    {
+     "name": "Select None",
+     "keys": "Cmd+D",
+     "official": "Select None (Cmd+D)"
+    },
+    {
+     "name": "Invert selection",
+     "keys": "Cmd+I",
+     "official": "Invert selection (Cmd+I)"
+    },
+    {
+     "name": "Reselect / Delete layer (Adjuster)",
+     "keys": "Shift+Cmd+D",
+     "official": "Select: Reselect (Shift+Cmd+D); Layer adjuster: Delete layer (Cmd+Shift+D)"
+    },
+    {
+     "name": "Hide marquee",
+     "keys": "Shift+Cmd+H",
+     "official": "Hide marquee (Shift+Cmd+H)"
+    },
+    {
+     "name": "Load selection",
+     "keys": "Shift+Cmd+G",
+     "official": "Load selection (Shift+Cmd+G)"
+    },
+    {
+     "name": "Delete selection / shape / node",
+     "keys": "Backspace",
+     "official": "Delete selection or node; Selection adjuster: Delete current selection; Direct selection: Delete selected shape (Delete)"
+    },
+    {
+     "name": "Nudge 1 pixel up",
+     "keys": "Up",
+     "official": "Nudge 1 pixel / move layer, selection or path by one screen pixel (Up arrow)"
+    },
+    {
+     "name": "Nudge 1 pixel down",
+     "keys": "Down",
+     "official": "Nudge 1 pixel / move layer, selection or path by one screen pixel (Down arrow)"
+    },
+    {
+     "name": "Nudge 1 pixel left",
+     "keys": "Left",
+     "official": "Nudge 1 pixel / move layer, selection or path by one screen pixel (Left arrow)"
+    },
+    {
+     "name": "Nudge 1 pixel right",
+     "keys": "Right",
+     "official": "Nudge 1 pixel / move layer, selection or path by one screen pixel (Right arrow)"
+    },
+    {
+     "name": "Nudge 4 pixels up",
+     "keys": "Shift+Up",
+     "official": "Nudge 4 pixels (Shift+Up arrow)"
+    },
+    {
+     "name": "Nudge 4 pixels down",
+     "keys": "Shift+Down",
+     "official": "Nudge 4 pixels (Shift+Down arrow)"
+    },
+    {
+     "name": "Nudge 4 pixels left",
+     "keys": "Shift+Left",
+     "official": "Nudge 4 pixels (Shift+Left arrow)"
+    },
+    {
+     "name": "Nudge 4 pixels right",
+     "keys": "Shift+Right",
+     "official": "Nudge 4 pixels (Shift+Right arrow)"
+    }
+   ]
+  },
+  {
+   "group": "Shapes",
+   "actions": [
+    {
+     "name": "Join endpoints",
+     "keys": "Shift+J",
+     "official": "Join endpoints (Shift+J)"
+    },
+    {
+     "name": "Duplicate shape",
+     "keys": "Cmd+RightBracket",
+     "official": "Shapes: Duplicate (Cmd+])"
+    },
+    {
+     "name": "Set shape attributes",
+     "keys": "Cmd+LeftBracket",
+     "official": "Set shape attributes (Cmd+[)"
+    },
+    {
+     "name": "Select start point of shape",
+     "keys": "Home",
+     "official": "Direct selection: Select start point of shape (Home)"
+    },
+    {
+     "name": "Select endpoint of shape",
+     "keys": "End",
+     "official": "Direct selection: Select endpoint of shape (End)"
+    },
+    {
+     "name": "Select previous point in shape",
+     "keys": "PageUp",
+     "official": "Direct selection: Select previous point in shape (Page Up)"
+    },
+    {
+     "name": "Select next point in shape",
+     "keys": "PageDown",
+     "official": "Direct selection: Select next point in shape (Page Down)"
+    }
+   ]
+  },
+  {
+   "group": "Effects",
+   "actions": [
+    {
+     "name": "Last effect",
+     "keys": "Cmd+Slash",
+     "official": "Last effect (Cmd+/)"
+    },
+    {
+     "name": "2nd Last Effect",
+     "keys": "Alt+Cmd+Slash",
+     "official": "2nd Last Effect (Opt+Cmd+/)"
+    },
+    {
+     "name": "Adjust Colors",
+     "keys": "Shift+Cmd+A",
+     "official": "Tonal Control, Adjust Colors (Shift+Cmd+A)"
+    },
+    {
+     "name": "Brightness/Contrast",
+     "keys": "Shift+Cmd+B",
+     "official": "Tonal Control, Brightness/Contrast (Shift+Cmd+B)"
+    },
+    {
+     "name": "Negative",
+     "keys": "Shift+Cmd+I",
+     "official": "Tonal Control, Negative (Shift+Cmd+I)"
+    }
+   ]
+  },
+  {
+   "group": "View",
+   "actions": [
+    {
+     "name": "Zoom in",
+     "keys": "Cmd+Equal",
+     "official": "Zoom in (Cmd++)"
+    },
+    {
+     "name": "Zoom out",
+     "keys": "Cmd+Minus",
+     "official": "Zoom out (Cmd+-)"
+    },
+    {
+     "name": "Zoom to fit",
+     "keys": "Cmd+D0",
+     "official": "Zoom to fit (Cmd+0)"
+    },
+    {
+     "name": "Actual size",
+     "keys": "Alt+Cmd+D0",
+     "official": "Actual size (Opt+Cmd+0)"
+    },
+    {
+     "name": "Show/Hide panels / Hide application UI",
+     "keys": "Tab",
+     "official": "Window: Panels (Tab); Window: Hide application UI (Tab)"
+    },
+    {
+     "name": "Hide panels",
+     "keys": "Shift+Tab",
+     "official": "Hide panels (Shift+Tab)"
+    },
+    {
+     "name": "Tracing paper",
+     "keys": "Cmd+T",
+     "official": "Tracing paper (Cmd+T)"
+    },
+    {
+     "name": "Show/Hide rulers",
+     "keys": "Cmd+R",
+     "official": "Show/Hide rulers (Cmd+R)"
+    },
+    {
+     "name": "Mirror Mode",
+     "keys": "Alt+Cmd+M",
+     "official": "Mirror Mode (Opt+Cmd+M)"
+    },
+    {
+     "name": "Kaleidoscope Mode",
+     "keys": "Cmd+K",
+     "official": "Kaleidoscope Mode (Cmd+K)"
+    },
+    {
+     "name": "Show/Hide guides",
+     "keys": "Cmd+Semicolon",
+     "official": "Show/Hide guides (Cmd+;)"
+    },
+    {
+     "name": "Show/Hide Mirror",
+     "keys": "Shift+Cmd+M",
+     "official": "Symmetry: Show/Hide Mirror (Shift+Cmd+M)"
+    },
+    {
+     "name": "Snap to guides",
+     "keys": "Shift+Cmd+Semicolon",
+     "official": "Snap to guides (Shift+Cmd+;)"
+    },
+    {
+     "name": "Show/Hide grid",
+     "keys": "Cmd+Quote",
+     "official": "Show/Hide grid (Cmd+')"
+    },
+    {
+     "name": "Color management settings",
+     "keys": "Alt+Cmd+K",
+     "official": "Color management settings (Opt+Cmd+K)"
+    },
+    {
+     "name": "Single document view",
+     "keys": "Cmd+M",
+     "official": "Single document view (Cmd+M)"
+    },
+    {
+     "name": "Snap to grid",
+     "keys": "Alt+Cmd+Backslash",
+     "official": "Snap to grid (Opt+Cmd+\\)"
+    },
+    {
+     "name": "Kaleidoscope Planes / Correct colors",
+     "keys": "Shift+Cmd+K",
+     "official": "Canvas: Symmetry: Show/Hide Kaleidoscope Planes (Command+Shift+K); Brush tools: Correct colors (Command+Shift+K)"
+    }
+   ]
+  },
+  {
+   "group": "Panels",
+   "actions": [
+    {
+     "name": "Brush controls panel",
+     "keys": "Cmd+B",
+     "official": "Brush controls panel (General or All) (Cmd+B)"
+    },
+    {
+     "name": "Colors panel",
+     "keys": "Cmd+D1",
+     "official": "Colors (Cmd+1)"
+    },
+    {
+     "name": "Mixer panel",
+     "keys": "Cmd+D2",
+     "official": "Mixer (Cmd+2)"
+    },
+    {
+     "name": "Color sets panel",
+     "keys": "Cmd+D3",
+     "official": "Color sets (Cmd+3)"
+    },
+    {
+     "name": "Layers panel",
+     "keys": "Cmd+D4",
+     "official": "Layers (Cmd+4)"
+    },
+    {
+     "name": "Channels panel",
+     "keys": "Cmd+D5",
+     "official": "Channels (Cmd+5)"
+    },
+    {
+     "name": "Clone source panel",
+     "keys": "Cmd+D6",
+     "official": "Clone source (Cmd+6)"
+    },
+    {
+     "name": "Navigator panel",
+     "keys": "Cmd+D7",
+     "official": "Navigator (Cmd+7)"
+    },
+    {
+     "name": "Patterns panel",
+     "keys": "Cmd+D8",
+     "official": "Patterns (Cmd+8)"
+    },
+    {
+     "name": "Papers panel",
+     "keys": "Cmd+D9",
+     "official": "Papers (Cmd+9)"
+    }
+   ]
+  },
+  {
+   "group": "File",
+   "actions": [
+    {
+     "name": "New",
+     "keys": "Cmd+N",
+     "official": "New (Cmd+N)"
+    },
+    {
+     "name": "Open",
+     "keys": "Cmd+O",
+     "official": "Open (Cmd+O)"
+    },
+    {
+     "name": "Save",
+     "keys": "Cmd+S",
+     "official": "Save (Cmd+S)"
+    },
+    {
+     "name": "Save as",
+     "keys": "Shift+Cmd+S",
+     "official": "Save as (Shift+Cmd+S)"
+    },
+    {
+     "name": "Iterative save",
+     "keys": "Alt+Cmd+S",
+     "official": "Iterative save (Opt+Cmd+S)"
+    },
+    {
+     "name": "Resize canvas",
+     "keys": "Shift+Cmd+R",
+     "official": "Resize canvas (Shift+Cmd+R)"
+    },
+    {
+     "name": "Close",
+     "keys": "Cmd+W",
+     "official": "Close (Cmd+W)"
+    },
+    {
+     "name": "E-mail image",
+     "keys": "Alt+Cmd+E",
+     "official": "E-mail image (Opt+Cmd+E)"
+    },
+    {
+     "name": "Page setup",
+     "keys": "Shift+Cmd+P",
+     "official": "Page setup (Shift+Cmd+P)"
+    },
+    {
+     "name": "Print",
+     "keys": "Cmd+P",
+     "official": "Print (Cmd+P)"
+    },
+    {
+     "name": "Close all windows",
+     "keys": "Shift+Cmd+W",
+     "official": "Close all windows (Shift+Cmd+W)"
+    },
+    {
+     "name": "Next document",
+     "keys": "Ctrl+Tab",
+     "official": "Next document (Ctrl+Tab)"
+    },
+    {
+     "name": "Previous document",
+     "keys": "Ctrl+Shift+Tab",
+     "official": "Previous document (Ctrl+Shift+Tab)"
+    },
+    {
+     "name": "Corel Painter Help",
+     "keys": "F1",
+     "official": "Corel Painter 2022 Help (F1)"
+    },
+    {
+     "name": "Memory info",
+     "keys": "Shift+I",
+     "official": "Memory info (Shift+I)"
+    }
+   ]
+  }
+ ]
 }

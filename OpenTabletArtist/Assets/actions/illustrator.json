@@ -3,10 +3,12 @@
   "bundleIds": [
     "com.adobe.illustrator"
   ],
-  "checked": "2026-12-03",
+  "checked": "2026-12-04",
   "sources": [
     "https://helpx.adobe.com/illustrator/desktop/get-started/preferences-and-settings/default-keyboard-shortcuts-for-illustrator.html (Default keyboard shortcuts for Illustrator, macOS column, updated 13 Nov 2026)",
-    "Team/Tablet App for Mac/Illustrator Defaults.txt (Illustrator 2027 itself: Edit > Keyboard Shortcuts, set Illustrator Defaults, Export Text; every key here checked against it, 3 Dec 2026)"
+    "Team/Tablet App for Mac/Illustrator Defaults.txt (Illustrator 2027 itself: Edit > Keyboard Shortcuts, set Illustrator Defaults, Export Text; every key here checked against it, 3 Dec 2026)",
+    "Team/Tablet App for Mac/Illustrator Defaults.txt (Illustrator itself: Edit > Keyboard Shortcuts, set Illustrator Defaults, Export Text; Tools and every Menu Commands row read 4 Dec 2026)",
+    "https://helpx.adobe.com/illustrator/desktop/get-started/preferences-and-settings/default-keyboard-shortcuts-for-illustrator.html (Default keyboard shortcuts for Illustrator, macOS column, updated 13 Nov 2026; read 4 Dec 2026 from Popular to \"Toggle line composer\")"
   ],
   "groups": [
     {
@@ -30,7 +32,7 @@
         {
           "name": "Paste at Back",
           "keys": "Cmd+B",
-          "official": "Paste at Back (Command + B)"
+          "official": "Paste at Back (Command + B); also Paste in Back (Cmd+B)"
         },
         {
           "name": "Paste in Place",
@@ -41,6 +43,96 @@
           "name": "Transform Again",
           "keys": "Cmd+D",
           "official": "Reapply a transformation to an object (Command + D)"
+        },
+        {
+          "name": "Preferences General",
+          "keys": "Cmd+K",
+          "official": "General (Cmd+K)"
+        },
+        {
+          "name": "Preferences Units",
+          "keys": "Cmd+Comma",
+          "official": "Units (Cmd+,)"
+        },
+        {
+          "name": "Hide Other Apps",
+          "keys": "Alt+Cmd+H",
+          "official": "Hide Others (Opt+Cmd+H)"
+        },
+        {
+          "name": "Cut",
+          "keys": "Cmd+X",
+          "official": "Cut (Cmd+X)"
+        },
+        {
+          "name": "Copy",
+          "keys": "Cmd+C",
+          "official": "Copy (Cmd+C)"
+        },
+        {
+          "name": "Paste",
+          "keys": "Cmd+V",
+          "official": "Paste (Cmd+V)"
+        },
+        {
+          "name": "Paste on All Artboards",
+          "keys": "Shift+Alt+Cmd+V",
+          "official": "Paste on All Artboards (Opt+Shift+Cmd+V)"
+        },
+        {
+          "name": "Paste without Formatting",
+          "keys": "Alt+Cmd+V",
+          "official": "Paste without Formatting (Opt+Cmd+V)"
+        },
+        {
+          "name": "Check Spelling",
+          "keys": "Cmd+I",
+          "official": "Check Spelling (Cmd+I)"
+        },
+        {
+          "name": "Color Settings",
+          "keys": "Shift+Cmd+K",
+          "official": "Color Settings (Shift+Cmd+K)"
+        },
+        {
+          "name": "Keyboard Shortcuts",
+          "keys": "Shift+Alt+Cmd+K",
+          "official": "Keyboard Shortcuts (Opt+Shift+Cmd+K)"
+        },
+        {
+          "name": "Switch Units",
+          "keys": "Shift+Alt+Cmd+U",
+          "official": "Switch Units (Opt+Shift+Cmd+U)"
+        },
+        {
+          "name": "New File (No Dialog)",
+          "keys": "Alt+Cmd+N",
+          "official": "New File (No Dialog) (Opt+Cmd+N)"
+        },
+        {
+          "name": "Navigate to Next Document",
+          "keys": "Cmd+Grave",
+          "official": "Navigate to Next Document (Cmd+`)"
+        },
+        {
+          "name": "Navigate to Previous Document",
+          "keys": "Shift+Cmd+Grave",
+          "official": "Navigate to Previous Document (Shift+Cmd+`)"
+        },
+        {
+          "name": "Navigate to Next Document Group",
+          "keys": "Alt+Cmd+Grave",
+          "official": "Navigate to Next Document Group (Opt+Cmd+`)"
+        },
+        {
+          "name": "Navigate to Previous Document Group",
+          "keys": "Shift+Alt+Cmd+Grave",
+          "official": "Navigate to Previous Document Group (Opt+Shift+Cmd+`)"
+        },
+        {
+          "name": "Delete Selection",
+          "keys": "Backspace",
+          "official": "Delete selected width points (Delete); Edit > Clear"
         }
       ]
     },
@@ -191,6 +283,76 @@
           "name": "Zoom Tool",
           "keys": "Z",
           "official": "Zoom tool (Z)"
+        },
+        {
+          "name": "Magic Wand Tool",
+          "keys": "Y",
+          "official": "Magic Wand (Y)"
+        },
+        {
+          "name": "Lasso Tool",
+          "keys": "Q",
+          "official": "Lasso (Q)"
+        },
+        {
+          "name": "Symbol Sprayer Tool",
+          "keys": "Shift+S",
+          "official": "Symbol Sprayer (Shift+S)"
+        },
+        {
+          "name": "Column Graph Tool",
+          "keys": "J",
+          "official": "Column Graph (J)"
+        },
+        {
+          "name": "Slice Tool",
+          "keys": "Shift+K",
+          "official": "Slice (Shift+K)"
+        },
+        {
+          "name": "Perspective Grid Tool",
+          "keys": "Shift+P",
+          "official": "Perspective Grid (Shift+P)"
+        },
+        {
+          "name": "Perspective Selection Tool",
+          "keys": "Shift+V",
+          "official": "Perspective Selection (Shift+V)"
+        },
+        {
+          "name": "Touch Type Tool",
+          "keys": "Shift+T",
+          "official": "Touch Type (Shift+T)"
+        },
+        {
+          "name": "Mesh Tool",
+          "keys": "U",
+          "official": "Mesh (U)"
+        },
+        {
+          "name": "Live Paint Bucket Tool",
+          "keys": "K",
+          "official": "Live Paint Bucket (K)"
+        },
+        {
+          "name": "Live Paint Selection Tool",
+          "keys": "Shift+L",
+          "official": "Live Paint Selection (Shift+L)"
+        },
+        {
+          "name": "Warp Tool",
+          "keys": "Shift+R",
+          "official": "Warp (Shift+R)"
+        },
+        {
+          "name": "Blend Tool",
+          "keys": "W",
+          "official": "Blend (W)"
+        },
+        {
+          "name": "Lasso Crosshair Pointer",
+          "keys": "CapsLock",
+          "official": "Change Lasso tool pointer to a crosshair (Caps Lock)"
         }
       ]
     },
@@ -200,12 +362,12 @@
         {
           "name": "Decrease Brush Size",
           "keys": "LeftBracket",
-          "official": "Decrease the Blob Brush ([)"
+          "official": "Decrease the Blob Brush ([); also Decrease Diameter ([)"
         },
         {
           "name": "Increase Brush Size",
           "keys": "RightBracket",
-          "official": "Increase the Blob Brush size (])"
+          "official": "Increase the Blob Brush size (]); also Increase Diameter (])"
         },
         {
           "name": "Toggle Fill / Stroke",
@@ -221,6 +383,31 @@
           "name": "Swap Fill and Stroke",
           "keys": "Shift+X",
           "official": "Swap the fill and stroke (Shift + X)"
+        },
+        {
+          "name": "Fill with Color",
+          "keys": "Comma",
+          "official": "Color (,)"
+        },
+        {
+          "name": "Fill with Gradient",
+          "keys": "Period",
+          "official": "Gradient (.)"
+        },
+        {
+          "name": "Fill with None",
+          "keys": "Slash",
+          "official": "None (/)"
+        },
+        {
+          "name": "Symbolism Increase Intensity",
+          "keys": "Shift+RightBracket",
+          "official": "Symbolism Tools - Increase Intensity (Shift+})"
+        },
+        {
+          "name": "Symbolism Decrease Intensity",
+          "keys": "Shift+LeftBracket",
+          "official": "Symbolism Tools - Decrease Intensity (Shift+{)"
         }
       ]
     },
@@ -260,7 +447,7 @@
         {
           "name": "Bring to Front",
           "keys": "Shift+Cmd+RightBracket",
-          "official": "Bring the selection to the front (Shift + Command + ])"
+          "official": "Bring the selection to the front (Shift + Command + ]); also Kern Looser (Shift+Cmd+])"
         },
         {
           "name": "Bring Forward",
@@ -275,7 +462,7 @@
         {
           "name": "Send to Back",
           "keys": "Shift+Cmd+LeftBracket",
-          "official": "Send the selection to the back (Shift + Command + [)"
+          "official": "Send the selection to the back (Shift + Command + [); also Kern Tighter (Shift+Cmd+[)"
         },
         {
           "name": "Join",
@@ -286,6 +473,161 @@
           "name": "Make Compound Path",
           "keys": "Cmd+D8",
           "official": "Create a compound path (Command + 8)"
+        },
+        {
+          "name": "Transform Move",
+          "keys": "Shift+Cmd+M",
+          "official": "Move (Shift+Cmd+M); also Em Space (Shift+Cmd+M)"
+        },
+        {
+          "name": "Ungroup All",
+          "keys": "Shift+Alt+G",
+          "official": "Ungroup All (Opt+Shift+G)"
+        },
+        {
+          "name": "Average",
+          "keys": "Alt+Cmd+J",
+          "official": "Average (Opt+Cmd+J)"
+        },
+        {
+          "name": "Blend Make",
+          "keys": "Alt+Cmd+B",
+          "official": "Make (Opt+Cmd+B)"
+        },
+        {
+          "name": "Blend Release",
+          "keys": "Shift+Alt+Cmd+B",
+          "official": "Release (Opt+Shift+Cmd+B)"
+        },
+        {
+          "name": "Envelope Make with Warp",
+          "keys": "Shift+Alt+Cmd+W",
+          "official": "Make with Warp (Opt+Shift+Cmd+W)"
+        },
+        {
+          "name": "Envelope Make with Mesh",
+          "keys": "Alt+Cmd+M",
+          "official": "Make with Mesh (Opt+Cmd+M)"
+        },
+        {
+          "name": "Envelope Make with Top Object",
+          "keys": "Alt+Cmd+C",
+          "official": "Make with Top Object (Opt+Cmd+C)"
+        },
+        {
+          "name": "Live Paint Make",
+          "keys": "Alt+Cmd+X",
+          "official": "Make (Opt+Cmd+X)"
+        },
+        {
+          "name": "Clipping Mask Make",
+          "keys": "Cmd+D7",
+          "official": "Make (Cmd+7)"
+        },
+        {
+          "name": "Clipping Mask Release",
+          "keys": "Alt+Cmd+D7",
+          "official": "Release (Opt+Cmd+7)"
+        },
+        {
+          "name": "Compound Path Release",
+          "keys": "Shift+Alt+Cmd+D8",
+          "official": "Release (Opt+Shift+Cmd+8)"
+        },
+        {
+          "name": "Apply Last Effect",
+          "keys": "Shift+Cmd+E",
+          "official": "Apply Last Effect (Shift+Cmd+E)"
+        },
+        {
+          "name": "Last Effect",
+          "keys": "Shift+Alt+Cmd+E",
+          "official": "Last Effect (Opt+Shift+Cmd+E)"
+        },
+        {
+          "name": "Lock Others",
+          "keys": "Shift+Alt+Cmd+D2",
+          "official": "Lock Others (Opt+Shift+Cmd+2)"
+        },
+        {
+          "name": "Hide Others (artwork)",
+          "keys": "Shift+Alt+Cmd+D3",
+          "official": "Hide Others (Opt+Shift+Cmd+3)"
+        },
+        {
+          "name": "Repeat Pathfinder",
+          "keys": "Cmd+D4",
+          "official": "Repeat Pathfinder (Cmd+4)"
+        },
+        {
+          "name": "Average & Join",
+          "keys": "Shift+Alt+Cmd+J",
+          "official": "Average & Join (Opt+Shift+Cmd+J); also Create a corner or smooth join (Shift + Command + Option + J)"
+        },
+        {
+          "name": "Nudge Up",
+          "keys": "Up",
+          "official": "Move the selection by the keyboard increment value (Up Arrow); in type: move up one line"
+        },
+        {
+          "name": "Nudge Down",
+          "keys": "Down",
+          "official": "Move the selection by the keyboard increment value (Down Arrow); in type: move down one line"
+        },
+        {
+          "name": "Nudge Left",
+          "keys": "Left",
+          "official": "Move the selection by the keyboard increment value (Left Arrow); in type: move one character left"
+        },
+        {
+          "name": "Nudge Right",
+          "keys": "Right",
+          "official": "Move the selection by the keyboard increment value (Right Arrow); in type: move one character right"
+        },
+        {
+          "name": "Nudge Up x10",
+          "keys": "Shift+Up",
+          "official": "Move the selection by 10x the keyboard increment value (Shift + Up Arrow)"
+        },
+        {
+          "name": "Nudge Down x10",
+          "keys": "Shift+Down",
+          "official": "Move the selection by 10x the keyboard increment value (Shift + Down Arrow)"
+        },
+        {
+          "name": "Nudge Left x10",
+          "keys": "Shift+Left",
+          "official": "Move the selection by 10x the keyboard increment value (Shift + Left Arrow)"
+        },
+        {
+          "name": "Nudge Right x10",
+          "keys": "Shift+Right",
+          "official": "Move the selection by 10x the keyboard increment value (Shift + Right Arrow)"
+        },
+        {
+          "name": "Edit Pattern",
+          "keys": "Shift+Cmd+F8",
+          "official": "Edit a pattern (Shift + Command + F8)"
+        },
+        {
+          "name": "Perspective Plane Left",
+          "keys": "D1",
+          "official": "Switch the active perspective plane: left (1, with the Perspective Selection tool)"
+        },
+        {
+          "name": "Perspective Plane Horizontal",
+          "keys": "D2",
+          "official": "Switch the active perspective plane: horizontal (2, with the Perspective Selection tool)"
+        },
+        {
+          "name": "Perspective Plane Right",
+          "keys": "D3",
+          "official": "Switch the active perspective plane: right (3, with the Perspective Selection tool)"
+        },
+        {
+          "name": "Perspective No Active Grid",
+          "keys": "D4",
+          "official": "Switch the active perspective plane: no active grid (4, with the Perspective Selection tool)"
         }
       ]
     },
@@ -306,6 +648,21 @@
           "name": "Reselect",
           "keys": "Cmd+D6",
           "official": "Reselect all artwork (Command + 6)"
+        },
+        {
+          "name": "All on Active Artboard",
+          "keys": "Alt+Cmd+A",
+          "official": "All on Active Artboard (Opt+Cmd+A)"
+        },
+        {
+          "name": "Next Object Above",
+          "keys": "Alt+Cmd+RightBracket",
+          "official": "Next Object Above (Opt+Cmd+])"
+        },
+        {
+          "name": "Next Object Below",
+          "keys": "Alt+Cmd+LeftBracket",
+          "official": "Next Object Below (Opt+Cmd+[)"
         }
       ]
     },
@@ -340,7 +697,7 @@
         {
           "name": "Outline / Preview",
           "keys": "Cmd+Y",
-          "official": "Toggle between Outline and GPU Preview (Command + Y)"
+          "official": "Toggle between Outline and GPU Preview (Command + Y); also Preview (Cmd+Y)"
         },
         {
           "name": "Smart Guides",
@@ -356,6 +713,131 @@
           "name": "Show / Hide Panels",
           "keys": "Tab",
           "official": "Show/Hide All Palettes (Tab)"
+        },
+        {
+          "name": "Show/Hide All But Toolbox",
+          "keys": "Shift+Tab",
+          "official": "Show/Hide All But Toolbox (Shift+Tab)"
+        },
+        {
+          "name": "Toggle Drawing Mode",
+          "keys": "Shift+D",
+          "official": "Toggle Drawing Mode (Shift+D)"
+        },
+        {
+          "name": "Presentation Mode",
+          "keys": "Shift+F",
+          "official": "Presentation Mode (Shift+F)"
+        },
+        {
+          "name": "GPU Preview",
+          "keys": "Cmd+E",
+          "official": "GPU Preview (Cmd+E)"
+        },
+        {
+          "name": "Overprint Preview",
+          "keys": "Shift+Alt+Cmd+Y",
+          "official": "Overprint Preview (Opt+Shift+Cmd+Y)"
+        },
+        {
+          "name": "Pixel Preview",
+          "keys": "Alt+Cmd+Y",
+          "official": "Pixel Preview (Opt+Cmd+Y)"
+        },
+        {
+          "name": "Fit Artboard in Window",
+          "keys": "Cmd+D0",
+          "official": "Fit Artboard in Window (Cmd+0)"
+        },
+        {
+          "name": "Reset Rotate View",
+          "keys": "Shift+Cmd+D1",
+          "official": "Reset Rotate View (Shift+Cmd+1)"
+        },
+        {
+          "name": "Hide Bounding Box",
+          "keys": "Shift+Cmd+B",
+          "official": "Hide Bounding Box (Shift+Cmd+B); also Bold (Shift+Cmd+b)"
+        },
+        {
+          "name": "Show Transparency Grid",
+          "keys": "Shift+Cmd+D",
+          "official": "Show Transparency Grid (Shift+Cmd+D)"
+        },
+        {
+          "name": "Hide Gradient Annotator",
+          "keys": "Alt+Cmd+G",
+          "official": "Hide Gradient Annotator (Opt+Cmd+G)"
+        },
+        {
+          "name": "Hide Edges",
+          "keys": "Cmd+H",
+          "official": "Hide Edges (Cmd+H)"
+        },
+        {
+          "name": "Show Perspective Grid",
+          "keys": "Shift+Cmd+I",
+          "official": "Show Grid (Shift+Cmd+I); also Italic (Shift+Cmd+i)"
+        },
+        {
+          "name": "Hide Artboards",
+          "keys": "Shift+Cmd+H",
+          "official": "Hide Artboards (Shift+Cmd+H)"
+        },
+        {
+          "name": "Show Template",
+          "keys": "Shift+Cmd+W",
+          "official": "Show Template (Shift+Cmd+W)"
+        },
+        {
+          "name": "Show Rulers",
+          "keys": "Cmd+R",
+          "official": "Show Rulers (Cmd+R)"
+        },
+        {
+          "name": "Change to Artboard Rulers",
+          "keys": "Alt+Cmd+R",
+          "official": "Change to Artboard Rulers (Opt+Cmd+R)"
+        },
+        {
+          "name": "Show Text Threads",
+          "keys": "Shift+Cmd+Y",
+          "official": "Show Text Threads (Shift+Cmd+Y)"
+        },
+        {
+          "name": "Lock Guides",
+          "keys": "Alt+Cmd+Semicolon",
+          "official": "Lock Guides (Opt+Cmd+;)"
+        },
+        {
+          "name": "Make Guides",
+          "keys": "Cmd+D5",
+          "official": "Make Guides (Cmd+5)"
+        },
+        {
+          "name": "Release Guides",
+          "keys": "Alt+Cmd+D5",
+          "official": "Release Guides (Opt+Cmd+5)"
+        },
+        {
+          "name": "Show Grid",
+          "keys": "Cmd+Quote",
+          "official": "Show Grid (Cmd+')"
+        },
+        {
+          "name": "Snap to Grid",
+          "keys": "Shift+Cmd+Quote",
+          "official": "Snap to Grid (Shift+Cmd+')"
+        },
+        {
+          "name": "Snap to Point",
+          "keys": "Alt+Cmd+Quote",
+          "official": "Snap to Point (Opt+Cmd+')"
+        },
+        {
+          "name": "Exit Artboard / Full Screen (Esc)",
+          "keys": "Escape",
+          "official": "Exit Artboard tool (Esc); Exit Full Screen mode (Esc); Deselect a width point (Esc)"
         }
       ]
     },
@@ -371,6 +853,371 @@
           "name": "Save As...",
           "keys": "Shift+Cmd+S",
           "official": "Open the Save As dialog box (Shift + Command + S)"
+        },
+        {
+          "name": "New",
+          "keys": "Cmd+N",
+          "official": "New (Cmd+N)"
+        },
+        {
+          "name": "New from Template",
+          "keys": "Shift+Cmd+N",
+          "official": "New from Template (Shift+Cmd+N); also En Space (Shift+Cmd+N)"
+        },
+        {
+          "name": "Open",
+          "keys": "Cmd+O",
+          "official": "Open (Cmd+O)"
+        },
+        {
+          "name": "Browse in Bridge",
+          "keys": "Alt+Cmd+O",
+          "official": "Browse in Bridge (Opt+Cmd+O)"
+        },
+        {
+          "name": "Close",
+          "keys": "Cmd+W",
+          "official": "Close (Cmd+W)"
+        },
+        {
+          "name": "Close All",
+          "keys": "Alt+Cmd+W",
+          "official": "Close All (Opt+Cmd+W)"
+        },
+        {
+          "name": "Save a Copy",
+          "keys": "Alt+Cmd+S",
+          "official": "Save a Copy (Opt+Cmd+S)"
+        },
+        {
+          "name": "Place",
+          "keys": "Shift+Cmd+P",
+          "official": "Place (Shift+Cmd+P)"
+        },
+        {
+          "name": "Export for Screens",
+          "keys": "Alt+Cmd+E",
+          "official": "Export for Screens (Opt+Cmd+E)"
+        },
+        {
+          "name": "Save for Web (Legacy)",
+          "keys": "Shift+Alt+Cmd+S",
+          "official": "Save for Web (Legacy) (Opt+Shift+Cmd+S)"
+        },
+        {
+          "name": "Other Script",
+          "keys": "Cmd+F12",
+          "official": "Other Script (Cmd+F12); also Save the document as script files (Command + F12)"
+        },
+        {
+          "name": "Document Setup",
+          "keys": "Alt+Cmd+P",
+          "official": "Document Setup (Opt+Cmd+P)"
+        },
+        {
+          "name": "File Info",
+          "keys": "Shift+Alt+Cmd+I",
+          "official": "File Info (Opt+Shift+Cmd+I)"
+        },
+        {
+          "name": "Print",
+          "keys": "Cmd+P",
+          "official": "Print (Cmd+P)"
+        },
+        {
+          "name": "Package",
+          "keys": "Shift+Alt+Cmd+P",
+          "official": "Package the document (Option + Shift + Command + P)"
+        }
+      ]
+    },
+    {
+      "group": "Type",
+      "actions": [
+        {
+          "name": "Create Outlines",
+          "keys": "Shift+Cmd+O",
+          "official": "Create Outlines (Shift+Cmd+O)"
+        },
+        {
+          "name": "Discretionary Hyphen",
+          "keys": "Shift+Cmd+Minus",
+          "official": "Discretionary Hyphen (Shift+Cmd+-)"
+        },
+        {
+          "name": "Thin Space",
+          "keys": "Shift+Alt+Cmd+M",
+          "official": "Thin Space (Opt+Shift+Cmd+M); also Highlight Font (Secondary) (Opt+Shift+Cmd+M)"
+        },
+        {
+          "name": "Show Hidden Characters",
+          "keys": "Alt+Cmd+I",
+          "official": "Show Hidden Characters (Opt+Cmd+I)"
+        },
+        {
+          "name": "Point Size Up",
+          "keys": "Shift+Cmd+Period",
+          "official": "Point Size Up (Shift+Cmd+.)"
+        },
+        {
+          "name": "Point Size Down",
+          "keys": "Shift+Cmd+Comma",
+          "official": "Point Size Down (Shift+Cmd+,)"
+        },
+        {
+          "name": "Font Size Step Up",
+          "keys": "Shift+Alt+Cmd+Period",
+          "official": "Font Size Step Up (Opt+Shift+Cmd+.)"
+        },
+        {
+          "name": "Font Size Step Down",
+          "keys": "Shift+Alt+Cmd+Comma",
+          "official": "Font Size Step Down (Opt+Shift+Cmd+,)"
+        },
+        {
+          "name": "Tracking",
+          "keys": "Alt+Cmd+K",
+          "official": "Tracking (Opt+Cmd+K)"
+        },
+        {
+          "name": "Clear Tracking",
+          "keys": "Alt+Cmd+Q",
+          "official": "Clear Tracking (Opt+Cmd+Q)"
+        },
+        {
+          "name": "Spacing",
+          "keys": "Shift+Alt+Cmd+O",
+          "official": "Spacing (Opt+Shift+Cmd+O)"
+        },
+        {
+          "name": "Uniform Type",
+          "keys": "Shift+Cmd+X",
+          "official": "Uniform Type (Shift+Cmd+X)"
+        },
+        {
+          "name": "Highlight Font",
+          "keys": "Shift+Alt+Cmd+F",
+          "official": "Highlight Font (Opt+Shift+Cmd+F)"
+        },
+        {
+          "name": "Left Align Text",
+          "keys": "Shift+Cmd+L",
+          "official": "Left Align Text (Shift+Cmd+L)"
+        },
+        {
+          "name": "Center Text",
+          "keys": "Shift+Cmd+C",
+          "official": "Center Text (Shift+Cmd+C)"
+        },
+        {
+          "name": "Right Align Text",
+          "keys": "Shift+Cmd+R",
+          "official": "Right Align Text (Shift+Cmd+R)"
+        },
+        {
+          "name": "Justify Text Left",
+          "keys": "Shift+Cmd+J",
+          "official": "Justify Text Left (Shift+Cmd+J)"
+        },
+        {
+          "name": "Justify All Lines",
+          "keys": "Shift+Cmd+F",
+          "official": "Justify All Lines (Shift+Cmd+F)"
+        },
+        {
+          "name": "Toggle Auto Hyphenation",
+          "keys": "Shift+Alt+Cmd+H",
+          "official": "Toggle Auto Hyphenation (Opt+Shift+Cmd+H)"
+        },
+        {
+          "name": "Toggle Line Composer",
+          "keys": "Shift+Alt+Cmd+C",
+          "official": "Toggle Line Composer (Opt+Shift+Cmd+C)"
+        },
+        {
+          "name": "Subscript",
+          "keys": "Shift+Alt+Cmd+Equal",
+          "official": "Subscript (Opt+Shift+Cmd+=)"
+        },
+        {
+          "name": "Superscript",
+          "keys": "Shift+Cmd+Equal",
+          "official": "Superscript (Shift+Cmd+=)"
+        },
+        {
+          "name": "Underline",
+          "keys": "Shift+Cmd+U",
+          "official": "Underline (Shift+Cmd+u)"
+        },
+        {
+          "name": "Type: Next Word",
+          "keys": "Cmd+Right",
+          "official": "Move one word to the right (Command + Right Arrow)"
+        },
+        {
+          "name": "Type: Previous Word",
+          "keys": "Cmd+Left",
+          "official": "Move one word to the left (Command + Left Arrow)"
+        },
+        {
+          "name": "Type: Previous Paragraph",
+          "keys": "Cmd+Up",
+          "official": "Move up one paragraph (Command + Up Arrow)"
+        },
+        {
+          "name": "Type: Next Paragraph",
+          "keys": "Cmd+Down",
+          "official": "Move down one paragraph (Command + Down Arrow)"
+        },
+        {
+          "name": "Type: Select Next Word",
+          "keys": "Shift+Cmd+Right",
+          "official": "Select one word to the right (Shift + Command + Right Arrow)"
+        },
+        {
+          "name": "Type: Select Previous Word",
+          "keys": "Shift+Cmd+Left",
+          "official": "Select one word to the left (Shift + Command + Left Arrow)"
+        },
+        {
+          "name": "Type: Select Paragraph Before",
+          "keys": "Shift+Cmd+Up",
+          "official": "Select one paragraph before (Shift + Command + Up Arrow)"
+        },
+        {
+          "name": "Type: Select Paragraph After",
+          "keys": "Shift+Cmd+Down",
+          "official": "Select one paragraph after (Shift + Command + Down Arrow)"
+        }
+      ]
+    },
+    {
+      "group": "Window",
+      "actions": [
+        {
+          "name": "Minimize Window",
+          "keys": "Cmd+M",
+          "official": "Minimize Window (Cmd+M)"
+        },
+        {
+          "name": "Align Panel",
+          "keys": "Shift+F7",
+          "official": "Align (Shift+F7)"
+        },
+        {
+          "name": "Appearance Panel",
+          "keys": "Shift+F6",
+          "official": "Appearance (Shift+F6)"
+        },
+        {
+          "name": "Attributes Panel",
+          "keys": "Cmd+F11",
+          "official": "Attributes (Cmd+F11)"
+        },
+        {
+          "name": "Brushes Panel",
+          "keys": "F5",
+          "official": "Brushes (F5)"
+        },
+        {
+          "name": "Color Panel",
+          "keys": "F6",
+          "official": "Color (F6)"
+        },
+        {
+          "name": "Color Guide Panel",
+          "keys": "Shift+F3",
+          "official": "Color Guide (Shift+F3)"
+        },
+        {
+          "name": "Gradient Panel",
+          "keys": "Cmd+F9",
+          "official": "Gradient (Cmd+F9)"
+        },
+        {
+          "name": "Graphic Styles Panel",
+          "keys": "Shift+F5",
+          "official": "Graphic Styles (Shift+F5)"
+        },
+        {
+          "name": "Info Panel",
+          "keys": "Cmd+F8",
+          "official": "Info (Cmd+F8)"
+        },
+        {
+          "name": "Layers Panel",
+          "keys": "F7",
+          "official": "Layers (F7)"
+        },
+        {
+          "name": "Stroke Panel",
+          "keys": "Cmd+F10",
+          "official": "Stroke (Cmd+F10)"
+        },
+        {
+          "name": "Symbols Panel",
+          "keys": "Shift+Cmd+F11",
+          "official": "Symbols (Shift+Cmd+F11)"
+        },
+        {
+          "name": "Transform Panel",
+          "keys": "Shift+F8",
+          "official": "Transform (Shift+F8)"
+        },
+        {
+          "name": "Transparency Panel",
+          "keys": "Shift+Cmd+F10",
+          "official": "Transparency (Shift+Cmd+F10)"
+        },
+        {
+          "name": "Character Panel",
+          "keys": "Cmd+T",
+          "official": "Character (Cmd+T)"
+        },
+        {
+          "name": "OpenType Panel",
+          "keys": "Shift+Alt+Cmd+T",
+          "official": "OpenType (Opt+Shift+Cmd+T)"
+        },
+        {
+          "name": "Paragraph Panel",
+          "keys": "Alt+Cmd+T",
+          "official": "Paragraph (Opt+Cmd+T)"
+        },
+        {
+          "name": "Tabs Panel",
+          "keys": "Shift+Cmd+T",
+          "official": "Tabs (Shift+Cmd+T)"
+        },
+        {
+          "name": "Illustrator Help",
+          "keys": "F1",
+          "official": "Illustrator Help (F1)"
+        },
+        {
+          "name": "New Symbol",
+          "keys": "F8",
+          "official": "New Symbol (F8)"
+        },
+        {
+          "name": "Add New Fill",
+          "keys": "Cmd+Slash",
+          "official": "Add New Fill (Cmd+/)"
+        },
+        {
+          "name": "Add New Stroke",
+          "keys": "Alt+Cmd+Slash",
+          "official": "Add New Stroke (Opt+Cmd+/)"
+        },
+        {
+          "name": "New Layer",
+          "keys": "Cmd+L",
+          "official": "New Layer (Cmd+L)"
+        },
+        {
+          "name": "New Layer with Dialog",
+          "keys": "Alt+Cmd+L",
+          "official": "New Layer with Dialog (Opt+Cmd+L)"
         }
       ]
     }

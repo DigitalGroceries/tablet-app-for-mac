@@ -6,7 +6,8 @@
   "checked": "2026-12-04",
   "sources": [
     "https://help.autodesk.com/view/MAYAUL/2026/ENU/?guid=GUID-30CACC9D-8FBE-4B85-8A8F-C5ADF32DDD4E (Autodesk Maya 2026 Help, All Maya Hotkeys; on macOS Ctrl stays Control, Alt is Option, and \"Ctrl (or Cmd)\" rows also work with Command; read 4 Dec 2026)",
-    "Team/Tablet App for Mac/Maya Defaults/SOURCE.md"
+    "Team/Tablet App for Mac/Maya Defaults/SOURCE.md",
+    "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-KeyboardShortcuts/files/GUID-30CACC9D-8FBE-4B85-8A8F-C5ADF32DDD4E.htm (same All Maya Hotkeys page, static copy; macOS: Alt = Option, Ctrl = Control, Windows key = Command; only rows written \"Ctrl (or Command)\" use Cmd; read 4 Dec 2026)"
   ],
   "groups": [
     {
@@ -71,6 +72,36 @@
           "name": "Unparent",
           "keys": "Shift+P",
           "official": "Unparent (Shift+P)"
+        },
+        {
+          "name": "Hotbox style",
+          "keys": "Alt+M",
+          "official": "Set the default hotbox style (Opt+M)"
+        },
+        {
+          "name": "Repeat command at mouse",
+          "keys": "Shift+G",
+          "official": "Repeat the command at the mouse position (Shift+G)"
+        },
+        {
+          "name": "Nudge selection up",
+          "keys": "Alt+Up",
+          "official": "Move the selection up one pixel (Opt+Up Arrow)"
+        },
+        {
+          "name": "Nudge selection down",
+          "keys": "Alt+Down",
+          "official": "Move the selection down one pixel (Opt+Down Arrow)"
+        },
+        {
+          "name": "Nudge selection left",
+          "keys": "Alt+Left",
+          "official": "Move the selection left one pixel (Opt+Left Arrow)"
+        },
+        {
+          "name": "Nudge selection right",
+          "keys": "Alt+Right",
+          "official": "Move the selection right one pixel (Opt+Right Arrow)"
         }
       ]
     },
@@ -156,6 +187,21 @@
           "name": "Multi-Cut Tool",
           "keys": "Ctrl+Shift+X",
           "official": "Multi-Cut Tool (Ctrl+Shift+X)"
+        },
+        {
+          "name": "Universal manipulator",
+          "keys": "Ctrl+T",
+          "official": "Show universal manipulator (Ctrl+T)"
+        },
+        {
+          "name": "In-View Editor next value",
+          "keys": "Tab",
+          "official": "Cycle forward through In-View Editor values (Tab)"
+        },
+        {
+          "name": "In-View Editor previous value",
+          "keys": "Shift+Tab",
+          "official": "Cycle backward through In-View Editor values (Shift+Tab)"
         }
       ]
     },
@@ -211,6 +257,101 @@
           "name": "Go to Min Frame",
           "keys": "Alt+Shift+V",
           "official": "Go to Min Frame (Opt+Shift+V)"
+        },
+        {
+          "name": "Insert keys on curves",
+          "keys": "Alt+I",
+          "official": "Insert keys at the Current Time Indicator (Opt+I)"
+        },
+        {
+          "name": "Insert rotation key",
+          "keys": "Ctrl+Shift+E",
+          "official": "Insert a rotation key (Ctrl+Shift+E)"
+        },
+        {
+          "name": "Insert scale key",
+          "keys": "Ctrl+Shift+R",
+          "official": "Insert a scale key (Ctrl+Shift+R)"
+        },
+        {
+          "name": "Insert translation key",
+          "keys": "Ctrl+Shift+W",
+          "official": "Insert a translation key (Ctrl+Shift+W)"
+        },
+        {
+          "name": "Multicolor Feedback",
+          "keys": "Alt+J",
+          "official": "Toggle Multicolor Feedback (Opt+J)"
+        },
+        {
+          "name": "NURBS curve visibility",
+          "keys": "Alt+D1",
+          "official": "Toggle NURBS curve visibility (Opt+1)"
+        },
+        {
+          "name": "Polygon mesh visibility",
+          "keys": "Alt+D2",
+          "official": "Toggle polygon mesh visibility (Opt+2)"
+        },
+        {
+          "name": "Image plane visibility",
+          "keys": "Alt+D4",
+          "official": "Toggle image plane visibility (Opt+4)"
+        },
+        {
+          "name": "Wireframe/shaded toggle",
+          "keys": "Alt+D5",
+          "official": "Switch between wireframe and shaded view (Opt+5)"
+        },
+        {
+          "name": "Create Bookmark",
+          "keys": "Alt+T",
+          "official": "Open the Create Bookmark window (Opt+T)"
+        },
+        {
+          "name": "Unnamed bookmark",
+          "keys": "Alt+Shift+T",
+          "official": "Create an unnamed bookmark (Opt+Shift+T)"
+        },
+        {
+          "name": "Frame bookmark playback range",
+          "keys": "Shift+Backslash",
+          "official": "Frame the current bookmark as the playback range (|)"
+        },
+        {
+          "name": "Range Slider previous bookmark",
+          "keys": "Shift+Semicolon",
+          "official": "Set the Range Slider to the previous bookmark (:)"
+        },
+        {
+          "name": "Range Slider next bookmark",
+          "keys": "Shift+Quote",
+          "official": "Set the Range Slider to the next bookmark (\")"
+        },
+        {
+          "name": "Reset playback range",
+          "keys": "Alt+Backslash",
+          "official": "Reset the playback range to the animation range (Opt+\\)"
+        },
+        {
+          "name": "Step bookmark forward",
+          "keys": "Quote",
+          "official": "Step bookmark selection forward (')"
+        },
+        {
+          "name": "Step bookmark backward",
+          "keys": "Semicolon",
+          "official": "Step bookmark selection backward (;)"
+        },
+        {
+          "name": "Select next key (Graph Editor)",
+          "keys": "Ctrl+Alt+Period",
+          "official": "Select the next key in the Graph Editor (Ctrl+Opt+.)"
+        },
+        {
+          "name": "Select previous key (Graph Editor)",
+          "keys": "Ctrl+Alt+Comma",
+          "official": "Select the previous key in the Graph Editor (Ctrl+Opt+,)"
         }
       ]
     },
@@ -248,9 +389,19 @@
           "official": "Flood (Opt+F)"
         },
         {
-          "name": "Show Wireframe",
+          "name": "Show Wireframe / Rig display mode",
           "keys": "Alt+A",
-          "official": "Show Wireframe (Opt+A)"
+          "official": "Show Wireframe (Opt+A) / Cycle rig display mode (Opt+A)"
+        },
+        {
+          "name": "Color feedback",
+          "keys": "Alt+C",
+          "official": "Turn color feedback on or off (Opt+C)"
+        },
+        {
+          "name": "Reflection",
+          "keys": "Alt+R",
+          "official": "Turn reflection on or off (Opt+R)"
         }
       ]
     },
@@ -318,19 +469,19 @@
           "official": "Use All Lights (7)"
         },
         {
-          "name": "Smooth mesh off",
+          "name": "Smooth mesh off / Rough quality",
           "keys": "D1",
-          "official": "Smooth mesh off (1)"
+          "official": "Smooth mesh off (1) / Rough quality display (1)"
         },
         {
-          "name": "Smooth mesh cage",
+          "name": "Smooth mesh cage / Medium quality",
           "keys": "D2",
-          "official": "Smooth mesh cage (2)"
+          "official": "Smooth mesh cage (2) / Medium quality display (2)"
         },
         {
-          "name": "Smooth mesh preview",
+          "name": "Smooth mesh preview / Smooth quality",
           "keys": "D3",
-          "official": "Smooth mesh preview (3)"
+          "official": "Smooth mesh preview (3) / Smooth quality display (3)"
         },
         {
           "name": "Hide Selection",
@@ -348,14 +499,64 @@
           "official": "Hide Unselected (Opt+H)"
         },
         {
-          "name": "Isolate Select",
+          "name": "Isolate Select / Cycle joints/controls",
           "keys": "Ctrl+D1",
-          "official": "Isolate Select (Ctrl+1)"
+          "official": "Isolate Select (Ctrl+1) / Cycle visibility among joints, controls and character (Ctrl+1)"
         },
         {
           "name": "Background color",
           "keys": "Alt+B",
           "official": "Background color (Opt+B)"
+        },
+        {
+          "name": "Show Last Hidden",
+          "keys": "Ctrl+Shift+H",
+          "official": "Show the last hidden objects (Ctrl+Shift+H)"
+        },
+        {
+          "name": "Default quality",
+          "keys": "D0",
+          "official": "Default quality display (0)"
+        },
+        {
+          "name": "2D Pan/Zoom on/off",
+          "keys": "Backslash",
+          "official": "Enable or disable 2D Pan/Zoom (\\)"
+        },
+        {
+          "name": "Main menu bar",
+          "keys": "Ctrl+M",
+          "official": "Show or hide the main menu bar (Ctrl+M)"
+        },
+        {
+          "name": "Panel menu bar",
+          "keys": "Shift+M",
+          "official": "Show or hide the panel menu bar (Shift+M)"
+        },
+        {
+          "name": "Panel toolbar",
+          "keys": "Ctrl+Shift+M",
+          "official": "Show or hide the panel toolbar (Ctrl+Shift+M)"
+        },
+        {
+          "name": "Attribute Editor / Channel Box",
+          "keys": "Ctrl+A",
+          "official": "Toggle Attribute Editor and Channel Box (Ctrl+A)"
+        },
+        {
+          "name": "Previous layout",
+          "keys": "Shift+LeftBracket",
+          "official": "Show the previous layout (Shift+{)"
+        },
+        {
+          "name": "Next layout",
+          "keys": "Shift+RightBracket",
+          "official": "Show the next layout (Shift+})"
+        },
+        {
+          "name": "Maya Help",
+          "keys": "F1",
+          "official": "Open Maya Help (F1)"
         }
       ]
     },
@@ -401,6 +602,141 @@
           "name": "Rendering menu set",
           "keys": "F6",
           "official": "Rendering menu set (F6)"
+        },
+        {
+          "name": "Create Reference",
+          "keys": "Ctrl+R",
+          "official": "Create file reference (Ctrl+R)"
+        }
+      ]
+    },
+    {
+      "group": "Select",
+      "actions": [
+        {
+          "name": "Next intermediate object",
+          "keys": "Ctrl+I",
+          "official": "Select the next intermediate object (Ctrl+I)"
+        },
+        {
+          "name": "Select vertex faces",
+          "keys": "Alt+F9",
+          "official": "Select vertex faces (Opt+F9)"
+        },
+        {
+          "name": "Shrink polygon selection",
+          "keys": "Shift+Comma",
+          "official": "Shrink the polygon selection region (<)"
+        },
+        {
+          "name": "Grow polygon selection",
+          "keys": "Shift+Period",
+          "official": "Grow the polygon selection region (>)"
+        },
+        {
+          "name": "Convert to vertices",
+          "keys": "Ctrl+F9",
+          "official": "Convert polygon selection to vertices (Ctrl+F9)"
+        },
+        {
+          "name": "Convert to edges",
+          "keys": "Ctrl+F10",
+          "official": "Convert polygon selection to edges (Ctrl+F10)"
+        },
+        {
+          "name": "Convert to faces",
+          "keys": "Ctrl+F11",
+          "official": "Convert polygon selection to faces (Ctrl+F11)"
+        },
+        {
+          "name": "Convert to UVs",
+          "keys": "Ctrl+F12",
+          "official": "Convert polygon selection to UVs (Ctrl+F12)"
+        },
+        {
+          "name": "Pick walk up",
+          "keys": "Up",
+          "official": "Pick Walk up (Up Arrow)"
+        },
+        {
+          "name": "Pick walk down",
+          "keys": "Down",
+          "official": "Pick Walk down (Down Arrow)"
+        },
+        {
+          "name": "Pick walk left",
+          "keys": "Left",
+          "official": "Pick Walk left (Left Arrow)"
+        },
+        {
+          "name": "Pick walk right",
+          "keys": "Right",
+          "official": "Pick Walk right (Right Arrow)"
+        }
+      ]
+    },
+    {
+      "group": "Render",
+      "actions": [
+        {
+          "name": "Next rendered image",
+          "keys": "Ctrl+Left",
+          "official": "Show the next rendered image in the Render View (Ctrl+Left Arrow)"
+        },
+        {
+          "name": "Previous rendered image",
+          "keys": "Ctrl+Right",
+          "official": "Show the previous rendered image in the Render View (Ctrl+Right Arrow)"
+        },
+        {
+          "name": "Color Chooser",
+          "keys": "Ctrl+P",
+          "official": "Open the Color Chooser (Ctrl+P)"
+        }
+      ]
+    },
+    {
+      "group": "Modeling",
+      "actions": [
+        {
+          "name": "Subdiv Proxy",
+          "keys": "Ctrl+Grave",
+          "official": "Set display to Subdiv Proxy (Ctrl+`)"
+        },
+        {
+          "name": "Subdiv Proxy options",
+          "keys": "Ctrl+Shift+Grave",
+          "official": "Open the Subdiv Proxy options (Ctrl+Shift+`)"
+        },
+        {
+          "name": "Proxy / smooth toggle",
+          "keys": "Grave",
+          "official": "Toggle between original proxy and smoothed mesh (`)"
+        },
+        {
+          "name": "Show proxy and smooth mesh",
+          "keys": "Shift+Grave",
+          "official": "Show both original proxy and smoothed mesh (~)"
+        },
+        {
+          "name": "Convert to subdiv",
+          "keys": "Alt+Grave",
+          "official": "Convert NURBS or polygons to subdiv (Opt+`)"
+        },
+        {
+          "name": "Convert to subdiv options",
+          "keys": "Alt+Shift+Grave",
+          "official": "Options for converting to subdiv (Opt+Shift+~)"
+        },
+        {
+          "name": "Increase division levels",
+          "keys": "PageUp",
+          "official": "Increase division levels (Page Up)"
+        },
+        {
+          "name": "Decrease division levels",
+          "keys": "PageDown",
+          "official": "Decrease division levels (Page Down)"
         }
       ]
     }
