@@ -28,6 +28,10 @@ concurrency:
 
 jobs:
   build-test:
+    # Digital Groceries, 4 Dec 2026: "If you can run anything on the Mac here then do it here instead on github. Always."
+    # So GitHub's own machines run only when started by hand (workflow_dispatch), as the backup for when the team's Mac
+    # (mac-local below) is asleep or off; every push is checked on that Mac alone.
+    if: github.event_name == 'workflow_dispatch'
     # Windows is the shipping platform. The Linux lane guards against Windows-only assumptions creeping
     # back in (hardcoded '\' / '.exe' paths, unguarded P/Invoke, CA1416). The macOS lane is the actual
     # target platform for the port — it builds the daemon + app + tests on macOS as each phase lands (#140).
@@ -194,8 +198,8 @@ jobs:
   # simple and faster!"; Grok's review agreed with the fence): the same Mac checks on the owner's own Mac, through GitHub's runner
   # program under a separate standard Mac user (Team/Tools/mac-runner/install-tablet-checks.sh). Only our own pushes run here:
   # a proposal from outside the team never does (pull_request isn't listed below, and GitHub holds every outside contributor's
-  # workflow until one of us approves it, a setting switched on 3 Dec). GitHub's own Mac (build-test above) still runs as the
-  # backup for when this Mac is asleep or off; either Mac job passing is a green Mac check (release step 11).
+  # workflow until one of us approves it, a setting switched on 3 Dec). GitHub's own Mac and Linux (build-test above) run only when
+  # started by hand, as the backup for when this Mac is asleep or off (Digital Groceries, 4 Dec 2026).
   mac-local:
     if: github.event_name == 'push' && github.repository == 'DigitalGroceries/tablet-app-for-mac'
     runs-on: [ self-hosted, macOS, ARM64, tabletci ]

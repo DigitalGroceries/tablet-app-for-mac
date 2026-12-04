@@ -13,7 +13,9 @@ on:
 
 jobs:
   signed:
-    runs-on: ubuntu-latest
+    # Digital Groceries, 4 Dec 2026: "If you can run anything on the Mac here then do it here instead on github. Always."
+    # Our own pushes are checked on the team's Mac; a pull request (possibly from outside the team) stays on GitHub's machine.
+    runs-on: ${{ github.event_name == 'push' && github.repository == 'DigitalGroceries/tablet-app-for-mac' && fromJSON('["self-hosted","macOS","ARM64","tabletci"]') || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,7 +32,7 @@ jobs:
           elif [ -n "${BEFORE:-}" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then RANGE="$BEFORE..$AFTER"
           else RANGE="$AFTER~1..$AFTER"; fi
           echo "Checking $RANGE"
-          RULE_TS=$(date -u -d '2026-11-19T14:45:00Z' +%s)
+          RULE_TS=1795099500   # 2026-11-19 14:45:00 UTC (a fixed number: macOS and Linux date differ)
           bad=0
           for c in $(git rev-list --no-merges "$RANGE"); do
             ts=$(git show -s --format=%ct "$c")
