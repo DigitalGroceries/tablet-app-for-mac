@@ -1,0 +1,52 @@
+name: Strip AI signatures
+
+# Automatically remove AI signature lines from issues, pull requests,
+# reviews, and discussions. Runs on the team's Mac, not on GitHub's machines.
+# Does not check out pull-request code.
+
+on:
+  pull_request_target:
+    types: [opened, edited, reopened]
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created, edited]
+  pull_request_review:
+    types: [submitted, edited]
+  pull_request_review_comment:
+    types: [created, edited]
+  discussion:
+    types: [created, edited]
+  discussion_comment:
+    types: [created, edited]
+
+permissions:
+  pull-requests: write
+  issues: write
+  discussions: write
+  contents: read
+
+concurrency:
+  group: strip-ai-${{ github.event_name }}-${{ github.event.issue.number || github.event.pull_request.number || github.event.discussion.number || github.event.comment.id || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  strip:
+    runs-on: [ self-hosted, macOS, ARM64, tabletci ]
+    timeout-minutes: 10
+    steps:
+      - name: Remove AI signature lines
+        working-directory: ${{ runner.temp }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          SCRIPT="${RUNNER_TEMP}/strip-ai-signatures.py"
+          API_ROOT="${GITHUB_API_URL:-https://api.github.com}"
+          curl -sS -f -L \
+            -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+            -H "Accept: application/vnd.github.raw" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            -o "${SCRIPT}" \
+            "${API_ROOT}/repos/${GITHUB_REPOSITORY}/contents/.github/scripts/strip-ai-signatures.py?ref=${GITHUB_SHA}"
+          python3 "${SCRIPT}"
