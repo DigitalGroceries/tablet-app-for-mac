@@ -213,6 +213,30 @@ jobs:
           submodules: recursive
           clean: true
 
+      - name: Reject AI co-author trailers in new commit messages
+        env:
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys
+          pat = re.compile(r"(?im)^Co-Authored-By:\s*(Claude|Devin|Grok|ChatGPT|Copilot|Cursor|an?\s+AI)\b")
+          event = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
+          commits = event.get("commits") or []
+          bad = []
+          for c in commits:
+              msg = c.get("message") or ""
+              if pat.search(msg):
+                  sha = (c.get("id") or "")[:12]
+                  subject = (msg.splitlines() or [""])[0]
+                  bad.append(f"{sha} {subject}")
+          if bad:
+              print("These new commits name an AI in a Co-Authored-By line:")
+              print("\n".join(bad))
+              print("Remove the Co-Authored-By line and push again.")
+              sys.exit(1)
+          print(f"Checked {len(commits)} new commit message(s); no AI Co-Authored-By lines.")
+          PY
+
       - name: Set up .NET (daemon targets net8.0, app targets net10.0)
         uses: actions/setup-dotnet@v6
         with:
