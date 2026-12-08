@@ -7,6 +7,7 @@
  "sources": [
   "https://support.apple.com/guide/logicpro/lgcp02bf31b6/mac (Key commands for Global Commands in Logic Pro for Mac, U.S. default preset)",
   "https://support.apple.com/guide/logicpro/lgcp1dbd67ab/mac (Undo and redo edits in Logic Pro for Mac)",
+  "https://support.apple.com/guide/logicpro/lgcp665bbccc/mac (Logic Pro for Mac key commands, Various windows: Undo History = Control-Option-Command-Z; read 2026-12-08. Older guides gave Option-Z and Option-Command-Z)",
   "https://support.apple.com/guide/logicpro/lgcpc79f5bcd/mac (Zoom tracks in Logic Pro: Zoom Focused Track, Control-Z)",
   "https://support.apple.com/guide/logicpro/lgcp02bf31b6/mac (Logic Pro User Guide for Mac: Key commands for Global Commands, U.S. default preset)",
   "https://support.apple.com/guide/logicpro/lgcp3bc760d6/mac (Key commands for Global Control Surfaces Commands)",
@@ -771,9 +772,9 @@
      "official": "Edit > Redo"
     },
     {
-     "name": "Undo History",
+     "name": "Toggle Individual Track Zoom",
      "keys": "Alt+Cmd+Z",
-     "official": "Edit > Undo History; Main Window Tracks: Toggle Individual Track Zoom (Opt+Cmd+Z)"
+     "official": "Main Window Tracks: Toggle Individual Track Zoom (Opt+Cmd+Z); the current guide gives Undo History Ctrl+Opt+Cmd+Z"
     },
     {
      "name": "Save",
@@ -851,9 +852,9 @@
      "official": "Global Commands: Sustain inserted notes (-); Various Windows: Decrease Last Clicked Parameter by 1 (-)"
     },
     {
-     "name": "Undo History (window)",
+     "name": "Undo History",
      "keys": "Ctrl+Alt+Cmd+Z",
-     "official": "Undo History (Ctrl+Opt+Cmd+Z)"
+     "official": "Edit > Undo History; key commands, Various windows: Undo History (Ctrl+Opt+Cmd+Z)"
     },
     {
      "name": "Cut",
