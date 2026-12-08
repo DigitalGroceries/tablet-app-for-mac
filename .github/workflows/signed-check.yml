@@ -47,3 +47,32 @@ jobs:
           done
           [ "$bad" = 0 ] && echo "All new commits are signed as DigitalGroceries with no AI agent line."
           exit $bad
+      - name: Check the app's changes file has a new line (team rule 6.10)
+        # Digital Groceries, 8 Dec 2026: "Every application we develop needs to have a dedicated "app name-changes.md"" and
+        # "the team doesn't rely on someone remembering". A push that changes the app must add a line to TABLET-APP-CHANGES.md.
+        if: github.ref != 'refs/heads/gh-pages' && !startsWith(github.ref, 'refs/heads/dependabot/') && github.actor != 'dependabot[bot]'
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          if [ -n "${BASE:-}" ]; then RANGE="$BASE..$HEAD"
+          elif [ -n "${BEFORE:-}" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then RANGE="$BEFORE..$AFTER"
+          else RANGE="$AFTER~1..$AFTER"; fi
+          RULE_TS=1796724540   # 2026-12-08 10:09:00 UTC, when the rule was given; older commits are not checked
+          new=0
+          for c in $(git rev-list --no-merges "$RANGE"); do
+            [ "$(git show -s --format=%ct "$c")" -ge "$RULE_TS" ] && new=1
+          done
+          [ "$new" = 1 ] || { echo "No commits after the rule in $RANGE."; exit 0; }
+          app=$(git diff --name-only "$RANGE" | grep -Ev '^(site/|docs/|shots/|TABLET-APP-CHANGES\.md$|README\.md$|AGENTS\.md$|NOTICE$|LICENSE$)' || true)
+          [ -n "$app" ] || { echo "No app files changed in $RANGE."; exit 0; }
+          added=$(git diff --numstat "$RANGE" -- TABLET-APP-CHANGES.md | awk '{s+=$1} END {print s+0}')
+          if [ "$added" -lt 1 ]; then
+            echo "::error::App files changed in $RANGE but TABLET-APP-CHANGES.md has no new line (team rule 6.10). Changed:"
+            echo "$app" | head -20
+            exit 1
+          fi
+          echo "TABLET-APP-CHANGES.md has $added new line(s) for the app changes in $RANGE."
