@@ -16,4 +16,4 @@ One row per change, newest at the bottom, times in UTC:
 ## Changes (newest at the bottom)
 | When (UTC) | Who | Version / branch | What changed | Why |
 |---|---|---|---|---|
-| 2026-12-08 11:30 | Claude (Tablet App chat) | claude/v34 | This file started; signed-check now also fails a push that changes the app without a new line here; temporary disk-image probe workflow (dmg-probe.yml, 4 Dec) removed. | TEAM-RULES 6.10 (8 Dec); probe done, see TASKS #313 |
+| 2026-12-08 11:16 | Claude (Tablet App chat) | claude/v34 | This file started; signed-check now also fails a push that changes the app without a new line here; temporary disk-image probe workflow (dmg-probe.yml, 4 Dec) removed. | TEAM-RULES 6.10 (8 Dec); probe done, see TASKS #313 |
