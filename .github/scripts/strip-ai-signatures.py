@@ -35,13 +35,13 @@ GROK_LINE = re.compile(
         | Co-Authored-By:\s*Grok\b.*
         | Signed[- ]off[- ]by:\s*Grok\b.*
         | This\s+(?:comment|PR|issue|message|request|response|commit)\s+(?:was\s+)?(?:generated|written|created|authored)\s+by\s+Grok\b.*
-        | (?:\[AI\s+Generated\]\s*)?Grok\s*\(AI\s+team\)\s+for\s+Zak\.?
+        | (?:\[AI\s+Generated\]\s*)?Grok\s*\(AI\s+team\)(?:\s+for\s+[\w .'-]{1,40}?)?\.?
     )\s*(?:_?\*?)*\s*$
 """
 )
 
 TRAILING_GROK_TAG = re.compile(
-    r"""(?ix)\s*\[AI\s+Generated\]\s*Grok\s*\(AI\s+team\)\s+for\s+Zak\.?\s*$"""
+    r"""(?ix)\s*\[AI\s+Generated\]\s*Grok\s*\(AI\s+team\)(?:\s+for\s+[\w .'-]{1,40}?)?\.?\s*$"""
 )
 
 GENERIC_AI_LINE = re.compile(
@@ -551,7 +551,7 @@ def self_test() -> int:
         ),
         (
             "devin session and desktop and requested-by",
-            "Looks good.\n\n---\nLink to Devin run: https://app.devin.ai/sessions/xyz\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/xyz\nRequested by: @Zak4Peace\n",
+            "Looks good.\n\n---\nLink to Devin run: https://app.devin.ai/sessions/xyz\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/xyz\nRequested by: @someone\n",
             "Looks good.\n",
         ),
         (
@@ -566,12 +566,12 @@ def self_test() -> int:
         ),
         (
             "grok footer line",
-            "Here is the plan.\n\n[AI Generated] Grok (AI team) for Zak.\n",
+            "Here is the plan.\n\n[AI Generated] Grok (AI team) for Digital Groceries.\n",
             "Here is the plan.\n",
         ),
         (
             "trailing grok tag",
-            "Here is the plan. [AI Generated] Grok (AI team) for Zak.\n",
+            "Here is the plan. [AI Generated] Grok (AI team) for Digital Groceries.\n",
             "Here is the plan.\n",
         ),
         (
