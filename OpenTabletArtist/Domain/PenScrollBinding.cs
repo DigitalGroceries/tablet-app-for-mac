@@ -85,16 +85,32 @@ public static class PenScrollBinding
             {
                 var filter = AuxKeyBinding.NewStore(FilterTypeName);
                 filter.Enable = true;
+                PenScrollBinding.SyncRotation(filter, profile);
                 profile.Filters.Add(filter);
                 return true;
             }
             foreach (var f in existing.Where(f => !f.Enable)) { f.Enable = true; changed = true; }
             foreach (var extra in existing.Skip(1)) { profile.Filters.Remove(extra); changed = true; }
+            changed |= PenScrollBinding.SyncRotation(existing[0], profile);
         }
         else
         {
             foreach (var f in existing) { profile.Filters.Remove(f); changed = true; }
         }
         return changed;
+    }
+
+    /// <summary>V34 (Japanese user's report, 9 Dec 2026, Rotation 270°): the pen scroll and pen zoom filters get the
+    /// Mapping page's rotation, so moving the pen up on a turned tablet scrolls up. Returns true if it changed.</summary>
+    internal static bool SyncRotation(PluginSettingStore filter, Profile profile)
+    {
+        float rotation = profile.AbsoluteModeSettings?.Tablet?.Rotation ?? 0f;
+        rotation = ((rotation % 360f) + 360f) % 360f;
+        filter.Settings ??= new System.Collections.ObjectModel.ObservableCollection<PluginSetting>();
+        var setting = filter.Settings.FirstOrDefault(x => x.Property == "Rotation");
+        if (setting == null) { filter.Settings.Add(new PluginSetting("Rotation", rotation)); return true; }
+        if (setting.HasValue && Math.Abs(setting.GetValue<float>() - rotation) < 0.001f) return false;
+        setting.SetValue(rotation);
+        return true;
     }
 }

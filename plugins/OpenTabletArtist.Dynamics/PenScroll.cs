@@ -107,6 +107,10 @@ public class PenScrollFilter : IPositionedPipelineElement<IDeviceReport>
 
     [TabletReference] public TabletReference? Tablet { get; set; }
 
+    /// <summary>V34: the Mapping page's rotation (degrees), written by the app, so the scroll follows a turned tablet.</summary>
+    [Property("Rotation"), DefaultPropertyValue(0f), ToolTip("The tablet's rotation on the Mapping page, in degrees (set by the app).")]
+    public float Rotation { get; set; }
+
     // Before the output mode, so positions are raw tablet units (same meaning in absolute and relative mode)
     // and a held position keeps the cursor still in both.
     public PipelinePosition Position => PipelinePosition.PreTransform;
@@ -172,7 +176,7 @@ public class PenScrollFilter : IPositionedPipelineElement<IDeviceReport>
             }
             if (_moving)
             {
-                var deltaMm = (pos - _last) * mm;
+                var deltaMm = PenScrollMath.FollowRotation((pos - _last) * mm, Rotation);   // V34: follows the Mapping rotation
                 var (v, h) = PenScrollMath.Step(deltaMm, active.Speed, PenScrollMath.ParseAxes(active.Direction),
                     active.Invert, ref _remainder);
                 active.Send(v, h);

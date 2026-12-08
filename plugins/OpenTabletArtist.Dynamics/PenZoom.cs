@@ -95,6 +95,10 @@ public class PenZoomFilter : IPositionedPipelineElement<IDeviceReport>
     public PenZoomFilter() => Interlocked.Exchange(ref _constructed, 1);
 
     [TabletReference] public TabletReference? Tablet { get; set; }
+
+    /// <summary>V34: the Mapping page's rotation (degrees), written by the app, so the scroll follows a turned tablet.</summary>
+    [Property("Rotation"), DefaultPropertyValue(0f), ToolTip("The tablet's rotation on the Mapping page, in degrees (set by the app).")]
+    public float Rotation { get; set; }
     public PipelinePosition Position => PipelinePosition.PreTransform;
     public event Action<IDeviceReport>? Emit;
 
@@ -154,7 +158,7 @@ public class PenZoomFilter : IPositionedPipelineElement<IDeviceReport>
             }
             if (_moving)
             {
-                var deltaMm = (pos - _last) * mm;
+                var deltaMm = PenScrollMath.FollowRotation((pos - _last) * mm, Rotation);   // V34: follows the Mapping rotation
                 // Reuse pen-scroll maths (page-follow = invert false). For zoom: pen tip up (negative Y)
                 // should zoom in → MacScroll wants positive for zoom in → negate vertical.
                 var axes = active.IsPanZoom ? PenScrollAxes.Both : PenScrollAxes.Vertical;

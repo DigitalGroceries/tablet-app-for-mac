@@ -106,6 +106,47 @@ public class PenScrollTests
         Assert.Contains(other, p.Filters);
     }
 
+    /// <summary>V34 (Japanese user's report, 9 Dec 2026): with the tablet turned to 270° on the Mapping page, a pen move
+    /// up the turned tablet must scroll up, not sideways. The move is turned the way OTD turns the cursor.</summary>
+    [Theory]
+    [InlineData(0f)]
+    [InlineData(90f)]
+    [InlineData(180f)]
+    [InlineData(270f)]
+    public void Scroll_follows_the_Mapping_rotation(float rotation)
+    {
+        // Where the cursor goes for a tablet move, by OTD's own absolute transform (rotation part only).
+        static Vector2 Cursor(Vector2 d, float r) => Vector2.TransformNormal(d, Matrix3x2.CreateRotation((float)(-r * System.Math.PI / 180)));
+        foreach (var move in new[] { new Vector2(10, 0), new Vector2(0, 10), new Vector2(-4, 7) })
+        {
+            var turned = PenScrollMath.FollowRotation(move, rotation);
+            var cursor = Cursor(move, rotation);
+            Assert.Equal(cursor.X, turned.X, 3);
+            Assert.Equal(cursor.Y, turned.Y, 3);
+        }
+        // 270°: a move along the tablet's long side (raw X) is an up-down move for the user, so it scrolls vertically.
+        if (rotation == 270f)
+        {
+            var r = PenScrollMath.FollowRotation(new Vector2(10, 0), rotation);
+            Assert.True(System.Math.Abs(r.Y) > 9.9f && System.Math.Abs(r.X) < 0.01f);
+        }
+    }
+
+    [Fact]
+    public void Filter_gets_the_Mapping_rotation_and_follows_changes()
+    {
+        var p = ProfileWithPenButtons();
+        p.AbsoluteModeSettings = new AbsoluteModeSettings { Display = new AreaSettings(), Tablet = new AreaSettings { Rotation = 270f } };
+        p.BindingSettings.PenButtons[1] = PenScrollBinding.Make();
+        Assert.True(PenScrollBinding.SyncFilter(p));
+        var filter = Assert.Single(p.Filters, f => f?.Path == PenScrollBinding.FilterTypeName)!;
+        Assert.Equal(270f, filter.Settings.Single(s => s.Property == "Rotation").GetValue<float>());
+        Assert.False(PenScrollBinding.SyncFilter(p));   // unchanged: nothing to write
+        p.AbsoluteModeSettings.Tablet.Rotation = 0f;
+        Assert.True(PenScrollBinding.SyncFilter(p));
+        Assert.Equal(0f, filter.Settings.Single(s => s.Property == "Rotation").GetValue<float>());
+    }
+
     [Fact]
     public void Filter_FollowsExpressKeysToo()
     {

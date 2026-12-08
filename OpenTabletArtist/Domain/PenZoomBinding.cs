@@ -83,11 +83,13 @@ public static class PenZoomBinding
             {
                 var filter = AuxKeyBinding.NewStore(FilterTypeName);
                 filter.Enable = true;
+                PenScrollBinding.SyncRotation(filter, profile);
                 profile.Filters.Add(filter);
                 return true;
             }
             foreach (var f in existing.Where(f => !f.Enable)) { f.Enable = true; changed = true; }
             foreach (var extra in existing.Skip(1)) { profile.Filters.Remove(extra); changed = true; }
+            changed |= PenScrollBinding.SyncRotation(existing[0], profile);
         }
         else
         {

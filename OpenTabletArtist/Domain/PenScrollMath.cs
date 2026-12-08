@@ -43,6 +43,16 @@ public static class PenScrollMath
     public static PenScrollAxes ParseAxes(string? value) =>
         Enum.TryParse<PenScrollAxes>(value, true, out var a) ? a : PenScrollAxes.Both;
 
+
+    /// <summary>V34 (Japanese user's report, 9 Dec 2026: tablet turned to 270° on the Mapping page, and "Move pen to scroll"
+    /// scrolled sideways for an up-down pen move): the pen's movement on the tablet turned the same way the Mapping rotation
+    /// turns the cursor (OpenTabletDriver: CreateRotation(-rotation)), so up on the turned tablet scrolls up.</summary>
+    public static Vector2 FollowRotation(Vector2 delta, float rotationDegrees)
+    {
+        float r = ((rotationDegrees % 360f) + 360f) % 360f;
+        if (r == 0f) return delta;
+        return Vector2.TransformNormal(delta, Matrix3x2.CreateRotation((float)(-r * Math.PI / 180)));
+    }
     /// <summary>
     /// The whole scroll amounts to send for a pen movement of <paramref name="deltaMm"/>, carrying the
     /// fractional rest in <paramref name="remainder"/> so slow movement and low speeds still scroll.
