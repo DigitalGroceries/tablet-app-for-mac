@@ -1,0 +1,50 @@
+name: dmg-check
+
+# 8 Dec 2026 (TASKS #313): the release disk image is made on the team's Mac by scripts/pack-macos-dmg.sh (team rule 7.16).
+# This runs that script on the Mac with a small stand-in app whenever the script changes, and checks the image it makes:
+# compressed (UDZO), HFS+, with the app, the Applications link and the Finder layout, and the app's signature intact.
+
+on:
+  push:
+    paths: [scripts/pack-macos-dmg.sh, .github/workflows/dmg-check.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dmg:
+    runs-on: ${{ github.repository == 'DigitalGroceries/tablet-app-for-mac' && fromJSON('["self-hosted","macOS","ARM64","tabletci"]') || 'macos-latest' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make a stand-in stage and run the script
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/dmgcheck"; rm -rf "$W"; mkdir -p "$W/stage"
+          APP="$W/stage/Tablet App for Mac.app"
+          mkdir -p "$APP/Contents/MacOS"
+          cp /bin/echo "$APP/Contents/MacOS/Tablet App for Mac"
+          printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' \
+            '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">' \
+            '<plist version="1.0"><dict><key>CFBundleIdentifier</key><string>com.example.dmgcheck</string>' \
+            '<key>CFBundleExecutable</key><string>Tablet App for Mac</string><key>CFBundleShortVersionString</key><string>0</string></dict></plist>' \
+            > "$APP/Contents/Info.plist"
+          codesign --force --sign - "$APP"
+          ln -s /Applications "$W/stage/Applications"
+          printf "stand-in Finder layout" > "$W/stage/.DS_Store"   # the real one needs the ds_store package
+          bash scripts/pack-macos-dmg.sh "$W/stage" "$W/out.dmg"
+          echo "== image info"
+          hdiutil imageinfo "$W/out.dmg" | grep -E "^Format:|Apple_HFS|partition-hint" | head -5
+          hdiutil imageinfo "$W/out.dmg" | grep -q "^Format: UDZO" || { echo "::error::not a UDZO image"; exit 1; }
+          hdiutil imageinfo "$W/out.dmg" | grep -q "Apple_HFS" || { echo "::error::not HFS+"; exit 1; }
+          mkdir -p "$W/m"
+          hdiutil attach -quiet -nobrowse -noautoopen -readonly -mountpoint "$W/m" "$W/out.dmg"
+          trap 'hdiutil detach -quiet "$W/m" 2>/dev/null || true' EXIT
+          ls -la "$W/m"
+          [ "$(readlink "$W/m/Applications")" = /Applications ] || { echo "::error::Applications link missing"; exit 1; }
+          cmp "$W/stage/.DS_Store" "$W/m/.DS_Store" || { echo "::error::Finder layout differs"; exit 1; }
+          codesign --verify --deep --strict "$W/m/Tablet App for Mac.app"
+          diskutil info "$W/m" | grep -E "Volume Name|File System Personality"
+          diskutil info "$W/m" | grep -q "Tablet App for Mac" || { echo "::error::wrong volume name"; exit 1; }
+          echo "dmg-check passed"
