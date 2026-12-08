@@ -893,6 +893,7 @@
   "keymap.touch_nothing": "Nothing came through from touch.",
   "keymap.touch_title": "Touch",
   "keymap.touch_works": "Touch works.",
+  "keymap.turned": "Rotation is set to 180°, so your tablet is drawn turned round, with the keys on the right. Hold your tablet the same way, or set Rotation back to None first.",
   "keymap.again": "Start again",
   "keymap.back": "Back",
   "keymap.save": "Save",

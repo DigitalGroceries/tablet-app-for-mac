@@ -893,6 +893,7 @@
   "keymap.touch_nothing": "没有收到触控信号。",
   "keymap.touch_title": "触控",
   "keymap.touch_works": "触控工作正常。",
+  "keymap.turned": "旋转已设为 180°，所以数位板画成了倒转的样子，按键在右侧。请按同样方向摆放数位板，或先把旋转改回“无”。",
   "keymap.again": "重新开始",
   "keymap.back": "返回",
   "keymap.save": "保存",

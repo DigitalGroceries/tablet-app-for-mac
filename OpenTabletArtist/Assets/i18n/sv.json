@@ -893,6 +893,7 @@
   "keymap.touch_nothing": "Inget kom från pekfunktionen.",
   "keymap.touch_title": "Pekfunktion",
   "keymap.touch_works": "Pekfunktionen fungerar.",
+  "keymap.turned": "Rotation är inställd på 180°, så din ritplatta visas uppochnedvänd, med knapparna till höger. Håll din ritplatta på samma sätt, eller ställ först tillbaka Rotation till Ingen.",
   "keymap.again": "Börja om",
   "keymap.back": "Tillbaka",
   "keymap.save": "Spara",

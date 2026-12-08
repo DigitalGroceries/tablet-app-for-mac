@@ -67,6 +67,7 @@ public sealed partial class KeyMappingViewModel : ObservableObject
     {
         Controls = (controls ?? Array.Empty<ControlCheck>()).ToList();
         _keyCount = Math.Max(0, keyCount);
+        TabletTurned = flipped;
         if (layout is { Proven: true } proven && proven.KeyCount == _keyCount)
         {
             // A proven layout: the places are the tablet's own keys, in the tablet's own order, whichever way it is
@@ -147,6 +148,18 @@ public sealed partial class KeyMappingViewModel : ObservableObject
 
     /// <summary>A proven layout with the tablet turned round: the sheet draws it turned half round.</summary>
     public bool DrawTurned { get; }
+
+    /// <summary>V34 (Digital Groceries 8 Dec 2026: "The whole picture should be flipped or rotated when a rotation is chosen.
+    /// Otherwise the user will get confused."): Rotation is 180°, so the sheet draws the whole tablet turned round (its
+    /// drawing area on the left, the keys on the right) and says so, and the keys are pressed as the turned tablet
+    /// holds them. On 4 Dec a run made with Rotation 180° and the tablet in its normal place saved the keys reversed.</summary>
+    public bool TabletTurned { get; }
+
+    /// <summary>The line the sheet shows while <see cref="TabletTurned"/>; empty otherwise.</summary>
+    public string TurnedNote => TabletTurned
+        ? T("keymap.turned", "Rotation is set to 180°, so your tablet is drawn turned round, with the keys on the right. "
+            + "Hold your tablet the same way, or set Rotation back to None first.")
+        : "";
 
     /// <summary>"Key 3 of 8".</summary>
     [ObservableProperty] private string _stepText = "";

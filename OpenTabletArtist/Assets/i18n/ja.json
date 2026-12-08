@@ -893,6 +893,7 @@
   "keymap.touch_nothing": "タッチから何も届きませんでした。",
   "keymap.touch_title": "タッチ",
   "keymap.touch_works": "タッチは動作しています。",
+  "keymap.turned": "回転が180°に設定されているため、タブレットは逆向き（ボタンが右側）に描かれています。タブレットも同じ向きに置くか、先に回転を「なし」に戻してください。",
   "keymap.again": "最初からやり直す",
   "keymap.back": "戻る",
   "keymap.save": "保存",

@@ -893,6 +893,7 @@
   "keymap.touch_nothing": "No ha llegado nada de la función táctil.",
   "keymap.touch_title": "Táctil",
   "keymap.touch_works": "La función táctil funciona.",
+  "keymap.turned": "La Rotación está en 180°, por eso tu tableta aparece girada, con los botones a la derecha. Coloca tu tableta igual, o primero vuelve a poner la Rotación en Ninguna.",
   "keymap.again": "Empezar de nuevo",
   "keymap.back": "Atrás",
   "keymap.save": "Guardar",

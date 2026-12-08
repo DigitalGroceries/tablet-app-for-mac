@@ -296,6 +296,29 @@ public class KeyMappingSheetTests
         sheet.Close();
     }
 
+    /// <summary>V34 (Digital Groceries 8 Dec 2026: "The whole picture should be flipped or rotated when a rotation is
+    /// chosen. Otherwise the user will get confused."): the whole tablet is drawn, its drawing area beside the keys; with
+    /// Rotation 180° the drawing area comes first (left of the keys) and a line says why it is drawn turned.</summary>
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void The_whole_tablet_is_drawn_and_turned_with_the_rotation(bool turned)
+    {
+        var vm = new KeyMappingViewModel(6, null, turned, KeyLayouts.For("Wacom PTK-440", 6));
+        var sheet = new KeyMappingDialog(vm);
+        sheet.Show();
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.True(sheet.DrawingArea.IsVisible);
+        var whole = Assert.IsType<StackPanel>(sheet.DrawingArea.Parent);
+        Assert.Equal(turned ? 0 : 1, whole.Children.IndexOf(sheet.DrawingArea));
+        Assert.Equal(turned ? 1 : 0, whole.Children.IndexOf(sheet.KeysDrawing));
+        Assert.Equal(turned, sheet.TurnedNote.IsVisible);
+        if (turned) Assert.StartsWith("Rotation is set to 180°", sheet.TurnedNote.Text);
+        Assert.True(sheet.DrawingArea.Bounds.Width > 0);
+        sheet.Close();
+    }
+
     [AvaloniaFact]
     public async Task Save_hands_back_the_mapping_and_Dont_save_hands_back_nothing()
     {

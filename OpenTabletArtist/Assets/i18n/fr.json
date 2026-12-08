@@ -893,6 +893,7 @@
   "keymap.touch_nothing": "Rien n'est arrivé de la fonction tactile.",
   "keymap.touch_title": "Tactile",
   "keymap.touch_works": "Le tactile fonctionne.",
+  "keymap.turned": "La Rotation est réglée sur 180°, votre tablette est donc dessinée à l'envers, avec les boutons à droite. Tenez votre tablette de la même façon, ou remettez d'abord la Rotation sur Aucune.",
   "keymap.again": "Recommencer",
   "keymap.back": "Retour",
   "keymap.save": "Enregistrer",

@@ -893,6 +893,7 @@
   "keymap.touch_nothing": "Nada chegou do toque.",
   "keymap.touch_title": "Toque",
   "keymap.touch_works": "O toque funciona.",
+  "keymap.turned": "A Rotação está em 180°, por isso sua mesa digitalizadora aparece virada, com os botões à direita. Posicione sua mesa digitalizadora do mesmo jeito ou volte a Rotação para Nenhuma primeiro.",
   "keymap.again": "Começar de novo",
   "keymap.back": "Voltar",
   "keymap.save": "Salvar",

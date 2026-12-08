@@ -893,6 +893,7 @@
   "keymap.touch_nothing": "Non è arrivato nulla dal tocco.",
   "keymap.touch_title": "Tocco",
   "keymap.touch_works": "Il tocco funziona.",
+  "keymap.turned": "La Rotazione è impostata su 180°, quindi la tavoletta è disegnata girata, con i pulsanti a destra. Tieni la tavoletta nello stesso modo, oppure riporta prima la Rotazione su Nessuna.",
   "keymap.again": "Ricomincia",
   "keymap.back": "Indietro",
   "keymap.save": "Salva",

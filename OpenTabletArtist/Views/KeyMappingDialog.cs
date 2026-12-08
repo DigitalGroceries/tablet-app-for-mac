@@ -49,6 +49,12 @@ public sealed class KeyMappingDialog : AppWindow
     /// <summary>The small drawn tablet: its body, the ring if any, and one key (Border) per place.</summary>
     public Canvas KeysDrawing { get; }
 
+    /// <summary>V34: the tablet's drawing area, drawn beside the keys (on their left when the tablet is turned round).</summary>
+    public Border DrawingArea { get; }
+
+    /// <summary>V34: "Rotation is set to 180°, so your tablet is drawn turned round ..." (shown only then).</summary>
+    public TextBlock TurnedNote { get; }
+
     /// <summary>The drawn keys, place by place.</summary>
     public IReadOnlyList<Border> KeySpots => _nubs.ConvertAll(n => n.Nub);
 
@@ -114,11 +120,39 @@ public sealed class KeyMappingDialog : AppWindow
             _nubs.Add((place, nub, mark));
             place.PropertyChanged += OnPlaceChanged;
         }
+        // V34 (Digital Groceries 8 Dec 2026: "The whole picture should be flipped or rotated when a rotation is chosen"):
+        // the whole tablet is drawn, its drawing area beside the keys, so a turned tablet plainly looks turned: with
+        // Rotation 180° the drawing area is on the left (or above) and the keys on the right (or below).
+        DrawingArea = new Border
+        {
+            Width = wide ? KeysDrawing.Width : Math.Max(90, KeysDrawing.Height * 0.62),
+            Height = wide ? Math.Max(70, KeysDrawing.Width * 0.45) : KeysDrawing.Height,
+            BorderThickness = new Thickness(2), CornerRadius = new CornerRadius(10),
+            Child = new TextBlock
+            {
+                Text = Localizer.Te("tablet.mapping.active_area", "Active area"), FontSize = 12, TextWrapping = TextWrapping.Wrap,
+                TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6),
+            },
+        };
+        DrawingArea[!Border.BorderBrushProperty] = new DynamicResourceExtension("TextMutedBrush");
+        DrawingArea[!Border.BackgroundProperty] = new DynamicResourceExtension("GlassBgBrush");
+        if (DrawingArea.Child is TextBlock areaWords)
+            areaWords[!TextBlock.ForegroundProperty] = new DynamicResourceExtension("TextSecondaryBrush");
+        var wholeTablet = new StackPanel { Orientation = wide ? Orientation.Vertical : Orientation.Horizontal, Spacing = 8 };
+        if (vm.TabletTurned) { wholeTablet.Children.Add(DrawingArea); wholeTablet.Children.Add(KeysDrawing); }
+        else { wholeTablet.Children.Add(KeysDrawing); wholeTablet.Children.Add(DrawingArea); }
         var drawing = new Border
         {
             VerticalAlignment = VerticalAlignment.Top, HorizontalAlignment = wide ? HorizontalAlignment.Center : HorizontalAlignment.Left,
-            Margin = wide ? new Thickness(0, 4, 0, 16) : new Thickness(0, 4, 0, 0), Child = KeysDrawing,
+            Margin = wide ? new Thickness(0, 4, 0, 16) : new Thickness(0, 4, 0, 0), Child = wholeTablet,
         };
+        TurnedNote = new TextBlock
+        {
+            Text = vm.TurnedNote, IsVisible = vm.TabletTurned, FontSize = 14, FontWeight = FontWeight.SemiBold,
+            TextWrapping = TextWrapping.Wrap,
+        };
+        TurnedNote[!TextBlock.ForegroundProperty] = new DynamicResourceExtension("WarningTextBrush");
 
         ControlPicture = new Border { HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 4), IsVisible = false };
 
@@ -183,7 +217,7 @@ public sealed class KeyMappingDialog : AppWindow
                         + "While this is open your keys do nothing else."),
                     FontSize = 14, TextWrapping = TextWrapping.Wrap,
                 },
-                StepLabel, GroupLabel, ControlPicture, InstructionLabel, WacomChoice, MessageLabel,
+                TurnedNote, StepLabel, GroupLabel, ControlPicture, InstructionLabel, WacomChoice, MessageLabel,
                 new WrapPanel
                 {
                     Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right,

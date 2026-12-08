@@ -893,6 +893,7 @@
   "keymap.touch_nothing": "Von der Touch-Funktion kam nichts an.",
   "keymap.touch_title": "Touch",
   "keymap.touch_works": "Touch funktioniert.",
+  "keymap.turned": "Drehung ist auf 180° gestellt, darum ist dein Tablet umgedreht gezeichnet, mit den Tasten rechts. Halte dein Tablet genauso, oder stelle Drehung zuerst wieder auf Keine.",
   "keymap.again": "Neu beginnen",
   "keymap.back": "Zurück",
   "keymap.save": "Speichern",
