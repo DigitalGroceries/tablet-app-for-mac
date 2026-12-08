@@ -281,6 +281,29 @@ public class DisplayMappingApplierTests
         Assert.Equal(DisplayMappingValidity.Clean, DisplayMappingApplier.ClassifyMapping(p, ThreeUneven()));
     }
 
+    /// <summary>V34, GitHub #140 (Pat-wik; reproduced on Digital Groceries' PTK-440, 8 Dec 2026): with All displays and
+    /// Force Proportions off, a re-plug or a long Mac sleep fits the area again, and that set the rotation back to 0, so a
+    /// left-handed 180° setup was lost. The rotation stays; at 90°/270° the whole tablet is used with the sides swapped.</summary>
+    [Theory]
+    [InlineData(180f)]
+    [InlineData(90f)]
+    [InlineData(270f)]
+    public void ApplyAllDisplays_WithoutProportions_KeepsTheRotation(float rotation)
+    {
+        var p = ProfileWithAbsolute();
+        var abs = p.AbsoluteModeSettings!;
+        abs.Tablet.Rotation = rotation;
+        Assert.True(DisplayMappingApplier.ApplyAllDisplays(p, (157.48f, 98.425f), ThreeUneven(), forceProportions: false));
+        Assert.Equal(rotation, abs.Tablet.Rotation, Precision);
+        bool turned = rotation % 180 != 0;
+        Assert.Equal(turned ? 98.425f : 157.48f, abs.Tablet.Width, Precision);
+        Assert.Equal(turned ? 157.48f : 98.425f, abs.Tablet.Height, Precision);
+        Assert.Equal(157.48f / 2, abs.Tablet.X, Precision);
+        Assert.Equal(98.425f / 2, abs.Tablet.Y, Precision);
+        // Once fitted, it is not "stale" again (no apply/save loop on the next reconnect).
+        Assert.False(DisplayMappingApplier.NeedsAllDisplaysFit(p, (157.48f, 98.425f), ThreeUneven(), forceProportions: false));
+    }
+
     [Fact]
     public void ApplyAllDisplays_WithoutTheTabletSize_SetsTheDesktop_AndLeavesTheTabletAreaAlone()
     {

@@ -161,13 +161,25 @@ public static class DisplayMappingApplier
             abs.LockAspectRatio = true;
             return true;
         }
-        abs.Tablet.Width = fullWidth;
-        abs.Tablet.Height = fullHeight;
+        // The whole tablet, stretched to the desktop. V34 (GitHub #140, Pat-wik; reproduced on Digital Groceries' PTK-440,
+        // 8 Dec 2026): this used to set the rotation back to 0, so a left-handed 180° setup was lost each time the tablet
+        // came back (after a Mac sleep or a re-plug the remembered All displays mapping is fitted again). The rotation is
+        // the user's own choice and is kept; for 90°/270° the area's sides swap so the turned area still covers the tablet.
+        var (w, h) = WholeTabletArea(fullWidth, fullHeight, abs.Tablet.Rotation);
+        abs.Tablet.Width = w;
+        abs.Tablet.Height = h;
         abs.Tablet.X = fullWidth / 2f;
         abs.Tablet.Y = fullHeight / 2f;
-        abs.Tablet.Rotation = 0;
         abs.LockAspectRatio = false;
         return true;
+    }
+
+    /// <summary>The whole tablet as an area turned by <paramref name="rotation"/> degrees: for 90°/270° the area's width
+    /// runs along the tablet's height, so the sides swap.</summary>
+    internal static (float Width, float Height) WholeTabletArea(float fullWidth, float fullHeight, float rotation)
+    {
+        int rot = (((int)System.Math.Round(rotation) % 360) + 360) % 360;
+        return rot % 180 != 0 ? (fullHeight, fullWidth) : (fullWidth, fullHeight);
     }
 
     /// <summary>
@@ -191,7 +203,8 @@ public static class DisplayMappingApplier
         }
         else
         {
-            (w, h, x, y) = (full.Width, full.Height, full.Width / 2f, full.Height / 2f);
+            var whole = WholeTabletArea(full.Width, full.Height, abs.Tablet.Rotation);
+            (w, h, x, y) = (whole.Width, whole.Height, full.Width / 2f, full.Height / 2f);
         }
         const float mm = 0.5f;   // tablet areas are in millimetres
         return System.Math.Abs(abs.Tablet.Width - w) > mm || System.Math.Abs(abs.Tablet.Height - h) > mm
