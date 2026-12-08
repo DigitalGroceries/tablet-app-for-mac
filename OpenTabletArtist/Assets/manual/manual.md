@@ -163,7 +163,7 @@ The **Keyboard** tab (Version 29, between Pen and Mapping) holds the **Floating 
 | Control | Default | Function |
 |---|---|---|
 | Active area | Whole tablet | Drag the area or its corners. |
-| Rotation | 0° | 180° puts the ExpressKeys on the other side; 90° and 270° are portrait. This rotation is also used in Relative (slow / no mouse-like speed-up) mode. After rotating, recalibrate (More › calibration) if the pointer no longer sits under the nib. |
+| Rotation | 0° | 180° puts the ExpressKeys on the other side; 90° and 270° are portrait. This rotation is also used in Relative (slow / no mouse-like speed-up) mode, by **Move pen to scroll** and pen zoom (Version 34: moving the pen up on a turned tablet scrolls up), and it is kept when the tablet is unplugged or the Mac sleeps (Version 34). After rotating, recalibrate (More › calibration) if the pointer no longer sits under the nib. |
 | Display / All displays | Main display | The display the area maps to. |
 | Force proportions | On | Keeps the area at the display's aspect ratio. |
 | Display Settings | – | Opens macOS Displays settings. |
@@ -187,7 +187,8 @@ The **Keyboard** tab (Version 29, between Pen and Mapping) holds the **Floating 
 
 The driver numbers a tablet's keys, but it cannot know where each key sits. **Set up my buttons** lets you show the app:
 
-- A small drawn tablet appears with one key lit. Press that key on your tablet. The next key lights. A key you already did changes nothing: the app asks for the lit one again.
+- A small drawn tablet appears with one key lit, its drawing area beside the keys. Press that key on your tablet.
+- With **Rotation** at 180° (Mapping page) the whole tablet is drawn turned round, the keys on the right, and a line says so (Version 34): turn your tablet the same way before you start, or set Rotation back to None first. Pressing the keys of a tablet that is not turned would save them in reverse. The next key lights. A key you already did changes nothing: the app asks for the lit one again.
 - **Skip** leaves a key out, **Back** goes one key back, **Stop** ends it and keeps what was done. If nothing comes through for about 10 seconds the app says so; press the key again or choose **Skip**.
 - After the keys, the app asks you to touch each Touch Ring or slide a finger up each Touch Strip, and, on a tablet with finger touch, to touch the tablet with one finger. This only checks that they reach the app.
 - For some tablet models the last screen offers **Give them Wacom's functions**: the keys you pressed get the functions Wacom's own driver gives them, where the app can do them (Shift, Command, Option, Move pen to scroll, Radial menu, Touch on/off). Other keys keep what they do. **I'll choose myself** changes nothing.
