@@ -64,6 +64,27 @@ public class ImportAppliesAtOnceTests : IDisposable
         Assert.True(string.IsNullOrEmpty(new BackupViewModel(null).Status));
     }
 
+    /// <summary>V34 #316 (Digital Groceries' build 12 test, 4 Dec 2026: "It opened my tablet again"): the tablet to come back on after
+    /// the restart is the one chosen when the import began, even when applying the file moves the Tablet page to another tablet.</summary>
+    [Fact]
+    public async Task TheRestartComesBackOnTheTabletChosenWhenTheImportBegan()
+    {
+        AppSettings.Remove(ReopenTablet.Key);
+        string shown = "Wacom PTH-460";
+        var vm = new BackupViewModel(null)
+        {
+            ChosenTablet = () => shown,
+            ApplyOverride = _ => { shown = "Wacom PTK-440"; return "/tmp/x.zip"; },   // the driver stop moves the page
+            RestartOverride = () => true,
+        };
+        try
+        {
+            await vm.ImportFileAsync(File("TestImportNow:" + Guid.NewGuid().ToString("N")));
+            Assert.Equal("Wacom PTH-460", ReopenTablet.Take(new[] { "Wacom PTK-440", "Wacom PTH-460" }));
+        }
+        finally { AppSettings.Remove(ReopenTablet.Key); }
+    }
+
     [Fact]
     public async Task WithoutARestart_ItAsksToQuitAndReopen()
     {

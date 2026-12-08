@@ -83,6 +83,10 @@ public partial class BackupViewModel : ObservableObject
     {
         PreviewFile(path);
         if (_pending == null) return;                 // the file couldn't be read; PreviewFile said why
+        // V34 #316 (Digital Groceries' build 12 test, 4 Dec 2026: "It opened my tablet again"): the tablet to come back on is read NOW,
+        // before anything is applied. Build 12 read it after the apply, when the driver stop had already moved the Tablet page to the
+        // plugged-in tablet (log 4 Dec 21:03: the question was for the PTH-460, the restart note said PTK-440).
+        var chosen = ChosenTablet?.Invoke() ?? _tabletName();
         await OfferSimilarAsync();
         if (!PreviewHasChanges)
         {
@@ -97,7 +101,7 @@ public partial class BackupViewModel : ObservableObject
         var backup = Path.GetFileName(safety);
         try { AppSettings.Set(LastImportKey, Newtonsoft.Json.JsonConvert.SerializeObject(new[] { file, backup })); }
         catch (Exception ex) { AppLog.Warn("Couldn't keep the import note.", ex); }
-        ReopenTablet.Note(ChosenTablet?.Invoke());   // build 12: the app comes back on the tablet that was chosen
+        ReopenTablet.Note(chosen);   // build 12 / V34 #316: the app comes back on the tablet that was chosen when the import began
         var restarting = RestartOverride != null ? RestartOverride() : AppRelaunch.Request();
         Say((restarting
                 ? Localizer.Te("backup.import.done_restart", "Settings from {file} are in use. The app restarts now to finish. Your previous settings were backed up first ({backup}).")
