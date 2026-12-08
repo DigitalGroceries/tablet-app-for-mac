@@ -39,7 +39,7 @@ public class ManualV33Tests
     [InlineData("#288 About beside the keys", "**About ExpressKeys** sits beside the keys")]
     [InlineData("#293 search tool or action", "type what the key should do in your own words, such as **colour picker**")]
     [InlineData("#290 a modifier on its own", "a modifier on its own, such as just **Shift**, can be saved too")]
-    [InlineData("first line names the version (Digital Groceries 3 Dec)", "App version 33. British English.")]
+    [InlineData("first line names the version (Digital Groceries 3 Dec; Version 34 since 8 Dec)", "App version 34. British English.")]
     [InlineData("#296-#298 Application row", "**drag** an application's tile along the row to put it where you want it")]
     [InlineData("#303 ring actions", "one pick sets both directions and names the mode")]
     [InlineData("#304 mode circles open the menu", "A mode's number circle opens the same menu")]
