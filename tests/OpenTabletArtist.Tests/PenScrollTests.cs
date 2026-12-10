@@ -32,6 +32,16 @@ public class PenScrollTests
         Assert.Equal(-20, h);
     }
 
+    [Theory]
+    [InlineData(0u, false)]
+    [InlineData(1u, true)]
+    [InlineData(2048u, true)]
+    public void The_page_moves_only_while_the_tip_touches(uint pressure, bool grabs)
+    {
+        // V34 #329: like a hand tool, moving the pen in the air with the button held does not scroll.
+        Assert.Equal(grabs, PenScrollMath.Grabs(pressure));
+    }
+
     [Fact]
     public void Step_Invert_FlipsBothAxes()
     {

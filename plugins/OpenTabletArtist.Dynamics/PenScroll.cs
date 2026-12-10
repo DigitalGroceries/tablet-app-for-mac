@@ -123,6 +123,7 @@ public class PenScrollFilter : IPositionedPipelineElement<IDeviceReport>
     private Vector2 _last;               // previous position during a scroll
     private Vector2 _remainder;
     private bool _moving;                // past the start dead zone
+    private Vector2? _touchStart;        // where the tip touched down for this grab (null = in the air)
     private Vector2 _relativeOffset;     // relative mode: hides the travel made while scrolling
 
     public void Consume(IDeviceReport value)
@@ -164,12 +165,27 @@ public class PenScrollFilter : IPositionedPipelineElement<IDeviceReport>
             _last = _anchor;
             _remainder = Vector2.Zero;
             _moving = false;
+            _touchStart = null;
+        }
+
+        // V34 (#329): like Wacom's Pan/Scroll and a hand tool, the page moves only while the pen tip touches.
+        // Moving in the air with the button still held does nothing, so the pen can go back and grab again.
+        if (!PenScrollMath.Grabs(pen.Pressure))
+        {
+            _touchStart = null;
+            _moving = false;
+        }
+        else if (_touchStart == null)
+        {
+            _touchStart = pos;   // a new grab: start from here, never from where the pen was in the air
+            _last = pos;
+            _moving = false;
         }
 
         var mmPerUnit = MmPerUnit();
-        if (mmPerUnit is { } mm)
+        if (mmPerUnit is { } mm && _touchStart is { } start)
         {
-            if (!_moving && Vector2.Distance(pos * mm, _anchor * mm) >= PenScrollMath.StartDeadZoneMm)
+            if (!_moving && Vector2.Distance(pos * mm, start * mm) >= PenScrollMath.StartDeadZoneMm)
             {
                 _moving = true;
                 _last = pos;   // start from here, so the dead zone doesn't arrive as a jump

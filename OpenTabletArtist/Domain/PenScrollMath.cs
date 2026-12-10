@@ -31,6 +31,10 @@ public static class PenScrollMath
     /// <summary>Pen movement below this (mm) is ignored as hand jitter while the button is first held.</summary>
     public const float StartDeadZoneMm = 0.5f;
 
+    /// <summary>V34 (#329): true while the pen tip touches the tablet, the only time a held scroll button
+    /// moves the page (as Wacom's Pan/Scroll). In the air the pen can move back to grab a new point.</summary>
+    public static bool Grabs(uint pressure) => pressure > 0;
+
     public static float PixelsPerMm(int speed) => Math.Clamp(speed, MinSpeed, MaxSpeed) * PixelsPerMmPerSpeed;
 
     /// <summary>Millimetres per tablet unit on each axis, or null when the digitizer size is unknown.</summary>

@@ -202,7 +202,7 @@ Function editor: **Keyboard** (a shortcut; Cmd, Ctrl, Shift and Option are held 
 
 Pen gestures under **Scroll**, each with a **Speed** slider (Slow to Fast, 1–100, default 50):
 
-- **Move pen to scroll**: hold the button and move the pen to scroll like a mouse wheel; the cursor stays still and the tip does not click. **Reverse the direction** (Version 31) turns it round: off, the page follows the pen, as if you were holding it; on, the page moves the other way, like a mouse wheel.
+- **Move pen to scroll**: hold the button and drag the pen tip on the tablet to scroll like a mouse wheel; the cursor stays still and the tip does not click. Version 34: like a hand tool, the page moves only while the tip touches, so keep holding the button, lift the pen, move back and drag again. **Reverse the direction** (Version 31) turns it round: off, the page follows the pen, as if you were holding it; on, the page moves the other way, like a mouse wheel.
 - **Move pen to zoom**: hold the button and move the pen up or down to zoom. Uses Option+scroll, like the Touch Ring Zoom mode. Works in Photoshop and Affinity.
 - **Move pen to pan and zoom**: hold the button and move the pen: sideways to pan, up or down to zoom. Works in Photoshop and Affinity.
 

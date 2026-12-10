@@ -89,7 +89,7 @@ public class KeyMappingViewModelTests
         var vm = new KeyMappingViewModel(2);
         vm.NothingCame();
         Assert.True(vm.NothingCameThrough);
-        Assert.Equal("Nothing came through. Press the key again, or choose Skip.", vm.Message);
+        Assert.Equal("Nothing has come through yet. Press the lit key, or choose Skip.", vm.Message);
         vm.SkipCommand.Execute(null);
         Assert.Equal(KeyPlaceState.NotSeen, vm.Places[0].State);
         Assert.True(vm.Places[0].IsLeftOut);

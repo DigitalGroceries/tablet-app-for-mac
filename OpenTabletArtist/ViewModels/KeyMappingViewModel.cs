@@ -258,7 +258,7 @@ public sealed partial class KeyMappingViewModel : ObservableObject
     {
         if (IsFinished) return;
         NothingCameThrough = true;
-        Message = T("keymap.nothing", "Nothing came through. Press the key again, or choose Skip.");
+        Message = T("keymap.nothing", "Nothing has come through yet. Press the lit key, or choose Skip.");
     }
 
     [RelayCommand]
