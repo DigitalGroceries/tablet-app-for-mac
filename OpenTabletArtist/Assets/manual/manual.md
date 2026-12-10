@@ -187,9 +187,11 @@ The **Keyboard** tab (Version 29, between Pen and Mapping) holds the **Floating 
 
 The driver numbers a tablet's keys, but it cannot know where each key sits. **Set up my buttons** lets you show the app:
 
+![Set up my buttons (Version 34): the drawn tablet with key 1 lit, the drawing area beside the keys, and the yellow line after a wait with no key pressed](img/34-set-up-my-buttons.png)
+
 - A small drawn tablet appears with one key lit, its drawing area beside the keys. Press that key on your tablet.
 - With **Rotation** at 180° (Mapping page) the whole tablet is drawn turned round, the keys on the right, and a line says so (Version 34): turn your tablet the same way before you start, or set Rotation back to None first. Pressing the keys of a tablet that is not turned would save them in reverse. The next key lights. A key you already did changes nothing: the app asks for the lit one again.
-- **Skip** leaves a key out, **Back** goes one key back, **Stop** ends it and keeps what was done. If nothing comes through for about 10 seconds the app says so; press the key again or choose **Skip**.
+- **Skip** leaves a key out, **Back** goes one key back, **Stop** ends it and keeps what was done. If nothing comes through for about 10 seconds the app says so in yellow; press the lit key or choose **Skip**.
 - After the keys, the app asks you to touch each Touch Ring or slide a finger up each Touch Strip, and, on a tablet with finger touch, to touch the tablet with one finger. This only checks that they reach the app.
 - For some tablet models the last screen offers **Give them Wacom's functions**: the keys you pressed get the functions Wacom's own driver gives them, where the app can do them (Shift, Command, Option, Move pen to scroll, Radial menu, Touch on/off). Other keys keep what they do. **I'll choose myself** changes nothing.
 - **Save** keeps the order for this tablet model; **Don't save** keeps things as they were. **Start again** clears the run.
