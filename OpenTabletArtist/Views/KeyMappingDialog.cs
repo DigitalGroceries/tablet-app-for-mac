@@ -162,6 +162,8 @@ public sealed class KeyMappingDialog : AppWindow
         InstructionLabel = new TextBlock { FontSize = 15, TextWrapping = TextWrapping.Wrap };
         // The remark keeps its room when empty, so the buttons do not jump when one appears.
         MessageLabel = new TextBlock { FontSize = 14, TextWrapping = TextWrapping.Wrap, MinHeight = 40, FontWeight = FontWeight.SemiBold };
+        // V34 (Digital Groceries 10 Dec 2026, build 2 test): the remark asks for attention, so it is the app's yellow.
+        MessageLabel[!TextBlock.ForegroundProperty] = new DynamicResourceExtension("AttentionTextBrush");
 
         BackButton = MakeButton("keymap.back", "Back");
         SkipButton = MakeButton("keymap.skip", "Skip");

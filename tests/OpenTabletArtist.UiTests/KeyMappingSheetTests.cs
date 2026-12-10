@@ -293,6 +293,9 @@ public class KeyMappingSheetTests
         Assert.True(sheet.BackButton.IsEnabled);
         vm.OnKeys(Down(3, 1)); vm.OnKeys(new bool[3]);
         Assert.Equal("You pressed a key you already did. Press the lit one.", sheet.MessageLabel.Text);
+        // V34 (Digital Groceries 10 Dec 2026): the remark is in the yellow of the app's other attention texts.
+        var yellow = Assert.IsAssignableFrom<Avalonia.Media.ISolidColorBrush>(sheet.MessageLabel.Foreground);
+        Assert.Equal(Avalonia.Media.Color.Parse("#FACC15"), yellow.Color);
         sheet.Close();
     }
 
