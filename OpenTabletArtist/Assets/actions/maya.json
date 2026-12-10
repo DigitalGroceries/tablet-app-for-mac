@@ -1,10 +1,11 @@
 {
   "app": "Maya",
   "bundleIds": [
-    "*maya*"
+    "*autodesk.maya*"
   ],
   "checked": "2026-12-04",
   "sources": [
+    "https://doesitarm.com/app/autodesk-maya (Mac id com.autodesk.Maya.2024 from its Info.plist, read 10 Dec 2026). V34: the list id is *autodesk.maya* because *maya* also matched other apps (e.g. com.manomaya.fingerworks on the team Mac).",
     "https://help.autodesk.com/view/MAYAUL/2026/ENU/?guid=GUID-30CACC9D-8FBE-4B85-8A8F-C5ADF32DDD4E (Autodesk Maya 2026 Help, All Maya Hotkeys; on macOS Ctrl stays Control, Alt is Option, and \"Ctrl (or Cmd)\" rows also work with Command; read 4 Dec 2026)",
     "Team/Tablet App for Mac/Maya Defaults/SOURCE.md",
     "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-KeyboardShortcuts/files/GUID-30CACC9D-8FBE-4B85-8A8F-C5ADF32DDD4E.htm (same All Maya Hotkeys page, static copy; macOS: Alt = Option, Ctrl = Control, Windows key = Command; only rows written \"Ctrl (or Command)\" use Cmd; read 4 Dec 2026)"

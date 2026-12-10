@@ -98,6 +98,9 @@ public class AppActionsTests
     [InlineData("*artrage*", "com.ambientdesign.ArtRage6", true)]
     [InlineData("*artrage*", "com.example.paint", false)]
     [InlineData("**", "com.anything", false)]
+    [InlineData("*artrage*", "com.AmbientDesign.ArtRage", true)]        // V34: ArtRage 4's real Mac id
+    [InlineData("*autodesk.maya*", "com.autodesk.Maya.2024", true)]    // V34: Maya's real Mac id
+    [InlineData("*autodesk.maya*", "com.manomaya.fingerworks", false)] // V34: "*maya*" took this app for Maya
     public void StarIdsCoverYearlyIds(string listId, string bundleId, bool covered) =>
         Assert.Equal(covered, AppActions.Matches(listId, bundleId));
 
