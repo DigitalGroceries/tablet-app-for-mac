@@ -1,0 +1,2 @@
+Made and tested on macOS 27.0.1
+Also runs on macOS 27.2.1 (checked without a tablet)
