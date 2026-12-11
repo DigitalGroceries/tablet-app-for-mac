@@ -75,9 +75,9 @@ public class SiteTestedTabletsTests
         }
     }
 
-    static void NamesEveryModel(string text, string place)
+    static void NamesEveryModel(string text, string place, bool ours = true)
     {
-        Assert.True(text.Contains(Ours.Model), $"{place} does not name our own test tablet, the {Ours.Tablet} ({Ours.Model}).{Where}");
+        if (ours) Assert.True(text.Contains(Ours.Model), $"{place} does not name our own test tablet, the {Ours.Tablet} ({Ours.Model}).{Where}");
         foreach (var t in ByUsers)
             Assert.True(text.Contains(t.Model), $"{place} says what the app was tested with but does not name the {t.Tablet} ({t.Model}).{Where}");
     }
@@ -172,7 +172,9 @@ public class SiteTestedTabletsTests
     {
         var facts = Regex.Match(Home, "<ul class=\"facts\">(.*?)</ul>\\s*<p class=\"muted\">(.*?)</p>", RegexOptions.Singleline);
         Assert.True(facts.Success, "Home no longer has its <ul class=\"facts\"> list with a <p class=\"muted\"> sentence under it.");
-        NamesEveryModel(SiteHomePageTests.Visible(facts.Value), "Home's list (Free and open source ... All supported Wacom tablets) with the sentence under it");
+        // Digital Groceries, 11 Dec 2026: the Home chip stays "Made and tested on the latest macOS 27.2.1 Golden Gate" ("No. They stay
+        // the way they are."), so Home no longer has to name our own test tablet; the users' tablets are still all named under the chips.
+        NamesEveryModel(SiteHomePageTests.Visible(facts.Value), "Home's list (Free and open source ... All supported Wacom tablets) with the sentence under it", ours: false);
         foreach (var chip in Regex.Matches(facts.Groups[1].Value, "<li>(.*?)</li>", RegexOptions.Singleline).Select(m => SiteHomePageTests.Visible(m.Groups[1].Value).Trim()))
             Assert.True(chip.Length <= 70, $"Home's list is drawn as short rounded chips; this one is too long for a phone ({chip.Length} letters): {chip}");
         Assert.DoesNotContain("Tested only on that system and tablet", Home);   // the line that was true before users told us more

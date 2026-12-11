@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
 # Text files the generator owns on gh-pages; everything else there (images, PDF) is kept by hand.
 PAGE_EXTS = {'.html', '.htm', '.css', '.js', '.svg', '.txt', '.xml', '.json', '.md', '.nojekyll'}
-KEEP = {'CNAME'}
+KEEP = {'CNAME', '.site-guard/forbidden-phrases.txt'}   # Grok Bot's live-site guard (10 Dec 2026): lives only on gh-pages
 
 
 def stale_files(out, src=SRC):
