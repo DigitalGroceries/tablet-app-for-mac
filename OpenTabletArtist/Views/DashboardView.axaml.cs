@@ -122,10 +122,14 @@ public partial class DashboardView : UserControl
         else
             top = Bounds.Height - mark.Height;
         top = System.Math.Max(0, top);
+        // TASKS #335 (Digital Groceries 14 Dec 2026: the logo "starts with low resolution and then updates to better"): a shift of a
+        // fraction of a screen pixel makes the logo's edges fall between pixels and look soft, so place it on whole screen pixels.
+        var scale = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
+        if (scale > 0) top = System.Math.Round(top * scale) / scale;
         // A render shift, not a margin: a margin made the page measure again, which moved the frame and the mark again
         // ("Infinite layout loop detected" in the picture tests, 3 Dec 2026). A render shift never changes the layout.
         if (mark.RenderTransform is not Avalonia.Media.TranslateTransform shift)
             mark.RenderTransform = shift = new Avalonia.Media.TranslateTransform();
-        if (System.Math.Abs(shift.Y - top) > 0.5) shift.Y = top;
+        if (System.Math.Abs(shift.Y - top) > 0.01) shift.Y = top;
     }
 }

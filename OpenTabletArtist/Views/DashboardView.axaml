@@ -229,6 +229,7 @@
          same line as the Your tablets frame" (its bottom follows HomeTabletsBox's bottom, DashboardView.PlaceMark). -->
     <Rectangle x:Name="DigitalGroceriesMark" Width="150" Height="150" Margin="0,0,8,0"
                HorizontalAlignment="Right" VerticalAlignment="Top" Fill="{DynamicResource TextMutedBrush}" Opacity="0.5"
+               RenderOptions.BitmapInterpolationMode="HighQuality"
                ToolTip.Tip="Digital Groceries">
         <Rectangle.OpacityMask>
             <ImageBrush Source="avares://OpenTabletArtist/Assets/digital-groceries-logo.png" Stretch="Uniform" />
