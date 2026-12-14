@@ -121,6 +121,7 @@
 | Wacom CTH-680                      |     Supported     |
 | Wacom CTH-690                      |     Supported     |
 | Wacom CTK-4120                     |     Supported     |
+| Wacom CTK-6120                     |     Supported     | Added in Tablet App for Mac 35 from OpenTabletDriver pull request #5249, not yet tested on this tablet.
 | Wacom CTL-4100                     |     Supported     |
 | Wacom CTL-460                      |     Supported     |
 | Wacom CTL-470                      |     Supported     |
@@ -136,6 +137,7 @@
 | Wacom DTC-121                      |     Supported     |
 | Wacom DTC-133                      |     Supported     |
 | Wacom Cintiq 16 (DTK-1660)         |     Supported     |
+| Wacom Cintiq 16 (DTK-168)          |     Supported     | Added in Tablet App for Mac 35 from OpenTabletDriver pull request #5110, not yet tested on this tablet.
 | Wacom Cintiq 21UX (DTK-2100)       |    Questionable   | ExpressKeys now read the way the Linux Wacom driver reads them (fixed in Tablet App for Mac, OpenTabletDriver issue 5206), not yet tested on this tablet. Touch strips added in Tablet App for Mac 16 BETA, not yet tested on this tablet.
 | Wacom ET-0405-U                    |     Supported     |
 | Wacom ET-0405A-U                   |     Supported     |
@@ -331,6 +333,8 @@
 | Wacom CTL-4100WL                   |  Missing Features | Bluetooth added in Tablet App for Mac (pen and 4 buttons, layout from the Linux Wacom driver). Pen over Bluetooth confirmed working by a user (GitHub #118, Nov 2026); the buttons over Bluetooth are not confirmed yet. Before Version 29 it was only found when connected before other Bluetooth HID devices (#118). Center button reports as 5th aux button.
 | Wacom CTL-6100WL                   |  Missing Features | Wireless is not yet supported, center button reports as 5th aux button.
 | Wacom DTH-1320                     |  Missing Features | Touch is not yet supported.
+| Wacom DTH-1620                     |  Missing Features | Touch is not yet supported. Added in Tablet App for Mac 35 from OpenTabletDriver pull request #5354, not yet tested on this tablet.
+| Wacom Cintiq Pro 17 (DTH-172)      |  Missing Features | Touch is not yet supported. Added in Tablet App for Mac 35 from OpenTabletDriver pull request #4751, not yet tested on this tablet.
 | Wacom Movink 13 (DTH-135)          |  Missing Features | Touch is not yet supported.
 | Wacom Cintiq 22HD Touch (DTH-2200) |  Missing Features | Touch is not yet supported. ExpressKeys now read the way the Linux Wacom driver reads them (fixed in Tablet App for Mac, OpenTabletDriver issue 5206), not yet tested on this tablet. Touch strips added in Tablet App for Mac 16 BETA, not yet tested on this tablet.
 | Wacom Cintiq Pro 22 (DTH-227)      |  Missing Features | Touch is not yet supported.
