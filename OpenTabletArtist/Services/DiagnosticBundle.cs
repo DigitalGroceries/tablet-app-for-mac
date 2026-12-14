@@ -41,7 +41,7 @@ public static class DiagnosticBundle
     public static string Create(string folder, IEnumerable<string> devices, IEnumerable<string> conflicts,
         string? daemonVersion, DateTime? now = null, Func<string>? inputDevices = null,
         Func<string>? permissions = null, Func<string>? eventTaps = null, Func<string>? tabletInterfaces = null,
-        bool includeKeyOrder = false)
+        bool includeKeyOrder = false, Func<string>? macAndScreens = null, Func<string>? usbDevices = null)
     {
         var stamp = now ?? DateTime.Now;
         Directory.CreateDirectory(folder);
@@ -59,6 +59,10 @@ public static class DiagnosticBundle
             sb.AppendLine($"System: {MacVersion()} ({RuntimeInformation.OSArchitecture}), .NET {Environment.Version}");
             sb.AppendLine($"Language: {Localizer.Preference} → {Localizer.ResolvedCode}");
             sb.AppendLine();
+            // TASKS #336 (Digital Groceries 14 Dec 2026): the Mac model and every screen with its size and place.
+            sb.AppendLine("Mac and screens:");
+            sb.AppendLine((macAndScreens ?? HardwareReport.CollectMacAndScreens)());
+            sb.AppendLine();
             sb.AppendLine("Tablets:");
             var dev = devices.ToList();
             if (dev.Count == 0) sb.AppendLine("  (none connected)");
@@ -75,13 +79,16 @@ public static class DiagnosticBundle
             sb.AppendLine("Mice, trackpads and keyboards:");
             sb.AppendLine((inputDevices ?? InputDeviceReport.Collect)());
             sb.AppendLine();
+            sb.AppendLine("USB devices:");
+            sb.AppendLine((usbDevices ?? HardwareReport.CollectUsb)());
+            sb.AppendLine();
             sb.AppendLine("Permissions:");
             sb.AppendLine((permissions ?? SystemInputReport.CollectPermissions)());
             sb.AppendLine();
             sb.AppendLine("Programs that see mouse and keyboard events (event taps):");
             sb.AppendLine((eventTaps ?? (() => SystemInputReport.CollectEventTaps(DriverProcessFinder.FindAll().FirstOrDefault(p => p.State != DriverProcessState.Closing)?.Pid)))());
             sb.AppendLine();
-            sb.AppendLine("Serial numbers, Bluetooth addresses and your user name have been removed from this file.");
+            sb.AppendLine("Serial numbers, hardware and machine IDs, Bluetooth addresses and your user name are not in this file.");
             Add(zip, "summary.txt", Clean(sb.ToString()));
 
             AddFile(zip, "logs/app.log", AppLog.LogFilePath, Clean);
