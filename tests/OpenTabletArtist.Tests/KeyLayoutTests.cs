@@ -56,11 +56,12 @@ public class KeyLayoutTests
     };
 
     [Fact]
-    public void There_are_62_Wacom_models_with_keys()
+    public void There_are_64_Wacom_models_with_keys()
     {
         // V33 #259: 60 with the Cintiq 27QHD, whose keys are its ExpressKey Remote's 17.
         // V35 #337: 62 with the Cintiq Pro 16 2017 (DTH-1620, 4 keys) and Cintiq Pro 17 (DTH-172, 8 keys).
-        Assert.Equal(62, WacomWithKeys().Count());
+        // V35 #337: 64 with the Cintiq 24HD and 24HD touch (DTK-2400, DTH-2400, 19 keys each).
+        Assert.Equal(64, WacomWithKeys().Count());
     }
 
     [Theory]

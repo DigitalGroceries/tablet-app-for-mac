@@ -1,0 +1,42 @@
+{
+  "Name": "Wacom Cintiq 24HD Touch (DTH-2400)",
+  "Specifications": {
+    "Digitizer": {
+      "Width": 522.4,
+      "Height": 328,
+      "MaxX": 104480,
+      "MaxY": 65600
+    },
+    "Pen": {
+      "MaxPressure": 2047,
+      "ButtonCount": 2
+    },
+    "AuxiliaryButtons": {
+      "ButtonCount": 19
+    },
+    "Wheels": [
+      {
+        "AbsoluteWheelMax": 71,
+        "ButtonCount": 0
+      },
+      {
+        "AbsoluteWheelMax": 71,
+        "ButtonCount": 0
+      }
+    ]
+  },
+  "DigitizerIdentifiers": [
+    {
+      "VendorID": 1386,
+      "ProductID": 248,
+      "InputReportLength": 10,
+      "ReportParser": "OpenTabletDriver.Configurations.Parsers.Wacom.CintiqV1.Cintiq24HDReportParser",
+      "FeatureInitReport": [
+        "AgI="
+      ]
+    }
+  ],
+  "Attributes": {
+    "libinputoverride": "1"
+  }
+}

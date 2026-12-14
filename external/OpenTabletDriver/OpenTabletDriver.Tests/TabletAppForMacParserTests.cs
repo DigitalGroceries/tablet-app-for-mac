@@ -433,5 +433,54 @@ namespace OpenTabletDriver.Tests
             Assert.Equal(17, (int)json["Specifications"]!["AuxiliaryButtons"]!["ButtonCount"]!);
             Assert.Equal(71, (int)json["Specifications"]!["Wheels"]![0]!["AbsoluteWheelMax"]!);
         }
-}
+
+        // ---- Cintiq 24HD (DTK-2400) and 24HD touch (DTH-2400), Version 35 TASKS #337: wacom_wac.c WACOM_24HD ----
+
+        private static byte[] Cintiq24HDPad(byte ring1 = 0, byte ring2 = 0, byte d3 = 0, byte d4 = 0, byte left = 0, byte right = 0)
+        {
+            var r = new byte[10];
+            r[0] = 0x0C; r[1] = ring1; r[2] = ring2; r[3] = d3; r[4] = d4; r[6] = left; r[8] = right;
+            return r;
+        }
+
+        [Fact]
+        public void Cintiq24HD_ExpressKeys_Are_Data6_Then_Data8()
+        {
+            var aux = Assert.IsType<Cintiq24HDAuxReport>(new Cintiq24HDReportParser().Parse(Cintiq24HDPad(left: 0b0000_0001, right: 0b1000_0000)));
+            Assert.Equal(19, aux.AuxButtons.Length);
+            Assert.Equal(new[] { 0, 15 }, aux.AuxButtons.Select((b, i) => (b, i)).Where(x => x.b).Select(x => x.i));
+        }
+
+        [Theory]
+        [InlineData(0x04, 0x00, 16)]   // info: data[3] & 0x1C
+        [InlineData(0x10, 0x00, 16)]
+        [InlineData(0x00, 0x01, 17)]   // settings / touch on-off: data[4] & 0x07
+        [InlineData(0x00, 0x04, 17)]
+        [InlineData(0x00, 0x20, 18)]   // on-screen keyboard: data[4] & 0xE0
+        [InlineData(0x00, 0x80, 18)]
+        public void Cintiq24HD_Top_Keys_Follow_The_Linux_Driver(byte d3, byte d4, int pressed)
+        {
+            var aux = Assert.IsType<Cintiq24HDAuxReport>(new Cintiq24HDReportParser().Parse(Cintiq24HDPad(d3: d3, d4: d4)));
+            Assert.Equal(new[] { pressed }, aux.AuxButtons.Select((b, i) => (b, i)).Where(x => x.b).Select(x => x.i));
+        }
+
+        [Fact]
+        public void Cintiq24HD_Rings_Read_Only_With_A_Finger_On_Them()
+        {
+            var wheel = Assert.IsAssignableFrom<IAbsoluteWheelReport>(new Cintiq24HDReportParser().Parse(Cintiq24HDPad(ring1: 0x80 | 71, ring2: 5)));
+            Assert.Equal(71u, wheel.AnalogPositions[0]);
+            Assert.Null(wheel.AnalogPositions[1]);
+        }
+
+        [Fact]
+        public void Cintiq24HD_Leaves_The_21UX_And_22HD_Buttons_Alone()
+        {
+            // The shared 21UX/22HD pad report still has its 20 buttons in the old order (OpenTabletDriver PR 5115 changed them).
+            var raw = new byte[10]; raw[0] = 0x0C; raw[5] = 0x01; raw[9] = 0x02;
+            var aux = Assert.IsType<CintiqV1AuxReport>(new CintiqV1ReportParser().Parse(raw));
+            Assert.Equal(20, aux.AuxButtons.Length);
+            Assert.True(aux.AuxButtons[0]);
+            Assert.True(aux.AuxButtons[19]);
+        }
+    }
 }
