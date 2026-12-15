@@ -1,0 +1,26 @@
+{
+  "Name": "Wacom Cintiq 22 (DTK-2260)",
+  "Specifications": {
+    "Digitizer": {
+      "Width": 480.16,
+      "Height": 271.59,
+      "MaxX": 96032,
+      "MaxY": 54318
+    },
+    "Pen": {
+      "MaxPressure": 8191,
+      "ButtonCount": 2
+    }
+  },
+  "DigitizerIdentifiers": [
+    {
+      "VendorID": 1386,
+      "ProductID": 913,
+      "InputReportLength": 192,
+      "ReportParser": "OpenTabletDriver.Configurations.Parsers.Wacom.IntuosV2.IntuosV2ReportParser",
+      "FeatureInitReport": [
+        "AgI="
+      ]
+    }
+  ]
+}

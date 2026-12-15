@@ -1,0 +1,35 @@
+{
+  "Name": "Wacom Cintiq 24 (DTK-246)",
+  "Specifications": {
+    "Digitizer": {
+      "Width": 530.68,
+      "Height": 300.42,
+      "MaxX": 106136,
+      "MaxY": 60084
+    },
+    "Pen": {
+      "MaxPressure": 8191,
+      "ButtonCount": 3
+    }
+  },
+  "DigitizerIdentifiers": [
+    {
+      "VendorID": 1386,
+      "ProductID": 999,
+      "InputReportLength": 192,
+      "ReportParser": "OpenTabletDriver.Configurations.Parsers.Wacom.IntuosV3.IntuosV3ReportParser",
+      "FeatureInitReport": [
+        "AgI="
+      ]
+    },
+    {
+      "VendorID": 1386,
+      "ProductID": 1021,
+      "InputReportLength": 192,
+      "ReportParser": "OpenTabletDriver.Configurations.Parsers.Wacom.IntuosV3.IntuosV3ReportParser",
+      "FeatureInitReport": [
+        "AgI="
+      ]
+    }
+  ]
+}

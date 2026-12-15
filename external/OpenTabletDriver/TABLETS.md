@@ -136,9 +136,12 @@
 | Wacom CTL-690                      |     Supported     |
 | Wacom DTC-121                      |     Supported     | Tablet App for Mac 35 also recognises the second DTC121 version (product 0x3ED, same pen sensor per its HID descriptor in linuxwacom/wacom-hid-descriptors), not yet tested on that version.
 | Wacom One 13 Touch (DTH-134)       |  Missing Features | Touch is not yet supported. Added in Tablet App for Mac 35 from its HID descriptor (linuxwacom/wacom-hid-descriptors, same report layout as the DTC-121), not yet tested on this tablet.
+| Wacom One 14 (DTC-141)             |     Supported     | Added in Tablet App for Mac 35: pen area from Wacom's published 309 x 174 mm (the Wacom One 12 and 13 report their published size), report format as the DTC-121. Not yet tested on this tablet.
 | Wacom DTC-133                      |     Supported     |
 | Wacom Cintiq 16 (DTK-1660)         |     Supported     |
+| Wacom Cintiq 22 (DTK-2260)         |     Supported     | Added in Tablet App for Mac 35: pen area estimated from Wacom's published 476 x 268 mm plus the margin its sibling Cintiq 16 (DTK-1660) reports, report format as the DTK-1660. Not yet tested on this tablet.
 | Wacom Cintiq 16 (DTK-168)          |     Supported     | Added in Tablet App for Mac 35 from OpenTabletDriver pull request #5110, not yet tested on this tablet.
+| Wacom Cintiq 24 (DTK-246)          |     Supported     | Also the Cintiq 24 touch (DTH-246) pen; touch is not yet supported. Added in Tablet App for Mac 35: pen area estimated from Wacom's published 527 x 296 mm plus the margin its sibling Cintiq 16 (DTK-168) reports, report format as the DTK-168. Not yet tested on this tablet.
 | Wacom Cintiq 21UX (DTK-2100)       |    Questionable   | ExpressKeys now read the way the Linux Wacom driver reads them (fixed in Tablet App for Mac, OpenTabletDriver issue 5206), not yet tested on this tablet. Touch strips added in Tablet App for Mac 16 BETA, not yet tested on this tablet.
 | Wacom ET-0405-U                    |     Supported     |
 | Wacom ET-0405A-U                   |     Supported     |
