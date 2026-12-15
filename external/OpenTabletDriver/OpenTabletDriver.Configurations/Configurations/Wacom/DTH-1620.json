@@ -2,9 +2,9 @@
   "Name": "Wacom DTH-1620",
   "Specifications": {
     "Digitizer": {
-      "Width": 349.105,
+      "Width": 349.6,
       "Height": 198.4,
-      "MaxX": 69821,
+      "MaxX": 69920,
       "MaxY": 39680
     },
     "Pen": {
