@@ -945,8 +945,8 @@
   "binding.app.none": "Ingen app vald än.",
   "binding.openapp.none": "Öppna en app",
   "binding.openapp.name": "Öppna {app}",
-  "tablet.pen.double_press": "Dubbeltryck: {0}",
+  "tablet.pen.double_press": "Tryck två gånger: {0}",
   "tablet.pen.double_press_off": "Av",
-  "tablet.pen.double_press_button": "Dubbeltryck…",
-  "tablet.pen.double_press_title": "dubbeltryck"
+  "tablet.pen.double_press_button": "Tryck två gånger…",
+  "tablet.pen.double_press_title": "tryck två gånger"
 }

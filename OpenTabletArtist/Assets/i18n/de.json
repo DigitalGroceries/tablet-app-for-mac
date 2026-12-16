@@ -945,8 +945,8 @@
   "binding.app.none": "Noch keine App gewählt.",
   "binding.openapp.none": "App öffnen",
   "binding.openapp.name": "{app} öffnen",
-  "tablet.pen.double_press": "Doppeldruck: {0}",
+  "tablet.pen.double_press": "Zweimal drücken: {0}",
   "tablet.pen.double_press_off": "Aus",
-  "tablet.pen.double_press_button": "Doppeldruck…",
-  "tablet.pen.double_press_title": "Doppeldruck"
+  "tablet.pen.double_press_button": "Zweimal drücken…",
+  "tablet.pen.double_press_title": "zweimal drücken"
 }
