@@ -85,7 +85,7 @@ public partial class BindingEditorViewModel : ObservableObject
     // ── Radial menu (TASKS #42) ─────────────────────────────────────────────────
     /// <summary>The Radial menu tab is offered for pen buttons and ExpressKeys, not where only keys can be kept
     /// (a Touch Ring mode's keystroke): see <see cref="BindingEditorContext"/>.</summary>
-    public bool ShowRadialTab { get; } = !BindingEditorContext.KeysOnly;
+    public bool ShowRadialTab { get; } = !BindingEditorContext.KeysOnly && !BindingEditorContext.NoRadial;
     /// <summary>The menu being set (JSON). Starts as the button's own menu, or the default menu.</summary>
     [ObservableProperty] private string _radialMenuText = Domain.RadialMenuJson.Serialize(RadialMenuDefaults.Create(Localizer.Te));
     /// <summary>Opens the menu editor (set by the dialog, which owns the window): current JSON in, new JSON or null out.</summary>
@@ -606,6 +606,23 @@ public static class BindingEditorContext
     private sealed class RestoreDial(AuxBinding? before) : IDisposable
     {
         public void Dispose() => _wheelToggle.Value = before;
+    }
+
+    private static readonly System.Threading.AsyncLocal<bool> _noRadial = new();
+    /// <summary>V35 #342: a pen button's double press is being set, so the Radial menu tab is not offered (the radial menu has
+    /// its own double press).</summary>
+    public static bool NoRadial => _noRadial.Value;
+
+    public static IDisposable NoRadialScope()
+    {
+        var before = _noRadial.Value;
+        _noRadial.Value = true;
+        return new RestoreNoRadial(before);
+    }
+
+    private sealed class RestoreNoRadial(bool before) : IDisposable
+    {
+        public void Dispose() => _noRadial.Value = before;
     }
 
     public static IDisposable KeysOnlyScope()

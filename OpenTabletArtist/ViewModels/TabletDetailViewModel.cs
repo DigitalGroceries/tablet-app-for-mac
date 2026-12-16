@@ -1790,6 +1790,13 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         for (int i = 0; i < bindings.PenButtons.Count; i++)
             rows.Add(new(PenSwitchKind.PenButton, i + 1, bindings.PenButtons[i], canEdit, ApplyPenSwitchBindingAsync,
                 _editBinding != null ? ChoosePenButtonActionAsync : null));
+        // V35 #342: each pen button's second action on a double press.
+        foreach (var r in rows.Where(r => r.Kind == PenSwitchKind.PenButton))
+        {
+            r.DoublePress = PenDoublePress.Read(bindings, r.PenButtonIndex - 1);
+            r.ChooseDoublePressAsync = _editBinding != null ? ChooseDoublePressAsync : null;
+            r.RefreshDoublePress();
+        }
         if (rows.Count > 0) rows[0].IsFirst = true; // suppresses the leading divider in the merged card
         RefreshRadialSpot();                        // TASKS #63: the radial picture follows the same table
 
@@ -1825,6 +1832,24 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         AppLog.Info($"{name}: applying {(store == null ? "nothing (cleared)" : store.Path)} to the {table} table.");
         await ApplyPenSwitchBindingAsync(row.Kind, row.PenButtonIndex, store);
         RadialMenuOverlay.ReplaceLive(initial, result);   // V29 #161: an open menu shows the new slices at once
+    }
+
+    /// <summary>V35 #342: choose (or clear) a pen button's second action on a double press. The editor offers everything but the
+    /// Radial menu tab.</summary>
+    private async Task ChooseDoublePressAsync(PenSwitchRowViewModel row)
+    {
+        if (_editBinding == null) return;
+        var index = row.PenButtonIndex - 1;
+        var initial = PenDoublePress.Read(WorkingBindings(), index);
+        var name = $"Pen button {row.PenButtonIndex} · " + Localizer.Te("tablet.pen.double_press_title", "double press");
+        AppLog.Info($"Pen button {row.PenButtonIndex} on '{TabletName}': double press editor opened (now {AuxKeyBinding.Describe(initial)}).");
+        AuxBinding? result;
+        using (BindingEditorContext.NoRadialScope()) result = await _editBinding(initial, name);
+        if (result == null) { AppLog.Info($"Pen button {row.PenButtonIndex}: double press editor cancelled."); return; }
+        if (result.Kind == AuxKind.RadialMenu) result = AuxBinding.Unbound;   // never a radial menu here
+        var applied = await ApplyBindingMutationAsync(b => PenDoublePress.Write(b, index, result));
+        AppLog.Info($"Pen button {row.PenButtonIndex}: double press = {(result.IsBound ? AuxKeyBinding.Describe(result) : "Off")}"
+            + (applied ? ", applied and saved." : " NOT applied (see the line before)."));
     }
 
     private async Task ApplyPenSwitchBindingAsync(PenSwitchKind kind, int penButtonIndex, PluginSettingStore? store)

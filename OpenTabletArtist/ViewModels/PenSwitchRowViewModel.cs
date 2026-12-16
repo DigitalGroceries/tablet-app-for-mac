@@ -134,6 +134,24 @@ public partial class PenSwitchRowViewModel : ObservableObject
     [RelayCommand]
     private Task ChooseAction() => _chooseAction?.Invoke(this) ?? Task.CompletedTask;
 
+    // ── Double press (V35 #342, jhalmos) ─────────────────────────────────────────
+    /// <summary>The button's second action on a double press (Unbound = Off). Set by the page after building the row.</summary>
+    [ObservableProperty] private AuxBinding _doublePress = AuxBinding.Unbound;
+    /// <summary>Opens the editor for the second action (set by the page); null hides the row.</summary>
+    public Func<PenSwitchRowViewModel, Task>? ChooseDoublePressAsync { get; set; }
+    /// <summary>Pen buttons only, and not the radial menu button (it has its own double press: the colour palette).</summary>
+    public bool ShowDoublePress => _kind == PenSwitchKind.PenButton && ChooseDoublePressAsync != null && ShowChooseAction
+        && PenDoublePress.Offered(_store);
+    public string DoublePressLabel => Localizer.Te("tablet.pen.double_press", "Double press: {0}").Replace("{0}",
+        DoublePress.IsBound ? AuxKeyBinding.Describe(DoublePress) : Localizer.Te("tablet.pen.double_press_off", "Off"), StringComparison.Ordinal);
+    public string DoublePressButtonText => Localizer.Te("tablet.pen.double_press_button", "Double press…");
+    partial void OnDoublePressChanged(AuxBinding value) => OnPropertyChanged(nameof(DoublePressLabel));
+    /// <summary>Call after setting <see cref="ChooseDoublePressAsync"/>.</summary>
+    public void RefreshDoublePress() => OnPropertyChanged(nameof(ShowDoublePress));
+
+    [RelayCommand]
+    private Task ChooseDoublePress() => ChooseDoublePressAsync?.Invoke(this) ?? Task.CompletedTask;
+
     private static string? GetPluginFriendlyName(string? path) =>
         path == null ? null : AppInfo.PluginManager.GetFriendlyName(path);
 
