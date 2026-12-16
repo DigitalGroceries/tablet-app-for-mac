@@ -15,6 +15,7 @@ public class SpanishLeftoversTests
     public static readonly IReadOnlyDictionary<string, string> SameAsEnglish = new Dictionary<string, string>
     {
         ["app.name"] = "product name",
+        ["binding.app.tab"] = "V35 #343: 'app' is the word es.json already uses (radial.choose_app \"Elegir app…\")",
         ["keymap.fn.command"] = "the name printed on the Mac's Command key",
         ["keymap.fn.option"] = "the name printed on the Mac's Option key",
         ["keymap.fn.shift"] = "the name printed on the Shift key",
