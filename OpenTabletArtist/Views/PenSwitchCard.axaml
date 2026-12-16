@@ -121,6 +121,15 @@
                     ToolTip.Tip="Put this button back to its normal behaviour" />
         </StackPanel>
 
+        <!-- V35 #342 (jhalmos): a second action on a double press. Pen buttons only, not the radial menu button. -->
+        <StackPanel x:Name="DoublePressRow" Spacing="6" IsVisible="{Binding ShowDoublePress}">
+            <TextBlock x:Name="DoublePressText" Classes="working" Text="{Binding DoublePressLabel}" TextWrapping="Wrap"
+                       AutomationProperties.Name="{Binding DoublePressLabel}" />
+            <Button x:Name="BtnDoublePress" Classes="penAction" Content="{Binding DoublePressButtonText}"
+                    Command="{Binding ChooseDoublePressCommand}" HorizontalAlignment="Left"
+                    ToolTip.Tip="Choose a second action for a quick double press of this button" />
+        </StackPanel>
+
         <StackPanel Spacing="8" IsVisible="{Binding IsNotRecommended}">
             <TextBlock Classes="working" Text="{Binding ModifiedLabel}"
                        TextWrapping="Wrap" AutomationProperties.Name="{Binding ModifiedLabel}" />
