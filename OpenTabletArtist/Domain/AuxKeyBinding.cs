@@ -25,13 +25,13 @@ public sealed record AuxCombo(bool Ctrl, bool Shift, bool Alt, string Key, bool 
 
 /// <summary>The kind of action an express key performs. <see cref="None"/> is an explicit "do
 /// nothing" so an intentionally-unbound button reads clearly in the UI.</summary>
-public enum AuxKind { None, Keyboard, Mouse, Scroll, RadialMenu, TouchToggle, DialToggle }
+public enum AuxKind { None, Keyboard, Mouse, Scroll, RadialMenu, TouchToggle, DialToggle, OpenApp }
 
 /// <summary>A full express-key binding the editor can model: nothing, a keyboard <see cref="AuxCombo"/>,
 /// a mouse button, or a scroll direction. Carries each value so the UI keeps every editor's state
 /// while switching type.</summary>
 public sealed record AuxBinding(AuxKind Kind, AuxCombo Combo, string MouseButton, string Scroll, int? GestureSpeed = null,
-    string? Menu = null, bool GestureInvert = false, int Dial = 0, bool Strip = false, int Parts = 0)
+    string? Menu = null, bool GestureInvert = false, int Dial = 0, bool Strip = false, int Parts = 0, string? App = null)
 {
     public static readonly AuxBinding Unbound =
         new(AuxKind.None, AuxCombo.Unbound, AuxKeyBinding.None, AuxKeyBinding.None);
@@ -44,6 +44,7 @@ public sealed record AuxBinding(AuxKind Kind, AuxCombo Combo, string MouseButton
         AuxKind.RadialMenu => true,   // a radial menu with no slices set still opens (and closes on a tap)
         AuxKind.TouchToggle => true,
         AuxKind.DialToggle => true,
+        AuxKind.OpenApp => !string.IsNullOrWhiteSpace(App),
         _ => false,
     };
 
@@ -60,6 +61,10 @@ public sealed record AuxBinding(AuxKind Kind, AuxCombo Combo, string MouseButton
     /// strips: the same binding as a dial's toggle, named for the strip.</summary>
     public static AuxBinding StripToggle(int strip, int strips) =>
         new(AuxKind.DialToggle, AuxCombo.Unbound, AuxKeyBinding.None, AuxKeyBinding.None, Dial: strip, Strip: true, Parts: strips);
+
+    /// <summary>V35 #343: a key or pen button that opens <paramref name="app"/> (an app path or bundle id).</summary>
+    public static AuxBinding OpenApp(string? app) =>
+        new(AuxKind.OpenApp, AuxCombo.Unbound, AuxKeyBinding.None, AuxKeyBinding.None, App: app);
 
     /// <summary>TASKS #42: a radial-menu binding holding <paramref name="menuJson"/> (null = the default menu).</summary>
     public static AuxBinding RadialMenu(string? menuJson) =>
@@ -250,6 +255,7 @@ public static class AuxKeyBinding
         if (store?.Path == null) return AuxBinding.Unbound;
         if (RadialMenuBinding.Is(store)) return AuxBinding.RadialMenu(RadialMenuBinding.ReadMenuJson(store));
         if (TouchToggleBinding.Is(store)) return AuxBinding.TouchToggle;
+        if (OpenAppBinding.Is(store)) return AuxBinding.OpenApp(OpenAppBinding.ReadApp(store));
         if (store.Path == MouseBindingPath || store.Path == DoubleClickBindingPath)
         {
             var button = ReadMouseButton(store);
@@ -277,6 +283,7 @@ public static class AuxKeyBinding
         AuxKind.Scroll => MakeScrollBinding(binding.Scroll, binding.GestureSpeed, binding.GestureInvert),
         AuxKind.RadialMenu => RadialMenuBinding.Make(binding.Menu),
         AuxKind.TouchToggle => TouchToggleBinding.Make(),
+        AuxKind.OpenApp => string.IsNullOrWhiteSpace(binding.App) ? null : OpenAppBinding.Make(binding.App),
         AuxKind.DialToggle => RingModeBinding.MakeDialToggle(binding.Dial),   // the page normally writes it with the dial's modes
         _ => null,
     };
@@ -290,6 +297,7 @@ public static class AuxKeyBinding
         AuxKind.Scroll => DescribeScroll(binding.Scroll),
         AuxKind.RadialMenu => RadialMenuBinding.Describe(RadialMenuJson.Parse(binding.Menu), Localizer.Te),
         AuxKind.TouchToggle => TouchToggleBinding.Describe(),
+        AuxKind.OpenApp => OpenAppBinding.Describe(binding.App),
         AuxKind.DialToggle => binding.Strip ? DescribeStripToggle(binding.Dial, binding.Parts) : DescribeDialToggle(binding.Dial),
         _ => "Do nothing",
     };
