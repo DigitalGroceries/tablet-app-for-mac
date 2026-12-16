@@ -944,5 +944,9 @@
   "binding.app.text": "このボタンを押すたびに、選んだアプリを開きます。すでに開いている場合は前面に表示します。",
   "binding.app.none": "まだアプリが選択されていません。",
   "binding.openapp.none": "アプリを開く",
-  "binding.openapp.name": "{app} を開く"
+  "binding.openapp.name": "{app} を開く",
+  "tablet.pen.double_press": "2回押し：{0}",
+  "tablet.pen.double_press_off": "オフ",
+  "tablet.pen.double_press_button": "2回押し…",
+  "tablet.pen.double_press_title": "2回押し"
 }

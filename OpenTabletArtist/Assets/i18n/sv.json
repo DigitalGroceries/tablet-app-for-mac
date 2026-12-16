@@ -944,5 +944,9 @@
   "binding.app.text": "Varje tryck på den här knappen öppnar appen du väljer, eller lägger den överst om den redan är öppen.",
   "binding.app.none": "Ingen app vald än.",
   "binding.openapp.none": "Öppna en app",
-  "binding.openapp.name": "Öppna {app}"
+  "binding.openapp.name": "Öppna {app}",
+  "tablet.pen.double_press": "Dubbeltryck: {0}",
+  "tablet.pen.double_press_off": "Av",
+  "tablet.pen.double_press_button": "Dubbeltryck…",
+  "tablet.pen.double_press_title": "dubbeltryck"
 }

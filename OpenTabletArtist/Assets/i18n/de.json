@@ -944,5 +944,9 @@
   "binding.app.text": "Jeder Druck auf diese Taste öffnet die gewählte App oder holt sie nach vorne, wenn sie schon offen ist.",
   "binding.app.none": "Noch keine App gewählt.",
   "binding.openapp.none": "App öffnen",
-  "binding.openapp.name": "{app} öffnen"
+  "binding.openapp.name": "{app} öffnen",
+  "tablet.pen.double_press": "Doppeldruck: {0}",
+  "tablet.pen.double_press_off": "Aus",
+  "tablet.pen.double_press_button": "Doppeldruck…",
+  "tablet.pen.double_press_title": "Doppeldruck"
 }

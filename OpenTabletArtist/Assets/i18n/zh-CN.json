@@ -944,5 +944,9 @@
   "binding.app.text": "每按一次此按钮，就会打开你选择的应用；如果它已经打开，就会切换到最前面。",
   "binding.app.none": "尚未选择应用。",
   "binding.openapp.none": "打开应用",
-  "binding.openapp.name": "打开 {app}"
+  "binding.openapp.name": "打开 {app}",
+  "tablet.pen.double_press": "连按两次：{0}",
+  "tablet.pen.double_press_off": "关",
+  "tablet.pen.double_press_button": "连按两次…",
+  "tablet.pen.double_press_title": "连按两次"
 }

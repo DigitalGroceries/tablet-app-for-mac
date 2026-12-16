@@ -944,5 +944,9 @@
   "binding.app.text": "Each press of this button opens the app you choose, or brings it to the front if it is already open.",
   "binding.app.none": "No app chosen yet.",
   "binding.openapp.none": "Open an app",
-  "binding.openapp.name": "Open {app}"
+  "binding.openapp.name": "Open {app}",
+  "tablet.pen.double_press": "Double press: {0}",
+  "tablet.pen.double_press_off": "Off",
+  "tablet.pen.double_press_button": "Double press…",
+  "tablet.pen.double_press_title": "double press"
 }

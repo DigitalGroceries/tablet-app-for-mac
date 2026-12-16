@@ -944,5 +944,9 @@
   "binding.app.text": "Kila unapobonyeza kitufe hiki, programu uliyochagua hufunguka, au huletwa mbele kama tayari imefunguliwa.",
   "binding.app.none": "Bado hujachagua programu.",
   "binding.openapp.none": "Fungua programu",
-  "binding.openapp.name": "Fungua {app}"
+  "binding.openapp.name": "Fungua {app}",
+  "tablet.pen.double_press": "Kubonyeza mara mbili: {0}",
+  "tablet.pen.double_press_off": "Imezimwa",
+  "tablet.pen.double_press_button": "Kubonyeza mara mbili…",
+  "tablet.pen.double_press_title": "kubonyeza mara mbili"
 }

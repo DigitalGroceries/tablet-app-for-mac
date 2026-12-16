@@ -944,5 +944,9 @@
   "binding.app.text": "Каждое нажатие этой кнопки открывает выбранное приложение или выводит его на передний план, если оно уже открыто.",
   "binding.app.none": "Приложение ещё не выбрано.",
   "binding.openapp.none": "Открыть приложение",
-  "binding.openapp.name": "Открыть {app}"
+  "binding.openapp.name": "Открыть {app}",
+  "tablet.pen.double_press": "Двойное нажатие: {0}",
+  "tablet.pen.double_press_off": "Выкл.",
+  "tablet.pen.double_press_button": "Двойное нажатие…",
+  "tablet.pen.double_press_title": "двойное нажатие"
 }

@@ -944,5 +944,9 @@
   "binding.app.text": "Cada vez que você pressiona este botão, o app escolhido é aberto, ou vem para a frente se já estiver aberto.",
   "binding.app.none": "Nenhum app escolhido ainda.",
   "binding.openapp.none": "Abrir um app",
-  "binding.openapp.name": "Abrir {app}"
+  "binding.openapp.name": "Abrir {app}",
+  "tablet.pen.double_press": "Pressionar duas vezes: {0}",
+  "tablet.pen.double_press_off": "Desativado",
+  "tablet.pen.double_press_button": "Pressionar duas vezes…",
+  "tablet.pen.double_press_title": "pressionar duas vezes"
 }

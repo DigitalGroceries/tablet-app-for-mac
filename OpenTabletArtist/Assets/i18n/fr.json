@@ -944,5 +944,9 @@
   "binding.app.text": "Chaque appui sur ce bouton ouvre l’app choisie, ou la met au premier plan si elle est déjà ouverte.",
   "binding.app.none": "Aucune app choisie pour l’instant.",
   "binding.openapp.none": "Ouvrir une app",
-  "binding.openapp.name": "Ouvrir {app}"
+  "binding.openapp.name": "Ouvrir {app}",
+  "tablet.pen.double_press": "Double appui : {0}",
+  "tablet.pen.double_press_off": "Désactivé",
+  "tablet.pen.double_press_button": "Double appui…",
+  "tablet.pen.double_press_title": "double appui"
 }

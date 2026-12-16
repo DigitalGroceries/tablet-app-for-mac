@@ -944,5 +944,9 @@
   "binding.app.text": "इस बटन को हर बार दबाने पर आपका चुना हुआ ऐप खुलता है, या अगर वह पहले से खुला है तो सामने आ जाता है।",
   "binding.app.none": "अभी तक कोई ऐप नहीं चुना गया।",
   "binding.openapp.none": "कोई ऐप खोलें",
-  "binding.openapp.name": "{app} खोलें"
+  "binding.openapp.name": "{app} खोलें",
+  "tablet.pen.double_press": "दो बार दबाना: {0}",
+  "tablet.pen.double_press_off": "बंद",
+  "tablet.pen.double_press_button": "दो बार दबाना…",
+  "tablet.pen.double_press_title": "दो बार दबाना"
 }

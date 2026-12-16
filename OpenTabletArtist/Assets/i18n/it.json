@@ -944,5 +944,9 @@
   "binding.app.text": "Ogni pressione di questo pulsante apre l’app che scegli, o la porta in primo piano se è già aperta.",
   "binding.app.none": "Nessuna app ancora scelta.",
   "binding.openapp.none": "Apri un’app",
-  "binding.openapp.name": "Apri {app}"
+  "binding.openapp.name": "Apri {app}",
+  "tablet.pen.double_press": "Doppia pressione: {0}",
+  "tablet.pen.double_press_off": "Disattivata",
+  "tablet.pen.double_press_button": "Doppia pressione…",
+  "tablet.pen.double_press_title": "doppia pressione"
 }
