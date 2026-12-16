@@ -35,7 +35,7 @@
       "VendorID": 1386,
       "ProductID": 864,
       "InputReportLength": 361,
-      "ReportParser": "OpenTabletDriver.Plugin.Tablet.TabletReportParser"
+      "ReportParser": "OpenTabletDriver.Configurations.Parsers.Wacom.IntuosBluetooth.IntuosProBluetoothReportParser"
     }
   ],
   "AuxiliaryDeviceIdentifiers": [
