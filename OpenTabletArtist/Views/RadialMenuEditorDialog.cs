@@ -67,7 +67,7 @@ public sealed class RadialMenuEditorDialog : Window
         return await dialog._result.Task;
     }
 
-    private static async Task<string?> PickAppAsync(Window owner)
+    internal static async Task<string?> PickAppAsync(Window owner)
     {
         var top = TopLevel.GetTopLevel(owner);
         if (top?.StorageProvider == null) return null;

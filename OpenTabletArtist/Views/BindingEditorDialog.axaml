@@ -127,6 +127,9 @@
                 <RadioButton x:Name="DialTabButton" Theme="{StaticResource PivotTab}" Content="{Binding DialTabLabel}" GroupName="type"
                              IsVisible="{Binding ShowDialTab}"
                              IsChecked="{Binding IsDialTab, Mode=TwoWay}" />
+                <RadioButton x:Name="AppTabButton" Theme="{StaticResource PivotTab}" Content="{Binding AppTabLabel}" GroupName="type"
+                             IsVisible="{Binding ShowAppTab}"
+                             IsChecked="{Binding IsAppTab, Mode=TwoWay}" />
             </StackPanel>
         </Border>
 
@@ -298,6 +301,16 @@
                            Foreground="{DynamicResource TextPrimaryBrush}" />
                 <TextBlock Text="{Binding ToggleIntro}" TextWrapping="Wrap"
                            Foreground="{DynamicResource TextPrimaryBrush}" />
+            </StackPanel>
+
+            <!-- Open an app (V35 #343): opens the chosen app, or brings it to the front. -->
+            <StackPanel Spacing="12" IsVisible="{Binding IsAppTab}" MaxWidth="620" HorizontalAlignment="Left">
+                <TextBlock Text="{Binding AppIntro}" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock x:Name="AppChoice" Text="{Binding AppChoice}" FontWeight="SemiBold" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                <Button x:Name="ChooseAppButton" Content="{Binding AppChooseLabel}" Command="{Binding ChooseAppCommand}"
+                        Theme="{StaticResource AccentButton}" Padding="16,8" HorizontalAlignment="Left" />
             </StackPanel>
         </Panel>
     </DockPanel>
