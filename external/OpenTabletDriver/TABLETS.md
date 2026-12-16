@@ -272,9 +272,9 @@
 | UC-Logic TWMNA62                   |     Supported     |
 | UGEE M708                          |     Supported     |
 | UGEE M808                          |    Has Quirks     | 16k pressure firmware is unsupported; will detect as 8k pressure
-| Wacom PTH-460                      |     Has Quirks    | Wheel reports in reverse direction (fixed in Tablet App for Mac 16 BETA, not yet tested on this tablet).
-| Wacom PTH-660                      |     Has Quirks    | Wheel reports in reverse direction (fixed in Tablet App for Mac 16 BETA, not yet tested on this tablet).
-| Wacom PTH-860                      |     Has Quirks    | Wheel reports in reverse direction (fixed in Tablet App for Mac 16 BETA, not yet tested on this tablet).
+| Wacom PTH-460                      |     Has Quirks    | Wheel reports in reverse direction (fixed in Tablet App for Mac 16 BETA, not yet tested on this tablet). Bluetooth added in Tablet App for Mac 35 (layout from the Linux Wacom driver, not yet tested on this tablet).
+| Wacom PTH-660                      |     Has Quirks    | Wheel reports in reverse direction (fixed in Tablet App for Mac 16 BETA, not yet tested on this tablet). Bluetooth added in Tablet App for Mac 35 (layout from the Linux Wacom driver, not yet tested on this tablet).
+| Wacom PTH-860                      |     Has Quirks    | Wheel reports in reverse direction (fixed in Tablet App for Mac 16 BETA, not yet tested on this tablet). Bluetooth added in Tablet App for Mac 35 (layout from the Linux Wacom driver, not yet tested on this tablet).
 | Wacom PTU-600U                     |     Supported     |
 | XOPPOX D161                        |    Has Quirks     | Aux buttons are not in order.
 | XP-Pen Artist 10S                  |     Supported     |
