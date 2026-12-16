@@ -124,6 +124,7 @@
 | Wacom CTK-6120                     |     Supported     | Added in Tablet App for Mac 35 from OpenTabletDriver pull request #5249, not yet tested on this tablet.
 | Wacom CTL-4100                     |     Supported     |
 | Wacom CTL-460                      |     Supported     |
+| Wacom Bamboo Pen Medium (CTL-660)  |     Supported     | Added in Tablet App for Mac 35 from the Linux Wacom driver's exact numbers (wacom_wac.c), not yet tested on this tablet.
 | Wacom CTL-470                      |     Supported     |
 | Wacom CTL-471                      |     Supported     |
 | Wacom CTL-472                      |     Supported     |
@@ -144,6 +145,7 @@
 | Wacom Cintiq 24 (DTK-246)          |     Supported     | Also the Cintiq 24 touch (DTH-246) pen; touch is not yet supported. Added in Tablet App for Mac 35: pen area estimated from Wacom's published 527 x 296 mm plus the margin its sibling Cintiq 16 (DTK-168) reports, report format as the DTK-168. Not yet tested on this tablet.
 | Wacom Cintiq 21UX (DTK-2100)       |    Questionable   | ExpressKeys now read the way the Linux Wacom driver reads them (fixed in Tablet App for Mac, OpenTabletDriver issue 5206), not yet tested on this tablet. Touch strips added in Tablet App for Mac 16 BETA, not yet tested on this tablet.
 | Wacom ET-0405-U                    |     Supported     |
+| Wacom Graphire2 5x7 (ET-0507A)     |     Supported     | Added in Tablet App for Mac 35 from the Linux Wacom driver's exact numbers (wacom_wac.c), not yet tested on this tablet.
 | Wacom ET-0405A-U                   |     Supported     |
 | Wacom FT-0405-U                    |     Supported     |
 | Wacom GD-0405-U                    |     Supported     |
@@ -152,6 +154,7 @@
 | Wacom GD-1212-U                    |     Supported     |
 | Wacom GD-1218-U                    |     Supported     |
 | Wacom Cintiq 18SX (PL-800-U)       |     Supported     |
+| Wacom DTF-720                      |     Supported     | Added in Tablet App for Mac 35 from the Linux Wacom driver's exact numbers (wacom_wac.c), not yet tested on this tablet.
 | Wacom MTE-450                      |     Supported     |
 | Wacom PTH-450                      |     Supported     |
 | Wacom PTH-451                      |     Supported     |
@@ -338,6 +341,8 @@
 | Wacom CTL-6100WL                   |  Missing Features | Wireless is not yet supported, center button reports as 5th aux button.
 | Wacom DTH-1320                     |  Missing Features | Touch is not yet supported.
 | Wacom DTH-1620                     |  Missing Features | Touch is not yet supported. Added in Tablet App for Mac 35 from OpenTabletDriver pull request #5354 (MaxX 69920 from its HID descriptor instead of the pull request's 69821), not yet tested on this tablet.
+| Wacom Cintiq Pro 16 2021 (DTH-167)  |     Supported     | Touch is not yet supported. Added in Tablet App for Mac 35; pen area from TabletKit's registry (marked verified there), report format as the DTH-227. Not yet tested on this tablet.
+| Wacom Cintiq Pro 24 (DTK-2420)     |     Supported     | Also the Cintiq Pro 24 touch (DTH-2420) pen; touch is not yet supported. Added in Tablet App for Mac 35: pen area estimated from Wacom's published 522.432 x 293.868 mm plus the margin its siblings Cintiq Pro 16 (DTH-1620) and Pro 32 (DTH-3220) report. Not yet tested on this tablet.
 | Wacom Cintiq Pro 17 (DTH-172)      |  Missing Features | Touch is not yet supported. Added in Tablet App for Mac 35 from OpenTabletDriver pull request #4751, not yet tested on this tablet.
 | Wacom Movink 13 (DTH-135)          |  Missing Features | Touch is not yet supported.
 | Wacom Cintiq 22HD Touch (DTH-2200) |  Missing Features | Touch is not yet supported. ExpressKeys now read the way the Linux Wacom driver reads them (fixed in Tablet App for Mac, OpenTabletDriver issue 5206), not yet tested on this tablet. Touch strips added in Tablet App for Mac 16 BETA, not yet tested on this tablet.
@@ -348,10 +353,12 @@
 | Wacom Cintiq Pro 27 (DTH-271)      |  Missing Features | Aux buttons are not yet supported.
 | Wacom Cintiq Pro 32 (DTH-3220)     |  Missing Features | Touch is not yet supported.
 | Wacom Cintiq 13HD Touch (DTH-1300) |  Missing Features | Centre button added in Tablet App for Mac 16 BETA (ExpressKey 9), not yet tested on this tablet.
+| Wacom Cintiq Companion Hybrid (DTH-A1300) | Missing Features | Pen only: ExpressKeys and touch are not yet supported. Added in Tablet App for Mac 35 from the Linux Wacom driver's exact numbers (wacom_wac.c), not yet tested on this tablet.
 | Wacom Cintiq 13HD (DTK-1300)       |  Missing Features | Centre button added in Tablet App for Mac 16 BETA (ExpressKey 9), not yet tested on this tablet.
 | Wacom Cintiq 21UX (DTZ-2100)       |  Missing Features | Touch strips added in Tablet App for Mac 16 BETA, not yet tested on this tablet.
 | Wacom Cintiq 22HD (DTK-2200)       |  Missing Features | ExpressKeys now read the way the Linux Wacom driver reads them (fixed in Tablet App for Mac, OpenTabletDriver issue 5206), not yet tested on this tablet. Touch strips added in Tablet App for Mac 16 BETA, not yet tested on this tablet.
 | Wacom Cintiq 12WX (DTZ-1200W)      |  Missing Features | All 10 ExpressKeys work, including the top ones (OpenTabletDriver backport PR 3372). Touch strips added in Tablet App for Mac 16 BETA, not yet tested on this tablet.
+| Wacom Cintiq 20WSX (DTZ-2000W)     |     Supported     | Same pad as the Cintiq 12WX. Added in Tablet App for Mac 35 from the Linux Wacom driver's exact numbers (wacom_wac.c), not yet tested on this tablet.
 | Wacom PTZ-1230                     |  Missing Features | Touch strips added in Tablet App for Mac 16 BETA, not yet tested on this tablet.
 | Wacom PTZ-1231W                    |  Missing Features | Touch strips added in Tablet App for Mac 16 BETA, not yet tested on this tablet.
 | Wacom PTZ-431W                     |  Missing Features | Touch strips added in Tablet App for Mac 16 BETA, not yet tested on this tablet.

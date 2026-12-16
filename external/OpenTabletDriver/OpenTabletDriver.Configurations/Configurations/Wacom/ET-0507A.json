@@ -1,0 +1,35 @@
+{
+  "Name": "Wacom Graphire2 5x7 (ET-0507A)",
+  "Specifications": {
+    "Digitizer": {
+      "Width": 173.98,
+      "Height": 127.58,
+      "MaxX": 13918,
+      "MaxY": 10206
+    },
+    "Pen": {
+      "MaxPressure": 511,
+      "ButtonCount": 2
+    }
+  },
+  "DigitizerIdentifiers": [
+    {
+      "VendorID": 1386,
+      "ProductID": 18,
+      "InputReportLength": 8,
+      "ReportParser": "OpenTabletDriver.Configurations.Parsers.Wacom.Graphire.GraphireReportParser",
+      "FeatureInitReport": [
+        "AgI="
+      ]
+    },
+    {
+      "VendorID": 1386,
+      "ProductID": 18,
+      "InputReportLength": 9,
+      "ReportParser": "OpenTabletDriver.Configurations.Parsers.SkipByteTabletReportParser",
+      "FeatureInitReport": [
+        "AgI="
+      ]
+    }
+  ]
+}

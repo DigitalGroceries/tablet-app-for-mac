@@ -1,0 +1,29 @@
+{
+  "Name": "Wacom Cintiq Pro 16 2021 (DTH-167)",
+  "Specifications": {
+    "Digitizer": {
+      "Width": 348.22,
+      "Height": 197.62,
+      "MaxX": 69644,
+      "MaxY": 39524
+    },
+    "Pen": {
+      "MaxPressure": 8191,
+      "ButtonCount": 3
+    },
+    "AuxiliaryButtons": {
+      "ButtonCount": 8
+    }
+  },
+  "DigitizerIdentifiers": [
+    {
+      "VendorID": 1386,
+      "ProductID": 946,
+      "InputReportLength": 192,
+      "ReportParser": "OpenTabletDriver.Configurations.Parsers.Wacom.IntuosV2.IntuosV2ReportParser",
+      "FeatureInitReport": [
+        "AgI="
+      ]
+    }
+  ]
+}

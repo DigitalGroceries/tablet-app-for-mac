@@ -1,0 +1,26 @@
+{
+  "Name": "Wacom DTF-720",
+  "Specifications": {
+    "Digitizer": {
+      "Width": 342.9,
+      "Height": 275.3,
+      "MaxX": 6858,
+      "MaxY": 5506
+    },
+    "Pen": {
+      "MaxPressure": 511,
+      "ButtonCount": 2
+    }
+  },
+  "DigitizerIdentifiers": [
+    {
+      "VendorID": 1386,
+      "ProductID": 192,
+      "InputReportLength": 8,
+      "ReportParser": "OpenTabletDriver.Configurations.Parsers.Wacom.PL.PLReportParser",
+      "FeatureInitReport": [
+        "AgI="
+      ]
+    }
+  ]
+}

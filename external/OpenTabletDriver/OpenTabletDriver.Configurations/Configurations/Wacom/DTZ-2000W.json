@@ -1,0 +1,42 @@
+{
+  "Name": "Wacom Cintiq 20WSX (DTZ-2000W)",
+  "Specifications": {
+    "Digitizer": {
+      "Width": 433.4,
+      "Height": 270.9,
+      "MaxX": 86680,
+      "MaxY": 54180
+    },
+    "Pen": {
+      "MaxPressure": 2046,
+      "ButtonCount": 2
+    },
+    "AuxiliaryButtons": {
+      "ButtonCount": 10
+    },
+    "Wheels": [
+      {
+        "AbsoluteWheelMax": 12,
+        "ButtonCount": 0
+      },
+      {
+        "AbsoluteWheelMax": 12,
+        "ButtonCount": 0
+      }
+    ]
+  },
+  "DigitizerIdentifiers": [
+    {
+      "VendorID": 1386,
+      "ProductID": 197,
+      "InputReportLength": 10,
+      "ReportParser": "OpenTabletDriver.Configurations.Parsers.Wacom.Intuos3.Intuos3ExtraAuxReportParser",
+      "FeatureInitReport": [
+        "AgI="
+      ]
+    }
+  ],
+  "Attributes": {
+    "WheelsAreTouchStrips": "true"
+  }
+}
