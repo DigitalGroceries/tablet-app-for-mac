@@ -942,7 +942,7 @@
   "backup.import.similar_no": "No, import as it is",
   "binding.app.tab": "App",
   "binding.app.text": "Ogni pressione di questo pulsante apre l’app che scegli, o la porta in primo piano se è già aperta.",
-  "binding.app.none": "Nessuna app scelta.",
+  "binding.app.none": "Nessuna app ancora scelta.",
   "binding.openapp.none": "Apri un’app",
   "binding.openapp.name": "Apri {app}"
 }

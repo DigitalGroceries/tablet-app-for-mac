@@ -941,8 +941,8 @@
   "backup.import.similar_yes": "Use them",
   "backup.import.similar_no": "No, import as it is",
   "binding.app.tab": "Приложение",
-  "binding.app.text": "Всяко натискане на този бутон отваря избраното от вас приложение или го извежда отпред, ако вече е отворено.",
+  "binding.app.text": "Всяко натискане на този бутон отваря избраното от вас приложение или го извежда на преден план, ако вече е отворено.",
   "binding.app.none": "Още не е избрано приложение.",
-  "binding.openapp.none": "Отваряне на приложение",
-  "binding.openapp.name": "Отваряне на {app}"
+  "binding.openapp.none": "Отвори приложение",
+  "binding.openapp.name": "Отвори {app}"
 }
