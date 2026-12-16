@@ -16,7 +16,7 @@ namespace OpenTabletArtist.ViewModels;
 /// </summary>
 public partial class BindingEditorViewModel : ObservableObject
 {
-    public const int KeyboardTab = 0, MouseTab = 1, ScrollTab = 2, MediaTab = 3, RadialTab = 4, TouchTab = 5, DialTab = 6;
+    public const int KeyboardTab = 0, MouseTab = 1, ScrollTab = 2, MediaTab = 3, RadialTab = 4, TouchTab = 5, DialTab = 6, AppTab = 7;
 
     /// <summary>Media / consumer keys, surfaced on their own MEDIA tab. They're keyboard keys under the
     /// hood, so a media binding is still an <see cref="AuxKind.Keyboard"/> binding (no modifiers).</summary>
@@ -111,6 +111,38 @@ public partial class BindingEditorViewModel : ObservableObject
     // V29 #163 (Digital Groceries 20 Nov ~09:10): putting the floating keyboard on a slice moved from here (V29 #143) to the Pen page's
     // Floating keyboard section (FloatingKeyboardPlacement).
 
+    // ── Open an app (V35 #343, jhalmos) ──────────────────────────────────────────
+    /// <summary>Offered for pen buttons, ExpressKeys and the ring's centre button, not where only keys can be kept.</summary>
+    public bool ShowAppTab { get; } = !BindingEditorContext.KeysOnly;
+    /// <summary>The chosen app: a .app path (from Choose app…) or a bundle id.</summary>
+    [ObservableProperty] private string? _appPath;
+    /// <summary>Opens the app picker (set by the dialog, which owns the window): the chosen .app path, or null.</summary>
+    public Func<System.Threading.Tasks.Task<string?>>? PickApp { get; set; }
+    public string AppTabLabel => Localizer.Te("binding.app.tab", "App");
+    public string AppIntro => Localizer.Te("binding.app.text",
+        "Each press of this button opens the app you choose, or brings it to the front if it is already open.");
+    public string AppChooseLabel => Localizer.Te("radial.choose_app", "Choose app…");
+    public string AppChoice => string.IsNullOrWhiteSpace(AppPath)
+        ? Localizer.Te("binding.app.none", "No app chosen yet.")
+        : OpenAppBinding.AppName(AppPath);
+    partial void OnAppPathChanged(string? value)
+    {
+        OnPropertyChanged(nameof(AppChoice));
+        SaveCommand.NotifyCanExecuteChanged();
+    }
+
+    [RelayCommand]
+    private async System.Threading.Tasks.Task ChooseApp()
+    {
+        if (PickApp == null) return;
+        var path = await PickApp();
+        if (!string.IsNullOrWhiteSpace(path))
+        {
+            AppPath = path;
+            AppLog.Info($"Binding editor '{Title}': app chosen: {OpenAppBinding.AppName(path)}.");
+        }
+    }
+
     // ── Touch on/off (V28 #77) ─────────────────────────────────────────────────
     /// <summary>Offered only for a tablet whose finger touch the app drives (<see cref="BindingEditorContext.TouchTablet"/>),
     /// and not where only keys can be kept.</summary>
@@ -183,6 +215,10 @@ public partial class BindingEditorViewModel : ObservableObject
             case AuxKind.DialToggle when ShowDialTab:
                 SelectedTabIndex = DialTab;
                 break;
+            case AuxKind.OpenApp when ShowAppTab:
+                SelectedTabIndex = AppTab;
+                AppPath = initial.App;
+                break;
             case AuxKind.Scroll:
                 SelectedTabIndex = ScrollTab;
                 SelectedScroll = initial.Scroll == AuxKeyBinding.None ? null : initial.Scroll;
@@ -204,7 +240,7 @@ public partial class BindingEditorViewModel : ObservableObject
 
     private static string TabName(int tab) => tab switch
     {
-        KeyboardTab => "Keyboard", MouseTab => "Mouse", ScrollTab => "Scroll", MediaTab => "Media", RadialTab => "Radial menu", TouchTab => "Touch", DialTab => "Dial", _ => $"tab {tab}",
+        KeyboardTab => "Keyboard", MouseTab => "Mouse", ScrollTab => "Scroll", MediaTab => "Media", RadialTab => "Radial menu", TouchTab => "Touch", DialTab => "Dial", AppTab => "App", _ => $"tab {tab}",
     };
 
     private static string Describe(AuxBinding b) =>
@@ -223,6 +259,7 @@ public partial class BindingEditorViewModel : ObservableObject
         RadialTab => ShowRadialTab,
         TouchTab => ShowTouchTab,
         DialTab => ShowDialTab,
+        AppTab => ShowAppTab && !string.IsNullOrWhiteSpace(AppPath),
         _ => false,
     };
 
@@ -237,6 +274,7 @@ public partial class BindingEditorViewModel : ObservableObject
     public bool IsRadialTab { get => SelectedTabIndex == RadialTab; set { if (value) SelectedTabIndex = RadialTab; } }
     public bool IsTouchTab { get => SelectedTabIndex == TouchTab; set { if (value) SelectedTabIndex = TouchTab; } }
     public bool IsDialTab { get => SelectedTabIndex == DialTab; set { if (value) SelectedTabIndex = DialTab; } }
+    public bool IsAppTab { get => SelectedTabIndex == AppTab; set { if (value) SelectedTabIndex = AppTab; } }
 
     partial void OnSelectedTabIndexChanged(int value)
     {
@@ -249,6 +287,7 @@ public partial class BindingEditorViewModel : ObservableObject
         OnPropertyChanged(nameof(IsRadialTab));
         OnPropertyChanged(nameof(IsTouchTab));
         OnPropertyChanged(nameof(IsDialTab));
+        OnPropertyChanged(nameof(IsAppTab));
     }
 
     partial void OnSelectedKeyOptionChanged(KeyOption? value) { SaveCommand.NotifyCanExecuteChanged(); UpdateCombo(); }
@@ -295,6 +334,7 @@ public partial class BindingEditorViewModel : ObservableObject
             RadialTab => AuxBinding.RadialMenu(RadialMenuText),
             TouchTab => AuxBinding.TouchToggle,
             DialTab => _toggle,
+            AppTab => AuxBinding.OpenApp(AppPath),
             _ => AuxBinding.Unbound,
         };
         AppLog.Info($"Binding editor '{Title}': Save clicked on the {TabName(SelectedTabIndex)} tab, new binding: {Describe(Result)}.");
