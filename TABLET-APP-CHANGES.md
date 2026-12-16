@@ -1,3 +1,8 @@
+> **TWO COPIES - UPDATE BOTH.** This file exists twice and both copies must stay identical:
+> 1. In the app's code: `TABLET-APP-CHANGES.md` at the top of the GitHub repo DigitalGroceries/tablet-app-for-mac (the working branch, e.g. claude/v35).
+> 2. In the team folder: `/Volumes/4TB T7/AI/Team/MDs/TABLET-APP-CHANGES.md`.
+> Whenever you add a line to one copy, add the same line to the other copy straight away.
+
 # TABLET-APP-CHANGES — every change to the Tablet App for Mac: who, when, why
 
 Team rule 6.10 (Digital Groceries, 8 Dec 2026): "it is important to keep track of all software changes on all projects we do
@@ -55,3 +60,7 @@ One row per change, newest at the bottom, times in UTC:
 | 2026-12-16 14:50 | Claude (Tablet App chat) | claude/v35 | 8 more Wacom models: exact numbers from the Linux Wacom driver (wacom_wac.c) for Cintiq 20WSX DTZ-2000W (as DTZ-1200W), DTF-720 (PL), Bamboo Pen Medium CTL-660 (as CTL-460), Graphire2 5x7 ET-0507A (as ET-0405-U), Cintiq Companion Hybrid DTH-A1300 (pen only); Cintiq Pro 16 2021 DTH-167 from TabletKit (verified there); Cintiq Pro 24 DTK-2420 + DTH-2420 pen estimated from Wacom's published 522.432 x 293.868 mm plus its siblings' margin (Manus found the published sizes). KeyLayout count 64 -> 66. Not tested on these tablets. | Rule 7.19, TASKS #337 |
 | 2026-12-16 15:20 | Claude (Tablet App chat) | claude/v35 | Pen scroll and pen zoom: letting go of the button while the pen tip still touches no longer clicks where the pen is; the tip stays up until it is lifted once (like Wacom's Pan/Scroll). Version 34 scrolls only while the tip touches, so this happened easily: an image or link under the pen got opened. Tests PenScrollReleaseTests (red on the old code). | jhalmos (Reddit, ~13 Dec): "I'm somehow selecting something and opening it up in the same or another window ... when I'm scrolling with the bottom button held down". TASKS #341 |
 | 2026-12-16 19:11 | Claude (Tablet App chat) | claude/v35 | Intuos Pro 2017 (PTH-460, PTH-660, PTH-860) over Bluetooth (TASKS #339, B. van Rijsbergen): new IntuosProBluetoothReportParser (7 pen frames of 14 bytes, tilt, rotation, keys, ring and centre button, layout from the Linux Wacom driver) and the Bluetooth product IDs 0x393/0x3DD, 0x360, 0x361. Not yet tested on a tablet over Bluetooth. |
+
+> **END - TWO COPIES - UPDATE BOTH.** Add new rows ABOVE this note, then put the same row in the other copy:
+> 1. In the app's code: `TABLET-APP-CHANGES.md` at the top of the GitHub repo DigitalGroceries/tablet-app-for-mac (the working branch).
+> 2. In the team folder: `/Volumes/4TB T7/AI/Team/MDs/TABLET-APP-CHANGES.md`.
