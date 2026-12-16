@@ -155,6 +155,7 @@
 | Wacom GD-1218-U                    |     Supported     |
 | Wacom Cintiq 18SX (PL-800-U)       |     Supported     |
 | Wacom DTF-720                      |     Supported     | Added in Tablet App for Mac 35 from the Linux Wacom driver's exact numbers (wacom_wac.c), not yet tested on this tablet.
+| Wacom DTU-1931                     |     Supported     | Added in Tablet App for Mac 35 from the Linux Wacom driver's exact numbers (wacom_wac.c), not yet tested on this tablet.
 | Wacom MTE-450                      |     Supported     |
 | Wacom PTH-450                      |     Supported     |
 | Wacom PTH-451                      |     Supported     |
