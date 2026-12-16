@@ -939,5 +939,10 @@
   "backup.import.similar_title": "¿Usar estos ajustes para tu tableta?",
   "backup.import.similar_text": "Este archivo tiene ajustes para {source}, que tiene los mismos botones y el mismo Touch Ring que tu {target}. ¿Usar también sus botones, su Touch Ring y los botones del lápiz para tu {target}? Su área y la sensación del lápiz no cambian.",
   "backup.import.similar_yes": "Usarlos",
-  "backup.import.similar_no": "No, importar tal cual"
+  "backup.import.similar_no": "No, importar tal cual",
+  "binding.app.tab": "App",
+  "binding.app.text": "Cada pulsación de este botón abre la app que elijas, o la trae al frente si ya está abierta.",
+  "binding.app.none": "Aún no has elegido ninguna app.",
+  "binding.openapp.none": "Abrir una app",
+  "binding.openapp.name": "Abrir {app}"
 }

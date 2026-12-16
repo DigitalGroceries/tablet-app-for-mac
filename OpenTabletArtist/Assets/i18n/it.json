@@ -939,5 +939,10 @@
   "backup.import.similar_title": "Use these settings for your tablet?",
   "backup.import.similar_text": "This file has settings for {source}, which has the same buttons and Touch Ring as your {target}. Use its buttons, Touch Ring and pen buttons for your {target} too? Its area and pen feel stay as they are.",
   "backup.import.similar_yes": "Use them",
-  "backup.import.similar_no": "No, import as it is"
+  "backup.import.similar_no": "No, import as it is",
+  "binding.app.tab": "App",
+  "binding.app.text": "Ogni pressione di questo pulsante apre l’app che scegli, o la porta in primo piano se è già aperta.",
+  "binding.app.none": "Nessuna app scelta.",
+  "binding.openapp.none": "Apri un’app",
+  "binding.openapp.name": "Apri {app}"
 }

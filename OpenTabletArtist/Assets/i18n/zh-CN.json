@@ -939,5 +939,10 @@
   "backup.import.similar_title": "Use these settings for your tablet?",
   "backup.import.similar_text": "This file has settings for {source}, which has the same buttons and Touch Ring as your {target}. Use its buttons, Touch Ring and pen buttons for your {target} too? Its area and pen feel stay as they are.",
   "backup.import.similar_yes": "Use them",
-  "backup.import.similar_no": "No, import as it is"
+  "backup.import.similar_no": "No, import as it is",
+  "binding.app.tab": "应用",
+  "binding.app.text": "每按一次此按钮，就会打开你选择的应用；如果它已经打开，就会切换到最前面。",
+  "binding.app.none": "尚未选择应用。",
+  "binding.openapp.none": "打开应用",
+  "binding.openapp.name": "打开 {app}"
 }
