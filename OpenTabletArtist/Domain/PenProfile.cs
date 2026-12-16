@@ -41,6 +41,7 @@ public static class PenBindings
         target.EraserButton = pen.EraserButton;
         target.EraserActivationThreshold = pen.EraserActivationThreshold;
         target.PenButtons = pen.PenButtons;
+        target.PenButtonDoublePress = pen.PenButtonDoublePress;   // V35 #342
     }
 
     /// <summary>Wacom's names for Intuos4-generation tools, from libwacom's data/wacom.stylus (linuxwacom

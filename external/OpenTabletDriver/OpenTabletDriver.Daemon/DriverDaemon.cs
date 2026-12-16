@@ -600,6 +600,9 @@ namespace OpenTabletDriver.Daemon
                     Log.Write(group, "Pen Bindings are configured as drag-only (requires pen pressure to activate)");
             }
 
+            // Tablet App for Mac #342: a pen button's second action on a double press.
+            ApplyPenButtonDoublePress(bindingServiceProvider, settings, bindingHandler.PenButtons, tabletReference, group);
+
             if (settings.AuxButtons.Any(b => b?.Path != null))
             {
                 SetBindingHandlerCollectionSettings(bindingServiceProvider, settings.AuxButtons, bindingHandler.AuxButtons, tabletReference);
@@ -667,6 +670,44 @@ namespace OpenTabletDriver.Daemon
             }
 
             return bindingHandler;
+        }
+
+        /// <summary>Tablet App for Mac (Version 35, #342): wrap each pen button that has a double-press store in a
+        /// <see cref="DoublePressBinding"/>. The radial menu button keeps its own double press, so it is never wrapped.</summary>
+        private static void ApplyPenButtonDoublePress(IServiceManager serviceManager, BindingSettings settings,
+            Dictionary<int, BindingState?> penButtons, TabletReference tabletReference, string group)
+        {
+            var doubles = settings.PenButtonDoublePress;
+            if (doubles == null) return;
+            for (int index = 0; index < doubles.Count && index < settings.PenButtons.Count; index++)
+            {
+                var store = doubles[index];
+                if (store?.Path == null) continue;
+                if (settings.PenButtons[index]?.Path?.EndsWith("RadialMenuBinding") == true)
+                {
+                    Log.Write(group, $"Pen button {index + 1}: double press ignored (the radial menu button has its own).");
+                    continue;
+                }
+                if (store.Construct<IBinding>(serviceManager, tabletReference) is not IStateBinding second)
+                    continue;
+                penButtons.TryGetValue(index, out var state);
+                var first = state?.Binding as IStateBinding ?? NoAction.Instance;
+                var wrapped = new DoublePressBinding(first, second);
+                if (state == null)
+                    penButtons[index] = new BindingState { Binding = wrapped, RequiresPenPressure = settings.EnableDragBindings };
+                else
+                    state.Binding = wrapped;
+                Log.Write(group, $"Pen button {index + 1}: double press = [{second}]");
+            }
+        }
+
+        /// <summary>A pen button with no normal action but a double press: one press does nothing.</summary>
+        private sealed class NoAction : IStateBinding
+        {
+            public static readonly NoAction Instance = new NoAction();
+            public void Press(TabletReference tablet, IDeviceReport report) { }
+            public void Release(TabletReference tablet, IDeviceReport report) { }
+            public override string ToString() => "None";
         }
 
         private static void SetBindingHandlerCollectionSettings(IServiceManager serviceManager, PluginSettingStoreCollection collection, Dictionary<int, BindingState?> targetDict, TabletReference tabletReference, bool bindingRequiresPressure = false)

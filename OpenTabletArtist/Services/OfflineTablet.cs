@@ -221,6 +221,9 @@ public static class OfflineTablet
             if (fb.PenButtons != null && tb.PenButtons != null)
                 for (int i = 0; i < Math.Min(fb.PenButtons.Count, tb.PenButtons.Count); i++)
                     tb.PenButtons[i] = Clone(fb.PenButtons[i]);
+            // V35 #342: the pen buttons' double press goes with them.
+            tb.PenButtonDoublePress = fb.PenButtonDoublePress == null ? null
+                : new OpenTabletDriver.Desktop.Reflection.PluginSettingStoreCollection(fb.PenButtonDoublePress.Select(Clone));
             tb.DisablePressure = fb.DisablePressure;
             tb.DisableTilt = fb.DisableTilt;
             tb.DisableRotation = fb.DisableRotation;
