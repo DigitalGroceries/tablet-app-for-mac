@@ -59,6 +59,21 @@ public class OpenAppBindingTests
     }
 
     [Fact]
+    public void The_Touch_Ring_centre_button_keeps_an_app_and_reads_it_back()
+    {
+        var wheel = new OpenTabletDriver.Desktop.Profiles.WheelBindingSettings
+        {
+            WheelButtons = new OpenTabletDriver.Desktop.Reflection.PluginSettingStoreCollection(
+                new[] { AuxKeyBinding.MakeBinding(AuxBinding.OpenApp(Photoshop))! }),
+        };
+        var centre = RingModeBinding.ReadCentre(wheel);
+        Assert.False(centre.NextMode);
+        Assert.Null(centre.Other);
+        Assert.Equal(AuxKind.OpenApp, centre.Binding.Kind);
+        Assert.Equal(Photoshop, centre.Binding.App);
+    }
+
+    [Fact]
     public void The_plugin_opens_nothing_without_an_app() =>
         Assert.Null(PluginOpenApp.OpenArguments("  "));
 }
