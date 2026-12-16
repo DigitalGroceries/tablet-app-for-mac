@@ -125,6 +125,7 @@ public class PenScrollFilter : IPositionedPipelineElement<IDeviceReport>
     private bool _moving;                // past the start dead zone
     private Vector2? _touchStart;        // where the tip touched down for this grab (null = in the air)
     private Vector2 _relativeOffset;     // relative mode: hides the travel made while scrolling
+    private bool _tipHeldUp;             // #341: the button was let go with the tip down; no click until the tip lifts
 
     public void Consume(IDeviceReport value)
     {
@@ -134,6 +135,7 @@ public class PenScrollFilter : IPositionedPipelineElement<IDeviceReport>
             _owner = null;
             _lastSeen = null;
             _relativeOffset = Vector2.Zero;
+            _tipHeldUp = false;
         }
         else if (RingGestureGate.IsPenOnly(value) && value is ITabletReport pen)
         {
@@ -150,11 +152,25 @@ public class PenScrollFilter : IPositionedPipelineElement<IDeviceReport>
 
         if (active == null)
         {
-            if (_owner != null) Finish(pos);
+            if (_owner != null)
+            {
+                var tipWasDown = _touchStart != null;   // the tip touched on the last report of the scroll
+                Finish(pos);
+                // TASKS #341 (jhalmos, Version 34): the scroll button was let go while the tip still touched. Passing the
+                // tip on now would click wherever the pen is (it moved while scrolling): an image or link got opened.
+                // Like Wacom's Pan/Scroll, the tip stays up until it is lifted once.
+                _tipHeldUp = tipWasDown && PenScrollMath.Grabs(pen.Pressure);
+            }
+            if (_tipHeldUp)
+            {
+                if (PenScrollMath.Grabs(pen.Pressure)) pen.Pressure = 0;
+                else _tipHeldUp = false;
+            }
             _lastSeen = pos;
             pen.Position = pos - _relativeOffset;
             return;
         }
+        _tipHeldUp = false;
 
         if (!ReferenceEquals(active, _owner))
         {

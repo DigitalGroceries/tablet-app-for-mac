@@ -89,6 +89,9 @@
     <Compile Include="..\..\plugins\OpenTabletArtist.Dynamics\FloatingKeyboard.cs" Link="Plugin\FloatingKeyboard.cs" />
     <Compile Include="..\..\plugins\OpenTabletArtist.Dynamics\HoldForKeyboardBinding.cs" Link="Plugin\HoldForKeyboardBinding.cs" />
     <Compile Include="..\..\plugins\OpenTabletArtist.Dynamics\DynamicsFilter.cs" Link="Plugin\DynamicsFilter.cs" />
+    <!-- TASKS #341: pen scroll binding + filter (the tip stays up after the button is let go until it is lifted). -->
+    <Compile Include="..\..\plugins\OpenTabletArtist.Dynamics\PenScroll.cs" Link="Plugin\PenScroll.cs" />
+    <Compile Include="..\..\plugins\OpenTabletArtist.Dynamics\PenZoom.cs" Link="Plugin\PenZoom.cs" />
   </ItemGroup>
 
   <ItemGroup>

@@ -109,6 +109,8 @@ public class PenZoomFilter : IPositionedPipelineElement<IDeviceReport>
     private Vector2 _remainder;
     private bool _moving;
     private Vector2 _relativeOffset;
+    private bool _tipWasDown;            // #341: the tip touched on the last report while zooming
+    private bool _tipHeldUp;             // #341: button let go with the tip down; no click until the tip lifts
 
     public void Consume(IDeviceReport value)
     {
@@ -117,6 +119,7 @@ public class PenZoomFilter : IPositionedPipelineElement<IDeviceReport>
             _owner = null;
             _lastSeen = null;
             _relativeOffset = Vector2.Zero;
+            _tipHeldUp = false;
         }
         else if (RingGestureGate.IsPenOnly(value) && value is ITabletReport pen)
         {
@@ -132,11 +135,23 @@ public class PenZoomFilter : IPositionedPipelineElement<IDeviceReport>
 
         if (active == null)
         {
-            if (_owner != null) Finish(pos);
+            if (_owner != null)
+            {
+                Finish(pos);
+                // TASKS #341: same as pen scroll: letting go of the button with the tip down must not click there.
+                _tipHeldUp = _tipWasDown && PenScrollMath.Grabs(pen.Pressure);
+            }
+            if (_tipHeldUp)
+            {
+                if (PenScrollMath.Grabs(pen.Pressure)) pen.Pressure = 0;
+                else _tipHeldUp = false;
+            }
             _lastSeen = pos;
             pen.Position = pos - _relativeOffset;
             return;
         }
+        _tipHeldUp = false;
+        _tipWasDown = PenScrollMath.Grabs(pen.Pressure);
 
         if (!ReferenceEquals(active, _owner))
         {
