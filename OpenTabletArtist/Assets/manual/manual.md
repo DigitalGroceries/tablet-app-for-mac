@@ -292,6 +292,8 @@ A pen button or an ExpressKey can open a radial menu, like the one in Wacom's dr
 
 On these tablets finger touch works like a Mac trackpad. Switch it on or off with **Touch trackpad** on **Tablet › More › About**. On the PTH-651 it starts on; on the Bamboo Pen & Touch models it starts off.
 
+**Double press on a pen button** (Version 35): each pen button card on the Pen page has a **Double press** line, **Off** at first. **Double press…** chooses a second action, from the same editor as **Change…** (keys, mouse, scroll, media, an app). Then one press of the button does its normal action at once, as before, and a quick second press (starting within 0.3 seconds of letting go of a short first press) does the second action instead. Letting go of a held action such as scrolling and grabbing again quickly stays the normal action. The radial menu button has no Double press line, because its double press already opens the colour palette.
+
 **Open an app key** (Version 35): set a pen button, an ExpressKey or the Touch Ring's Centre button to open an app (**Change…** › **App** › **Choose app…**). Each press opens that app, or brings it to the front if it is already open, so one press takes you back to your drawing app. The button's line then reads **Open** and the app's name, for example **Open Safari**. The App tab isn't offered for a Touch Ring mode, which can only send keys.
 
 **Touch on/off key**: set a pen button, the eraser or an ExpressKey to **Touch on/off** (**Change…** › **Touch**; the tab is only there on tablets with finger touch). Each press turns finger touch on or off, like Wacom's Touch On/Off. Changing the **Touch trackpad** switch sets touch again.
