@@ -139,6 +139,20 @@ public class PluginTypeNameGuardTests
         Assert.Contains(filter!.GetInterfaces(), i => i.Name.StartsWith("IPositionedPipelineElement"));
     }
 
+    /// <summary>V35 #343: the app writes this binding for "Open an app"; the plugin must have it with these settings.</summary>
+    [Fact]
+    public void OpenAppTypeName_ResolvesToTheBuiltBinding_WithTheSettingsTheAppWrites()
+    {
+        var dll = FindPluginDll();
+        Assert.True(dll != null, "Plugin DLL not found — build the solution (it compiles the plugin).");
+        var asm = Assembly.LoadFrom(dll!);
+        var binding = asm.GetType(OpenTabletArtist.Domain.OpenAppBinding.BindingTypeName);
+        Assert.True(binding != null, $"'{OpenTabletArtist.Domain.OpenAppBinding.BindingTypeName}' matches no type in the plugin assembly.");
+        Assert.Contains(binding!.GetInterfaces(), i => i.Name == "IStateBinding");
+        foreach (var s in OpenTabletArtist.Domain.OpenAppBinding.Make("/Applications/Safari.app").Settings)
+            Assert.NotNull(binding.GetProperty(s.Property));
+    }
+
     private const string PluginDll = "OpenTabletArtist.Dynamics.dll";
 
     // Walk up from the test output dir and locate the built plugin DLL (the test project doesn't
