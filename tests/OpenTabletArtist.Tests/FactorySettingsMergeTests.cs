@@ -13,6 +13,9 @@ namespace OpenTabletArtist.Tests;
 /// Digital Groceries build 6: Restore factory settings left All Double Click Fix at 60 when the tablet was not
 /// on the daemon's GetDefaults list (not detected) and/or the All stash still held 60.
 /// </summary>
+// One user-default file for the whole run: these classes (and TabletAppStateTests) must not run at the same time (a race made
+// FactorySettingsMergeTests fail on GitHub, 17 Dec 2026).
+[Collection("AppSettings")]
 public class FactorySettingsMergeTests
 {
     private static Profile Profile(string tablet, int? dcf) => new()

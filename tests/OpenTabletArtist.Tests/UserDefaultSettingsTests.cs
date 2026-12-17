@@ -6,6 +6,9 @@ using Xunit;
 namespace OpenTabletArtist.Tests;
 
 /// <summary>#22: the artist's own default settings file round-trips through the shared codec.</summary>
+// One user-default file for the whole run: these classes (and TabletAppStateTests) must not run at the same time (a race made
+// FactorySettingsMergeTests fail on GitHub, 17 Dec 2026).
+[Collection("AppSettings")]
 public class UserDefaultSettingsTests
 {
     private readonly IPresetStore _store = new PresetStore(AppLogBridge.Instance);
