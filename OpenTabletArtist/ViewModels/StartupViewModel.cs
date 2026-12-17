@@ -292,6 +292,13 @@ public partial class StartupViewModel : ObservableObject
         OnPropertyChanged(nameof(StatusLedSectionTitle));
         OnPropertyChanged(nameof(StatusLedLabel));
         OnPropertyChanged(nameof(StatusLedDescription));
+        // V35 #357 (test build 2): the Radial menu and Intuos4 key-label sections stayed in the old language.
+        OnPropertyChanged(nameof(RadialMenuSectionTitle));
+        OnPropertyChanged(nameof(RadialMenuLabel));
+        OnPropertyChanged(nameof(RadialMenuDescription));
+        OnPropertyChanged(nameof(OledLabelsSectionTitle));
+        OnPropertyChanged(nameof(OledLabelsLabel));
+        OnPropertyChanged(nameof(OledLabelsDescription));
         RefreshLoginItem();
     }
 }

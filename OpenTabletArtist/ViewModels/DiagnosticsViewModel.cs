@@ -184,6 +184,8 @@ public partial class DiagnosticsViewModel : ObservableObject, IDisposable
         _daemon = daemon;
         _connection = connection;
         _deviceData = deviceData;
+        // V35 #357: the Diagnostic file card follows a language change too (it stayed in the old language).
+        Localizer.LanguageChanged += OnLanguageChanged;
         if (_connection != null)
         {
             IsConnected = _connection.IsConnected;
@@ -414,8 +416,11 @@ public partial class DiagnosticsViewModel : ObservableObject, IDisposable
         });
     }
 
+    private void OnLanguageChanged() => OnPropertyChanged(string.Empty);
+
     public void Dispose()
     {
+        Localizer.LanguageChanged -= OnLanguageChanged;
         if (_connection != null)
             _connection.PropertyChanged -= OnConnectionChanged;
         if (_deviceData != null)

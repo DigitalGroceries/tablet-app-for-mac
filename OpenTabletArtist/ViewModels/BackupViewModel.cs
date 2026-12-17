@@ -41,6 +41,9 @@ public partial class BackupViewModel : ObservableObject
         _resolveUnsaved = resolveUnsaved;
         RefreshAutoBackups();
         ShowImportNotice();
+        // V35 #357 (test build 2, Digital Groceries 17 Dec 2026, screenshot 16.46.49): after a language change the backup card stayed
+        // in the old language (section, buttons, Automatic backups, Preview…). Every label is read again.
+        Localizer.LanguageChanged += () => OnPropertyChanged(string.Empty);
     }
 
     // ── V33 #285 (Digital Groceries 2 Dec 2026: "make these settings files to be applied by default with no need of clicking an extra apply
