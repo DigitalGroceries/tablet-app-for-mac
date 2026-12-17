@@ -155,7 +155,7 @@ public static class HardwareReport
                 foreach (var d in ds.EnumerateArray())
                 {
                     named++;
-                    var name = Text(d, "_name") is { } n ? InputDeviceReport.RemoveOwner(n) : "screen";
+                    var name = ScreenName(Text(d, "_name"));   // V35 #348
                     sb.AppendLine($"    - {name}");
                     foreach (var (key, label) in DisplayFields)
                         if (Text(d, key) is { } v) sb.AppendLine($"        {label}: {Pretty(v)}");
@@ -235,12 +235,26 @@ public static class HardwareReport
         return m.Groups[1].Value == "Yes" ? "closed" : "open";
     }
 
-    /// <summary>"proc 10:8:2" → "10 (8 performance, 2 efficiency)".</summary>
+    /// <summary>"proc 10:8:2" → "10 (8 performance, 2 efficiency)". V35 #348 (Digital Groceries' M1 Pro on macOS 27.2.1, 8 performance + 2
+    /// efficiency cores, read "10 (0 performance, 8 efficiency)"): since macOS 26.3.1 Apple counts a third kind, "super" cores (the M5's
+    /// fastest), and the value has four numbers, "proc 10:0:8:2" = total : super : performance : efficiency. Kinds with 0 cores are left out.</summary>
     internal static string Cores(string v)
     {
+        var four = Regex.Match(v, @"^proc\s+(\d+):(\d+):(\d+):(\d+)");
+        if (four.Success)
+        {
+            var parts = new[] { (four.Groups[2].Value, "super"), (four.Groups[3].Value, "performance"), (four.Groups[4].Value, "efficiency") }
+                .Where(p => p.Item1 != "0").Select(p => $"{p.Item1} {p.Item2}");
+            return $"{four.Groups[1].Value} ({string.Join(", ", parts)})";
+        }
         var m = Regex.Match(v, @"^proc\s+(\d+):(\d+):(\d+)");
         return m.Success ? $"{m.Groups[1].Value} ({m.Groups[2].Value} performance, {m.Groups[3].Value} efficiency)" : v;
     }
+
+    /// <summary>V35 #348: a screen System Information gives no name reads "spdisplays_display" (its internal placeholder); the report
+    /// says "Screen with no name" instead.</summary>
+    internal static string ScreenName(string? name) =>
+        name == null || name.StartsWith("spdisplays_", StringComparison.Ordinal) ? "Screen with no name" : InputDeviceReport.RemoveOwner(name);
 
     static string? Text(JsonElement e, string key)
     {

@@ -175,4 +175,20 @@ public class HardwareReportTests(Xunit.ITestOutputHelper output)
                 Assert.DoesNotContain(m.Groups[1].Value, mac + usb);
         }
     }
+
+    /// <summary>V35 #348 (Digital Groceries' diagnostic of 16 Dec 21:01, M1 Pro on macOS 27.2.1): four numbers since macOS 26.3.1 (super cores).</summary>
+    [Theory]
+    [InlineData("proc 10:0:8:2", "10 (8 performance, 2 efficiency)")]   // Digital Groceries' M1 Pro, read on his Mac 17 Dec 12:57 UTC (System Information: "10 (8 Performance and 2 Efficiency)")
+    [InlineData("proc 10:4:0:6", "10 (4 super, 6 efficiency)")]
+    [InlineData("proc 18:6:12:0", "18 (6 super, 12 performance)")]
+    [InlineData("proc 10:8:2", "10 (8 performance, 2 efficiency)")]     // older macOS
+    public void Cores_read_three_and_four_numbers(string raw, string shown) => Assert.Equal(shown, HardwareReport.Cores(raw));
+
+    [Fact]
+    public void A_screen_without_a_name_is_not_called_spdisplays_display()
+    {
+        Assert.Equal("Screen with no name", HardwareReport.ScreenName("spdisplays_display"));
+        Assert.Equal("Screen with no name", HardwareReport.ScreenName(null));
+        Assert.Equal("Color LCD", HardwareReport.ScreenName("Color LCD"));
+    }
 }
