@@ -272,7 +272,7 @@
                                  IsChecked="{Binding SelectedMediaKey, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=PreviousSong}" />
                         <RadioButton x:Name="MediaNext" Content="Next track" GroupName="md"
                                  IsChecked="{Binding SelectedMediaKey, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=NextSong}" />
-                        <RadioButton x:Name="MediaStop" Content="Stop" GroupName="md"
+                        <RadioButton x:Name="MediaStop" Content="Stop" GroupName="md" IsVisible="{Binding ShowStopKey}"
                                  IsChecked="{Binding SelectedMediaKey, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=StopSong}" />
                     </StackPanel>
                 </Grid>

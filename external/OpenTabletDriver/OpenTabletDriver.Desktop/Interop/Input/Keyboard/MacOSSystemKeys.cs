@@ -33,7 +33,19 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Keyboard
         {
             { "BrightnessUp", 2 },
             { "BrightnessDown", 3 },
+            // Version 35 #347 (Digital Groceries' build 1 test, 16 Dec 2026: "The Mute check box was never affected"): macOS ignores the
+            // sound and media keys sent as key codes (kVK_Mute etc.); a Mac keyboard sends them as these system-defined keys too
+            // (NX_KEYTYPE_* from IOKit's ev_keymap.h). They need none of the brightness screen logic.
+            { "VolumeUp", 0 },
+            { "VolumeDown", 1 },
+            { "Mute", 7 },
+            { "PlayPause", 16 },
+            { "NextSong", 17 },
+            { "PreviousSong", 18 },
         };
+
+        /// <summary>The brightness keys (2, 3) get the screen logic below; every other key here is sent as it is.</summary>
+        public static bool IsBrightness(int keyType) => keyType == 2 || keyType == 3;
 
         /// <summary>kCGEventFlagMaskControl = NSEventModifierFlagControl.</summary>
         public const ulong ControlFlag = 0x40000;
@@ -222,6 +234,12 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Keyboard
             if (!Keys.TryGetValue(key, out var type) || !OperatingSystem.IsMacOS()) return false;
             lock (Gate)
             {
+                if (!IsBrightness(type))
+                {
+                    // #347: sound and media keys go to macOS as they are, like the Mac keyboard's own keys (no screen, no Control).
+                    _lastTargetCentre = null;
+                    return PostKeyEvent(key, type, down, control: false);
+                }
                 bool control = ((heldFlags | PhysicalFlags()) & ControlFlag) != 0;
                 if (down)
                 {
