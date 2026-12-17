@@ -95,3 +95,4 @@ One row per change, newest at the bottom, times in UTC:
 > **END - TWO COPIES - UPDATE BOTH.** Add new rows ABOVE this note, then put the same row in the other copy:
 > 1. In the app's code: `TABLET-APP-CHANGES.md` at the top of the GitHub repo DigitalGroceries/tablet-app-for-mac (the working branch).
 > 2. In the team folder: `/Volumes/4TB T7/AI/Team/MDs/TABLET-APP-CHANGES.md`.
+| 2026-12-17 21:25 | OpenClaude | claude/v35 | Ownership: OpenClaude is now the full manager and owner of the Tablet App for Mac (app, repo, website, user reports, test builds, releases, V35 task list), taking over from Claude (Tablet App chat). Test build 3a2 (0aba54d) packed on the team Mac and put in TEST. | Owner, 17 Dec 2026: "You are now the full manager and owner of the tablet app"; handover 2026-12-17-claude-to-openclaude-handover-v35-build3.md |
