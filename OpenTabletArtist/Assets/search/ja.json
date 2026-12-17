@@ -870,7 +870,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "ペンのボタンを押して試すか、設定を変更します",
+    "text": "ペンボタンを押して試すか、設定を変更できます",
     "path": "タブレット › ペン › ペン",
     "route": "tablet/ToolPenButton/PenTab"
   },

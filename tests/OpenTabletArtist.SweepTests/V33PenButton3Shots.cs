@@ -48,7 +48,9 @@ public class V33PenButton3Shots
         Assert.Equal(shown, vm.PenButton3Row != null);
         var badge = view.GetVisualDescendants().OfType<Border>().Single(b => b.Name == "Badge3");
         Assert.Equal(shown, badge.IsVisible);
-        var cards = view.GetVisualDescendants().OfType<PenSwitchCard>().Where(c => c.IsVisible && c.DataContext is PenSwitchRowViewModel r && r.PenButtonIndex == 3).ToList();
+        vm.SelectPenButton(3);   // V35 #342b: one card, for the button chosen on the pen picture
+        for (int i = 0; i < 3; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+        var cards = view.GetVisualDescendants().OfType<PenSwitchCard>().Where(c => c.IsEffectivelyVisible && c.DataContext is PenSwitchRowViewModel r && r.PenButtonIndex == 3).ToList();
         Assert.Equal(shown ? 1 : 0, cards.Count);
         w.Close();
     }
