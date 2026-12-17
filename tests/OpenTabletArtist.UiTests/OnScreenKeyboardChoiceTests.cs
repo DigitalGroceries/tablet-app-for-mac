@@ -56,4 +56,27 @@ public class OnScreenKeyboardChoiceTests
             dialog.Close();
         }
     }
+
+    /// <summary>V35 #354 (test build 2): a real click comes from the Mac's event loop, outside the page's scope, where the
+    /// AsyncLocal action is empty. The button must still open the Keyboard settings: the window keeps the action when made.</summary>
+    [AvaloniaFact]
+    public void Keyboard_settings_opens_them_when_clicked_after_the_page_scope_ended()
+    {
+        bool opened = false;
+        BindingEditorViewModel vm;
+        BindingEditorDialog dialog;
+        using (BindingEditorContext.KeyboardSettingsScope(() => opened = true))
+        {
+            vm = new BindingEditorViewModel(AuxBinding.Unbound, "Pen button 1");
+            dialog = new BindingEditorDialog(vm);
+        }
+        Assert.Null(BindingEditorContext.OpenKeyboardSettings);   // as on a real click
+        dialog.Show(); Dispatcher.UIThread.RunJobs();
+        var button = dialog.FindControl<Button>("KeyboardSettingsButton")!;
+        Assert.True(button.IsEffectivelyVisible);
+        button.Command!.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(opened);
+        dialog.Close();
+    }
 }

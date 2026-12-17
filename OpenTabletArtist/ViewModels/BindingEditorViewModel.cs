@@ -119,8 +119,12 @@ public partial class BindingEditorViewModel : ObservableObject
     [ObservableProperty] private bool _onScreenKeyboardChosen;
     public string OnScreenKeyboardLabel => Localizer.Te("binding.keyboard.onscreen_choice", "Show the floating keyboard");
     public string KeyboardSettingsLabel => Localizer.Te("tablet.pen.keyboard_settings_link", "Keyboard settings…");
+    /// <summary>V35 #354 (test build 2, Digital Groceries 17 Dec 2026 16:00 UTC: "No. Tried twice"): the page's "open the Keyboard
+    /// settings" action, kept when the window is made. It was read again at click time, but the page sets it only while it awaits the
+    /// window (an AsyncLocal), and a real click comes from the Mac's event loop, where that value is empty, so the button did nothing.</summary>
+    private readonly Action? _openKeyboardSettings = BindingEditorContext.OpenKeyboardSettings;
     /// <summary>The "Keyboard settings…" button shows only where the page can open them (it sets <see cref="BindingEditorContext.OpenKeyboardSettings"/>).</summary>
-    public bool ShowKeyboardSettingsButton => ShowOnScreenKeyboard && BindingEditorContext.OpenKeyboardSettings != null;
+    public bool ShowKeyboardSettingsButton => ShowOnScreenKeyboard && _openKeyboardSettings != null;
     private bool _clearingForOnScreen;
 
     partial void OnOnScreenKeyboardChosenChanged(bool value)
@@ -141,7 +145,7 @@ public partial class BindingEditorViewModel : ObservableObject
     [RelayCommand]
     private void OpenKeyboardSettings()
     {
-        var open = BindingEditorContext.OpenKeyboardSettings;
+        var open = _openKeyboardSettings;
         if (CanSave) Save(); else { Result = null; CloseRequested?.Invoke(); }
         AppLog.Info($"Binding editor '{Title}': Keyboard settings… clicked.");
         open?.Invoke();
