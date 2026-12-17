@@ -15,6 +15,7 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Absolute
         private Vector2? _lastPos;
         private Vector2? _delta;
         private long? _edgeSince;   // #338: when the pen stopped on an outer edge
+        private readonly MacOSDockReveal _dockReveal = new(MacOSDockReveal.Mode);   // #338b
 
         public MacOSAbsolutePointer()
         {
@@ -57,6 +58,10 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Absolute
                 else _edgeSince = null;
             }
             _lastPos = newPos;
+
+            // #338b: at the hidden Dock's edge, pause the pen's moves for a moment (or press the Dock shortcut), see MacOSDockReveal.
+            if (_dockReveal.Suppress(newPos, _displays, System.Environment.TickCount64))
+                return;
 
             QueuePendingPosition(newPos.X, newPos.Y);
         }
