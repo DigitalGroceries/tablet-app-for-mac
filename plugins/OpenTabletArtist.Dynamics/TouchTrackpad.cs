@@ -388,6 +388,8 @@ internal static class MacPointer
     [DllImport(CoreFoundation)] private static extern void CFRelease(IntPtr cf);
 
     [DllImport(CoreGraphics)] private static extern void CGEventSetIntegerValueField(IntPtr evt, uint field, long value);
+    [DllImport(CoreGraphics)] private static extern void CGEventSetDoubleValueField(IntPtr evt, uint field, double value);
+    private const uint MouseEventDeltaX = 4, MouseEventDeltaY = 5;   // kCGMouseEventDeltaX / kCGMouseEventDeltaY
 
     private const uint MouseMoved = 5;   // kCGEventMouseMoved
     private const uint LeftDragged = 6;  // kCGEventLeftMouseDragged
@@ -421,7 +423,17 @@ internal static class MacPointer
         // While the button is held (a touch drag) the move must be a drag, or apps see a move with no button.
         var e = CGEventCreateMouseEvent(IntPtr.Zero, dragging ? LeftDragged : MouseMoved, at, 0);
         if (e == IntPtr.Zero) return;
-        try { CGEventPost(HidEventTap, e); } finally { CFRelease(e); }
+        try
+        {
+            // Version 35 (#338, Jay: touch never showed the hidden Dock): say how far the finger moved, as a mouse or trackpad does.
+            // At the bottom of the screen the pointer can't go lower, and macOS uses this "still moving down" to show the Dock.
+            CGEventSetIntegerValueField(e, MouseEventDeltaX, (long)MathF.Round(dx));
+            CGEventSetIntegerValueField(e, MouseEventDeltaY, (long)MathF.Round(dy));
+            CGEventSetDoubleValueField(e, MouseEventDeltaX, dx);
+            CGEventSetDoubleValueField(e, MouseEventDeltaY, dy);
+            CGEventPost(HidEventTap, e);
+        }
+        finally { CFRelease(e); }
     }
 
     public static void ScrollPixels(int vertical, int horizontal)

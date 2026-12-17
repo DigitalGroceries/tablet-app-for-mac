@@ -40,6 +40,8 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Absolute
             // Version 25 (OTD #4726): keep the pointer 1/64 px inside the display so the Dock and hot corners trigger.
             var newPos = MacOSScreenEdge.Clamp(pos - _offset, _displays, _virtualScreen);
             _delta = newPos - _lastPos;
+            // Version 35 (#338): at an outer edge, report a push outwards, as a mouse does, so the hidden Dock shows.
+            if (_delta is { } d) _delta = MacOSScreenEdge.EdgePush(newPos, d, _displays);
             _lastPos = newPos;
 
             QueuePendingPosition(newPos.X, newPos.Y);
@@ -50,6 +52,10 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Absolute
             CGEventSetLocation(mouseEvent, new CGPoint(x, y));
             if (_delta is not null)
             {
+                // #338: the whole-pixel fields too, as a real mouse sets them (deskflow #3992 / input-leap set both); the exact
+                // values are set last so they are the ones kept.
+                CGEventSetIntegerValueField(mouseEvent, CGEventField.mouseEventDeltaX, (long)MathF.Round(_delta.Value.X));
+                CGEventSetIntegerValueField(mouseEvent, CGEventField.mouseEventDeltaY, (long)MathF.Round(_delta.Value.Y));
                 CGEventSetDoubleValueField(mouseEvent, CGEventField.mouseEventDeltaX, _delta.Value.X);
                 CGEventSetDoubleValueField(mouseEvent, CGEventField.mouseEventDeltaY, _delta.Value.Y);
             }
