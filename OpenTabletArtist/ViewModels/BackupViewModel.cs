@@ -152,7 +152,12 @@ public partial class BackupViewModel : ObservableObject
     [ObservableProperty] private bool _statusIsError;
     [ObservableProperty] private bool _hasPreview;
     [ObservableProperty] private string _previewTitle = "";
-    [ObservableProperty] private IReadOnlyList<SettingsChangeRow> _previewRows = Array.Empty<SettingsChangeRow>();
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PreviewText))]
+    private IReadOnlyList<SettingsChangeRow> _previewRows = Array.Empty<SettingsChangeRow>();
+    /// <summary>V35 #351 (Digital Groceries 17 Dec 08:42: "It shows lots of lines of data that can not be exported or even selected and
+    /// copied"): the same lines as one text, so they can be selected across lines and copied.</summary>
+    public string PreviewText => string.Join("\n", PreviewRows.Select(r => r.Text));
     [ObservableProperty] private bool _previewHasChanges;
     [ObservableProperty] private IReadOnlyList<AutoBackupRow> _autoBackups = Array.Empty<AutoBackupRow>();
     public bool HasStatus => !string.IsNullOrEmpty(Status);
