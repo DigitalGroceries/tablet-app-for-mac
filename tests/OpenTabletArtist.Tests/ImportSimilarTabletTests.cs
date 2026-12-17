@@ -117,11 +117,40 @@ public class ImportSimilarTabletTests : IDisposable
             ChosenTablet = () => "Wacom PTH-460",
         };
         (string Source, string Target)? asked = null;
-        vm.AskUseSimilar = (src, tgt) => { asked = (src, tgt); return Task.FromResult(true); };
+        vm.AskUseSimilar = (src, tgt) => { asked = (src, tgt); return Task.FromResult<bool?>(true); };
         vm.Pending = b;
         await vm.OfferSimilarAsync();
         Assert.Equal(("Wacom PTK-440", "Wacom PTH-460"), asked);
         var pth = ((JArray)JObject.Parse(vm.Pending!.Files["otd-settings.json"])["Profiles"]!).Single(p => (string?)p["Tablet"] == "Wacom PTH-460");
         Assert.Equal("K1", (string?)pth["Bindings"]!["AuxButtons"]![0]!["Key"]);
+    }
+
+    /// <summary>V35 #349 (Digital Groceries' build 1 test, 16 Dec 2026): closing the question with x or Escape imported the file and his
+    /// newer settings were lost. Closing now cancels the whole import: the question returns false and nothing is left to apply.</summary>
+    [Fact]
+    public async Task Closing_the_question_cancels_the_import()
+    {
+        var b = FileFromAnotherMac(Profile("Wacom PTK-440", 6, 1, set: true, "PTK area", "PTK curve"),
+                                   Profile("Wacom PTH-460", 6, 1, set: false, "PTH area in file", "PTH curve in file"));
+        var vm = new OpenTabletArtist.ViewModels.BackupViewModel(() => "Wacom PTK-440", null, null) { ChosenTablet = () => "Wacom PTH-460" };
+        vm.AskUseSimilar = (_, _) => Task.FromResult<bool?>(null);
+        vm.Pending = b;
+        Assert.False(await vm.OfferSimilarAsync());
+        Assert.Null(vm.Pending);
+        Assert.False(vm.HasPreview);
+        Assert.False(vm.PreviewHasChanges);
+    }
+
+    /// <summary>V35 #349: "No, import as it is" still imports the file unchanged (the chosen tablet keeps the file's own setup for it).</summary>
+    [Fact]
+    public async Task No_imports_the_file_as_it_is()
+    {
+        var b = FileFromAnotherMac(Profile("Wacom PTK-440", 6, 1, set: true, "PTK area", "PTK curve"),
+                                   Profile("Wacom PTH-460", 6, 1, set: false, "PTH area in file", "PTH curve in file"));
+        var vm = new OpenTabletArtist.ViewModels.BackupViewModel(() => "Wacom PTK-440", null, null) { ChosenTablet = () => "Wacom PTH-460" };
+        vm.AskUseSimilar = (_, _) => Task.FromResult<bool?>(false);
+        vm.Pending = b;
+        Assert.True(await vm.OfferSimilarAsync());
+        Assert.Same(b, vm.Pending);
     }
 }

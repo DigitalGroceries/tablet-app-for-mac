@@ -389,7 +389,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         RadialMenuForApp.ChosenApp = () =>
             TabletPage.Content is { } page && string.Equals(page.TabletName, _session.ActiveTabletName, StringComparison.OrdinalIgnoreCase)
                 ? page.SelectedAppBundleId : null;
-        Startup.Backup.AskUseSimilar = (source, target) => _dialogs.ShowConfirmAsync(
+        Startup.Backup.AskUseSimilar = (source, target) => _dialogs.ShowChoiceAsync(
             Localizer.Te("backup.import.similar_title", "Use these settings for your tablet?"),
             Localizer.Te("backup.import.similar_text",
                     "This file has settings for {source}, which has the same buttons and Touch Ring as your {target}. Use its buttons, Touch Ring and pen buttons for your {target} too? Its area and pen feel stay as they are.")

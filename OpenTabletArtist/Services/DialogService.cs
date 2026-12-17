@@ -36,6 +36,8 @@ public interface IDialogService
     Task<bool> ShowConfirmAsync(string title, string message);
     /// <summary>Confirm with custom button words. <paramref name="cancelIsDefault"/> makes Cancel the Enter default (destructive confirms).</summary>
     Task<bool> ShowConfirmAsync(string title, string message, string yesText, string noText, bool cancelIsDefault = false);
+    /// <summary>V35 #349: true = yes, false = no, null = closed without a choice (x or Escape).</summary>
+    Task<bool?> ShowChoiceAsync(string title, string message, string yesText, string noText);
 
     /// <summary>Prompts for a line of text; returns null if cancelled.</summary>
     Task<string?> ShowInputAsync(string title, string prompt, string defaultValue = "");
@@ -197,6 +199,8 @@ public class DialogService : IDialogService
     // Avalonia dialog building. Routing them through the interface is what makes them fakeable.
     public Task ShowMessageAsync(string title, string message) => Dialogs.ShowMessageAsync(title, message);
     public Task<bool> ShowConfirmAsync(string title, string message) => Dialogs.ShowConfirmAsync(title, message);
+    public Task<bool?> ShowChoiceAsync(string title, string message, string yesText, string noText) =>
+        Dialogs.ShowChoiceAsync(title, message, yesText, noText);
     public Task<bool> ShowConfirmAsync(string title, string message, string yesText, string noText, bool cancelIsDefault = false) =>
         Dialogs.ShowConfirmAsync(title, message, yesText, noText, cancelIsDefault: cancelIsDefault);
     public Task<string?> ShowInputAsync(string title, string prompt, string defaultValue = "")

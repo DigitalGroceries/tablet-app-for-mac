@@ -61,6 +61,9 @@ internal sealed class FakeDialogService : IDialogService
     }
 
     public Task<bool> ShowConfirmAsync(string title, string message) => Task.FromResult(ConfirmResult);
+    /// <summary>Result of <see cref="ShowChoiceAsync"/> (V35 #349); null = closed without a choice.</summary>
+    public bool? ChoiceResult { get; set; }
+    public Task<bool?> ShowChoiceAsync(string title, string message, string yesText, string noText) => Task.FromResult(ChoiceResult);
     public Task<bool> ShowConfirmAsync(string title, string message, string yesText, string noText, bool cancelIsDefault = false) =>
         Task.FromResult(ConfirmResult);
 

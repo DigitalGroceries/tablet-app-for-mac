@@ -201,6 +201,50 @@ public static class Dialogs
         return result;
     }
 
+    /// <summary>V35 #349 (Digital Groceries' build 1 test, 16 Dec 2026: closing "Use these settings for your tablet?" with x imported
+    /// the file): a question with two answers where closing it (x or Escape) is a third answer, "neither". Returns true for
+    /// <paramref name="yesText"/>, false for <paramref name="noText"/>, null when the window is closed without a choice.</summary>
+    public static async Task<bool?> ShowChoiceAsync(string title, string message, string yesText, string noText, Window? parent = null)
+    {
+        parent ??= GetMainWindow();
+        bool? result = null;
+        var yesBtn = new Button { Content = yesText, Padding = new Thickness(24, 8), FontSize = 13, IsDefault = true };
+        var noBtn = new Button { Content = noText, Padding = new Thickness(24, 8), FontSize = 13 };   // not Escape: Escape = neither
+        if (Application.Current?.TryFindResource("AccentButton", out var accent) == true && accent is ControlTheme accentTheme)
+            yesBtn.Theme = accentTheme;
+        if (Application.Current?.TryFindResource("GhostButton", out var ghost) == true && ghost is ControlTheme ghostTheme)
+            noBtn.Theme = ghostTheme;
+        var dialog = new AppWindow
+        {
+            Title = title,
+            Width = 420,
+            SizeToContent = SizeToContent.Height,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            CanResize = false,
+            Content = new StackPanel
+            {
+                Margin = new Thickness(24),
+                Children =
+                {
+                    new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 20), FontSize = 13 },
+                    new StackPanel
+                    {
+                        Orientation = Orientation.Horizontal,
+                        HorizontalAlignment = HorizontalAlignment.Right,
+                        Spacing = 8,
+                        Children = { yesBtn, noBtn }
+                    }
+                }
+            }
+        };
+        dialog.KeyDown += (_, e) => { if (e.Key == Avalonia.Input.Key.Escape) { result = null; dialog.Close(); e.Handled = true; } };
+        noBtn.Click += (_, _) => { result = false; dialog.Close(); };
+        yesBtn.Click += (_, _) => { result = true; dialog.Close(); };
+        if (parent != null)
+            await OpenTabletArtist.Helpers.InWindowSheet.ShowDialogAsync(dialog, parent);
+        return result;
+    }
+
     public static async Task<string?> ShowInputAsync(string title, string prompt, string defaultValue = "", Window? parent = null)
     {
         parent ??= GetMainWindow();

@@ -55,7 +55,8 @@ public partial class BackupViewModel : ObservableObject
 
     /// <summary>Read <paramref name="path"/> and apply it at once. Nothing to change = says so and changes nothing.</summary>
     /// <summary>V33 #308: asks "Use the settings of (file's tablet) for your (chosen tablet)?" (set by the shell); true = yes.</summary>
-    public Func<string, string, Task<bool>>? AskUseSimilar { get; set; }
+    /// <summary>true = use them, false = import as it is, null = the question was closed (x / Escape): cancel the import (V35 #349).</summary>
+    public Func<string, string, Task<bool?>>? AskUseSimilar { get; set; }
 
     /// <summary>V33 #308, build 9 fix (Digital Groceries 3 Dec 2026: "Importing settings file still doesnt work on the Agent Ks model and does
     /// the same as before"): the tablet the app is showing (Home's yellow name, the Tablet page), which may be a tablet that isn't plugged
@@ -64,19 +65,37 @@ public partial class BackupViewModel : ObservableObject
     public Func<string?>? ChosenTablet { get; set; }
 
     /// <summary>V33 #308: the file has a tablet with the same buttons and ring as the chosen one: offer to use its setup for it.</summary>
-    internal async Task OfferSimilarAsync()
+    /// <returns>false when the user closed the question (x or Escape): the import is cancelled and nothing changes (V35 #349).</returns>
+    internal async Task<bool> OfferSimilarAsync()
     {
-        if (_pending == null || AskUseSimilar == null) return;
+        if (_pending == null || AskUseSimilar == null) return true;
         var target = ChosenTablet?.Invoke() ?? _tabletName();
-        if (string.IsNullOrEmpty(target)) return;
+        if (string.IsNullOrEmpty(target)) return true;
         var source = SettingsBundle.SimilarTabletIn(_pending, target);
         AppLog.Info(source == null
             ? $"Import: no tablet in the file with the same buttons and ring as {target}, or none needed (#308)."
             : $"Import: {source} in the file has the same buttons and ring as {target}; asking (#308).");
-        if (source == null || !await AskUseSimilar(source, target)) return;
+        if (source == null) return true;
+        var answer = await AskUseSimilar(source, target);
+        if (answer == null)
+        {
+            // V35 #349 (Digital Groceries 16 Dec 2026): closing the question imported the file. Closing now means "don't import".
+            AppLog.Info("Import: the question was closed (x or Escape): import cancelled, nothing changed (#349).");
+            _pending = null;
+            HasPreview = false;
+            PreviewHasChanges = false;
+            Say(L("backup.import.cancelled", "Import cancelled. Nothing was changed."));
+            return false;
+        }
+        if (answer == false)
+        {
+            AppLog.Info($"Import: \"No, import as it is\" chosen: {target} keeps its own buttons (#349 log).");
+            return true;
+        }
         _pending = SettingsBundle.Retarget(_pending, source, target);
         PreviewHasChanges = SettingsBundle.Preview(_pending).HasChanges;
         AppLog.Info($"Import: {source}'s button setup from the file is used for {target} too (#308).");
+        return true;
     }
 
     public async Task ImportFileAsync(string path)
@@ -87,7 +106,7 @@ public partial class BackupViewModel : ObservableObject
         // before anything is applied. Build 12 read it after the apply, when the driver stop had already moved the Tablet page to the
         // plugged-in tablet (log 4 Dec 21:03: the question was for the PTH-460, the restart note said PTK-440).
         var chosen = ChosenTablet?.Invoke() ?? _tabletName();
-        await OfferSimilarAsync();
+        if (!await OfferSimilarAsync()) return;   // V35 #349: closed = cancelled
         if (!PreviewHasChanges)
         {
             _pending = null;
