@@ -27,7 +27,7 @@ namespace OpenTabletDriver.Desktop.Interop.Input
     public sealed class MacOSDockReveal
     {
         /// <summary>The build's choice (test build 3a = Pause, 3b = Shortcut).</summary>
-        public static DockRevealMode Mode = DockRevealMode.Pause;
+        public static DockRevealMode Mode = DockRevealMode.Shortcut;   // test build 3b only (claude/v35-3b)
 
         public const int LeadMs = 150;      // the edge push's first moves go out first
         public const int PauseMs = 1000;
