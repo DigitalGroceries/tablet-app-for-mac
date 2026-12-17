@@ -167,6 +167,17 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </StackPanel>
+
+                    <!-- V35 #342b (Digital Groceries 17 Dec 2026 10:22 UTC, "Yes, as shown" to Claude's mockup): the on-screen keyboard as an
+                         action, with its settings, under the keys. Not where only keys can be kept. -->
+                    <StackPanel x:Name="OnScreenKeyboardPart" Spacing="8" IsVisible="{Binding ShowOnScreenKeyboard}">
+                        <RadioButton x:Name="OnScreenKeyboardChoice" GroupName="onscreenkb" Content="{Binding OnScreenKeyboardLabel}"
+                                     IsChecked="{Binding OnScreenKeyboardChosen, Mode=TwoWay}"
+                                     AutomationProperties.Name="{Binding OnScreenKeyboardLabel}" />
+                        <Button x:Name="KeyboardSettingsButton" Content="{Binding KeyboardSettingsLabel}"
+                                Command="{Binding OpenKeyboardSettingsCommand}" IsVisible="{Binding ShowKeyboardSettingsButton}"
+                                HorizontalAlignment="Left" Padding="14,6" />
+                    </StackPanel>
                 </StackPanel>
             </ScrollViewer>
 

@@ -29,6 +29,7 @@ namespace OpenTabletDriver.Desktop.Profiles
         private int tipDoubleClickDistance = OpenTabletDriver.Desktop.Interop.Input.DoubleClickState.DefaultMoveTolerance;
         private int? doubleClickFix;
         private PluginSettingStoreCollection? penButtonDoublePress;   // Tablet App for Mac #342
+        private PluginSettingStoreCollection? penButtonLongPress;     // Tablet App for Mac #342b
 
         [JsonProperty(nameof(TipActivationThreshold))]
         public float TipActivationThreshold
@@ -75,6 +76,18 @@ namespace OpenTabletDriver.Desktop.Profiles
         {
             set => this.RaiseAndSetIfChanged(ref this.penButtonDoublePress, value);
             get => this.penButtonDoublePress;
+        }
+
+        /// <summary>
+        /// Tablet App for Mac (Version 35, TASKS #342b): a second action for each pen button on a long press, at the same
+        /// index as <see cref="PenButtons"/>. A store with Enable = false keeps the chosen action while the switch is Off.
+        /// Null (the default, and every older file) means no pen button has one, and the list is then not written.
+        /// </summary>
+        [JsonProperty(nameof(PenButtonLongPress), NullValueHandling = NullValueHandling.Ignore)]
+        public PluginSettingStoreCollection? PenButtonLongPress
+        {
+            set => this.RaiseAndSetIfChanged(ref this.penButtonLongPress, value);
+            get => this.penButtonLongPress;
         }
 
         [JsonProperty(nameof(AuxButtons))]

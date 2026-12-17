@@ -111,6 +111,42 @@ public partial class BindingEditorViewModel : ObservableObject
     // V29 #163 (Digital Groceries 20 Nov ~09:10): putting the floating keyboard on a slice moved from here (V29 #143) to the Pen page's
     // Floating keyboard section (FloatingKeyboardPlacement).
 
+    // ── On-screen keyboard (V35 #342b, Digital Groceries' OK of Claude's mockup, 17 Dec 2026 10:22 UTC) ───────────────
+    /// <summary>"Show the on-screen keyboard" under the keys on the Keyboard tab, with "Keyboard settings…" next to it. Not offered
+    /// where only keys can be kept (a Touch Ring mode's or a radial slice's keystroke).</summary>
+    public bool ShowOnScreenKeyboard { get; } = !BindingEditorContext.KeysOnly;
+    /// <summary>The on-screen keyboard is the chosen action (picking a key or a modifier clears it, and the other way round).</summary>
+    [ObservableProperty] private bool _onScreenKeyboardChosen;
+    public string OnScreenKeyboardLabel => Localizer.Te("binding.keyboard.onscreen_choice", "Show the on-screen keyboard");
+    public string KeyboardSettingsLabel => Localizer.Te("tablet.pen.keyboard_settings", "Keyboard settings…");
+    /// <summary>The "Keyboard settings…" button shows only where the page can open them (it sets <see cref="BindingEditorContext.OpenKeyboardSettings"/>).</summary>
+    public bool ShowKeyboardSettingsButton => ShowOnScreenKeyboard && BindingEditorContext.OpenKeyboardSettings != null;
+    private bool _clearingForOnScreen;
+
+    partial void OnOnScreenKeyboardChosenChanged(bool value)
+    {
+        if (value)
+        {
+            _clearingForOnScreen = true;
+            Ctrl = Shift = Alt = Cmd = false;
+            SelectKey(null);
+            _clearingForOnScreen = false;
+        }
+        UpdateCombo();
+        SaveCommand.NotifyCanExecuteChanged();
+    }
+
+    /// <summary>Keyboard settings…: keeps a complete choice (as Save does), closes the window and opens the tablet's Keyboard
+    /// settings.</summary>
+    [RelayCommand]
+    private void OpenKeyboardSettings()
+    {
+        var open = BindingEditorContext.OpenKeyboardSettings;
+        if (CanSave) Save(); else { Result = null; CloseRequested?.Invoke(); }
+        AppLog.Info($"Binding editor '{Title}': Keyboard settings… clicked.");
+        open?.Invoke();
+    }
+
     // ── Open an app (V35 #343, jhalmos) ──────────────────────────────────────────
     /// <summary>Offered for pen buttons, ExpressKeys and the ring's centre button, not where only keys can be kept.</summary>
     public bool ShowAppTab { get; } = !BindingEditorContext.KeysOnly;
@@ -219,6 +255,10 @@ public partial class BindingEditorViewModel : ObservableObject
                 SelectedTabIndex = AppTab;
                 AppPath = initial.App;
                 break;
+            case AuxKind.OnScreenKeyboard when ShowOnScreenKeyboard:
+                SelectedTabIndex = KeyboardTab;
+                OnScreenKeyboardChosen = true;
+                break;
             case AuxKind.Scroll:
                 SelectedTabIndex = ScrollTab;
                 SelectedScroll = initial.Scroll == AuxKeyBinding.None ? null : initial.Scroll;
@@ -244,7 +284,7 @@ public partial class BindingEditorViewModel : ObservableObject
     };
 
     private static string Describe(AuxBinding b) =>
-        b.Kind == AuxKind.RadialMenu ? "Radial menu" : b.Kind == AuxKind.TouchToggle ? "Touch on/off"
+        b.Kind == AuxKind.RadialMenu ? "Radial menu" : b.Kind == AuxKind.TouchToggle ? "Touch on/off" : b.Kind == AuxKind.OnScreenKeyboard ? "On-screen keyboard"
         : b.Kind == AuxKind.DialToggle ? (b.Strip ? $"Strip {b.Dial + 1} toggle" : $"Dial {b.Dial + 1} toggle") : $"{b.Kind}: {AuxKeyBinding.Describe(b)}";
 
     /// <summary>Save is enabled only when the active tab has a complete selection.</summary>
@@ -252,7 +292,7 @@ public partial class BindingEditorViewModel : ObservableObject
     {
         // V33 #290 (user Michael, GitHub #135, 3 Dec 2026: "there is no way to just add Shift, same with Ctrl or Alt"): a modifier on
         // its own is a complete choice too; the driver holds it down while the button is held (as the factory Shift key does).
-        KeyboardTab => SelectedKeyOption != null || Ctrl || Shift || Alt || Cmd,
+        KeyboardTab => SelectedKeyOption != null || Ctrl || Shift || Alt || Cmd || OnScreenKeyboardChosen,
         MouseTab => !string.IsNullOrEmpty(SelectedMouseButton),
         ScrollTab => !string.IsNullOrEmpty(SelectedScroll),
         MediaTab => !string.IsNullOrEmpty(SelectedMediaKey),
@@ -325,6 +365,7 @@ public partial class BindingEditorViewModel : ObservableObject
     {
         Result = SelectedTabIndex switch
         {
+            KeyboardTab when OnScreenKeyboardChosen => AuxBinding.OnScreenKeyboard,
             KeyboardTab => new AuxBinding(AuxKind.Keyboard, SelectedKeyOption is { } k ? new AuxCombo(Ctrl, Shift, Alt, k.Value, Cmd) : ModifiersOnly(),
                                           AuxKeyBinding.None, AuxKeyBinding.None),
             MouseTab => new AuxBinding(AuxKind.Mouse, AuxCombo.Unbound, SelectedMouseButton!, AuxKeyBinding.None),
@@ -420,14 +461,15 @@ public partial class BindingEditorViewModel : ObservableObject
 
     private void SelectKey(string? value)
     {
+        if (value != null) OnScreenKeyboardChosen = false;   // V35 #342b: a key replaces the on-screen keyboard
         SelectedKeyOption = value == null ? null : KeyOptions.FirstOrDefault(o => o.Value == value);
         foreach (var cap in _keyCaps.Values) cap.IsSelected = cap.Value == value;
     }
 
-    partial void OnCtrlChanged(bool value) { SyncModifierCaps(); UpdateCombo(); SaveCommand.NotifyCanExecuteChanged(); }
-    partial void OnShiftChanged(bool value) { SyncModifierCaps(); UpdateCombo(); SaveCommand.NotifyCanExecuteChanged(); }
-    partial void OnAltChanged(bool value) { SyncModifierCaps(); UpdateCombo(); SaveCommand.NotifyCanExecuteChanged(); }
-    partial void OnCmdChanged(bool value) { SyncModifierCaps(); UpdateCombo(); SaveCommand.NotifyCanExecuteChanged(); }
+    partial void OnCtrlChanged(bool value) { if (value && !_clearingForOnScreen) OnScreenKeyboardChosen = false; SyncModifierCaps(); UpdateCombo(); SaveCommand.NotifyCanExecuteChanged(); }
+    partial void OnShiftChanged(bool value) { if (value && !_clearingForOnScreen) OnScreenKeyboardChosen = false; SyncModifierCaps(); UpdateCombo(); SaveCommand.NotifyCanExecuteChanged(); }
+    partial void OnAltChanged(bool value) { if (value && !_clearingForOnScreen) OnScreenKeyboardChosen = false; SyncModifierCaps(); UpdateCombo(); SaveCommand.NotifyCanExecuteChanged(); }
+    partial void OnCmdChanged(bool value) { if (value && !_clearingForOnScreen) OnScreenKeyboardChosen = false; SyncModifierCaps(); UpdateCombo(); SaveCommand.NotifyCanExecuteChanged(); }
 
     private void SyncModifierCaps()
     {
@@ -444,6 +486,7 @@ public partial class BindingEditorViewModel : ObservableObject
         var parts = new List<ComboPart>();
         void Add(ComboPart p) { if (parts.Count > 0) parts.Add(ComboPart.Sep()); parts.Add(p); }
 
+        if (OnScreenKeyboardChosen) Add(ComboPart.Chip(OnScreenKeyboardBinding.Describe()));   // V35 #342b
         if (Cmd) Add(ComboPart.Chip(AuxKeyBinding.CmdLabel));
         if (Ctrl) Add(ComboPart.Chip("Ctrl"));
         if (Shift) Add(ComboPart.Chip("Shift"));
@@ -609,6 +652,23 @@ public static class BindingEditorContext
     private sealed class RestoreDial(AuxBinding? before) : IDisposable
     {
         public void Dispose() => _wheelToggle.Value = before;
+    }
+
+    private static readonly System.Threading.AsyncLocal<Action?> _openKeyboardSettings = new();
+    /// <summary>V35 #342b: opens the tablet's Keyboard settings (set by the tablet page while it opens the editor); null hides the
+    /// editor's "Keyboard settings…" button.</summary>
+    public static Action? OpenKeyboardSettings => _openKeyboardSettings.Value;
+
+    public static IDisposable KeyboardSettingsScope(Action? open)
+    {
+        var before = _openKeyboardSettings.Value;
+        _openKeyboardSettings.Value = open;
+        return new RestoreKeyboardSettings(before);
+    }
+
+    private sealed class RestoreKeyboardSettings(Action? before) : IDisposable
+    {
+        public void Dispose() => _openKeyboardSettings.Value = before;
     }
 
     private static readonly System.Threading.AsyncLocal<bool> _noRadial = new();

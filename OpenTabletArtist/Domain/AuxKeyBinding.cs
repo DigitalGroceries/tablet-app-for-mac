@@ -25,7 +25,7 @@ public sealed record AuxCombo(bool Ctrl, bool Shift, bool Alt, string Key, bool 
 
 /// <summary>The kind of action an express key performs. <see cref="None"/> is an explicit "do
 /// nothing" so an intentionally-unbound button reads clearly in the UI.</summary>
-public enum AuxKind { None, Keyboard, Mouse, Scroll, RadialMenu, TouchToggle, DialToggle, OpenApp }
+public enum AuxKind { None, Keyboard, Mouse, Scroll, RadialMenu, TouchToggle, DialToggle, OpenApp, OnScreenKeyboard }
 
 /// <summary>A full express-key binding the editor can model: nothing, a keyboard <see cref="AuxCombo"/>,
 /// a mouse button, or a scroll direction. Carries each value so the UI keeps every editor's state
@@ -45,6 +45,7 @@ public sealed record AuxBinding(AuxKind Kind, AuxCombo Combo, string MouseButton
         AuxKind.TouchToggle => true,
         AuxKind.DialToggle => true,
         AuxKind.OpenApp => !string.IsNullOrWhiteSpace(App),
+        AuxKind.OnScreenKeyboard => true,
         _ => false,
     };
 
@@ -61,6 +62,10 @@ public sealed record AuxBinding(AuxKind Kind, AuxCombo Combo, string MouseButton
     /// strips: the same binding as a dial's toggle, named for the strip.</summary>
     public static AuxBinding StripToggle(int strip, int strips) =>
         new(AuxKind.DialToggle, AuxCombo.Unbound, AuxKeyBinding.None, AuxKeyBinding.None, Dial: strip, Strip: true, Parts: strips);
+
+    /// <summary>V35 #342b: shows or hides the floating on-screen keyboard.</summary>
+    public static readonly AuxBinding OnScreenKeyboard =
+        new(AuxKind.OnScreenKeyboard, AuxCombo.Unbound, AuxKeyBinding.None, AuxKeyBinding.None);
 
     /// <summary>V35 #343: a key or pen button that opens <paramref name="app"/> (an app path or bundle id).</summary>
     public static AuxBinding OpenApp(string? app) =>
@@ -256,6 +261,7 @@ public static class AuxKeyBinding
         if (RadialMenuBinding.Is(store)) return AuxBinding.RadialMenu(RadialMenuBinding.ReadMenuJson(store));
         if (TouchToggleBinding.Is(store)) return AuxBinding.TouchToggle;
         if (OpenAppBinding.Is(store)) return AuxBinding.OpenApp(OpenAppBinding.ReadApp(store));
+        if (OnScreenKeyboardBinding.Is(store)) return AuxBinding.OnScreenKeyboard;
         if (store.Path == MouseBindingPath || store.Path == DoubleClickBindingPath)
         {
             var button = ReadMouseButton(store);
@@ -284,6 +290,7 @@ public static class AuxKeyBinding
         AuxKind.RadialMenu => RadialMenuBinding.Make(binding.Menu),
         AuxKind.TouchToggle => TouchToggleBinding.Make(),
         AuxKind.OpenApp => string.IsNullOrWhiteSpace(binding.App) ? null : OpenAppBinding.Make(binding.App),
+        AuxKind.OnScreenKeyboard => OnScreenKeyboardBinding.Make(),
         AuxKind.DialToggle => RingModeBinding.MakeDialToggle(binding.Dial),   // the page normally writes it with the dial's modes
         _ => null,
     };
@@ -298,6 +305,7 @@ public static class AuxKeyBinding
         AuxKind.RadialMenu => RadialMenuBinding.Describe(RadialMenuJson.Parse(binding.Menu), Localizer.Te),
         AuxKind.TouchToggle => TouchToggleBinding.Describe(),
         AuxKind.OpenApp => OpenAppBinding.Describe(binding.App),
+        AuxKind.OnScreenKeyboard => OnScreenKeyboardBinding.Describe(),
         AuxKind.DialToggle => binding.Strip ? DescribeStripToggle(binding.Dial, binding.Parts) : DescribeDialToggle(binding.Dial),
         _ => "Do nothing",
     };

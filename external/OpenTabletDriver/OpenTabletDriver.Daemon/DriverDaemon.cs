@@ -600,6 +600,9 @@ namespace OpenTabletDriver.Daemon
                     Log.Write(group, "Pen Bindings are configured as drag-only (requires pen pressure to activate)");
             }
 
+            // Tablet App for Mac #342b: a pen button's second action on a long press (inside the double press).
+            ApplyPenButtonLongPress(bindingServiceProvider, settings, bindingHandler.PenButtons, tabletReference, group,
+                pointer is ISynchronousPointer syncPointer ? syncPointer.Flush : null);
             // Tablet App for Mac #342: a pen button's second action on a double press.
             ApplyPenButtonDoublePress(bindingServiceProvider, settings, bindingHandler.PenButtons, tabletReference, group);
 
@@ -682,12 +685,9 @@ namespace OpenTabletDriver.Daemon
             for (int index = 0; index < doubles.Count && index < settings.PenButtons.Count; index++)
             {
                 var store = doubles[index];
-                if (store?.Path == null) continue;
-                if (settings.PenButtons[index]?.Path?.EndsWith("RadialMenuBinding") == true)
-                {
-                    Log.Write(group, $"Pen button {index + 1}: double press ignored (the radial menu button has its own).");
-                    continue;
-                }
+                if (store?.Path == null || !store.Enable) continue;
+                // #342b (17 Dec 2026, decided with Grok Bot): a radial-menu button may have a double press too; it then
+                // replaces the menu's own colour-palette double press for that button.
                 if (store.Construct<IBinding>(serviceManager, tabletReference) is not IStateBinding second)
                     continue;
                 penButtons.TryGetValue(index, out var state);
@@ -698,6 +698,30 @@ namespace OpenTabletDriver.Daemon
                 else
                     state.Binding = wrapped;
                 Log.Write(group, $"Pen button {index + 1}: double press = [{second}]");
+            }
+        }
+
+        /// <summary>Tablet App for Mac (Version 35, #342b): wrap each pen button that has an enabled long-press store in a
+        /// <see cref="LongPressBinding"/>. Done before the double press, so the double press wraps the long press.</summary>
+        private static void ApplyPenButtonLongPress(IServiceManager serviceManager, BindingSettings settings,
+            Dictionary<int, BindingState?> penButtons, TabletReference tabletReference, string group, Action? flush)
+        {
+            var longs = settings.PenButtonLongPress;
+            if (longs == null) return;
+            for (int index = 0; index < longs.Count && index < settings.PenButtons.Count; index++)
+            {
+                var store = longs[index];
+                if (store?.Path == null || !store.Enable) continue;
+                if (store.Construct<IBinding>(serviceManager, tabletReference) is not IStateBinding longPress)
+                    continue;
+                penButtons.TryGetValue(index, out var state);
+                var normal = state?.Binding as IStateBinding ?? NoAction.Instance;
+                var wrapped = new LongPressBinding(normal, longPress, flush);
+                if (state == null)
+                    penButtons[index] = new BindingState { Binding = wrapped, RequiresPenPressure = settings.EnableDragBindings };
+                else
+                    state.Binding = wrapped;
+                Log.Write(group, $"Pen button {index + 1}: long press = [{longPress}]");
             }
         }
 

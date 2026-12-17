@@ -86,14 +86,20 @@ public class HoldForKeyboardBinding : IStateBinding
         }
         try
         {
-            FloatingKeyboardKeys.Remember(Keyboard);
-            FloatingKeyboardKeys.Start();
-            (ToggleRunner ?? WriteToggleRequest)();
+            ToggleKeyboard(Keyboard);
         }
         catch (Exception e)
         {
             Log.Write(nameof(HoldForKeyboardBinding), $"Could not ask the app to show the keyboard: {e.Message}", LogLevel.Warning);
         }
+    }
+
+    /// <summary>Shows or hides the floating keyboard (also used by <see cref="OnScreenKeyboardBinding"/>, #342b).</summary>
+    internal static void ToggleKeyboard(IVirtualKeyboard? keyboard)
+    {
+        FloatingKeyboardKeys.Remember(keyboard);
+        FloatingKeyboardKeys.Start();
+        (ToggleRunner ?? WriteToggleRequest)();
     }
 
     private static void WriteToggleRequest()
