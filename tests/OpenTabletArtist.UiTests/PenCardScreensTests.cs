@@ -68,6 +68,9 @@ public class PenCardScreensTests
             var s = card.FindControl<Border>(screen)!; var b = card.FindControl<Button>(button)!;
             Assert.True(s.IsEffectivelyVisible);
             Assert.True(P(s).X >= P(b).X + b.Bounds.Width, $"{screen} is not right of {button}");
+            // round 2 (Digital Groceries' guides): both screens start 120 from the card's left and end at 246
+            Assert.Equal(120, P(s).X - P(card).X, 1);
+            Assert.Equal(246, P(s).X - P(card).X + s.Bounds.Width, 1);
         }
         w.Close();
     }
@@ -87,6 +90,7 @@ public class PenCardScreensTests
             Assert.True(P(c).Y >= P(panel).Y && P(c).Y + c.Bounds.Height <= P(panel).Y + panel.Bounds.Height, $"{c.Name} is outside the frame");
         Assert.Equal(HorizontalAlignment.Right, def.HorizontalAlignment);
         Assert.True(System.Math.Abs((P(def).X + def.Bounds.Width) - (P(box).X + box.Bounds.Width)) <= 1, "Default does not end where the box ends");
+        Assert.Equal(246, P(panel).X - P(card).X + panel.Bounds.Width, 1);   // round 2: the frame ends on the screens' right line
         w.Close();
     }
 

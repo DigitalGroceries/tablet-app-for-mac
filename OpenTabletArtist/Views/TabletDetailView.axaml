@@ -2092,12 +2092,18 @@
                              25 Nov 2026, and the column ends where it ended. -->
                         <StackPanel x:Name="PenCardsColumn" Grid.Column="2" Spacing="19" HorizontalAlignment="Left">
                             <!-- The eraser end's action beside the Eraser label: Change… and its current action (Digital Groceries' mockup). -->
-                            <StackPanel x:Name="EraserActionRow" Orientation="Horizontal" Spacing="12" Margin="0,18,0,10">
+                            <StackPanel x:Name="EraserActionRow" Orientation="Horizontal" Spacing="16" Margin="0,18,0,10">
                                 <Button x:Name="EraserChangeButton" Classes="penEndAction" Content="Change…"
                                         Command="{Binding PenEraserRow.ChooseActionCommand}" IsVisible="{Binding PenEraserRow.ShowChooseAction, FallbackValue=False}"
                                         ToolTip.Tip="Choose what the eraser end does" />
-                                <Border x:Name="EraserValueBox" Classes="penEndValue">
-                                    <TextBlock Text="{Binding PenEraserRow.CurrentPlainLabel}" />
+                                <!-- V35 #342c round 2 (Digital Groceries' guides): from 120 (Change… 104 + 16), 126 wide, so it starts and ends on the
+                                     same lines as the pen card's green screens (120 to 246) -->
+                                <Border x:Name="EraserValueBox" Classes="penEndValue" Width="126">
+                                    <!-- one line; a longer action (or another language) shrinks to fit the fixed width -->
+                                    <Viewbox StretchDirection="DownOnly">
+                                        <TextBlock x:Name="EraserValueText" Text="{Binding PenEraserRow.CurrentPlainLabel}" TextWrapping="NoWrap"
+                                                   FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource LcdGreenTextBrush}" />
+                                    </Viewbox>
                                 </Border>
                             </StackPanel>
                             <!-- V35 #342b (Digital Groceries' own mockup, 17 Dec 2026, OK 10:16 UTC): one card for the pen button chosen on the pen

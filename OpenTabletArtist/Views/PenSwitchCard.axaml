@@ -76,10 +76,14 @@
              screen right of each switch and its button, showing the chosen action, or OFF. The same sunken box and wide lettering as
              the action box; at most two lines. -->
         <Style Selector="Border.penValueBox.screen">
-            <Setter Property="Width" Value="112" />
-            <Setter Property="MinHeight" Value="72" />
+            <!-- V35 #342c, round 2 (Digital Groceries' guides on his mockup, 17 Dec 2026 19:43 + Grok's list): the screens start where the
+                 eraser's green box starts (120 from the card's left) and end on the same right line (246); top level with the switch,
+                 bottom level with the button under it. -->
+            <Setter Property="Width" Value="NaN" />
+            <Setter Property="MinHeight" Value="0" />
             <Setter Property="Padding" Value="6,4" />
-            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
         </Style>
         <Style Selector="Border.penValueBox.screen LayoutTransformControl">
             <Setter Property="LayoutTransform" Value="scale(1.2,1)" />
@@ -88,12 +92,19 @@
         </Style>
         <Style Selector="TextBlock.penValue.screen">
             <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="FontSize" Value="13" />
-            <!-- the box's 100 of room divided by the 1.2 -->
-            <Setter Property="Width" Value="83" />
+            <Setter Property="FontSize" Value="15" />
+            <!-- the screen's 114 of room divided by the 1.2 -->
+            <Setter Property="Width" Value="95" />
             <Setter Property="TextAlignment" Value="Center" />
             <Setter Property="MaxLines" Value="2" />
             <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+        <!-- the Long press… / Double press… buttons fit the 112 left of the screens, with a gap -->
+        <Style Selector="Button.penAction.press">
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MaxWidth" Value="112" />
+            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="FontSize" Value="13" />
         </Style>
         <!-- V35 #342c: the action box with its Change… and Default buttons in one frame cut into the page (sunken), a little wider than
              the card so the box keeps its place; Default at the frame's right edge. -->
@@ -108,7 +119,15 @@
             <Setter Property="BoxShadow" Value="{DynamicResource SunkenPanelShadow}" />
             <Setter Property="CornerRadius" Value="6" />
             <Setter Property="Padding" Value="10" />
-            <Setter Property="Margin" Value="-10,0" />
+            <!-- round 2: the frame ends on the right line (246) -->
+            <Setter Property="Margin" Value="-10,0,-6,0" />
+        </Style>
+        <!-- round 2: inside the frame the box is 236 wide, ending where Default ends -->
+        <Style Selector="Border.actionPanel Border.penValueBox.wide">
+            <Setter Property="Width" Value="236" />
+        </Style>
+        <Style Selector="Border.actionPanel Border.penValueBox.wide TextBlock.penValue.wide">
+            <Setter Property="Width" Value="180" />
         </Style>
         <Style Selector="TextBlock.switchEnd">
             <Setter Property="FontSize" Value="15" />
@@ -153,16 +172,19 @@
              the button that chooses what it does. -->
         <StackPanel x:Name="LongPressPart" Spacing="4" Margin="0,0,0,10" IsVisible="{Binding ShowLongPress}">
             <TextBlock x:Name="LongPressHeadingText" Classes="pressHeading" Text="{Binding LongPressHeading}" />
-            <Grid ColumnDefinitions="*,Auto">
-                <StackPanel Spacing="4">
+            <!-- the screen always starts at 120, where the eraser's box starts; a longer button text (another language) shrinks to fit -->
+            <Grid ColumnDefinitions="120,*" Margin="0,0,-6,0">
+                <StackPanel Spacing="4" HorizontalAlignment="Left">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <TextBlock Classes="switchEnd" Text="{Binding SwitchOffText}" />
                         <ToggleSwitch x:Name="LongPressSwitch" IsChecked="{Binding LongPressOn, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0"
                                       VerticalAlignment="Center" AutomationProperties.Name="{Binding LongPressHeading}" />
                         <TextBlock Classes="switchEnd" Text="{Binding SwitchOnText}" />
                     </StackPanel>
-                    <Button x:Name="BtnLongPress" Classes="penAction" Content="{Binding LongPressButtonText}" Margin="0,4,0,0"
-                            Command="{Binding ChooseLongPressCommand}" HorizontalAlignment="Left" ToolTip.Tip="{Binding LongPressLabel}" />
+                    <Button x:Name="BtnLongPress" Classes="penAction press" Margin="0,4,0,0"
+                            Command="{Binding ChooseLongPressCommand}" HorizontalAlignment="Left" ToolTip.Tip="{Binding LongPressLabel}" >
+                        <Viewbox StretchDirection="DownOnly"><TextBlock x:Name="BtnLongPressText" Text="{Binding LongPressButtonText}" /></Viewbox>
+                    </Button>
                 </StackPanel>
                 <Border x:Name="LongPressScreenBox" Grid.Column="1" Classes="penValueBox screen">
                     <LayoutTransformControl>
@@ -217,16 +239,19 @@
         <!-- V35 #342 (jhalmos) / #342b (the mockup): the double press, its switch and the button that chooses what it does. -->
         <StackPanel x:Name="DoublePressRow" Spacing="4" Margin="0,10,0,0" IsVisible="{Binding ShowDoublePress}">
             <TextBlock x:Name="DoublePressText" Classes="pressHeading" Text="{Binding DoublePressHeading}" />
-            <Grid ColumnDefinitions="*,Auto">
-                <StackPanel Spacing="4">
+            <!-- the screen always starts at 120, where the eraser's box starts; a longer button text (another language) shrinks to fit -->
+            <Grid ColumnDefinitions="120,*" Margin="0,0,-6,0">
+                <StackPanel Spacing="4" HorizontalAlignment="Left">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <TextBlock Classes="switchEnd" Text="{Binding SwitchOffText}" />
                         <ToggleSwitch x:Name="DoublePressSwitch" IsChecked="{Binding DoublePressOn, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0"
                                       VerticalAlignment="Center" AutomationProperties.Name="{Binding DoublePressHeading}" />
                         <TextBlock Classes="switchEnd" Text="{Binding SwitchOnText}" />
                     </StackPanel>
-                    <Button x:Name="BtnDoublePress" Classes="penAction" Content="{Binding DoublePressButtonText}" Margin="0,4,0,0"
-                            Command="{Binding ChooseDoublePressCommand}" HorizontalAlignment="Left" ToolTip.Tip="{Binding DoublePressLabel}" />
+                    <Button x:Name="BtnDoublePress" Classes="penAction press" Margin="0,4,0,0"
+                            Command="{Binding ChooseDoublePressCommand}" HorizontalAlignment="Left" ToolTip.Tip="{Binding DoublePressLabel}" >
+                        <Viewbox StretchDirection="DownOnly"><TextBlock x:Name="BtnDoublePressText" Text="{Binding DoublePressButtonText}" /></Viewbox>
+                    </Button>
                 </StackPanel>
                 <Border x:Name="DoublePressScreenBox" Grid.Column="1" Classes="penValueBox screen">
                     <LayoutTransformControl>
