@@ -80,7 +80,9 @@ public sealed class RadialMenuEditorDialog : Window
             SuggestedStartLocation = start,
             // V35 #346 (Digital Groceries' build 1 test, 16 Dec 2026: every app greyed out): an .app is a folder (bundle). The pattern
             // alone becomes a type made from the extension, which macOS counts as a plain file, so no app could be chosen. Ask macOS for
-            // apps by its own type IDs (Grok Bot: both, the second covers apps that aren't bundles); the pattern stays for other systems.
+            // apps by its own type IDs (Grok Bot: both, the second covers apps that aren't bundles). V35 #346b (build 2, still greyed
+            // out): no "*.app" pattern, because Avalonia's Mac picker uses a filter's extensions FIRST and then skips its type IDs
+            // (native StorageProvider.mm: 'if (!typeCompleted && ...)'), so the pattern hid the type IDs. The app is Mac only.
             FileTypeFilter = new[] { AppsFileType },
         });
         var path = files.FirstOrDefault()?.TryGetLocalPath();
@@ -94,7 +96,6 @@ public sealed class RadialMenuEditorDialog : Window
     internal static FilePickerFileType AppsFileType { get; } = new("Apps")
     {
         AppleUniformTypeIdentifiers = new[] { "com.apple.application-bundle", "com.apple.application" },
-        Patterns = new[] { "*.app" },
     };
 
     /// <summary>V35 #346 (Grok Bot): a real app: the name ends in .app and it has Contents/Info.plist, so a folder that only has an

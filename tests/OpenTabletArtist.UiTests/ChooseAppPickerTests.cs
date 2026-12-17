@@ -9,12 +9,15 @@ namespace OpenTabletArtist.UiTests;
 public class ChooseAppPickerTests
 {
     [AvaloniaFact]
-    public void The_picker_asks_macOS_for_apps_by_their_own_type_and_keeps_the_pattern()
+    public void The_picker_asks_macOS_for_apps_by_their_own_type_only()
     {
         var t = RadialMenuEditorDialog.AppsFileType;
         Assert.Contains("com.apple.application-bundle", t.AppleUniformTypeIdentifiers!);
         Assert.Contains("com.apple.application", t.AppleUniformTypeIdentifiers!);
-        Assert.Contains("*.app", t.Patterns!);
+        // V35 #346b (build 2): Avalonia's Mac picker takes a filter's extensions first and then skips its type IDs, so any pattern
+        // (here "*.app", a plain-file type to macOS) greys out every app again. No patterns, no MIME types.
+        Assert.True(t.Patterns is null || t.Patterns.Count == 0);
+        Assert.True(t.MimeTypes is null || t.MimeTypes.Count == 0);
     }
 
     [AvaloniaFact]
