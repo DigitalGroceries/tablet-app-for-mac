@@ -43,7 +43,7 @@ public partial class BindingEditorDialog : Window
                  {
                      (MediaMute, "Mute"), (MediaVolumeDown, "VolumeDown"), (MediaVolumeUp, "VolumeUp"),
                      (MediaBrightnessDown, "BrightnessDown"), (MediaBrightnessUp, "BrightnessUp"),
-                     (MediaPlayPause, "PlayPause"), (MediaPrevious, "PreviousSong"), (MediaNext, "NextSong"), (MediaStop, "StopSong"),
+                     (MediaPlayPause, "PlayPause"), (MediaPrevious, "PreviousSong"), (MediaNext, "NextSong"),
                  })
             if (radio != null && AuxKeyBinding.MediaKeyName(key) is { } name) radio.Content = name;
         var brightnessTip = Localizer.Te("binding.media.brightness_tip", "Like the Mac's brightness key: changes the screen you last clicked in.");

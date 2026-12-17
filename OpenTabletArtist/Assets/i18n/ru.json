@@ -832,7 +832,6 @@
   "binding.media.play_pause": "Воспроизведение / Пауза",
   "binding.media.previous": "Предыдущий трек",
   "binding.media.next": "Следующий трек",
-  "binding.media.stop": "Стоп",
   "binding.media.brightness_down": "Уменьшить яркость",
   "binding.media.brightness_up": "Увеличить яркость",
   "binding.media.brightness_tip": "Как клавиша яркости Mac: меняет яркость экрана, на котором вы щёлкнули в последний раз.",

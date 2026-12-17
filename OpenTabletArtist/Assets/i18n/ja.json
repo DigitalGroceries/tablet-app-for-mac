@@ -832,7 +832,6 @@
   "binding.media.play_pause": "再生 / 一時停止",
   "binding.media.previous": "前のトラック",
   "binding.media.next": "次のトラック",
-  "binding.media.stop": "停止",
   "binding.media.brightness_down": "明るさを下げる",
   "binding.media.brightness_up": "明るさを上げる",
   "binding.media.brightness_tip": "Macの明るさキーと同じ：最後にクリックした画面の明るさを変えます。",

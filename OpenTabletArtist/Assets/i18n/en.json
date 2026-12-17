@@ -832,7 +832,6 @@
   "binding.media.play_pause": "Play / Pause",
   "binding.media.previous": "Previous track",
   "binding.media.next": "Next track",
-  "binding.media.stop": "Stop",
   "binding.media.brightness_down": "Brightness down",
   "binding.media.brightness_up": "Brightness up",
   "binding.media.brightness_tip": "Like the Mac's brightness key: changes the screen you last clicked in.",

@@ -219,7 +219,8 @@ public partial class BindingEditorViewModel : ObservableObject
             case AuxKind.Keyboard when initial.Combo.IsBound && MediaKeyValues.Contains(initial.Combo.Key):
                 // A media key is stored as a keyboard binding but lives on the MEDIA tab.
                 SelectedTabIndex = MediaTab;
-                SelectedMediaKey = initial.Combo.Key;
+                // V35 (Digital Groceries 17 Dec: "replace it with macOS Play/Pause"): an older Stop binding opens as Play/Pause.
+                SelectedMediaKey = initial.Combo.Key == "StopSong" ? "PlayPause" : initial.Combo.Key;
                 break;
             case AuxKind.Keyboard:
                 SelectedTabIndex = KeyboardTab;
@@ -311,10 +312,6 @@ public partial class BindingEditorViewModel : ObservableObject
     public bool IsMediaTab { get => SelectedTabIndex == MediaTab; set { if (value) SelectedTabIndex = MediaTab; } }
     /// <summary>V29 #87: the brightness keys are macOS events (the driver posts them only on a Mac).</summary>
     public bool ShowBrightnessKeys => Services.UiPlatform.IsMac;
-    /// <summary>V35: a Mac keyboard has no Stop key; on the Mac Stop would send Play/Pause (F8), the same as the Play/Pause button, and
-    /// Digital Groceries 17 Dec: "No duplicates. They should be avoided". So Stop is not offered on the Mac; an older binding to Stop
-    /// still opens on the Media tab (and still pauses: the driver sends Play/Pause for it).</summary>
-    public bool ShowStopKey => !Services.UiPlatform.IsMac || SelectedMediaKey == "StopSong";
     public bool IsRadialTab { get => SelectedTabIndex == RadialTab; set { if (value) SelectedTabIndex = RadialTab; } }
     public bool IsTouchTab { get => SelectedTabIndex == TouchTab; set { if (value) SelectedTabIndex = TouchTab; } }
     public bool IsDialTab { get => SelectedTabIndex == DialTab; set { if (value) SelectedTabIndex = DialTab; } }

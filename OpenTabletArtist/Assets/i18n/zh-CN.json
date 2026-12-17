@@ -832,7 +832,6 @@
   "binding.media.play_pause": "播放 / 暂停",
   "binding.media.previous": "上一首",
   "binding.media.next": "下一首",
-  "binding.media.stop": "停止",
   "binding.media.brightness_down": "降低亮度",
   "binding.media.brightness_up": "提高亮度",
   "binding.media.brightness_tip": "与 Mac 的亮度键相同：调节你最后点按的屏幕的亮度。",

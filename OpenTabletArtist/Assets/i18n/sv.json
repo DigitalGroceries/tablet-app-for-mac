@@ -832,7 +832,6 @@
   "binding.media.play_pause": "Spela / Paus",
   "binding.media.previous": "Föregående spår",
   "binding.media.next": "Nästa spår",
-  "binding.media.stop": "Stopp",
   "binding.media.brightness_down": "Sänk ljusstyrkan",
   "binding.media.brightness_up": "Höj ljusstyrkan",
   "binding.media.brightness_tip": "Som Macens ljusstyrkeknapp: ändrar skärmen du senast klickade på.",

@@ -384,7 +384,7 @@ public static class AuxKeyBinding
         "PlayPause" => Localizer.Te("binding.media.play_pause", "Play / Pause"),
         "PreviousSong" => Localizer.Te("binding.media.previous", "Previous track"),
         "NextSong" => Localizer.Te("binding.media.next", "Next track"),
-        "StopSong" => Localizer.Te("binding.media.stop", "Stop"),
+        "StopSong" => Localizer.Te("binding.media.play_pause", "Play / Pause"),   // V35: a Mac has no Stop; it sends Play/Pause
         "BrightnessDown" => Localizer.Te("binding.media.brightness_down", "Brightness down"),
         "BrightnessUp" => Localizer.Te("binding.media.brightness_up", "Brightness up"),
         _ => null,

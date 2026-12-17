@@ -832,7 +832,6 @@
   "binding.media.play_pause": "Wiedergabe / Pause",
   "binding.media.previous": "Vorheriger Titel",
   "binding.media.next": "Nächster Titel",
-  "binding.media.stop": "Stopp",
   "binding.media.brightness_down": "Helligkeit verringern",
   "binding.media.brightness_up": "Helligkeit erhöhen",
   "binding.media.brightness_tip": "Wie die Helligkeitstaste des Mac: ändert den Bildschirm, auf den du zuletzt geklickt hast.",

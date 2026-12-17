@@ -832,7 +832,6 @@
   "binding.media.play_pause": "Reproducir / Pausa",
   "binding.media.previous": "Pista anterior",
   "binding.media.next": "Pista siguiente",
-  "binding.media.stop": "Detener",
   "binding.media.brightness_down": "Bajar brillo",
   "binding.media.brightness_up": "Subir brillo",
   "binding.media.brightness_tip": "Como la tecla de brillo del Mac: cambia la pantalla en la que hiciste clic por última vez.",

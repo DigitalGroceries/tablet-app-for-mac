@@ -283,8 +283,7 @@
                                  IsChecked="{Binding SelectedMediaKey, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=PreviousSong}" />
                         <RadioButton x:Name="MediaNext" Content="Next track" GroupName="md"
                                  IsChecked="{Binding SelectedMediaKey, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=NextSong}" />
-                        <RadioButton x:Name="MediaStop" Content="Stop" GroupName="md" IsVisible="{Binding ShowStopKey}"
-                                 IsChecked="{Binding SelectedMediaKey, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=StopSong}" />
+                        <!-- V35 (Digital Groceries 17 Dec: "replace it with macOS Play/Pause"): no Stop; a Mac has none, Play/Pause does it. -->
                     </StackPanel>
                 </Grid>
             </StackPanel>

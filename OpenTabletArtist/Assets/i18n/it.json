@@ -832,7 +832,6 @@
   "binding.media.play_pause": "Riproduci / Pausa",
   "binding.media.previous": "Brano precedente",
   "binding.media.next": "Brano successivo",
-  "binding.media.stop": "Stop",
   "binding.media.brightness_down": "Riduci luminosità",
   "binding.media.brightness_up": "Aumenta luminosità",
   "binding.media.brightness_tip": "Come il tasto luminosità del Mac: cambia lo schermo su cui hai fatto clic per ultimo.",

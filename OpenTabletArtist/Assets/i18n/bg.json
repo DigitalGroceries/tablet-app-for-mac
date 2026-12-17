@@ -832,7 +832,6 @@
   "binding.media.play_pause": "Пускане / Пауза",
   "binding.media.previous": "Предишна песен",
   "binding.media.next": "Следваща песен",
-  "binding.media.stop": "Стоп",
   "binding.media.brightness_down": "Намаляване на яркостта",
   "binding.media.brightness_up": "Увеличаване на яркостта",
   "binding.media.brightness_tip": "Като клавиша за яркост на Mac: променя екрана, на който си щракнал последно.",

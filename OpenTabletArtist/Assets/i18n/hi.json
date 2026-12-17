@@ -832,7 +832,6 @@
   "binding.media.play_pause": "चलाएँ / पॉज़ करें",
   "binding.media.previous": "पिछला ट्रैक",
   "binding.media.next": "अगला ट्रैक",
-  "binding.media.stop": "रोकें",
   "binding.media.brightness_down": "ब्राइटनेस कम करें",
   "binding.media.brightness_up": "ब्राइटनेस बढ़ाएँ",
   "binding.media.brightness_tip": "जैसे Mac पर ब्राइटनेस की दबाने से होता है: जिस स्क्रीन पर आपने आख़िरी बार क्लिक किया था, उसकी ब्राइटनेस बदलती है।",
