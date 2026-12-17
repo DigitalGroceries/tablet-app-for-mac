@@ -41,6 +41,26 @@ public partial class PenSwitchCard : UserControl
         UpdateDefaultTip();
     }
 
+    // V35 #358: Change…, Long press… and Double press… open the ExpressKey menu (PenActionMenu).
+    void OnChangeClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        if (sender is not Button b || DataContext is not OpenTabletArtist.ViewModels.PenSwitchRowViewModel row) return;
+        if (row.Kind == OpenTabletArtist.Domain.PenSwitchKind.PenButton) PenActionMenu.Open(b, row, OpenTabletArtist.ViewModels.PenPress.Main);
+        else row.ChooseActionCommand.Execute(null);   // the eraser: the chooser, as before
+    }
+
+    void OnLongPressClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        if (sender is Button b && DataContext is OpenTabletArtist.ViewModels.PenSwitchRowViewModel row)
+            PenActionMenu.Open(b, row, OpenTabletArtist.ViewModels.PenPress.Long);
+    }
+
+    void OnDoublePressClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        if (sender is Button b && DataContext is OpenTabletArtist.ViewModels.PenSwitchRowViewModel row)
+            PenActionMenu.Open(b, row, OpenTabletArtist.ViewModels.PenPress.Double);
+    }
+
     /// <summary>V35 #342c-3: the Default button's tip says why it is greyed out while the button is already on its default.</summary>
     void UpdateDefaultTip()
     {

@@ -61,6 +61,10 @@ public static class KeyNameStore
     /// <summary>V33 #303: the Touch Ring centre button's name is kept with the ExpressKeys' names under this number (above any key).</summary>
     public static int RingCentreKey(int wheelIndex) => 100 + wheelIndex;
 
+    /// <summary>V35 #358: a pen button's press (0 its own press, 1 long, 2 double) keeps the name of the application action picked for
+    /// it, as an ExpressKey does, under this number (above the ring centres).</summary>
+    public static int PenPressKey(int penButton, int press) => 200 + penButton * 10 + press;
+
     /// <summary>A new application starts with All's keys, so it starts with All's names too.</summary>
     public static void CopyScope(string fromScopeKey, string toScopeKey)
     {

@@ -182,7 +182,7 @@
                         <TextBlock Classes="switchEnd" Text="{Binding SwitchOnText}" />
                     </StackPanel>
                     <Button x:Name="BtnLongPress" Classes="penAction press" Margin="0,4,0,0"
-                            Command="{Binding ChooseLongPressCommand}" HorizontalAlignment="Left" ToolTip.Tip="{Binding LongPressLabel}" >
+                            Click="OnLongPressClick" HorizontalAlignment="Left" ToolTip.Tip="{Binding LongPressLabel}" >
                         <Viewbox StretchDirection="DownOnly"><TextBlock x:Name="BtnLongPressText" Text="{Binding LongPressButtonText}" /></Viewbox>
                     </Button>
                 </StackPanel>
@@ -226,7 +226,8 @@
             </StackPanel>
 
             <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding ShowChooseAction}">
-                <Button x:Name="BtnChange" Classes="penAction" Content="Change…" Command="{Binding ChooseActionCommand}"
+                <!-- V35 #358: a pen button's Change… opens the ExpressKey menu (PenActionMenu); the eraser's opens the chooser as before -->
+                <Button x:Name="BtnChange" Classes="penAction" Content="Change…" Click="OnChangeClick"
                         ToolTip.Tip="Choose what this button or the eraser does" />
                 <!-- V35 #342c: on the Pen page Default sits at the frame's right edge -->
                 <Button x:Name="BtnDefault" Grid.Column="1" Classes="penAction" Content="Default" Command="{Binding SetAutoCommand}"
@@ -249,7 +250,7 @@
                         <TextBlock Classes="switchEnd" Text="{Binding SwitchOnText}" />
                     </StackPanel>
                     <Button x:Name="BtnDoublePress" Classes="penAction press" Margin="0,4,0,0"
-                            Command="{Binding ChooseDoublePressCommand}" HorizontalAlignment="Left" ToolTip.Tip="{Binding DoublePressLabel}" >
+                            Click="OnDoublePressClick" HorizontalAlignment="Left" ToolTip.Tip="{Binding DoublePressLabel}" >
                         <Viewbox StretchDirection="DownOnly"><TextBlock x:Name="BtnDoublePressText" Text="{Binding DoublePressButtonText}" /></Viewbox>
                     </Button>
                 </StackPanel>

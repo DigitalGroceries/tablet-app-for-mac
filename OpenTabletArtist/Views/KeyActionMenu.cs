@@ -21,8 +21,15 @@ public static class KeyActionMenu
     {
         foreach (var old in menu.Items.OfType<Control>().Where(c => Equals(c.Tag, Tag)).ToList()) menu.Items.Remove(old);
         if (key.Actions is not { } list || !key.CanEdit) return;
+        InsertActions(menu, list, key.ActionsHeader, key.ChooseActionAsync, menu.Target);
+    }
 
-        var top = new MenuItem { Header = key.ActionsHeader, Tag = Tag, Name = "KeyActionsMenu" };
+    /// <summary>V35 #358 (the owner, 17 Dec 2026: the pen buttons' menus "should work just like they do in the ExperessKeys"): the
+    /// same "Search tool or action" and "{App} actions ▸ group ▸ action (shortcut)" items, first in any menu, then a separator.</summary>
+    public static void InsertActions(MenuFlyout menu, AppActionList list, string header, Func<AppAction, System.Threading.Tasks.Task> pick,
+        Control? anchor)
+    {
+        var top = new MenuItem { Header = header, Tag = Tag, Name = "KeyActionsMenu" };
         foreach (var (group, actions) in list.Groups)
         {
             var g = new MenuItem { Header = group };
@@ -36,7 +43,7 @@ public static class KeyActionMenu
                 ToolTip.SetTip(item, a.Official);
                 item.Click += async (_, _) =>
                 {
-                    try { await key.ChooseActionAsync(a); }
+                    try { await pick(a); }
                     catch (Exception ex) { AppLog.Warn($"Couldn't set {list.App} action {a.Name}.", ex); }
                 };
                 g.Items.Add(item);
@@ -45,7 +52,7 @@ public static class KeyActionMenu
         }
         menu.Items.Insert(0, top);
         // V33 #293 (Digital Groceries 3 Dec 2026, named by him: "Search tool or action"): the search box, first in the menu.
-        menu.Items.Insert(0, KeyActionSearch.FindItem(key, list, menu.Target));
+        menu.Items.Insert(0, KeyActionSearch.FindItem(list, pick, anchor));
         menu.Items.Insert(2, new Separator { Tag = Tag });
     }
 }

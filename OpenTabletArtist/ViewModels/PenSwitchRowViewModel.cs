@@ -13,6 +13,9 @@ namespace OpenTabletArtist.ViewModels;
 //
 // PenSwitchRowViewModel, one of the tablet editor's row/card types.
 
+/// <summary>V35 #358: which press of a pen button a menu is for.</summary>
+public enum PenPress { Main, Long, Double }
+
 public partial class PenSwitchRowViewModel : ObservableObject
 {
     private readonly PenSwitchKind _kind;
@@ -151,6 +154,8 @@ public partial class PenSwitchRowViewModel : ObservableObject
     {
         get
         {
+            // V35 #358: an application action picked in the menu shows its name ("Undo"), as on an ExpressKey
+            if (MainName != null && AuxKeyBinding.ReadBinding(_store) is { Kind: AuxKind.Keyboard }) return MainName;
             if (!RadialMenuBinding.Is(_store) || RadialMenuBinding.IsPaletteOnly(_store)) return CurrentPlainLabel;
             var menu = RadialMenuJson.Parse(RadialMenuBinding.ReadMenuJson(_store));
             var names = menu.Slices.Where(sl => sl.IsSet && !string.IsNullOrWhiteSpace(sl.Label)).Select(sl => sl.Label).ToList();
@@ -198,8 +203,12 @@ public partial class PenSwitchRowViewModel : ObservableObject
 
     /// <summary>V35 #342c (Digital Groceries' second mockup, 17 Dec 2026; "Yes the screens should show the current chosen action"; "When a
     /// switch is Off, the screen shows 'OFF'"): the small green screen beside each switch.</summary>
-    public string LongPressScreen => LongPressOn && LongPress.IsBound ? AuxKeyBinding.Describe(LongPress) : ScreenOffText;
-    public string DoublePressScreen => DoublePressOn && DoublePress.IsBound ? AuxKeyBinding.Describe(DoublePress) : ScreenOffText;
+    public string LongPressScreen => LongPressOn && LongPress.IsBound ? LongName ?? AuxKeyBinding.Describe(LongPress) : ScreenOffText;
+    public string DoublePressScreen => DoublePressOn && DoublePress.IsBound ? DoubleName ?? AuxKeyBinding.Describe(DoublePress) : ScreenOffText;
+    /// <summary>V35 #358: the names of the application actions picked for each press (null: none, the keys are shown).</summary>
+    public string? MainName { get; set; }
+    public string? LongName { get; set; }
+    public string? DoubleName { get; set; }
     public static string ScreenOffText => Localizer.Te("tablet.pen.screen_off", "OFF");
 
     partial void OnLongPressChanged(AuxBinding value) { OnPropertyChanged(nameof(LongPressLabel)); OnPropertyChanged(nameof(LongPressScreen)); }
@@ -239,6 +248,48 @@ public partial class PenSwitchRowViewModel : ObservableObject
         OnPropertyChanged(nameof(ShowDoublePress));
         OnPropertyChanged(nameof(ShowLongPress));
     }
+
+    // ── V35 #358 (the owner, 17 Dec 2026: "They should work just like they do in the ExperessKeys"): Change…, Long press… and
+    // Double press… open the ExpressKey menu: the application's actions (when one is chosen), Edit…, Clear, Turn off / Turn on. ──
+
+    /// <summary>The action list of the application chosen in the Application row (null on All, or an app without one).</summary>
+    public AppActionList? Actions { get; set; }
+    public Func<PenSwitchRowViewModel, PenPress, AppAction, Task>? ChooseAppActionAsync { get; set; }
+    public Func<PenSwitchRowViewModel, PenPress, Task>? ClearPressAsync { get; set; }
+
+    /// <summary>The menu's "{App} actions" heading.</summary>
+    public string ActionsHeader => Actions == null ? "" : Localizer.Te("tablet.key.actions", "{app} actions").Replace("{app}", Actions.App);
+
+    public Task ChooseAppAction(PenPress press, AppAction action) =>
+        CanEdit && ChooseAppActionAsync != null ? ChooseAppActionAsync(this, press, action) : Task.CompletedTask;
+
+    /// <summary>Something is set for this press, so Clear can empty it (as on an ExpressKey).</summary>
+    public bool CanClearPress(PenPress press) => CanEdit && ClearPressAsync != null && press switch
+    {
+        PenPress.Long => LongPress.IsBound,
+        PenPress.Double => DoublePress.IsBound,
+        _ => _store != null,
+    };
+
+    public Task ClearPress(PenPress press) => CanClearPress(press) ? ClearPressAsync!(this, press) : Task.CompletedTask;
+
+    /// <summary>The press is On (the button's own press has no Off).</summary>
+    public bool IsPressOn(PenPress press) => press switch { PenPress.Long => LongPressOn, PenPress.Double => DoublePressOn, _ => true };
+
+    /// <summary>"Turn off" on an On press, "Turn on" on an Off one (the ExpressKeys' words).</summary>
+    public string ToggleHeader(PenPress press) => Localizer.Te(IsPressOn(press) ? "tablet.expresskeys.key_turn_off" : "tablet.expresskeys.key_turn_on",
+        IsPressOn(press) ? "Turn off" : "Turn on");
+
+    /// <summary>Long press and Double press have their switches; the button's own press has none, so the item is greyed.</summary>
+    public bool CanTogglePress(PenPress press) => CanEdit && press switch
+    {
+        PenPress.Long => SetLongPressOnAsync != null,
+        PenPress.Double => SetDoublePressOnAsync != null,
+        _ => false,
+    };
+
+    public Task TogglePress(PenPress press) => !CanTogglePress(press) ? Task.CompletedTask : press == PenPress.Long
+        ? SetLongPressOnAsync!(this, !LongPressOn) : SetDoublePressOnAsync!(this, !DoublePressOn);
 
     [RelayCommand]
     private Task ChooseLongPress() => ChooseLongPressAsync?.Invoke(this) ?? Task.CompletedTask;

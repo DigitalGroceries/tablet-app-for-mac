@@ -1791,8 +1791,12 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
             rows.Add(new(PenSwitchKind.PenButton, i + 1, bindings.PenButtons[i], canEdit, ApplyPenSwitchBindingAsync,
                 _editBinding != null ? ChoosePenButtonActionAsync : null));
         // V35 #342 / #342b: each pen button's long press and double press, with their Off/On switches.
+        var pressNames = KeyNameStore.Load(KeyNameStore.ScopeOf(AuxKeyOffScope()));   // V35 #358
         foreach (var r in rows.Where(r => r.Kind == PenSwitchKind.PenButton))
         {
+            r.MainName = pressNames.GetValueOrDefault(KeyNameStore.PenPressKey(r.PenButtonIndex, (int)PenPress.Main));
+            r.LongName = pressNames.GetValueOrDefault(KeyNameStore.PenPressKey(r.PenButtonIndex, (int)PenPress.Long));
+            r.DoubleName = pressNames.GetValueOrDefault(KeyNameStore.PenPressKey(r.PenButtonIndex, (int)PenPress.Double));
             var (longAction, longOn) = PenLongPress.Read(bindings, r.PenButtonIndex - 1);
             r.ShowPresses(longAction, longOn, PenDoublePress.Read(bindings, r.PenButtonIndex - 1),
                 PenDoublePress.IsOn(bindings, r.PenButtonIndex - 1));
@@ -1800,6 +1804,9 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
             r.ChooseLongPressAsync = _editBinding != null ? ChooseLongPressAsync : null;
             r.SetLongPressOnAsync = SetLongPressOnAsync;
             r.SetDoublePressOnAsync = SetDoublePressOnAsync;
+            r.Actions = AppActions.For(SelectedAppBundleId);        // V35 #358: the Application row's actions, as on the ExpressKeys
+            r.ChooseAppActionAsync = ChoosePenAppActionAsync;
+            r.ClearPressAsync = ClearPenPressAsync;
             r.RefreshDoublePress();
         }
         if (rows.Count > 0) rows[0].IsFirst = true; // suppresses the leading divider in the merged card
@@ -1827,6 +1834,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         var name = row.Kind == PenSwitchKind.Eraser ? "Eraser" : $"Pen button {row.PenButtonIndex}";   // V28 #78
         AppLog.Info($"{name} on '{TabletName}' ({table} table): Change… opened, stored binding is '{row.Store?.Path ?? "none"}'.");
         AuxBinding? result;
+        using (BindingEditorContext.AppActionsScope(row.Kind == PenSwitchKind.PenButton ? AppActions.For(SelectedAppBundleId) : null))   // V35 #358, as an ExpressKey's Edit…
         using (BindingEditorContext.KeyboardSettingsScope(OpenKeyboardSettingsRequested))   // V35 #342b
             result = await _editBinding(initial, name);
         if (result == null) { AppLog.Info($"{name}: editor cancelled, nothing changed."); return; }
@@ -1858,6 +1866,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         if (result == null) { AppLog.Info($"Pen button {row.PenButtonIndex}: double press editor cancelled."); RefreshPenSwitchRows(); return; }
         if (result.Kind == AuxKind.RadialMenu) result = AuxBinding.Unbound;   // never a radial menu here
         var applied = await ApplyBindingMutationAsync(b => PenDoublePress.Write(b, index, result, on: result.IsBound));
+        if (applied) SetPenPressName(row.PenButtonIndex, PenPress.Double, null);   // V35 #358: a chosen binding has no action name
         AppLog.Info($"Pen button {row.PenButtonIndex}: double press = {(result.IsBound ? AuxKeyBinding.Describe(result) : "Off")}"
             + (applied ? ", applied and saved." : " NOT applied (see the line before)."));
         RefreshPenSwitchRows();
@@ -1879,8 +1888,64 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         if (result == null) { AppLog.Info($"Pen button {row.PenButtonIndex}: long press editor cancelled."); RefreshPenSwitchRows(); return; }
         if (result.Kind == AuxKind.RadialMenu) result = AuxBinding.Unbound;
         var applied = await ApplyBindingMutationAsync(b => PenLongPress.Write(b, index, result, on: result.IsBound));
+        if (applied) SetPenPressName(row.PenButtonIndex, PenPress.Long, null);   // V35 #358
         AppLog.Info($"Pen button {row.PenButtonIndex}: long press = {(result.IsBound ? AuxKeyBinding.Describe(result) : "Off")}"
             + (applied ? ", applied and saved." : " NOT applied (see the line before)."));
+        RefreshPenSwitchRows();
+    }
+
+    /// <summary>V35 #358: an application action picked in a pen button's menu (as on an ExpressKey): that press gets the action's
+    /// shortcut; a Long press or Double press is turned On.</summary>
+    private async Task ChoosePenAppActionAsync(PenSwitchRowViewModel row, PenPress press, AppAction action)
+    {
+        var index = row.PenButtonIndex - 1;
+        var binding = new AuxBinding(AuxKind.Keyboard, action.Combo, AuxKeyBinding.None, AuxKeyBinding.None);
+        AppLog.Info($"Pen button {row.PenButtonIndex} ({press}): {Actions?.App ?? "application"} action '{action.Name}' ({AuxKeyBinding.Describe(binding)}) chosen.");
+        switch (press)
+        {
+            case PenPress.Main:
+                var initial = AuxKeyBinding.ReadBinding(row.Store) ?? AuxBinding.Unbound;
+                await ApplyPenSwitchBindingAsync(PenSwitchKind.PenButton, row.PenButtonIndex, AuxKeyBinding.MakeBinding(binding));
+                RadialMenuOverlay.ReplaceLive(initial, binding);
+                break;
+            case PenPress.Long:
+                await ApplyBindingMutationAsync(b => PenLongPress.Write(b, index, binding, on: true));
+                break;
+            case PenPress.Double:
+                await ApplyBindingMutationAsync(b => PenDoublePress.Write(b, index, binding, on: true));
+                break;
+        }
+        SetPenPressName(row.PenButtonIndex, press, action.Name);   // as an ExpressKey keeps the action's name
+        RefreshPenSwitchRows();
+    }
+
+    /// <summary>V35 #358: keep (or remove, null) the name shown for a pen button's press; any other change of that press removes it.</summary>
+    private void SetPenPressName(int penButton, PenPress press, string? name) =>
+        KeyNameStore.Set(KeyNameStore.ScopeOf(AuxKeyOffScope()), KeyNameStore.PenPressKey(penButton, (int)press), name);
+
+    private AppActionList? Actions => AppActions.For(SelectedAppBundleId);
+
+    /// <summary>V35 #358: Clear in a pen button's menu: the press does nothing (Long / Double press: no action, switch Off), as the
+    /// editor's Clear does.</summary>
+    private async Task ClearPenPressAsync(PenSwitchRowViewModel row, PenPress press)
+    {
+        var index = row.PenButtonIndex - 1;
+        AppLog.Info($"Pen button {row.PenButtonIndex} ({press}): Clear chosen in its menu.");
+        switch (press)
+        {
+            case PenPress.Main:
+                var initial = AuxKeyBinding.ReadBinding(row.Store) ?? AuxBinding.Unbound;
+                await ApplyPenSwitchBindingAsync(PenSwitchKind.PenButton, row.PenButtonIndex, null);
+                RadialMenuOverlay.ReplaceLive(initial, AuxBinding.Unbound);
+                break;
+            case PenPress.Long:
+                await ApplyBindingMutationAsync(b => PenLongPress.Write(b, index, AuxBinding.Unbound, on: false));
+                break;
+            case PenPress.Double:
+                await ApplyBindingMutationAsync(b => PenDoublePress.Write(b, index, AuxBinding.Unbound, on: false));
+                break;
+        }
+        SetPenPressName(row.PenButtonIndex, press, null);
         RefreshPenSwitchRows();
     }
 
@@ -1910,6 +1975,8 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
 
     private async Task ApplyPenSwitchBindingAsync(PenSwitchKind kind, int penButtonIndex, PluginSettingStore? store)
     {
+        // V35 #358: a picked action's name goes with the old binding (before the page rebuilds its rows); a new pick sets it again after
+        if (kind == PenSwitchKind.PenButton) SetPenPressName(penButtonIndex, PenPress.Main, null);
         bool mutated = false;
         var applied = await ApplyBindingMutationAsync(b =>
         {
