@@ -38,6 +38,31 @@ public partial class PenSwitchCard : UserControl
             ToolTip.SetTip(BtnFix, Localizer.Te("tablet.pen.fix_tip", "Reset this input to its default action"));
         }
         if (BtnChange != null) ToolTip.SetTip(BtnChange, Localizer.Te("tablet.pen.change_tip", "Choose what this button or the eraser does"));
-        if (BtnDefault != null) ToolTip.SetTip(BtnDefault, Localizer.Te("tablet.pen.default_tip", "Put this button back to its normal behaviour"));
+        UpdateDefaultTip();
+    }
+
+    /// <summary>V35 #342c-3: the Default button's tip says why it is greyed out while the button is already on its default.</summary>
+    void UpdateDefaultTip()
+    {
+        if (BtnDefault == null) return;
+        var onDefault = DataContext is OpenTabletArtist.ViewModels.PenSwitchRowViewModel { IsOnDefault: true };
+        ToolTip.SetTip(BtnDefault, onDefault
+            ? Localizer.Te("tablet.pen.default_already", "Already on its default")
+            : Localizer.Te("tablet.pen.default_tip", "Put this button back to its normal behaviour"));
+    }
+
+    System.ComponentModel.INotifyPropertyChanged? _tipSource;
+    protected override void OnDataContextChanged(System.EventArgs e)
+    {
+        base.OnDataContextChanged(e);
+        if (_tipSource != null) _tipSource.PropertyChanged -= OnVmChanged;
+        _tipSource = DataContext as System.ComponentModel.INotifyPropertyChanged;
+        if (_tipSource != null) _tipSource.PropertyChanged += OnVmChanged;
+        UpdateDefaultTip();
+    }
+
+    void OnVmChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is null or nameof(OpenTabletArtist.ViewModels.PenSwitchRowViewModel.IsOnDefault)) UpdateDefaultTip();
     }
 }

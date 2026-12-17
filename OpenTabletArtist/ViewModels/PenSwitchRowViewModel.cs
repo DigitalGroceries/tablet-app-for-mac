@@ -96,12 +96,20 @@ public partial class PenSwitchRowViewModel : ObservableObject
     /// <summary>Show the "Use Adaptive" fix only when the switch isn't already on Adaptive and the host
     /// can apply changes.</summary>
     public bool ShowUseAdaptive => CanEdit && Mode != PenSwitchBindingMode.Auto;
+    /// <summary>V35 #342c-3 (the owner, test build 3a2: "A whole button is missing"): a pen button's card always shows its
+    /// Default button, in the same place on every card; while the button is already on its default it is greyed out
+    /// (SetAutoCommand can't run) with the tip "Already on its default". The eraser keeps the old rule (shown only when changed).</summary>
+    public bool ShowDefaultButton => _kind == PenSwitchKind.PenButton || ShowUseAdaptive;
+    /// <summary>True while this input already does its default action (the Default button is greyed out).</summary>
+    public bool IsOnDefault => Mode == PenSwitchBindingMode.Auto;
 
     partial void OnModeChanged(PenSwitchBindingMode value)
     {
         OnPropertyChanged(nameof(IsRecommended));
         OnPropertyChanged(nameof(IsNotRecommended));
         OnPropertyChanged(nameof(ShowUseAdaptive));
+        OnPropertyChanged(nameof(ShowDefaultButton));
+        OnPropertyChanged(nameof(IsOnDefault));
         SetAutoCommand.NotifyCanExecuteChanged();
     }
 
@@ -109,6 +117,7 @@ public partial class PenSwitchRowViewModel : ObservableObject
     {
         OnPropertyChanged(nameof(ShowChooseAction));
         OnPropertyChanged(nameof(ShowUseAdaptive));
+        OnPropertyChanged(nameof(ShowDefaultButton));
         SetAutoCommand.NotifyCanExecuteChanged();
     }
 

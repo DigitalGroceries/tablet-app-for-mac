@@ -230,7 +230,7 @@
                         ToolTip.Tip="Choose what this button or the eraser does" />
                 <!-- V35 #342c: on the Pen page Default sits at the frame's right edge -->
                 <Button x:Name="BtnDefault" Grid.Column="1" Classes="penAction" Content="Default" Command="{Binding SetAutoCommand}"
-                        IsVisible="{Binding ShowUseAdaptive}" Margin="12,0,0,0"
+                        IsVisible="{Binding ShowDefaultButton}" Margin="12,0,0,0" ToolTip.ShowOnDisabled="True"
                             ToolTip.Tip="Put this button back to its normal behaviour" />
             </Grid>
         </StackPanel>

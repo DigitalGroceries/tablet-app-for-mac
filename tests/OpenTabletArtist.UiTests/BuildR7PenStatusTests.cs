@@ -22,6 +22,8 @@ public class BuildR7PenStatusTests
         public bool IsRecommended { get; init; }
         public bool IsNotRecommended => !IsRecommended;
         public bool ShowUseAdaptive => true;
+        public bool ShowDefaultButton => true;
+        public bool IsOnDefault => false;
     }
 
     private static string[] Visible(bool recommended)

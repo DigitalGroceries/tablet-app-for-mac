@@ -32,7 +32,7 @@ public class BuildV3UiTests
         Dispatcher.UIThread.RunJobs(); w.UpdateLayout();
         var diagram = view.GetVisualDescendants().OfType<PenDiagram>().First(d => d.IsEffectivelyVisible);
         var b1 = diagram.FindControl<Border>("Badge1")!; var b2 = diagram.FindControl<Border>("Badge2")!;
-        Assert.Equal("Press a pen button to test it or change its settings", vm.PenButtonTestText);   // V35 #342b (Digital Groceries' mockup, 17 Dec 2026)
+        Assert.Equal("Press a pen button to test it\nor change its settings", vm.PenButtonTestText);   // #342c-4 two lines   // V35 #342b (Digital Groceries' mockup, 17 Dec 2026)
         Assert.False(b1.Classes.Contains("pressed"));
 
         vm.OnPenButtons(new[] { false, true });

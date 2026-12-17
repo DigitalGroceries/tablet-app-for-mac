@@ -184,15 +184,25 @@ public partial class TabletDetailView : UserControl, ITabbedContent
     {
         var idle = Vm?.PenButtonTestAllTexts.FirstOrDefault();
         if (string.IsNullOrEmpty(idle) || width <= 0) return PenHeadingMinSize;
-        idle = idle.ToUpper(System.Globalization.CultureInfo.CurrentUICulture);
+        // V35 #342c-4 (the owner, 17 Dec 2026: "move «IT» up next to the upper line"): the heading is two lines. The size is
+        // the old one (the whole text on one line, never below 20), unless the longer of the two lines is wider than the row
+        // at that size: then just small enough for it to fit, so "IT" never drops to the second line.
+        var culture = System.Globalization.CultureInfo.CurrentUICulture;
         var face = new Typeface(PenButtonTestLine.FontFamily, PenButtonTestLine.FontStyle, FontWeight.Black);
         // measured only, never drawn, so no brush (the app has no pure white anywhere: BuildR2LightnessTests)
-        var at20 = new FormattedText(idle, System.Globalization.CultureInfo.CurrentUICulture, FlowDirection.LeftToRight, face, 20,
-            null).WidthIncludingTrailingWhitespace;
+        double At20(string t) => new FormattedText(t, culture, FlowDirection.LeftToRight, face, 20, null).WidthIncludingTrailingWhitespace;
+        var lines = idle.ToUpper(culture).Split('\n');
+        var at20 = At20(string.Join(" ", lines));
         if (at20 <= 0) return PenHeadingMinSize;
         // the largest size (in 0.05 steps) at which the line still fits: the helper's check found the 1% margin left it 2-4 px
         // short of the cards' edge (Digital Groceries: "stretches from the pen to the right [edge] of the buttons")
-        return Math.Clamp(Math.Floor(20 * width / at20 * 20) / 20, PenHeadingMinSize, PenHeadingMaxSize);
+        var size = Math.Clamp(Math.Floor(20 * width / at20 * 20) / 20, PenHeadingMinSize, PenHeadingMaxSize);
+        if (lines.Length > 1)
+        {
+            var widest = lines.Max(At20);
+            if (widest > 0) size = Math.Min(size, Math.Floor(20 * (width - 1) / widest * 20) / 20);
+        }
+        return size;
     }
 
     /// <summary>Version 8: refresh high-visibility Tablet chrome when the language preference changes.</summary>

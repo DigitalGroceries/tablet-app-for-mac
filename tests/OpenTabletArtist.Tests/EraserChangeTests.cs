@@ -49,5 +49,19 @@ public class EraserChangeTests
         Assert.Equal(PenSwitchBindingMode.Auto, row.Mode);
         Assert.Equal("Default (erase)", row.CurrentPlainLabel);
         Assert.False(row.ShowUseAdaptive);   // already Default: no Default button
+        Assert.False(row.ShowDefaultButton); // V35 #342c-3: the eraser keeps the old rule
+    }
+
+    /// <summary>V35 #342c-3 (the owner, 17 Dec 2026: "A whole button is missing" / "I understand why it is hidden. Make it
+    /// permanent now"): a pen button on its default still shows Default, greyed out; changed, Default works.</summary>
+    [Fact]
+    public void Default_PenButton_ShowsGreyedDefault()
+    {
+        var row = new PenSwitchRowViewModel(PenSwitchKind.PenButton, 1, PenSwitchBinding.MakeAdaptiveBinding(PenSwitchKind.PenButton, 1),
+            true, (_, _, _) => Task.CompletedTask, _ => Task.CompletedTask);
+        Assert.Equal(PenSwitchBindingMode.Auto, row.Mode);
+        Assert.True(row.ShowDefaultButton);
+        Assert.True(row.IsOnDefault);
+        Assert.False(row.SetAutoCommand.CanExecute(null));
     }
 }

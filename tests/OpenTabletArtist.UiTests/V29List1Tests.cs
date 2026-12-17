@@ -154,18 +154,23 @@ public class V29List1Tests
             Assert.Equal(cards.Right, row.Right, 1);
             // V35 #342b (Digital Groceries' mockup, 17 Dec 2026): the longer heading, "PRESS A PEN BUTTON TO TEST IT OR CHANGE ITS SETTINGS",
             // takes two lines at the smallest size (20), as in his mockup; a short one still fills the width on one line.
-            Assert.True(line.FontSize >= 20, $"font {line.FontSize}");
-            if (line.FontSize > 20)
-            {
-                Assert.True(line.TextLayout.TextLines.Count == 1, "the idle heading wraps");
-                Assert.True(line.TextLayout.WidthIncludingTrailingWhitespace >= row.Width - 1.5, $"{line.TextLayout.WidthIncludingTrailingWhitespace} of {row.Width}");
-            }
-            else Assert.InRange(line.TextLayout.TextLines.Count, 1, 2);
+            // V35 #342c-4: the old size, or just small enough that line 1 ("... TO TEST IT") fits the row
+            Assert.InRange(line.FontSize, 14, 36);
+            System.Console.WriteLine($"#342c-4 heading size {line.FontSize}, row {row.Width}");
+            // V35 #342c-4 (the owner, 17 Dec 2026): exactly two lines, "PRESS A PEN BUTTON TO TEST IT" / "OR CHANGE ITS SETTINGS",
+            // each centred on the row's middle line; the size is still the one-line size, so the top edge and the row stay put
+            Assert.Equal(2, line.TextLayout.TextLines.Count);
+            Assert.Equal(TextAlignment.Center, line.TextAlignment);
+            Assert.Equal(row.Width, line.Bounds.Width, 1);
+            foreach (var tl in line.TextLayout.TextLines)
+                Assert.True(System.Math.Abs(tl.Start + tl.WidthIncludingTrailingWhitespace / 2 - line.Bounds.Width / 2) <= 6,
+                    $"a line is off the middle: start {tl.Start}, width {tl.WidthIncludingTrailingWhitespace}, row {line.Bounds.Width}");
             // a pressed button's text uses the same size and wraps inside the same width; nothing below moves
             var eraserY = In(Find<Border>(view, "EraserEndLabel"), view).Top;
             var size = line.FontSize;
             vm.PenButton1Pressed = true; vm.PenButton2Pressed = true; Settle(w);
             Assert.Equal(size, line.FontSize, 1);
+            Assert.Equal(TextAlignment.Left, line.TextAlignment);   // a pressed button's text stays as in 3a2
             Assert.True(line.Bounds.Width <= row.Width + 0.5);
             Assert.Equal(eraserY, In(Find<Border>(view, "EraserEndLabel"), view).Top, 1);
         }

@@ -21,9 +21,10 @@ public class PenCardScreensTests
     private static readonly AuxBinding VolumeDown =
         new(AuxKind.Keyboard, new AuxCombo(false, false, false, "VolumeDown"), AuxKeyBinding.None, AuxKeyBinding.None);
 
-    private static (PenSwitchCard Card, PenSwitchRowViewModel Row, Window W) Open(AuxBinding longPress, bool longOn, AuxBinding dbl, bool dblOn)
+    private static (PenSwitchCard Card, PenSwitchRowViewModel Row, Window W) Open(AuxBinding longPress, bool longOn, AuxBinding dbl, bool dblOn,
+        PenSwitchRowViewModel? given = null)
     {
-        var row = new PenSwitchRowViewModel(PenSwitchKind.PenButton, 1, null, true,
+        var row = given ?? new PenSwitchRowViewModel(PenSwitchKind.PenButton, 1, null, true,
             (_, _, _) => Task.CompletedTask, _ => Task.CompletedTask);
         row.ChooseDoublePressAsync = _ => Task.CompletedTask;
         row.ChooseLongPressAsync = _ => Task.CompletedTask;
@@ -92,6 +93,31 @@ public class PenCardScreensTests
         Assert.True(System.Math.Abs((P(def).X + def.Bounds.Width) - (P(box).X + box.Bounds.Width)) <= 1, "Default does not end where the box ends");
         Assert.Equal(246, P(panel).X - P(card).X + panel.Bounds.Width, 1);   // round 2: the frame ends on the screens' right line
         w.Close();
+    }
+
+    /// <summary>V35 #342c-3 (the owner, test build 3a2: "A whole button is missing"; "Make it permanent now"): Default is on
+    /// every pen-button card in the same place; on its default it is greyed out with the tip "Already on its default".</summary>
+    [AvaloniaFact]
+    public void Default_is_always_there_and_greyed_out_on_its_default()
+    {
+        using var mac = UiPlatform.PretendMac();
+        var (changed, _, w1) = Open(AuxBinding.OnScreenKeyboard, true, AuxBinding.Unbound, false);
+        Point P(Control c, Window w) => c.TranslatePoint(new Point(0, 0), w)!.Value;
+        var d1 = changed.FindControl<Button>("BtnDefault")!;
+        var x1 = P(d1, w1).X - P(changed, w1).X; var y1 = P(d1, w1).Y - P(changed.FindControl<Border>("ActionPanel")!, w1).Y;
+        w1.Close();
+        var row = new PenSwitchRowViewModel(PenSwitchKind.PenButton, 1, PenSwitchBinding.MakeAdaptiveBinding(PenSwitchKind.PenButton, 1),
+            true, (_, _, _) => Task.CompletedTask, _ => Task.CompletedTask);
+        Assert.True(row.IsOnDefault);
+        var (onDefault, _, w2) = Open(AuxBinding.Unbound, false, AuxBinding.Unbound, false, row);
+        var d2 = onDefault.FindControl<Button>("BtnDefault")!;
+        Assert.True(d2.IsEffectivelyVisible, "Default is hidden on a button already on its default");
+        Assert.False(d2.IsEffectivelyEnabled, "Default is not greyed out on its default");
+        Assert.Equal("Already on its default", ToolTip.GetTip(d2));
+        Assert.True(ToolTip.GetShowOnDisabled(d2));
+        Assert.Equal(x1, P(d2, w2).X - P(onDefault, w2).X, 1);
+        Assert.Equal(y1, P(d2, w2).Y - P(onDefault.FindControl<Border>("ActionPanel")!, w2).Y, 1);
+        w2.Close();
     }
 
     [AvaloniaFact]

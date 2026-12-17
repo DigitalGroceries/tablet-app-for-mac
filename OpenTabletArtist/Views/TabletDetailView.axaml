@@ -2066,7 +2066,11 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
+                            <!-- V35 #342c-4 (the owner, 17 Dec: "move «IT» up next to the upper line ... Align the two lines to be symmetrical
+                                 over its central line"): two lines, each centred on the row's middle; top edge, row and font size as before. Only the idle title is
+                                 centred: "BUTTON N PRESSED." stays left-aligned as in 3a2 (rule 7.12, main 17 Dec). -->
                             <TextBlock x:Name="PenButtonTestLine" TextWrapping="Wrap" VerticalAlignment="Top"
+                                       TextAlignment="{Binding PenButtonTestAlignment}"
                                        Text="{Binding PenButtonTestText, Converter={x:Static otac:UpperCaseConverter.Instance}}"
                                        FontSize="20" FontWeight="Black" Foreground="{DynamicResource TextPrimaryBrush}" />
                         </Grid>

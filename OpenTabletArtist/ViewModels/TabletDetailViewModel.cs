@@ -2907,10 +2907,15 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     }
 
     // ── Version 3: live pen-button test ──────────────────────────────────────
-    [ObservableProperty, NotifyPropertyChangedFor(nameof(PenButtonTestText))] private bool _penButton1Pressed;
-    [ObservableProperty, NotifyPropertyChangedFor(nameof(PenButtonTestText))] private bool _penButton2Pressed;
-    [ObservableProperty, NotifyPropertyChangedFor(nameof(PenButtonTestText))] private bool _penButton3Pressed;
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(PenButtonTestText)), NotifyPropertyChangedFor(nameof(PenButtonTestAlignment))] private bool _penButton1Pressed;
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(PenButtonTestText)), NotifyPropertyChangedFor(nameof(PenButtonTestAlignment))] private bool _penButton2Pressed;
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(PenButtonTestText)), NotifyPropertyChangedFor(nameof(PenButtonTestAlignment))] private bool _penButton3Pressed;
     private DispatcherTimer? _penButtonIdle;
+
+    /// <summary>V35 #342c-4: the idle two-line title is centred (the owner, 17 Dec 2026); a pressed button's text stays
+    /// left-aligned as before.</summary>
+    public Avalonia.Media.TextAlignment PenButtonTestAlignment =>
+        PenButton1Pressed || PenButton2Pressed || PenButton3Pressed ? Avalonia.Media.TextAlignment.Left : Avalonia.Media.TextAlignment.Center;
 
     /// <summary>Under the pen picture: which barrel button the tablet reports as held.</summary>
     public string PenButtonTestText => TestTextFor(new[] { (PenButton1Pressed, 1), (PenButton2Pressed, 2), (PenButton3Pressed, 3) }
@@ -2927,7 +2932,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     private static string TestTextFor(List<string> down)
     {
         if (down.Count == 0)
-            return Localizer.Te("tablet.pen.test_or_change", "Press a pen button to test it or change its settings");   // V35 #342b
+            return Localizer.Te("tablet.pen.test_or_change", "Press a pen button to test it\nor change its settings");   // V35 #342b, #342c-4 two lines
         if (down.Count == 1)
         {
             var t = Localizer.T("tablet.pen.button_pressed");
