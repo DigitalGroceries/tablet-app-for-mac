@@ -955,6 +955,6 @@
   "tablet.pen.double_press_heading": "Double press button",
   "tablet.pen.long_press": "Long press: {0}",
   "tablet.pen.long_press_title": "long press",
-  "binding.keyboard.onscreen_choice": "Show the on-screen keyboard",
-  "binding.keyboard.onscreen": "On-screen keyboard"
+  "binding.keyboard.onscreen_choice": "Show the floating keyboard",
+  "binding.keyboard.onscreen": "Floating keyboard"
 }

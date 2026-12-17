@@ -20,7 +20,7 @@ public class ManualV33Tests
     [InlineData("#269 green shortcut boxes", "Every shortcut box is a small dark screen with the keys in green")]
     [InlineData("#271/#272 number circles", "Its number circle on the left is as tall as that screen and level with it")]
     [InlineData("#273 tab name", "**Dial** on the 2025 Intuos Pro")]
-    [InlineData("#268 pen button 3", "A pen with three buttons (the Pro Pen 3 on the 2025 Intuos Pro, Cintiq Pro 22 and 27, Movink 13) also gets a **BUTTON 3** card")]
+    [InlineData("#268 pen button 3", "A pen with three buttons (the Pro Pen 3 on the 2025 Intuos Pro, Cintiq Pro 22 and 27, Movink 13) shows a **3** on the pen picture")]   // V35 #342b: one card, chosen on the pen picture
     [InlineData("#267 (a) 3D Touch Ring", "the ring, drawn with a raised rim and a sunken groove round a flat middle")]
     [InlineData("#267 / #273 dial and strip pictures", "a **dial** with ridges round its rim")]
     [InlineData("#267 step 5 dial toggle", "the ExpressKey in the middle of the keys next to it switches its modes, as Wacom's **Dial toggle** does")]

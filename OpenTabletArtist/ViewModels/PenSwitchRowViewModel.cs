@@ -177,7 +177,7 @@ public partial class PenSwitchRowViewModel : ObservableObject
     public string DoublePressButtonText => Localizer.Te("tablet.pen.double_press_button", "Double press…");
     public string SwitchOffText => Localizer.Te("tablet.switch.off", "Off");
     public string SwitchOnText => Localizer.Te("tablet.switch.on", "On");
-    /// <summary>The chosen action, for the buttons' tooltips ("Long press: On-screen keyboard").</summary>
+    /// <summary>The chosen action, for the buttons' tooltips ("Long press: Floating keyboard").</summary>
     public string LongPressLabel => Localizer.Te("tablet.pen.long_press", "Long press: {0}").Replace("{0}",
         LongPress.IsBound ? AuxKeyBinding.Describe(LongPress) : Localizer.Te("tablet.pen.double_press_off", "Off"), StringComparison.Ordinal);
     public string DoublePressLabel => Localizer.Te("tablet.pen.double_press", "Double press: {0}").Replace("{0}",

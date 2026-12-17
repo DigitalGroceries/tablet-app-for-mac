@@ -117,7 +117,7 @@ public partial class BindingEditorViewModel : ObservableObject
     public bool ShowOnScreenKeyboard { get; } = !BindingEditorContext.KeysOnly;
     /// <summary>The on-screen keyboard is the chosen action (picking a key or a modifier clears it, and the other way round).</summary>
     [ObservableProperty] private bool _onScreenKeyboardChosen;
-    public string OnScreenKeyboardLabel => Localizer.Te("binding.keyboard.onscreen_choice", "Show the on-screen keyboard");
+    public string OnScreenKeyboardLabel => Localizer.Te("binding.keyboard.onscreen_choice", "Show the floating keyboard");
     public string KeyboardSettingsLabel => Localizer.Te("tablet.pen.keyboard_settings_link", "Keyboard settings…");
     /// <summary>The "Keyboard settings…" button shows only where the page can open them (it sets <see cref="BindingEditorContext.OpenKeyboardSettings"/>).</summary>
     public bool ShowKeyboardSettingsButton => ShowOnScreenKeyboard && BindingEditorContext.OpenKeyboardSettings != null;

@@ -88,6 +88,6 @@ public class PenLongPressTests
         var store = AuxKeyBinding.MakeBinding(AuxBinding.OnScreenKeyboard)!;
         Assert.Equal(OnScreenKeyboardBinding.BindingTypeName, store.Path);
         Assert.Equal(AuxBinding.OnScreenKeyboard, AuxKeyBinding.ReadBinding(store));
-        Assert.Equal("On-screen keyboard", AuxKeyBinding.Describe(AuxBinding.OnScreenKeyboard));
+        Assert.Equal("Floating keyboard", AuxKeyBinding.Describe(AuxBinding.OnScreenKeyboard));
     }
 }

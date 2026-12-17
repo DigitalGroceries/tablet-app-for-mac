@@ -15,7 +15,7 @@ namespace OpenTabletArtist.Dynamics;
 [PluginName(PLUGIN_NAME)]
 public class OnScreenKeyboardBinding : IStateBinding
 {
-    public const string PLUGIN_NAME = "Tablet App for Mac - On-screen keyboard";
+    public const string PLUGIN_NAME = "Tablet App for Mac - Floating keyboard";
 
     [Resolved] public IVirtualKeyboard? Keyboard { set; get; }
 
@@ -30,5 +30,5 @@ public class OnScreenKeyboardBinding : IStateBinding
 
     public void Release(TabletReference tablet, IDeviceReport report) { }
 
-    public override string ToString() => "On-screen keyboard";
+    public override string ToString() => "Floating keyboard";
 }
