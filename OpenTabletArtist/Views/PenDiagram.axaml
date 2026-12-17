@@ -30,6 +30,17 @@
         <Style Selector="Border.penBadge.pressed > TextBlock">
             <Setter Property="Foreground" Value="#000000" />
         </Style>
+        <!-- V35 #342b (Digital Groceries' mockup, 17 Dec 2026): the button whose settings are shown is lit green; a number can be clicked. -->
+        <Style Selector="Border.penBadge.selectable">
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Border.penBadge.chosen">
+            <Setter Property="Background" Value="{DynamicResource LcdGreenTextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LcdGreenTextBrush}" />
+        </Style>
+        <Style Selector="Border.penBadge.chosen > TextBlock">
+            <Setter Property="Foreground" Value="#000000" />
+        </Style>
     </UserControl.Styles>
     <Panel Width="64" Height="360" HorizontalAlignment="Center" VerticalAlignment="Center">
     <!-- R16: the shapes rotate 180° on the Eraser tab (Flipped); the badges are a separate layer that stays
@@ -55,15 +66,21 @@
     </Canvas>
     <Canvas x:Name="Badges" Width="64" Height="360">
         <!-- side buttons with their numbers (3 only on pens that have one) -->
-        <Border x:Name="Badge3" Classes="penBadge" Classes.pressed="{Binding PenButton3Pressed}" Canvas.Left="20" Canvas.Top="140"
+        <Border x:Name="Badge3" Classes="penBadge selectable" Classes.pressed="{Binding PenButton3Pressed}"
+                Classes.chosen="{Binding IsPenButton3Selected}" Tag="3" PointerPressed="OnBadgePressed"
+                AutomationProperties.Name="Pen button 3" Canvas.Left="20" Canvas.Top="140"
                 IsVisible="{Binding PenButton3Row, Converter={x:Static conv:ObjectConverters.IsNotNull}}">
             <TextBlock Text="3" />
         </Border>
-        <Border x:Name="Badge2" Classes="penBadge" Classes.pressed="{Binding PenButton2Pressed}" Canvas.Left="20" Canvas.Top="172"
+        <Border x:Name="Badge2" Classes="penBadge selectable" Classes.pressed="{Binding PenButton2Pressed}"
+                Classes.chosen="{Binding IsPenButton2Selected}" Tag="2" PointerPressed="OnBadgePressed"
+                AutomationProperties.Name="Pen button 2" Canvas.Left="20" Canvas.Top="172"
                 IsVisible="{Binding PenButton2Row, Converter={x:Static conv:ObjectConverters.IsNotNull}}">
             <TextBlock Text="2" />
         </Border>
-        <Border x:Name="Badge1" Classes="penBadge" Classes.pressed="{Binding PenButton1Pressed}" Canvas.Left="20" Canvas.Top="204"
+        <Border x:Name="Badge1" Classes="penBadge selectable" Classes.pressed="{Binding PenButton1Pressed}"
+                Classes.chosen="{Binding IsPenButton1Selected}" Tag="1" PointerPressed="OnBadgePressed"
+                AutomationProperties.Name="Pen button 1" Canvas.Left="20" Canvas.Top="204"
                 IsVisible="{Binding PenButton1Row, Converter={x:Static conv:ObjectConverters.IsNotNull}}">
             <TextBlock Text="1" />
         </Border>

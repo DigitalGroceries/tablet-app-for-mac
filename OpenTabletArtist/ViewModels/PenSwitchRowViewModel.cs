@@ -118,8 +118,8 @@ public partial class PenSwitchRowViewModel : ObservableObject
         // A keystroke / mouse button / scroll reads as what it does ("Right click", "⌘Z"), not its type.
         if (RadialMenuBinding.IsPaletteOnly(store))   // V32 2 Dec 2026: a button that opens the colour palette alone
             CurrentPlainLabel = Localizer.Te("tablet.pen.palette_only_label", "Colour palette");
-        else if (HoldKeyboardBinding.Is(store))   // V29 #160
-            CurrentPlainLabel = Localizer.Te("tablet.pen.hold_keyboard_label", "Right click; hold for the keyboard");
+        else if (HoldKeyboardBinding.Is(store))   // V29 #160; V35 #342b: the hold is shown by the Long press switch, the box shows the click
+            CurrentPlainLabel = AuxKeyBinding.Describe(new AuxBinding(AuxKind.Mouse, AuxCombo.Unbound, HoldKeyboardBinding.ReadButton(store), AuxKeyBinding.None));
         else if (AuxKeyBinding.ReadBinding(store) is { IsBound: true } action)
             CurrentPlainLabel = AuxKeyBinding.Describe(action);
         else if (Mode == PenSwitchBindingMode.Auto && _kind == PenSwitchKind.PenButton)
@@ -129,25 +129,98 @@ public partial class PenSwitchRowViewModel : ObservableObject
         else if (Mode == PenSwitchBindingMode.Auto && _kind == PenSwitchKind.Eraser)
             CurrentPlainLabel = Localizer.Te("tablet.eraser.default_action", "Default (erase)");
         OnPropertyChanged(nameof(ShowChooseAction));
+        OnPropertyChanged(nameof(CardLabel));
+    }
+
+    /// <summary>V35 #342b (Digital Groceries' mockup, 17 Dec 2026): the Pen page's green box. A radial menu reads "Radial menu:" with
+    /// every slice on the next line ("Undo, Redo, Copy, Paste…": the box keeps two lines and ends a longer list in "…").</summary>
+    public string CardLabel
+    {
+        get
+        {
+            if (!RadialMenuBinding.Is(_store) || RadialMenuBinding.IsPaletteOnly(_store)) return CurrentPlainLabel;
+            var menu = RadialMenuJson.Parse(RadialMenuBinding.ReadMenuJson(_store));
+            var names = menu.Slices.Where(sl => sl.IsSet && !string.IsNullOrWhiteSpace(sl.Label)).Select(sl => sl.Label).ToList();
+            var title = Localizer.Te("radial.title", "Radial menu");
+            return names.Count == 0 ? title : title + ":\n" + string.Join(", ", names);
+        }
     }
 
     [RelayCommand]
     private Task ChooseAction() => _chooseAction?.Invoke(this) ?? Task.CompletedTask;
 
-    // ── Double press (V35 #342, jhalmos) ─────────────────────────────────────────
-    /// <summary>The button's second action on a double press (Unbound = Off). Set by the page after building the row.</summary>
+    // ── Long press and double press (V35 #342 jhalmos; #342b Digital Groceries' own mockup, 17 Dec 2026) ──────────────────────
+    // Each has an Off/On switch and a button that chooses its action. Turning a switch Off keeps the action for later.
+    private bool _switchQuiet;
+
+    /// <summary>The button's second action on a long press (Unbound: none chosen yet).</summary>
+    [ObservableProperty] private AuxBinding _longPress = AuxBinding.Unbound;
+    [ObservableProperty] private bool _longPressOn;
+    /// <summary>The button's second action on a double press (Unbound: none chosen yet).</summary>
     [ObservableProperty] private AuxBinding _doublePress = AuxBinding.Unbound;
-    /// <summary>Opens the editor for the second action (set by the page); null hides the row.</summary>
+    [ObservableProperty] private bool _doublePressOn;
+
+    /// <summary>Opens the editor for the long-press / double-press action (set by the page); null hides the switches.</summary>
+    public Func<PenSwitchRowViewModel, Task>? ChooseLongPressAsync { get; set; }
     public Func<PenSwitchRowViewModel, Task>? ChooseDoublePressAsync { get; set; }
-    /// <summary>Pen buttons only, and not the radial menu button (it has its own double press: the colour palette).</summary>
+    /// <summary>Turns a switch On or Off (set by the page): (row, on).</summary>
+    public Func<PenSwitchRowViewModel, bool, Task>? SetLongPressOnAsync { get; set; }
+    public Func<PenSwitchRowViewModel, bool, Task>? SetDoublePressOnAsync { get; set; }
+
+    public bool ShowLongPress => _kind == PenSwitchKind.PenButton && ChooseLongPressAsync != null && ShowChooseAction;
     public bool ShowDoublePress => _kind == PenSwitchKind.PenButton && ChooseDoublePressAsync != null && ShowChooseAction
         && PenDoublePress.Offered(_store);
+
+    public string LongPressHeading => Localizer.Te("tablet.pen.long_press_heading", "Long press button");
+    public string LongPressButtonText => Localizer.Te("tablet.pen.long_press_button", "Long press…");
+    public string DoublePressHeading => Localizer.Te("tablet.pen.double_press_heading", "Double press button");
+    public string DoublePressButtonText => Localizer.Te("tablet.pen.double_press_button", "Double press…");
+    public string SwitchOffText => Localizer.Te("tablet.switch.off", "Off");
+    public string SwitchOnText => Localizer.Te("tablet.switch.on", "On");
+    /// <summary>The chosen action, for the buttons' tooltips ("Long press: On-screen keyboard").</summary>
+    public string LongPressLabel => Localizer.Te("tablet.pen.long_press", "Long press: {0}").Replace("{0}",
+        LongPress.IsBound ? AuxKeyBinding.Describe(LongPress) : Localizer.Te("tablet.pen.double_press_off", "Off"), StringComparison.Ordinal);
     public string DoublePressLabel => Localizer.Te("tablet.pen.double_press", "Double press: {0}").Replace("{0}",
         DoublePress.IsBound ? AuxKeyBinding.Describe(DoublePress) : Localizer.Te("tablet.pen.double_press_off", "Off"), StringComparison.Ordinal);
-    public string DoublePressButtonText => Localizer.Te("tablet.pen.double_press_button", "Double press…");
+
+    partial void OnLongPressChanged(AuxBinding value) => OnPropertyChanged(nameof(LongPressLabel));
     partial void OnDoublePressChanged(AuxBinding value) => OnPropertyChanged(nameof(DoublePressLabel));
-    /// <summary>Call after setting <see cref="ChooseDoublePressAsync"/>.</summary>
-    public void RefreshDoublePress() => OnPropertyChanged(nameof(ShowDoublePress));
+
+    partial void OnLongPressOnChanged(bool value)
+    {
+        if (_switchQuiet || SetLongPressOnAsync == null) return;
+        _ = SetLongPressOnAsync(this, value);
+    }
+
+    partial void OnDoublePressOnChanged(bool value)
+    {
+        if (_switchQuiet || SetDoublePressOnAsync == null) return;
+        _ = SetDoublePressOnAsync(this, value);
+    }
+
+    /// <summary>Shows what is stored, without applying anything.</summary>
+    public void ShowPresses(AuxBinding longPress, bool longOn, AuxBinding doublePress, bool doubleOn)
+    {
+        _switchQuiet = true;
+        try
+        {
+            LongPress = longPress;
+            LongPressOn = longOn && longPress.IsBound;
+            DoublePress = doublePress;
+            DoublePressOn = doubleOn && doublePress.IsBound;
+        }
+        finally { _switchQuiet = false; }
+    }
+
+    /// <summary>Call after setting the callbacks.</summary>
+    public void RefreshDoublePress()
+    {
+        OnPropertyChanged(nameof(ShowDoublePress));
+        OnPropertyChanged(nameof(ShowLongPress));
+    }
+
+    [RelayCommand]
+    private Task ChooseLongPress() => ChooseLongPressAsync?.Invoke(this) ?? Task.CompletedTask;
 
     [RelayCommand]
     private Task ChooseDoublePress() => ChooseDoublePressAsync?.Invoke(this) ?? Task.CompletedTask;

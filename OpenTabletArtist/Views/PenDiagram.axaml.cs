@@ -25,6 +25,17 @@ public partial class PenDiagram : UserControl
     /// <summary>Build 17: the barrel's left edge on the 64 × 360 canvas (the Pen page heading starts here).</summary>
     public const double BarrelLeft = 18;
 
+    /// <summary>V35 #342b: clicking a number chooses that pen button (its card is shown beside the pen).</summary>
+    private void OnBadgePressed(object? sender, Avalonia.Input.PointerPressedEventArgs e)
+    {
+        if (sender is Border { Tag: string tag } && int.TryParse(tag, out var n)
+            && DataContext is ViewModels.TabletDetailViewModel vm)
+        {
+            vm.SelectPenButton(n);
+            e.Handled = true;
+        }
+    }
+
     public PenDiagram()
     {
         InitializeComponent();

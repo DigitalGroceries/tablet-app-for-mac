@@ -217,8 +217,6 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         if (PenTab != null) PenTab.Content = Localizer.T("tablet.tab.pen");
         if (MappingTab != null) MappingTab.Content = Localizer.T("tablet.tab.mapping");
         if (KeyboardTab != null) KeyboardTab.Content = Localizer.Te("tablet.tab.keyboard", "keyboard");
-        if (KeyboardSettingsLinkText != null) KeyboardSettingsLinkText.Text = Localizer.Te("tablet.pen.keyboard_settings_link", "Keyboard settings…");
-        if (HoldDefaultHeading != null) HoldDefaultHeading.Text = Localizer.Te("tablet.pen.hold_default_heading", "Default setting:");
         if (AboutTab != null) AboutTab.Content = Localizer.T("tablet.tab.about");
         if (CalibrationTab != null) CalibrationTab.Content = Localizer.T("tablet.tab.calibration");
         if (HoverTab != null) HoverTab.Content = Localizer.T("tablet.tab.hover");
@@ -384,7 +382,8 @@ public partial class TabletDetailView : UserControl, ITabbedContent
     private void OnToolPen(object? s, RoutedEventArgs e) { PenTab.IsChecked = true; SelectTool(ToolPenButton); }
 
     /// <summary>V29 #177: the Pen page's "Keyboard settings…" link (under pen button 1) opens the Keyboard tab.</summary>
-    private void OnKeyboardSettingsLink(object? s, RoutedEventArgs e) => KeyboardTab.IsChecked = true;
+    /// <summary>V35 #342b: "Keyboard settings…" in Change… / Long press… shows this page's Keyboard tab.</summary>
+    private void OnKeyboardSettingsRequested() => Avalonia.Threading.Dispatcher.UIThread.Post(() => KeyboardTab.IsChecked = true);
     private void OnToolMore(object? s, RoutedEventArgs e) { AboutTab.IsChecked = true; SelectTool(ToolMoreButton); }
 
     private void OnTileScrollLeft(object? s, RoutedEventArgs e) => ScrollTiles(s, -60);
@@ -448,9 +447,15 @@ public partial class TabletDetailView : UserControl, ITabbedContent
 
     /// <summary>TASKS #63: the radial picture on the Pen page was clicked: the radial menu editor for the selected table.</summary>
     /// <summary>V30 build 4: the radial menu's and colour palette's switches ask which pen button to use in a small dialog.</summary>
+    private TabletDetailViewModel? _keyboardSettingsVm;
+
     protected override void OnDataContextChanged(EventArgs e)
     {
         base.OnDataContextChanged(e);
+        // V35 #342b: "Keyboard settings…" in Change… / Long press… opens this page's Keyboard tab.
+        if (_keyboardSettingsVm != null) _keyboardSettingsVm.KeyboardSettingsRequested -= OnKeyboardSettingsRequested;
+        _keyboardSettingsVm = Vm;
+        if (_keyboardSettingsVm != null) _keyboardSettingsVm.KeyboardSettingsRequested += OnKeyboardSettingsRequested;
         if (Vm is { } vm)
             vm.ChooseMenuButton = (title, body, choices) => TopLevel.GetTopLevel(this) is Window owner
                 ? MenuButtonChoiceDialog.ShowAsync(owner, title, body, choices)

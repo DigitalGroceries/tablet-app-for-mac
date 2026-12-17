@@ -1790,11 +1790,16 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         for (int i = 0; i < bindings.PenButtons.Count; i++)
             rows.Add(new(PenSwitchKind.PenButton, i + 1, bindings.PenButtons[i], canEdit, ApplyPenSwitchBindingAsync,
                 _editBinding != null ? ChoosePenButtonActionAsync : null));
-        // V35 #342: each pen button's second action on a double press.
+        // V35 #342 / #342b: each pen button's long press and double press, with their Off/On switches.
         foreach (var r in rows.Where(r => r.Kind == PenSwitchKind.PenButton))
         {
-            r.DoublePress = PenDoublePress.Read(bindings, r.PenButtonIndex - 1);
+            var (longAction, longOn) = PenLongPress.Read(bindings, r.PenButtonIndex - 1);
+            r.ShowPresses(longAction, longOn, PenDoublePress.Read(bindings, r.PenButtonIndex - 1),
+                PenDoublePress.IsOn(bindings, r.PenButtonIndex - 1));
             r.ChooseDoublePressAsync = _editBinding != null ? ChooseDoublePressAsync : null;
+            r.ChooseLongPressAsync = _editBinding != null ? ChooseLongPressAsync : null;
+            r.SetLongPressOnAsync = SetLongPressOnAsync;
+            r.SetDoublePressOnAsync = SetDoublePressOnAsync;
             r.RefreshDoublePress();
         }
         if (rows.Count > 0) rows[0].IsFirst = true; // suppresses the leading divider in the merged card
@@ -1807,6 +1812,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         PenButton1Row = buttons.ElementAtOrDefault(0);
         PenButton2Row = buttons.ElementAtOrDefault(1);
         PenButton3Row = buttons.ElementAtOrDefault(2);
+        RefreshSelectedPenRow();       // V35 #342b: the one card shows the chosen button
         RefreshHoldChoice(bindings);   // V29 #160
     }
 
@@ -1820,7 +1826,9 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
             : !string.IsNullOrEmpty(SelectedAppBundleId) ? $"application '{SelectedAppBundleId}'" : "All";
         var name = row.Kind == PenSwitchKind.Eraser ? "Eraser" : $"Pen button {row.PenButtonIndex}";   // V28 #78
         AppLog.Info($"{name} on '{TabletName}' ({table} table): Change… opened, stored binding is '{row.Store?.Path ?? "none"}'.");
-        var result = await _editBinding(initial, name);
+        AuxBinding? result;
+        using (BindingEditorContext.KeyboardSettingsScope(OpenKeyboardSettingsRequested))   // V35 #342b
+            result = await _editBinding(initial, name);
         if (result == null) { AppLog.Info($"{name}: editor cancelled, nothing changed."); return; }
         if (initial.IsBound && result == initial)   // no change: keeps extra settings (e.g. pen scroll speed)
         {
@@ -1834,8 +1842,8 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         RadialMenuOverlay.ReplaceLive(initial, result);   // V29 #161: an open menu shows the new slices at once
     }
 
-    /// <summary>V35 #342: choose (or clear) a pen button's second action on a double press. The editor offers everything but the
-    /// Radial menu tab.</summary>
+    /// <summary>V35 #342: choose (or clear) a pen button's second action on a double press. Choosing one turns the switch On;
+    /// Clear removes it (Off). The editor offers everything but the Radial menu tab.</summary>
     private async Task ChooseDoublePressAsync(PenSwitchRowViewModel row)
     {
         if (_editBinding == null) return;
@@ -1844,13 +1852,61 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         var name = $"Pen button {row.PenButtonIndex} · " + Localizer.Te("tablet.pen.double_press_title", "double press");
         AppLog.Info($"Pen button {row.PenButtonIndex} on '{TabletName}': double press editor opened (now {AuxKeyBinding.Describe(initial)}).");
         AuxBinding? result;
-        using (BindingEditorContext.NoRadialScope()) result = await _editBinding(initial, name);
-        if (result == null) { AppLog.Info($"Pen button {row.PenButtonIndex}: double press editor cancelled."); return; }
+        using (BindingEditorContext.NoRadialScope())
+        using (BindingEditorContext.KeyboardSettingsScope(OpenKeyboardSettingsRequested))
+            result = await _editBinding(initial, name);
+        if (result == null) { AppLog.Info($"Pen button {row.PenButtonIndex}: double press editor cancelled."); RefreshPenSwitchRows(); return; }
         if (result.Kind == AuxKind.RadialMenu) result = AuxBinding.Unbound;   // never a radial menu here
-        var applied = await ApplyBindingMutationAsync(b => PenDoublePress.Write(b, index, result));
+        var applied = await ApplyBindingMutationAsync(b => PenDoublePress.Write(b, index, result, on: result.IsBound));
         AppLog.Info($"Pen button {row.PenButtonIndex}: double press = {(result.IsBound ? AuxKeyBinding.Describe(result) : "Off")}"
             + (applied ? ", applied and saved." : " NOT applied (see the line before)."));
+        RefreshPenSwitchRows();
     }
+
+    /// <summary>V35 #342b: choose (or clear) a pen button's second action on a long press (Digital Groceries' mockup, 17 Dec 2026).
+    /// Choosing one turns the switch On; Clear removes it (Off). No Radial menu tab (the menu opens on a press).</summary>
+    private async Task ChooseLongPressAsync(PenSwitchRowViewModel row)
+    {
+        if (_editBinding == null) return;
+        var index = row.PenButtonIndex - 1;
+        var (initial, _) = PenLongPress.Read(WorkingBindings(), index);
+        var name = $"Pen button {row.PenButtonIndex} · " + Localizer.Te("tablet.pen.long_press_title", "long press");
+        AppLog.Info($"Pen button {row.PenButtonIndex} on '{TabletName}': long press editor opened (now {AuxKeyBinding.Describe(initial)}).");
+        AuxBinding? result;
+        using (BindingEditorContext.NoRadialScope())
+        using (BindingEditorContext.KeyboardSettingsScope(OpenKeyboardSettingsRequested))
+            result = await _editBinding(initial, name);
+        if (result == null) { AppLog.Info($"Pen button {row.PenButtonIndex}: long press editor cancelled."); RefreshPenSwitchRows(); return; }
+        if (result.Kind == AuxKind.RadialMenu) result = AuxBinding.Unbound;
+        var applied = await ApplyBindingMutationAsync(b => PenLongPress.Write(b, index, result, on: result.IsBound));
+        AppLog.Info($"Pen button {row.PenButtonIndex}: long press = {(result.IsBound ? AuxKeyBinding.Describe(result) : "Off")}"
+            + (applied ? ", applied and saved." : " NOT applied (see the line before)."));
+        RefreshPenSwitchRows();
+    }
+
+    /// <summary>V35 #342b: the Long press switch. On with no action chosen yet opens Long press…; Off keeps the action.</summary>
+    private async Task SetLongPressOnAsync(PenSwitchRowViewModel row, bool on)
+    {
+        var index = row.PenButtonIndex - 1;
+        if (on && !PenLongPress.Read(WorkingBindings(), index).Action.IsBound) { await ChooseLongPressAsync(row); return; }
+        var applied = await ApplyBindingMutationAsync(b => PenLongPress.SetOn(b, index, on));
+        AppLog.Info($"Pen button {row.PenButtonIndex}: long press switch {(on ? "On" : "Off")}{(applied ? ", applied and saved." : " NOT applied.")}");
+        RefreshPenSwitchRows();
+    }
+
+    /// <summary>V35 #342b: the Double press switch. On with no action chosen yet opens Double press…; Off keeps the action.</summary>
+    private async Task SetDoublePressOnAsync(PenSwitchRowViewModel row, bool on)
+    {
+        var index = row.PenButtonIndex - 1;
+        if (on && !PenDoublePress.Read(WorkingBindings(), index).IsBound) { await ChooseDoublePressAsync(row); return; }
+        var applied = await ApplyBindingMutationAsync(b => PenDoublePress.SetOn(b, index, on));
+        AppLog.Info($"Pen button {row.PenButtonIndex}: double press switch {(on ? "On" : "Off")}{(applied ? ", applied and saved." : " NOT applied.")}");
+        RefreshPenSwitchRows();
+    }
+
+    /// <summary>V35 #342b: the editor's "Keyboard settings…" asks the page to show its Keyboard tab (the view listens).</summary>
+    public event Action? KeyboardSettingsRequested;
+    private void OpenKeyboardSettingsRequested() => KeyboardSettingsRequested?.Invoke();
 
     private async Task ApplyPenSwitchBindingAsync(PenSwitchKind kind, int penButtonIndex, PluginSettingStore? store)
     {
@@ -1868,6 +1924,8 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
                 case PenSwitchKind.PenButton:
                     if (penButtonIndex >= 1 && penButtonIndex <= b.PenButtons.Count)
                     {
+                        // V35 #342b: an older "click, hold for the keyboard" button keeps its hold as Long press On = keyboard.
+                        if (!HoldKeyboardBinding.Is(store)) PenLongPress.Normalize(b, penButtonIndex - 1);
                         b.PenButtons[penButtonIndex - 1] = store;
                         mutated = true;
                     }
@@ -2869,7 +2927,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     private static string TestTextFor(List<string> down)
     {
         if (down.Count == 0)
-            return Localizer.Te("tablet.pen.test_buttons", "Press a button to test it");
+            return Localizer.Te("tablet.pen.test_or_change", "Press a pen button to test it or change its settings");   // V35 #342b
         if (down.Count == 1)
         {
             var t = Localizer.T("tablet.pen.button_pressed");
@@ -2891,6 +2949,8 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     /// leaves range, so the lights clear after a short quiet spell.</summary>
     public void OnPenButtons(bool[] states)
     {
+        SelectPressedPenButton(states.Length > 0 && states[0], states.Length > 1 && states[1], states.Length > 2 && states[2],
+            PenButton1Pressed, PenButton2Pressed, PenButton3Pressed);   // V35 #342b
         PenButton1Pressed = states.Length > 0 && states[0];
         PenButton2Pressed = states.Length > 1 && states[1];
         PenButton3Pressed = states.Length > 2 && states[2];

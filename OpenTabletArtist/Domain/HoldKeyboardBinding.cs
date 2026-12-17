@@ -1,3 +1,4 @@
+using System.Linq;
 using OpenTabletDriver.Desktop.Reflection;
 
 namespace OpenTabletArtist.Domain;
@@ -14,6 +15,13 @@ public static class HoldKeyboardBinding
     public const int DefaultHoldMs = 500;
 
     public static bool Is(PluginSettingStore? store) => store?.Path == BindingTypeName;
+
+    /// <summary>The click of a quick press ("Right" when not set).</summary>
+    public static string ReadButton(PluginSettingStore? store)
+    {
+        var v = store?.Settings?.FirstOrDefault(s => s.Property == ButtonProperty)?.GetValue<string>();
+        return string.IsNullOrWhiteSpace(v) ? "Right" : v;
+    }
 
     public static PluginSettingStore Make(string button = "Right", int holdMs = DefaultHoldMs)
     {

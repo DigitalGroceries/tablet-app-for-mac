@@ -98,13 +98,16 @@ public partial class TabletDetailViewModel
     {
         var store = bindings.PenButtons.Count > 0 ? bindings.PenButtons[0] : null;
         HasPenButton1 = bindings.PenButtons.Count > 0;
-        HoldOpensKeyboard = HoldKeyboardBinding.Is(store);
+        // V35 #342b: holding = the Long press switch On with the on-screen keyboard (or the older hold-for-keyboard binding)
+        var (longAction, longOn) = PenLongPress.Read(bindings, 0);
+        HoldOpensKeyboard = HasPenButton1 && longOn && longAction.Kind == AuxKind.OnScreenKeyboard;
         _holdQuiet = true;
         try
         {
             HoldChoice = !HasPenButton1 ? -1
                 : HoldOpensKeyboard ? 0
-                : PenSwitchBinding.DetectMode(store, PenSwitchKind.PenButton, 1) == PenSwitchBindingMode.Auto ? 1 : -1;
+                : PenSwitchBinding.DetectMode(store, PenSwitchKind.PenButton, 1) == PenSwitchBindingMode.Auto
+                  || AuxKeyBinding.ReadBinding(store) is { Kind: AuxKind.Mouse, MouseButton: "Right" } ? 1 : -1;
         }
         finally { _holdQuiet = false; }
         OnPropertyChanged(nameof(HoldIsOther));
@@ -116,9 +119,11 @@ public partial class TabletDetailViewModel
         try
         {
             if (_applyAction == null || !HasPenButton1) return;
-            var store = choice == 0 ? HoldKeyboardBinding.Make() : PenSwitchBinding.MakeAdaptiveBinding(PenSwitchKind.PenButton, 1);
+            // V35 #342b: the same as the Pen page's Long press switch: pen button 1 right-clicks, and its long press is the keyboard
+            // (On) or nothing (Off, so the right button can be held down to drag).
             AppLog.Info($"Floating keyboard: holding pen button 1 now {(choice == 0 ? "opens the keyboard (a quick press right-clicks)" : "drags with the right button")}.");
-            await ApplyPenSwitchBindingAsync(PenSwitchKind.PenButton, 1, store);
+            await ApplyPenSwitchBindingAsync(PenSwitchKind.PenButton, 1, PenSwitchBinding.MakeAdaptiveBinding(PenSwitchKind.PenButton, 1));
+            await ApplyBindingMutationAsync(b => PenLongPress.Write(b, 0, AuxBinding.OnScreenKeyboard, on: choice == 0));
             RefreshPenSwitchRows();
         }
         catch (Exception ex)

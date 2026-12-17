@@ -2100,35 +2100,14 @@
                                     <TextBlock Text="{Binding PenEraserRow.CurrentPlainLabel}" />
                                 </Border>
                             </StackPanel>
-                            <views:PenSwitchCard DataContext="{Binding PenButton3Row}" Shout="True"
-                                                 IsVisible="{Binding $parent[UserControl].DataContext.PenButton3Row, Converter={x:Static conv:ObjectConverters.IsNotNull}}" />
-                            <views:PenSwitchCard DataContext="{Binding PenButton2Row}" Shout="True"
-                                                 IsVisible="{Binding $parent[UserControl].DataContext.PenButton2Row, Converter={x:Static conv:ObjectConverters.IsNotNull}}" />
-                            <views:PenSwitchCard DataContext="{Binding PenButton1Row}" Shout="True"
-                                                 IsVisible="{Binding $parent[UserControl].DataContext.PenButton1Row, Converter={x:Static conv:ObjectConverters.IsNotNull}}" />
-                            <Border x:Name="KeyboardPenTipBlock" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0"
-                                    Padding="0,20,0,0" Width="240" HorizontalAlignment="Left">
-                                <StackPanel Spacing="28">
-                                    <StackPanel Spacing="4" IsVisible="{Binding HoldOpensKeyboard}">
-                                        <TextBlock x:Name="HoldDefaultHeading" Text="Default setting:" FontSize="18" FontWeight="SemiBold"
-                                                   Foreground="{DynamicResource TextSecondaryBrush}" />
-                                        <TextBlock x:Name="PenTipHoldLine" Text="{Binding PenTipHoldLine}" FontSize="18" FontWeight="SemiBold"
-                                                   TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" />
-                                    </StackPanel>
-                                    <!-- V29 #183: a long translation (ru 'Настройки клавиатуры…') was cut by the fixed width; the
-                                         words now shrink to fit the button instead. -->
-                                    <Button x:Name="KeyboardSettingsLink" Click="OnKeyboardSettingsLink"
-                                            FontSize="17" FontWeight="SemiBold" Width="220" Height="40" HorizontalAlignment="Left"
-                                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Padding="10,0"
-                                            AutomationProperties.Name="Keyboard settings">
-                                        <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
-                                            <TextBlock x:Name="KeyboardSettingsLinkText" Text="Keyboard settings…" />
-                                        </Viewbox>
-                                    </Button>
-                                    <views:PenSwitchCard x:Name="PenTipCard" DataContext="{Binding PenTipRow}"
-                                                         IsVisible="{Binding $parent[UserControl].DataContext.PenTipRow.IsNotRecommended, FallbackValue=False}" />
-                                </StackPanel>
-                            </Border>
+                            <!-- V35 #342b (Digital Groceries' own mockup, 17 Dec 2026, OK 10:16 UTC): one card for the pen button chosen on the pen
+                                 picture (click its number, or press the real button). The BUTTON headings, the "Default setting: Long press
+                                 Button 1 to open Keyboard" lines and the Keyboard settings… button are gone: the long press has its own switch,
+                                 and Keyboard settings… is in Change… / Long press… (Keyboard tab). -->
+                            <views:PenSwitchCard x:Name="SelectedPenCard" DataContext="{Binding SelectedPenRow}" Shout="True"
+                                                 IsVisible="{Binding $parent[UserControl].DataContext.SelectedPenRow, Converter={x:Static conv:ObjectConverters.IsNotNull}}" />
+                            <views:PenSwitchCard x:Name="PenTipCard" DataContext="{Binding PenTipRow}"
+                                                 IsVisible="{Binding $parent[UserControl].DataContext.PenTipRow.IsNotRecommended, FallbackValue=False}" />
                         </StackPanel>
                         </Grid>
                     </Grid>
