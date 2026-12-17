@@ -956,5 +956,6 @@
   "tablet.pen.long_press": "Pulsación larga: {0}",
   "tablet.pen.long_press_title": "pulsación larga",
   "binding.keyboard.onscreen_choice": "Mostrar el teclado flotante",
-  "binding.keyboard.onscreen": "Teclado flotante"
+  "binding.keyboard.onscreen": "Teclado flotante",
+  "backup.copy_all": "Copiar todo"
 }

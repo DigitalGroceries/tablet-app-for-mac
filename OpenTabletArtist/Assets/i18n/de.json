@@ -956,5 +956,6 @@
   "tablet.pen.long_press": "Lange drücken: {0}",
   "tablet.pen.long_press_title": "lange drücken",
   "binding.keyboard.onscreen_choice": "Schwebende Tastatur anzeigen",
-  "binding.keyboard.onscreen": "Schwebende Tastatur"
+  "binding.keyboard.onscreen": "Schwebende Tastatur",
+  "backup.copy_all": "Alles kopieren"
 }

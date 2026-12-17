@@ -956,5 +956,6 @@
   "tablet.pen.long_press": "Tenere premuto: {0}",
   "tablet.pen.long_press_title": "tenere premuto",
   "binding.keyboard.onscreen_choice": "Mostra la tastiera fluttuante",
-  "binding.keyboard.onscreen": "Tastiera fluttuante"
+  "binding.keyboard.onscreen": "Tastiera fluttuante",
+  "backup.copy_all": "Copia tutto"
 }

@@ -956,5 +956,6 @@
   "tablet.pen.long_press": "Kubonyeza kwa muda mrefu: {0}",
   "tablet.pen.long_press_title": "kubonyeza kwa muda mrefu",
   "binding.keyboard.onscreen_choice": "Onyesha kibodi inayoelea",
-  "binding.keyboard.onscreen": "Kibodi inayoelea"
+  "binding.keyboard.onscreen": "Kibodi inayoelea",
+  "backup.copy_all": "Nakili yote"
 }

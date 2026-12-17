@@ -34,6 +34,8 @@
                             <Button Content="{Binding ApplyLabel}" Command="{Binding ApplyImportCommand}"
                                     IsEnabled="{Binding PreviewHasChanges}" Theme="{StaticResource AccentButton}" />
                             <Button Content="{Binding CancelLabel}" Command="{Binding CancelImportCommand}" />
+                            <!-- V35 #351 (Digital Groceries 17 Dec 13:3x, "yes add it" to the picture): every line on the clipboard -->
+                            <Button x:Name="CopyAllButton" Content="{Binding CopyAllLabel}" Click="OnCopyAll" />
                         </StackPanel>
                     </StackPanel>
                 </Border>

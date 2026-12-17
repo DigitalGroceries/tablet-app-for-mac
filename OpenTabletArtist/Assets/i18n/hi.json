@@ -956,5 +956,6 @@
   "tablet.pen.long_press": "देर तक दबाना: {0}",
   "tablet.pen.long_press_title": "देर तक दबाना",
   "binding.keyboard.onscreen_choice": "फ़्लोटिंग कीबोर्ड दिखाएँ",
-  "binding.keyboard.onscreen": "फ़्लोटिंग कीबोर्ड"
+  "binding.keyboard.onscreen": "फ़्लोटिंग कीबोर्ड",
+  "backup.copy_all": "सब कॉपी करें"
 }

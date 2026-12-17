@@ -956,5 +956,6 @@
   "tablet.pen.long_press": "Håll in: {0}",
   "tablet.pen.long_press_title": "håll in",
   "binding.keyboard.onscreen_choice": "Visa det flytande tangentbordet",
-  "binding.keyboard.onscreen": "Flytande tangentbord"
+  "binding.keyboard.onscreen": "Flytande tangentbord",
+  "backup.copy_all": "Kopiera allt"
 }

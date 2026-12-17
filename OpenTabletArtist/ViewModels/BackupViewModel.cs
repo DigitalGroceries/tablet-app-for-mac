@@ -166,6 +166,7 @@ public partial class BackupViewModel : ObservableObject
     public string ImportLabel => L("backup.import", "Import settings…");
     public string ApplyLabel => L("backup.apply", "Apply these settings");
     public string CancelLabel => L("app.cancel", "Cancel");
+    public string CopyAllLabel => L("backup.copy_all", "Copy all");   // V35 #351
     public string AutoTitle => L("backup.auto.title", "Automatic backups");
     public string AutoDescription => L("backup.auto.description",
         "A backup is made when a new version starts for the first time, and before every import. The last 5 are kept.");

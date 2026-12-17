@@ -27,6 +27,10 @@ public class BackupPreviewCopyTests
         Assert.Equal("Changed  T - Touch Ring modes\nSame     Theme", lines.Text);
         lines.SelectAll();
         Assert.Equal(lines.Text, lines.SelectedText);
+        // V35 #351 (Digital Groceries 17 Dec, "yes add it" to the picture): a Copy all button next to Apply and Cancel
+        var copy = view.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "CopyAllButton");
+        Assert.True(copy.IsEffectivelyVisible);
+        Assert.Equal("Copy all", copy.Content);
         w.Close();
     }
 }

@@ -956,5 +956,6 @@
   "tablet.pen.long_press": "Appui long : {0}",
   "tablet.pen.long_press_title": "appui long",
   "binding.keyboard.onscreen_choice": "Afficher le clavier flottant",
-  "binding.keyboard.onscreen": "Clavier flottant"
+  "binding.keyboard.onscreen": "Clavier flottant",
+  "backup.copy_all": "Tout copier"
 }

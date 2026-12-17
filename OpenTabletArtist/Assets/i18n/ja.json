@@ -956,5 +956,6 @@
   "tablet.pen.long_press": "長押し：{0}",
   "tablet.pen.long_press_title": "長押し",
   "binding.keyboard.onscreen_choice": "フローティングキーボードを表示",
-  "binding.keyboard.onscreen": "フローティングキーボード"
+  "binding.keyboard.onscreen": "フローティングキーボード",
+  "backup.copy_all": "すべてコピー"
 }

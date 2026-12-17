@@ -956,5 +956,6 @@
   "tablet.pen.long_press": "Задържане: {0}",
   "tablet.pen.long_press_title": "задържане",
   "binding.keyboard.onscreen_choice": "Покажете плаващата клавиатура",
-  "binding.keyboard.onscreen": "Плаваща клавиатура"
+  "binding.keyboard.onscreen": "Плаваща клавиатура",
+  "backup.copy_all": "Копирай всичко"
 }

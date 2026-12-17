@@ -956,5 +956,6 @@
   "tablet.pen.long_press": "Segurar: {0}",
   "tablet.pen.long_press_title": "segurar",
   "binding.keyboard.onscreen_choice": "Mostrar o teclado flutuante",
-  "binding.keyboard.onscreen": "Teclado flutuante"
+  "binding.keyboard.onscreen": "Teclado flutuante",
+  "backup.copy_all": "Copiar tudo"
 }

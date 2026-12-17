@@ -956,5 +956,6 @@
   "tablet.pen.long_press": "Долгое нажатие: {0}",
   "tablet.pen.long_press_title": "долгое нажатие",
   "binding.keyboard.onscreen_choice": "Показать плавающую клавиатуру",
-  "binding.keyboard.onscreen": "Плавающая клавиатура"
+  "binding.keyboard.onscreen": "Плавающая клавиатура",
+  "backup.copy_all": "Копировать всё"
 }
