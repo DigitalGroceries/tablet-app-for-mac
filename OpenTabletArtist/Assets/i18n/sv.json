@@ -948,5 +948,13 @@
   "tablet.pen.double_press": "Tryck två gånger: {0}",
   "tablet.pen.double_press_off": "Av",
   "tablet.pen.double_press_button": "Tryck två gånger…",
-  "tablet.pen.double_press_title": "tryck två gånger"
+  "tablet.pen.double_press_title": "tryck två gånger",
+  "tablet.pen.test_or_change": "Tryck på en pennknapp för att testa den eller ändra dess inställningar",
+  "tablet.pen.long_press_heading": "Håll in knappen",
+  "tablet.pen.long_press_button": "Håll in…",
+  "tablet.pen.double_press_heading": "Tryck två gånger på knappen",
+  "tablet.pen.long_press": "Håll in: {0}",
+  "tablet.pen.long_press_title": "håll in",
+  "binding.keyboard.onscreen_choice": "Visa det flytande tangentbordet",
+  "binding.keyboard.onscreen": "Flytande tangentbord"
 }

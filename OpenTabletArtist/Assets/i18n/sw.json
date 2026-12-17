@@ -948,5 +948,13 @@
   "tablet.pen.double_press": "Kubonyeza mara mbili: {0}",
   "tablet.pen.double_press_off": "Imezimwa",
   "tablet.pen.double_press_button": "Kubonyeza mara mbili…",
-  "tablet.pen.double_press_title": "kubonyeza mara mbili"
+  "tablet.pen.double_press_title": "kubonyeza mara mbili",
+  "tablet.pen.test_or_change": "Bonyeza kitufe cha kalamu ili kukijaribu au kubadilisha mipangilio yake",
+  "tablet.pen.long_press_heading": "Kubonyeza kitufe kwa muda mrefu",
+  "tablet.pen.long_press_button": "Kubonyeza kwa muda mrefu…",
+  "tablet.pen.double_press_heading": "Kubonyeza kitufe mara mbili",
+  "tablet.pen.long_press": "Kubonyeza kwa muda mrefu: {0}",
+  "tablet.pen.long_press_title": "kubonyeza kwa muda mrefu",
+  "binding.keyboard.onscreen_choice": "Onyesha kibodi inayoelea",
+  "binding.keyboard.onscreen": "Kibodi inayoelea"
 }

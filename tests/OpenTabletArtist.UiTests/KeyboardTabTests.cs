@@ -72,16 +72,36 @@ public class KeyboardTabTests
         finally { w.Close(); }
     }
 
+    /// <summary>V35 #342b (Digital Groceries' own mockup, 17 Dec 2026): the Pen page has no Keyboard settings… button any more; the
+    /// Keyboard tab of Change… / Long press… has it, and it opens this page's Keyboard tab.</summary>
     [AvaloniaFact]
-    public void KeyboardSettingsLink_UnderPenButton1_OpensTheKeyboardTab()
+    public void KeyboardSettings_InChange_OpensTheKeyboardTab()
     {
-        var (_, view, w) = Open("PenTab");
+        using var mac = UiPlatform.PretendMac();
+        _ = new ThemeViewModel();
+        var profile = new Profile { Tablet = "Wacom PTK-440", OutputMode = new PluginSettingStore(typeof(OpenTabletDriver.Desktop.Output.AbsoluteMode)) };
+        profile.BindingSettings.PenButtons = new PluginSettingStoreCollection { HoldKeyboardBinding.Make(), null };
+        var settings = new OpenTabletDriver.Desktop.Settings { Profiles = new ProfileCollection { profile } };
+        bool offered = false;
+        var vm = new TabletDetailViewModel(profile, settings, applyAction: _ => Task.FromResult(OtdInterop.SettingsApplyOutcome.Live),
+            editBinding: (b, _) =>
+            {
+                // the editor's "Keyboard settings…" button
+                var open = BindingEditorContext.OpenKeyboardSettings;
+                offered = open != null;
+                open?.Invoke();
+                return Task.FromResult<AuxBinding?>(null);
+            });
+        var view = new TabletDetailView { DataContext = vm };
+        var w = new Window { Content = view, Width = 1100, Height = 1100 }; w.Show();
+        view.FindControl<RadioButton>("PenTab")!.IsChecked = true;
+        Dispatcher.UIThread.RunJobs(); w.UpdateLayout();
         try
         {
-            var link = view.FindControl<Button>("KeyboardSettingsLink")!;
-            Assert.True(ShownOnScreen(link));
-            link.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Assert.Null(view.FindControl<Button>("KeyboardSettingsLink"));
+            vm.PenButton1Row!.ChooseActionCommand.Execute(null);
             Dispatcher.UIThread.RunJobs(); w.UpdateLayout();
+            Assert.True(offered);
             Assert.True(view.FindControl<RadioButton>("KeyboardTab")!.IsChecked);
             Assert.True(ShownOnScreen(view.FindControl<Border>("FloatingKeyboardBox")!));
         }
@@ -119,8 +139,9 @@ public class KeyboardTabTests
         var (_, view, w) = Open("PenTab");
         try
         {
-            var link = view.FindControl<Button>("KeyboardSettingsLink")!;
-            Assert.True(link.Width >= 200 && link.FontSize >= 17);
+            // V35 #342b: the button is in the Change… window now (Keyboard tab), still a real button
+            var editorXaml = System.IO.File.ReadAllText(System.IO.Path.Combine(RepoRoot(), "OpenTabletArtist/Views/BindingEditorDialog.axaml"));
+            Assert.Contains("<Button x:Name=\"KeyboardSettingsButton\"", editorXaml);
             var cardXaml = System.IO.File.ReadAllText(System.IO.Path.Combine(RepoRoot(), "OpenTabletArtist/Views/PenSwitchCard.axaml"));
             Assert.DoesNotContain("IconCheckCircle", cardXaml);
         }

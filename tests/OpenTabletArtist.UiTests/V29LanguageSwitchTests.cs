@@ -1,8 +1,10 @@
+using System.Linq;
 using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using OpenTabletArtist.Domain;
 using OpenTabletArtist.Services;
 using OpenTabletArtist.ViewModels;
@@ -69,7 +71,7 @@ public class V29LanguageSwitchTests
                 Assert.Equal(en, Texts(vm));
             }
             Assert.Equal("Default (erase)", en[0]);
-            Assert.Equal("Right click; hold for the keyboard", en[1]);
+            Assert.Equal("Right click", en[1]);   // V35 #342b: the hold is the Long press switch now; the box shows the click
             Assert.Equal("Normal (Absolute)", en[3]);
         }
         finally { Localizer.SetPreference("en"); w.Close(); }
@@ -82,9 +84,9 @@ public class V29LanguageSwitchTests
         try
         {
             var row = new PenSwitchRowViewModel(PenSwitchKind.PenButton, 1, HoldKeyboardBinding.Make(), true, (_, _, _) => System.Threading.Tasks.Task.CompletedTask);
-            Assert.Equal("Modifié en Clic droit ; maintenir pour le clavier", row.ModifiedLabel);
+            Assert.Equal("Modifié en Clic droit", row.ModifiedLabel);   // V35 #342b: the hold is the Long press switch now
             Localizer.SetPreference("en");
-            Assert.Equal("Modified to Right click; hold for the keyboard", row.ModifiedLabel);
+            Assert.Equal("Modified to Right click", row.ModifiedLabel);
             Assert.Equal("Default (right click)", Localizer.Te("tablet.pen.default_right_click", "x"));
             var xaml = System.IO.File.ReadAllText(System.IO.Path.Combine(RepoRoot(), "OpenTabletArtist/Views/PenSwitchCard.axaml"));
             Assert.DoesNotContain("StringFormat='Modified to", xaml);
@@ -111,13 +113,16 @@ public class V29LanguageSwitchTests
                 var dtext = view.FindControl<TextBlock>("PenDoubleClickDefault")!;
                 Assert.True(dtext.Text == Localizer.Te("tablet.pen.double_click_default", "Default") || dtext.Text == Localizer.Te("tablet.pen.default", "Default"),
                             $"{lang}: Default button text is '{dtext.Text}'");
-                var link = view.FindControl<Button>("KeyboardSettingsLink")!;
-                var ltext = view.FindControl<TextBlock>("KeyboardSettingsLinkText")!;
-                Assert.Equal(Localizer.Te("tablet.pen.keyboard_settings_link", "Keyboard settings…"), ltext.Text);
-                var shown = ltext.TranslatePoint(new Point(ltext.Bounds.Width, 0), link);
-                // the text (as drawn, after the Viewbox shrinks it) ends inside the button
-                var vb = (Viewbox)ltext.Parent!;
-                Assert.True(vb.Bounds.Width <= link.Bounds.Width, $"{lang}: keyboard settings text wider than its button");
+                // V35 #342b (Digital Groceries' mockup, 17 Dec 2026): the Pen page has no Keyboard settings… button any more (it is in
+                // Change… / Long press…); the Long press… and Double press… buttons hold their words.
+                Assert.Null(view.FindControl<Button>("KeyboardSettingsLink"));
+                foreach (var name in new[] { "BtnLongPress", "BtnDoublePress" })
+                {
+                    var btn = view.GetVisualDescendants().OfType<Button>().FirstOrDefault(b => b.Name == name && b.IsEffectivelyVisible);
+                    if (btn == null) continue;
+                    var words = btn.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault();
+                    if (words != null) Assert.True(words.Bounds.Width <= btn.Bounds.Width, $"{lang}: '{words.Text}' wider than its button");
+                }
             }
             finally { w.Close(); }
         }

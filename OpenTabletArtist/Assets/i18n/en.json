@@ -948,5 +948,13 @@
   "tablet.pen.double_press": "Double press: {0}",
   "tablet.pen.double_press_off": "Off",
   "tablet.pen.double_press_button": "Double press…",
-  "tablet.pen.double_press_title": "double press"
+  "tablet.pen.double_press_title": "double press",
+  "tablet.pen.test_or_change": "Press a pen button to test it or change its settings",
+  "tablet.pen.long_press_heading": "Long press button",
+  "tablet.pen.long_press_button": "Long press…",
+  "tablet.pen.double_press_heading": "Double press button",
+  "tablet.pen.long_press": "Long press: {0}",
+  "tablet.pen.long_press_title": "long press",
+  "binding.keyboard.onscreen_choice": "Show the on-screen keyboard",
+  "binding.keyboard.onscreen": "On-screen keyboard"
 }

@@ -780,7 +780,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "जाँचने के लिए कोई बटन दबाएँ",
+    "text": "जाँचने या सेटिंग्स बदलने के लिए पेन का कोई बटन दबाएँ",
     "path": "टैबलेट › पेन › पेन",
     "route": "tablet/ToolPenButton/PenTab"
   },
@@ -800,32 +800,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "बटन 2",
-    "path": "टैबलेट › पेन › पेन",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Adaptive Binding (Button 1) में बदला गया",
-    "path": "टैबलेट › पेन › पेन",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "ठीक करें",
-    "path": "टैबलेट › पेन › पेन",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "बटन 1",
-    "path": "टैबलेट › पेन › पेन",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "डिफ़ॉल्ट सेटिंग",
-    "path": "टैबलेट › पेन › पेन",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "कीबोर्ड सेटिंग्स",
     "path": "टैबलेट › पेन › पेन",
     "route": "tablet/ToolPenButton/PenTab"
   },

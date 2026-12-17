@@ -59,8 +59,20 @@ public class PenDoublePressTests
     }
 
     [Fact]
-    public void The_radial_menu_button_offers_no_double_press() =>
-        Assert.False(PenDoublePress.Offered(AuxKeyBinding.MakeBinding(AuxBinding.RadialMenu(null))));
+    public void The_radial_menu_button_offers_a_double_press_too() =>   // V35 #342b, decided with Grok Bot 17 Dec 2026
+        Assert.True(PenDoublePress.Offered(AuxKeyBinding.MakeBinding(AuxBinding.RadialMenu(null))));
+
+    [Fact]
+    public void The_switch_Off_keeps_the_action()   // V35 #342b
+    {
+        var b = new BindingSettings { PenButtons = new PluginSettingStoreCollection { null, null } };
+        PenDoublePress.Write(b, 1, AuxBinding.OnScreenKeyboard, on: true);
+        Assert.True(PenDoublePress.IsOn(b, 1));
+        Assert.True(PenDoublePress.SetOn(b, 1, false));
+        Assert.False(PenDoublePress.IsOn(b, 1));
+        Assert.Equal(AuxKind.OnScreenKeyboard, PenDoublePress.Read(b, 1).Kind);
+        Assert.False(PenDoublePress.SetOn(b, 0, true));   // nothing chosen yet
+    }
 
     [Fact]
     public void Extra_pens_keep_their_double_press()

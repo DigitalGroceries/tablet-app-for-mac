@@ -780,11 +780,6 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "APPUYEZ SUR UN BOUTON POUR LE TESTER",
-    "path": "Tablette › Stylet › Stylet",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "Gomme",
     "path": "Tablette › Stylet › Stylet",
     "route": "tablet/ToolPenButton/PenTab"
@@ -800,32 +795,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "BOUTON 2",
-    "path": "Tablette › Stylet › Stylet",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Modifié en Adaptive Binding (Button 1)",
-    "path": "Tablette › Stylet › Stylet",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Rétablir",
-    "path": "Tablette › Stylet › Stylet",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "BOUTON 1",
-    "path": "Tablette › Stylet › Stylet",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "Réglage par défaut",
-    "path": "Tablette › Stylet › Stylet",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Réglages du clavier",
     "path": "Tablette › Stylet › Stylet",
     "route": "tablet/ToolPenButton/PenTab"
   },

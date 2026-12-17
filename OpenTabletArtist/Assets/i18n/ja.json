@@ -948,5 +948,13 @@
   "tablet.pen.double_press": "2回押し：{0}",
   "tablet.pen.double_press_off": "オフ",
   "tablet.pen.double_press_button": "2回押し…",
-  "tablet.pen.double_press_title": "2回押し"
+  "tablet.pen.double_press_title": "2回押し",
+  "tablet.pen.test_or_change": "ペンのボタンを押して試すか、設定を変更します",
+  "tablet.pen.long_press_heading": "ボタンの長押し",
+  "tablet.pen.long_press_button": "長押し…",
+  "tablet.pen.double_press_heading": "ボタンの2回押し",
+  "tablet.pen.long_press": "長押し：{0}",
+  "tablet.pen.long_press_title": "長押し",
+  "binding.keyboard.onscreen_choice": "フローティングキーボードを表示",
+  "binding.keyboard.onscreen": "フローティングキーボード"
 }

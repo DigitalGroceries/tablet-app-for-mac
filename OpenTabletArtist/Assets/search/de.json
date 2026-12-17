@@ -780,11 +780,6 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "DRÜCKE EINE TASTE ZUM TESTEN",
-    "path": "Tablet › Stift › Stift",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "Radierer",
     "path": "Tablet › Stift › Stift",
     "route": "tablet/ToolPenButton/PenTab"
@@ -800,32 +795,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "TASTE 2",
-    "path": "Tablet › Stift › Stift",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Geändert in Adaptive Binding (Button 1)",
-    "path": "Tablet › Stift › Stift",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Zurücksetzen",
-    "path": "Tablet › Stift › Stift",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "TASTE 1",
-    "path": "Tablet › Stift › Stift",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "Standardeinstellung",
-    "path": "Tablet › Stift › Stift",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Tastatureinstellungen",
     "path": "Tablet › Stift › Stift",
     "route": "tablet/ToolPenButton/PenTab"
   },

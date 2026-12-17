@@ -121,7 +121,7 @@ public class BuildR14Tests
             Assert.Contains(shadows, s => s.IsInset && s.Color.R == 0 && s.Blur >= 4);
             Assert.Contains(shadows, s => !s.IsInset && s.OffsetX > 0 && s.OffsetY > 0 && s.Color.R > 0xC0);
             Assert.DoesNotContain(shadows, s => s.IsInset && s.Color.R > 0x80);
-            var words = b.GetVisualDescendants().OfType<TextBlock>().Single();
+            var words = b.GetVisualDescendants().OfType<TextBlock>().Single(t => t.IsVisible);   // V35 #342b: one text per card look
             var fg = ((ISolidColorBrush)words.Foreground!).Color;
             Assert.Equal(Color.FromRgb(0x50, 0xE8, 0x8A), fg);   // V32 2 Dec 2026: "Use the same green colour for the Pen button functions LCD text."
         }

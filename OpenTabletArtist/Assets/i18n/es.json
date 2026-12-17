@@ -948,5 +948,13 @@
   "tablet.pen.double_press": "Doble pulsación: {0}",
   "tablet.pen.double_press_off": "Desactivado",
   "tablet.pen.double_press_button": "Doble pulsación…",
-  "tablet.pen.double_press_title": "doble pulsación"
+  "tablet.pen.double_press_title": "doble pulsación",
+  "tablet.pen.test_or_change": "Pulsa un botón del lápiz para probarlo o cambiar sus ajustes",
+  "tablet.pen.long_press_heading": "Pulsación larga del botón",
+  "tablet.pen.long_press_button": "Pulsación larga…",
+  "tablet.pen.double_press_heading": "Doble pulsación del botón",
+  "tablet.pen.long_press": "Pulsación larga: {0}",
+  "tablet.pen.long_press_title": "pulsación larga",
+  "binding.keyboard.onscreen_choice": "Mostrar el teclado flotante",
+  "binding.keyboard.onscreen": "Teclado flotante"
 }

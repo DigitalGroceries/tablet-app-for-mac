@@ -62,7 +62,7 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Keyboard
 
         public ulong getCurrentFlags() => _currentFlags;
 
-        public IEnumerable<string> SupportedKeys => EtoKeysymToVK.Keys.Concat(MacOSSystemKeys.Keys.Keys);
+        public IEnumerable<string> SupportedKeys => EtoKeysymToVK.Keys.Concat(MacOSSystemKeys.Keys.Keys).Distinct();   // #347: Mute / Volume are in both lists
 
         internal static readonly Dictionary<string, CGKeyCode> EtoKeysymToVK = new Dictionary<string, CGKeyCode>
         {

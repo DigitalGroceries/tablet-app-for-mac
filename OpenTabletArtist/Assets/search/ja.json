@@ -870,7 +870,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "ボタンを押して試せます",
+    "text": "ペンのボタンを押して試すか、設定を変更します",
     "path": "タブレット › ペン › ペン",
     "route": "tablet/ToolPenButton/PenTab"
   },
@@ -890,32 +890,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "ボタン 2",
-    "path": "タブレット › ペン › ペン",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Adaptive Binding (Button 1) に変更",
-    "path": "タブレット › ペン › ペン",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "元に戻す",
-    "path": "タブレット › ペン › ペン",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "ボタン 1",
-    "path": "タブレット › ペン › ペン",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "デフォルト設定",
-    "path": "タブレット › ペン › ペン",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "キーボードの設定",
     "path": "タブレット › ペン › ペン",
     "route": "tablet/ToolPenButton/PenTab"
   },

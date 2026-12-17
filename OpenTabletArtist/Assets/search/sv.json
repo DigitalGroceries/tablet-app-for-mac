@@ -780,11 +780,6 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "TRYCK PÅ EN KNAPP FÖR ATT TESTA DEN",
-    "path": "Ritplatta › Penna › Penna",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "Suddgummi",
     "path": "Ritplatta › Penna › Penna",
     "route": "tablet/ToolPenButton/PenTab"
@@ -800,32 +795,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "KNAPP 2",
-    "path": "Ritplatta › Penna › Penna",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Ändrad till Adaptive Binding (Button 1)",
-    "path": "Ritplatta › Penna › Penna",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Återställ",
-    "path": "Ritplatta › Penna › Penna",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "KNAPP 1",
-    "path": "Ritplatta › Penna › Penna",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "Standardinställning",
-    "path": "Ritplatta › Penna › Penna",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Tangentbordsinställningar",
     "path": "Ritplatta › Penna › Penna",
     "route": "tablet/ToolPenButton/PenTab"
   },

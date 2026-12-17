@@ -152,10 +152,15 @@ public class V29List1Tests
             var row = In(Find<Grid>(view, "PenButtonTestRow"), view);
             Assert.Equal(barrelLeft, row.Left, 1);
             Assert.Equal(cards.Right, row.Right, 1);
-            Assert.True(line.FontSize > 20, $"font {line.FontSize}");
-            // one line that fills the width (his mockup: from the pen to the right edge of the buttons)
-            Assert.True(line.TextLayout.TextLines.Count == 1, "the idle heading wraps");
-            Assert.True(line.TextLayout.WidthIncludingTrailingWhitespace >= row.Width - 1.5, $"{line.TextLayout.WidthIncludingTrailingWhitespace} of {row.Width}");
+            // V35 #342b (Digital Groceries' mockup, 17 Dec 2026): the longer heading, "PRESS A PEN BUTTON TO TEST IT OR CHANGE ITS SETTINGS",
+            // takes two lines at the smallest size (20), as in his mockup; a short one still fills the width on one line.
+            Assert.True(line.FontSize >= 20, $"font {line.FontSize}");
+            if (line.FontSize > 20)
+            {
+                Assert.True(line.TextLayout.TextLines.Count == 1, "the idle heading wraps");
+                Assert.True(line.TextLayout.WidthIncludingTrailingWhitespace >= row.Width - 1.5, $"{line.TextLayout.WidthIncludingTrailingWhitespace} of {row.Width}");
+            }
+            else Assert.InRange(line.TextLayout.TextLines.Count, 1, 2);
             // a pressed button's text uses the same size and wraps inside the same width; nothing below moves
             var eraserY = In(Find<Border>(view, "EraserEndLabel"), view).Top;
             var size = line.FontSize;

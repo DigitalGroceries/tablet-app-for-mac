@@ -117,7 +117,7 @@ public class HoldForKeyboardTests : IDisposable
     {
         var row = new OpenTabletArtist.ViewModels.PenSwitchRowViewModel(PenSwitchKind.PenButton, 1, HoldKeyboardBinding.Make(), true,
             (_, _, _) => System.Threading.Tasks.Task.CompletedTask);
-        Assert.Equal("Right click; hold for the keyboard", row.CurrentPlainLabel);
+        Assert.Equal("Right click", row.CurrentPlainLabel);   // V35 #342b: the hold shows as the card's Long press switch (On)
     }
 }
 

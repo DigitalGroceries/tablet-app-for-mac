@@ -780,11 +780,6 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "НАЖМИТЕ КНОПКУ, ЧТОБЫ ПРОВЕРИТЬ ЕЁ",
-    "path": "Планшет › Перо › Перо",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "Ластик",
     "path": "Планшет › Перо › Перо",
     "route": "tablet/ToolPenButton/PenTab"
@@ -800,32 +795,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "КНОПКА 2",
-    "path": "Планшет › Перо › Перо",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Изменено на Adaptive Binding (Button 1)",
-    "path": "Планшет › Перо › Перо",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Сбросить",
-    "path": "Планшет › Перо › Перо",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "КНОПКА 1",
-    "path": "Планшет › Перо › Перо",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "Настройка по умолчанию",
-    "path": "Планшет › Перо › Перо",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Настройки клавиатуры",
     "path": "Планшет › Перо › Перо",
     "route": "tablet/ToolPenButton/PenTab"
   },

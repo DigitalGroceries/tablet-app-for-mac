@@ -948,5 +948,13 @@
   "tablet.pen.double_press": "Premere due volte: {0}",
   "tablet.pen.double_press_off": "Disattivata",
   "tablet.pen.double_press_button": "Premere due volte…",
-  "tablet.pen.double_press_title": "premere due volte"
+  "tablet.pen.double_press_title": "premere due volte",
+  "tablet.pen.test_or_change": "Premi un pulsante della penna per provarlo o cambiarne le impostazioni",
+  "tablet.pen.long_press_heading": "Tenere premuto il pulsante",
+  "tablet.pen.long_press_button": "Tenere premuto…",
+  "tablet.pen.double_press_heading": "Premere due volte il pulsante",
+  "tablet.pen.long_press": "Tenere premuto: {0}",
+  "tablet.pen.long_press_title": "tenere premuto",
+  "binding.keyboard.onscreen_choice": "Mostra la tastiera fluttuante",
+  "binding.keyboard.onscreen": "Tastiera fluttuante"
 }

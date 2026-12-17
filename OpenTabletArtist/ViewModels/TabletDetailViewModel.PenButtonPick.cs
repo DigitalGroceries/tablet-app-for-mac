@@ -20,6 +20,9 @@ public partial class TabletDetailViewModel
     public bool IsPenButton3Selected => SelectedPenButton == 3 && PenButton3Row != null;
 
     partial void OnSelectedPenButtonChanged(int value) => RefreshSelectedPenRow();
+    partial void OnPenButton1RowChanged(PenSwitchRowViewModel? value) => RefreshSelectedPenRow();
+    partial void OnPenButton2RowChanged(PenSwitchRowViewModel? value) => RefreshSelectedPenRow();
+    partial void OnPenButton3RowChanged(PenSwitchRowViewModel? value) => RefreshSelectedPenRow();
 
     /// <summary>Clicking a number on the pen picture.</summary>
     [RelayCommand]

@@ -948,5 +948,13 @@
   "tablet.pen.double_press": "Double appui : {0}",
   "tablet.pen.double_press_off": "Désactivé",
   "tablet.pen.double_press_button": "Double appui…",
-  "tablet.pen.double_press_title": "double appui"
+  "tablet.pen.double_press_title": "double appui",
+  "tablet.pen.test_or_change": "Appuyez sur un bouton du stylet pour le tester ou modifier ses réglages",
+  "tablet.pen.long_press_heading": "Appui long sur le bouton",
+  "tablet.pen.long_press_button": "Appui long…",
+  "tablet.pen.double_press_heading": "Double appui sur le bouton",
+  "tablet.pen.long_press": "Appui long : {0}",
+  "tablet.pen.long_press_title": "appui long",
+  "binding.keyboard.onscreen_choice": "Afficher le clavier flottant",
+  "binding.keyboard.onscreen": "Clavier flottant"
 }

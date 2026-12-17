@@ -780,11 +780,6 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "PRESSIONE UM BOTÃO PARA TESTÁ-LO",
-    "path": "Tablet › Caneta › Caneta",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "Borracha",
     "path": "Tablet › Caneta › Caneta",
     "route": "tablet/ToolPenButton/PenTab"
@@ -800,32 +795,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "BOTÃO 2",
-    "path": "Tablet › Caneta › Caneta",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Alterado para Adaptive Binding (Button 1)",
-    "path": "Tablet › Caneta › Caneta",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Restaurar",
-    "path": "Tablet › Caneta › Caneta",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "BOTÃO 1",
-    "path": "Tablet › Caneta › Caneta",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "Ajuste padrão",
-    "path": "Tablet › Caneta › Caneta",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Ajustes do teclado",
     "path": "Tablet › Caneta › Caneta",
     "route": "tablet/ToolPenButton/PenTab"
   },

@@ -948,5 +948,13 @@
   "tablet.pen.double_press": "Двойное нажатие: {0}",
   "tablet.pen.double_press_off": "Выкл.",
   "tablet.pen.double_press_button": "Двойное нажатие…",
-  "tablet.pen.double_press_title": "двойное нажатие"
+  "tablet.pen.double_press_title": "двойное нажатие",
+  "tablet.pen.test_or_change": "Нажмите кнопку пера, чтобы проверить её или изменить её настройки",
+  "tablet.pen.long_press_heading": "Долгое нажатие кнопки",
+  "tablet.pen.long_press_button": "Долгое нажатие…",
+  "tablet.pen.double_press_heading": "Двойное нажатие кнопки",
+  "tablet.pen.long_press": "Долгое нажатие: {0}",
+  "tablet.pen.long_press_title": "долгое нажатие",
+  "binding.keyboard.onscreen_choice": "Показать плавающую клавиатуру",
+  "binding.keyboard.onscreen": "Плавающая клавиатура"
 }

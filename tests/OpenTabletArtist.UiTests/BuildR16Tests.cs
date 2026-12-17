@@ -72,11 +72,12 @@ public class BuildR16Tests
         try
         {
             var row = view.FindControl<StackPanel>("EraserActionRow")!;
-            var cards = view.FindControl<StackPanel>("PenCardsColumn")!.Children.OfType<PenSwitchCard>().Where(c => c.IsVisible).ToList();
-            Assert.Same(vm.PenButton2Row, cards[0].DataContext);
-            Assert.Same(vm.PenButton1Row, cards[1].DataContext);
+            // V35 #342b (Digital Groceries' own mockup, 17 Dec 2026): one card, for the pen button chosen on the pen picture (button 1 at first).
+            var cards = view.FindControl<StackPanel>("PenCardsColumn")!.Children.OfType<PenSwitchCard>().Where(c => c.IsVisible && c.Name != "PenTipCard").ToList();
+            Assert.Single(cards);
+            Assert.Same(vm.PenButton1Row, cards[0].DataContext);
             double Y(Control c) => c.TranslatePoint(new Point(0, 0), w)!.Value.Y;
-            Assert.True(Y(row) < Y(cards[0]) && Y(cards[0]) < Y(cards[1]));
+            Assert.True(Y(row) < Y(cards[0]));
             var before = cards.Select(Y).ToList();
             // V29 #180 (Grok 21 Nov): nothing below or beside moves either: the Movement box, the Manual Pressure frame, the right column.
             double X(Control c) => c.TranslatePoint(new Point(0, 0), w)!.Value.X;
@@ -161,16 +162,19 @@ public class BuildR16Tests
             var left = c.TranslatePoint(new Point(0, 0), w)!.Value.X;
             Assert.True(left - penRight <= 40, $"card starts {left - penRight:0} pt right of the pen (should sit next to it)");
         }
-        var card2 = cards.First(c => ReferenceEquals(c.DataContext, vm.PenButton2Row));
-        // V31 (L7.19): the words sit in a LayoutTransformControl (drawn 1.2 times as wide)
-        var text = card2.FindControl<Border>("ValueBox")!.GetVisualDescendants().OfType<TextBlock>().SingleOrDefault();
+        vm.SelectPenButton(2);   // V35 #342b: one card, for the chosen button
+        Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); Dispatcher.UIThread.RunJobs();
+        var card2 = view.GetVisualDescendants().OfType<PenSwitchCard>().First(c => c.IsEffectivelyVisible && ReferenceEquals(c.DataContext, vm.PenButton2Row));
+        // V31 (L7.19): the words sit in a LayoutTransformControl (drawn 1.2 times as wide). V35 #342b (the mockup): at most two
+        // lines, left-aligned, a longer text ends in "…" ("Undo, Redo, Copy, Paste…").
+        var text = card2.FindControl<TextBlock>("CardValueText");
         Assert.NotNull(text);
         Assert.Equal(longText, text!.Text);
-        Assert.Equal(TextTrimming.None, text.TextTrimming);
+        Assert.Equal(TextTrimming.CharacterEllipsis, text.TextTrimming);
+        Assert.Equal(2, text.MaxLines);
         Assert.True(text.Bounds.Width > 0, "the value box is not shown");
         var layout = text.TextLayout;
-        Assert.True(layout.TextLines.Count >= 2, "the long text should wrap onto more lines, not run past the box");
-        Assert.True(layout.TextLines.Sum(l => l.Length) >= longText.Length, "some characters were cut");   // every character laid out (the last line may count its end mark)
+        Assert.True(layout.TextLines.Count == 2, "the long text should take two lines");
         Assert.True(layout.Height <= text.Bounds.Height + 0.5, $"the text is cut off at the bottom: {layout.Height} > {text.Bounds.Height}");
         var box = card2.FindControl<Border>("ValueBox")!;
         Assert.True(box.Bounds.Height >= text.Bounds.Height, "the value box does not grow with its text");

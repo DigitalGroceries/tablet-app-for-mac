@@ -710,12 +710,12 @@ public class RadialSpotTests
             Assert.True(In(Find<StackPanel>(view, "RadialSliders"), page).Bottom <= page.Viewport.Height + 0.5 + page.Extent.Height, "sliders unreachable");
 
             // the pen button test works as before: holding button 2 changes the line and lights the badge
-            Assert.Equal("PRESS A BUTTON TO TEST IT", test.Text);   // V29 #180: Digital Groceries' capitals, and the tip and eraser count too
+            Assert.Equal("PRESS A PEN BUTTON TO TEST IT OR CHANGE ITS SETTINGS", test.Text);   // V35 #342b   // V29 #180: Digital Groceries' capitals, and the tip and eraser count too
             vm.PenButton2Pressed = true; Settle(window);
             Assert.Equal("BUTTON 2 PRESSED.", test.Text);
             Assert.Equal("Button 2 pressed.", vm.PenButtonTestText);
             vm.PenButton2Pressed = false; Settle(window);
-            Assert.Equal("PRESS A BUTTON TO TEST IT", test.Text);
+            Assert.Equal("PRESS A PEN BUTTON TO TEST IT OR CHANGE ITS SETTINGS", test.Text);   // V35 #342b
             await Pump();
         }
         finally { window.Close(); }

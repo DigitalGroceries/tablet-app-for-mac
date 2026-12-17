@@ -850,7 +850,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "按下按钮即可测试",
+    "text": "按下笔上的按钮即可测试，或更改其设置",
     "path": "数位板 › 笔 › 笔",
     "route": "tablet/ToolPenButton/PenTab"
   },
@@ -870,32 +870,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "按钮 2",
-    "path": "数位板 › 笔 › 笔",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "已改为 Adaptive Binding (Button 1)",
-    "path": "数位板 › 笔 › 笔",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "恢复",
-    "path": "数位板 › 笔 › 笔",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "按钮 1",
-    "path": "数位板 › 笔 › 笔",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "默认设置",
-    "path": "数位板 › 笔 › 笔",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "键盘设置",
     "path": "数位板 › 笔 › 笔",
     "route": "tablet/ToolPenButton/PenTab"
   },

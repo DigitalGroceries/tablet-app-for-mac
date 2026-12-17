@@ -785,11 +785,6 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "BONYEZA KITUFE ILI KUKIJARIBU",
-    "path": "Kibao › Kalamu › Kalamu",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "Kifutio",
     "path": "Kibao › Kalamu › Kalamu",
     "route": "tablet/ToolPenButton/PenTab"
@@ -805,32 +800,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "KITUFE CHA 2",
-    "path": "Kibao › Kalamu › Kalamu",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Imebadilishwa kuwa Adaptive Binding (Button 1)",
-    "path": "Kibao › Kalamu › Kalamu",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Rekebisha",
-    "path": "Kibao › Kalamu › Kalamu",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "KITUFE CHA 1",
-    "path": "Kibao › Kalamu › Kalamu",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "Mpangilio wa chaguo-msingi",
-    "path": "Kibao › Kalamu › Kalamu",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Mipangilio ya kibodi",
     "path": "Kibao › Kalamu › Kalamu",
     "route": "tablet/ToolPenButton/PenTab"
   },

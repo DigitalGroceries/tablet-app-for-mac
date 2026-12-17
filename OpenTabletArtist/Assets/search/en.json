@@ -780,7 +780,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "PRESS A BUTTON TO TEST IT",
+    "text": "PRESS A PEN BUTTON TO TEST IT OR CHANGE ITS SETTINGS",
     "path": "Tablet › Pen › Pen",
     "route": "tablet/ToolPenButton/PenTab"
   },
@@ -800,32 +800,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "BUTTON 2",
-    "path": "Tablet › Pen › Pen",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Modified to Adaptive Binding (Button 1)",
-    "path": "Tablet › Pen › Pen",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Fix",
-    "path": "Tablet › Pen › Pen",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "BUTTON 1",
-    "path": "Tablet › Pen › Pen",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "Default setting",
-    "path": "Tablet › Pen › Pen",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Keyboard settings",
     "path": "Tablet › Pen › Pen",
     "route": "tablet/ToolPenButton/PenTab"
   },

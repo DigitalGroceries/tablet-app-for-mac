@@ -3,6 +3,8 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
+using Avalonia;
 using OpenTabletArtist.Domain;
 using OpenTabletArtist.Services;
 using OpenTabletArtist.ViewModels;
@@ -19,8 +21,9 @@ public class DoublePressCardTests
         var store = own == null ? null : AuxKeyBinding.MakeBinding(own);
         var row = new PenSwitchRowViewModel(PenSwitchKind.PenButton, button, store, true, (_, _, _) => Task.CompletedTask,
             _ => Task.CompletedTask);
-        row.DoublePress = second ?? AuxBinding.Unbound;
+        row.ShowPresses(AuxBinding.Unbound, false, second ?? AuxBinding.Unbound, second != null);
         row.ChooseDoublePressAsync = _ => Task.CompletedTask;
+        row.ChooseLongPressAsync = _ => Task.CompletedTask;
         row.RefreshDoublePress();
         return row;
     }
@@ -28,13 +31,38 @@ public class DoublePressCardTests
     [AvaloniaFact]
     public void A_pen_button_card_shows_Double_press_Off_and_its_button()
     {
+        // V35 #342b (Digital Groceries' own mockup, 17 Dec 2026): "Double press button", an Off / On switch, "Double press…"; the same
+        // for the long press, above the action box.
         using var mac = UiPlatform.PretendMac();
-        var card = new PenSwitchCard { DataContext = Row(1) };
-        var w = new Window { Content = card, Width = 400, Height = 400 }; w.Show(); Dispatcher.UIThread.RunJobs();
+        var card = new PenSwitchCard { DataContext = Row(1), Shout = true };
+        var w = new Window { Content = card, Width = 400, Height = 600 }; w.Show(); Dispatcher.UIThread.RunJobs();
         Assert.True(card.FindControl<StackPanel>("DoublePressRow")!.IsEffectivelyVisible);
-        Assert.Equal("Double press: Off", card.FindControl<TextBlock>("DoublePressText")!.Text);
+        Assert.Equal("Double press button", card.FindControl<TextBlock>("DoublePressText")!.Text);
+        Assert.False(card.FindControl<ToggleSwitch>("DoublePressSwitch")!.IsChecked);
         Assert.Equal("Double press…", card.FindControl<Button>("BtnDoublePress")!.Content);
+        Assert.True(card.FindControl<StackPanel>("LongPressPart")!.IsEffectivelyVisible);
+        Assert.Equal("Long press button", card.FindControl<TextBlock>("LongPressHeadingText")!.Text);
+        Assert.False(card.FindControl<ToggleSwitch>("LongPressSwitch")!.IsChecked);
+        Assert.Equal("Long press…", card.FindControl<Button>("BtnLongPress")!.Content);
+        double Y(Control c) => c.TranslatePoint(new Avalonia.Point(0, 0), w)!.Value.Y;
+        Assert.True(Y(card.FindControl<StackPanel>("LongPressPart")!) < Y(card.FindControl<Border>("ValueBox")!));
+        Assert.True(Y(card.FindControl<Border>("ValueBox")!) < Y(card.FindControl<StackPanel>("DoublePressRow")!));
+        Assert.False(card.FindControl<TextBlock>("ShoutHeading")!.IsVisible);   // no BUTTON heading
         w.Close();
+    }
+
+    [AvaloniaFact]
+    public void A_switch_set_by_the_page_does_not_apply_anything()
+    {
+        using var mac = UiPlatform.PretendMac();
+        var row = Row(1);
+        int applied = 0;
+        row.SetDoublePressOnAsync = (_, _) => { applied++; return Task.CompletedTask; };
+        row.ShowPresses(AuxBinding.OnScreenKeyboard, true, AuxBinding.Unbound, false);
+        Assert.Equal(0, applied);
+        Assert.True(row.LongPressOn);
+        row.DoublePressOn = true;   // the user flips it
+        Assert.Equal(1, applied);
     }
 
     [AvaloniaFact]
@@ -46,10 +74,12 @@ public class DoublePressCardTests
     }
 
     [AvaloniaFact]
-    public void The_radial_menu_button_has_no_Double_press()
+    public void The_radial_menu_button_has_a_Double_press_too()
     {
+        // V35 #342b (decided with Grok Bot, 17 Dec 2026, Digital Groceries: "Ask Grok and decide"): any button can be the radial menu;
+        // its Double press switch shows, and On replaces the colour-palette double press for that button.
         using var mac = UiPlatform.PretendMac();
-        Assert.False(Row(2, own: AuxBinding.RadialMenu(null)).ShowDoublePress);
+        Assert.True(Row(2, own: AuxBinding.RadialMenu(null)).ShowDoublePress);
     }
 
     [AvaloniaFact]

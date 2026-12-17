@@ -765,11 +765,6 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "НАТИСНЕТЕ БУТОН, ЗА ДА ГО ТЕСТВАТЕ",
-    "path": "Таблет › Писалка › Писалка",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "Гума",
     "path": "Таблет › Писалка › Писалка",
     "route": "tablet/ToolPenButton/PenTab"
@@ -785,32 +780,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "БУТОН 2",
-    "path": "Таблет › Писалка › Писалка",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Променено на Adaptive Binding (Button 1)",
-    "path": "Таблет › Писалка › Писалка",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Върни",
-    "path": "Таблет › Писалка › Писалка",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "БУТОН 1",
-    "path": "Таблет › Писалка › Писалка",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "Настройка по подразбиране",
-    "path": "Таблет › Писалка › Писалка",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Настройки на клавиатурата",
     "path": "Таблет › Писалка › Писалка",
     "route": "tablet/ToolPenButton/PenTab"
   },

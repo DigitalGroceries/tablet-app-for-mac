@@ -780,7 +780,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "PULSA UN BOTÓN PARA PROBARLO",
+    "text": "PULSA UN BOTÓN DEL LÁPIZ PARA PROBARLO O CAMBIAR SUS AJUSTES",
     "path": "Tableta › Lápiz › Lápiz",
     "route": "tablet/ToolPenButton/PenTab"
   },
@@ -800,32 +800,7 @@
     "route": "tablet/ToolPenButton/PenTab"
   },
   {
-    "text": "BOTÓN 2",
-    "path": "Tableta › Lápiz › Lápiz",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Cambiado a Adaptive Binding (Button 1)",
-    "path": "Tableta › Lápiz › Lápiz",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Restablecer",
-    "path": "Tableta › Lápiz › Lápiz",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "BOTÓN 1",
-    "path": "Tableta › Lápiz › Lápiz",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
     "text": "Ajuste predeterminado",
-    "path": "Tableta › Lápiz › Lápiz",
-    "route": "tablet/ToolPenButton/PenTab"
-  },
-  {
-    "text": "Ajustes del teclado",
     "path": "Tableta › Lápiz › Lápiz",
     "route": "tablet/ToolPenButton/PenTab"
   },
