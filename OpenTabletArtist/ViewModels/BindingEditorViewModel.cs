@@ -311,9 +311,9 @@ public partial class BindingEditorViewModel : ObservableObject
     public bool IsMediaTab { get => SelectedTabIndex == MediaTab; set { if (value) SelectedTabIndex = MediaTab; } }
     /// <summary>V29 #87: the brightness keys are macOS events (the driver posts them only on a Mac).</summary>
     public bool ShowBrightnessKeys => Services.UiPlatform.IsMac;
-    /// <summary>V35 #347: a Mac keyboard has no Stop key, so macOS has nothing to send for it: not offered on the Mac (an old binding
-    /// to Stop still opens on the Media tab).</summary>
-    public bool ShowStopKey => !Services.UiPlatform.IsMac || SelectedMediaKey == "StopSong";
+    /// <summary>V35 #347 hid Stop on the Mac (a Mac keyboard has no Stop key). Digital Groceries 17 Dec ("Stop = Pause"): shown again; on the
+    /// Mac it sends the Play/Pause key (F8), which pauses.</summary>
+    public bool ShowStopKey => true;
     public bool IsRadialTab { get => SelectedTabIndex == RadialTab; set { if (value) SelectedTabIndex = RadialTab; } }
     public bool IsTouchTab { get => SelectedTabIndex == TouchTab; set { if (value) SelectedTabIndex = TouchTab; } }
     public bool IsDialTab { get => SelectedTabIndex == DialTab; set { if (value) SelectedTabIndex = DialTab; } }

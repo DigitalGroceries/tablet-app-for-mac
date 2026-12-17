@@ -16,6 +16,7 @@ namespace OpenTabletDriver.Tests
         [InlineData("PlayPause", 16)]
         [InlineData("NextSong", 17)]
         [InlineData("PreviousSong", 18)]
+        [InlineData("StopSong", 16)]   // Digital Groceries 17 Dec: "Stop = Pause" (the Mac's Play/Pause key)
         public void Each_media_key_has_the_Macs_own_number(string key, int nxKeyType) =>
             Assert.Equal(nxKeyType, MacOSSystemKeys.Keys[key]);
 

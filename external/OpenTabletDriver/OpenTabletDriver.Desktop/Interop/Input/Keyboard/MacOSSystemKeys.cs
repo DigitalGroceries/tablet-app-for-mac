@@ -42,6 +42,9 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Keyboard
             { "PlayPause", 16 },
             { "NextSong", 17 },
             { "PreviousSong", 18 },
+            // Digital Groceries 17 Dec 2026 ("Stop = Pause"): a Mac keyboard has no Stop key (no NX_KEYTYPE for it, and none for a
+            // plain pause), so Stop sends the Mac's Play/Pause key (F8): it pauses what is playing.
+            { "StopSong", 16 },
         };
 
         /// <summary>The brightness keys (2, 3) get the screen logic below; every other key here is sent as it is.</summary>
