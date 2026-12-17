@@ -78,9 +78,32 @@ public sealed class RadialMenuEditorDialog : Window
             Title = Services.Localizer.Te("radial.choose_app", "Choose app…"),
             AllowMultiple = false,
             SuggestedStartLocation = start,
-            FileTypeFilter = new[] { new FilePickerFileType("Apps") { Patterns = new[] { "*.app" } } },
+            // V35 #346 (Digital Groceries' build 1 test, 16 Dec 2026: every app greyed out): an .app is a folder (bundle). The pattern
+            // alone becomes a type made from the extension, which macOS counts as a plain file, so no app could be chosen. Ask macOS for
+            // apps by its own type IDs (Grok Bot: both, the second covers apps that aren't bundles); the pattern stays for other systems.
+            FileTypeFilter = new[] { AppsFileType },
         });
-        return files.FirstOrDefault()?.TryGetLocalPath();
+        var path = files.FirstOrDefault()?.TryGetLocalPath();
+        if (path == null) return null;
+        if (IsApp(path)) return path.TrimEnd('/');
+        Services.AppLog.Info($"Choose app: '{path}' is not an app (no .app or no Contents/Info.plist), so it was not used (#346).");
+        return null;
+    }
+
+    /// <summary>The file type for "Choose app…" (V35 #346).</summary>
+    internal static FilePickerFileType AppsFileType { get; } = new("Apps")
+    {
+        AppleUniformTypeIdentifiers = new[] { "com.apple.application-bundle", "com.apple.application" },
+        Patterns = new[] { "*.app" },
+    };
+
+    /// <summary>V35 #346 (Grok Bot): a real app: the name ends in .app and it has Contents/Info.plist, so a folder that only has an
+    /// .app name is not taken.</summary>
+    internal static bool IsApp(string path)
+    {
+        var p = path.TrimEnd('/');
+        return p.EndsWith(".app", StringComparison.OrdinalIgnoreCase)
+            && System.IO.File.Exists(System.IO.Path.Combine(p, "Contents", "Info.plist"));
     }
 
     private static Control Build(RadialMenuEditorViewModel vm)
