@@ -77,6 +77,39 @@ namespace OpenTabletDriver.Desktop.Interop.Input
             return delta;
         }
 
+        /// <summary>V35 #338c (Digital Groceries 17 Dec 2026: "the app should be setup to always over size the mapping a bit as insurance that
+        /// all hot corners and docks (vertical or horizontal) are reached"; OpenGrok, Lumo and Genspark agreed, per exposed segment):
+        /// a tablet often reports one unit less than its maximum (the Intuos4 PTK-440: 19684 of 19685), which leaves the pointer a
+        /// fraction of a pixel inside the screen. A position within <see cref="SnapBand"/> px of an OUTER edge of its display (no
+        /// display just beyond it, checked at that very point, so a stretch shared with a neighbour never snaps) is put onto that
+        /// edge: the top or left line, or the last line (size - 1/64) at the bottom or right. Corners get both. Everything else is
+        /// unchanged.</summary>
+        public static Vector2 SnapToOuterEdge(Vector2 clamped, IReadOnlyList<Rect>? displays)
+        {
+            if (displays is not { Count: > 0 }) return clamped;
+            Rect? home = null;
+            foreach (var d in displays)
+                if (DistanceSquared(clamped, d) == 0) { home = d; break; }
+            if (home is not { } r) return clamped;
+            var max = r.Position + r.Size - new Vector2(Inset, Inset);
+            bool Outside(Vector2 p)
+            {
+                foreach (var d in displays)
+                    if (p.X >= d.Position.X && p.X < d.Position.X + d.Size.X && p.Y >= d.Position.Y && p.Y < d.Position.Y + d.Size.Y)
+                        return false;
+                return true;
+            }
+            var x = clamped.X; var y = clamped.Y;
+            if (y >= max.Y - SnapBand && Outside(new Vector2(x, r.Position.Y + r.Size.Y + 1))) y = max.Y;
+            else if (y <= r.Position.Y + SnapBand && Outside(new Vector2(x, r.Position.Y - 1))) y = r.Position.Y;
+            if (x >= max.X - SnapBand && Outside(new Vector2(r.Position.X + r.Size.X + 1, y))) x = max.X;
+            else if (x <= r.Position.X + SnapBand && Outside(new Vector2(r.Position.X - 1, y))) x = r.Position.X;
+            return new Vector2(x, y);
+        }
+
+        /// <summary>#338c: how close (px) to an outer edge a position is put onto it.</summary>
+        public const float SnapBand = 1f;
+
         private static float DistanceSquared(Vector2 p, Rect r)
         {
             // A point on the far edge (max) belongs to this display, as OTD maps to [min, max].

@@ -40,6 +40,7 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Absolute
         {
             // Version 25 (OTD #4726): keep the pointer 1/64 px inside the display so the Dock and hot corners trigger.
             var newPos = MacOSScreenEdge.Clamp(pos - _offset, _displays, _virtualScreen);
+            newPos = MacOSScreenEdge.SnapToOuterEdge(newPos, _displays);   // V35 #338c: every outer edge and corner reachable
             _delta = newPos - _lastPos;
             // Version 35 (#338): at an outer edge, report a push outwards, as a mouse does, so the hidden Dock shows. Only for the
             // first PushMs after the pen stops there (OpenGrok's review: a pen parked on the edge, or in a hot corner, must not push
