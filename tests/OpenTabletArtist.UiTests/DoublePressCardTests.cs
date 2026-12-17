@@ -37,11 +37,11 @@ public class DoublePressCardTests
         var card = new PenSwitchCard { DataContext = Row(1), Shout = true };
         var w = new Window { Content = card, Width = 400, Height = 600 }; w.Show(); Dispatcher.UIThread.RunJobs();
         Assert.True(card.FindControl<StackPanel>("DoublePressRow")!.IsEffectivelyVisible);
-        Assert.Equal("Double press button", card.FindControl<TextBlock>("DoublePressText")!.Text);
+        Assert.Equal("Double press Pen button", card.FindControl<TextBlock>("DoublePressText")!.Text);   // V35 #342c
         Assert.False(card.FindControl<ToggleSwitch>("DoublePressSwitch")!.IsChecked);
         Assert.Equal("Double press…", card.FindControl<Button>("BtnDoublePress")!.Content);
         Assert.True(card.FindControl<StackPanel>("LongPressPart")!.IsEffectivelyVisible);
-        Assert.Equal("Long press button", card.FindControl<TextBlock>("LongPressHeadingText")!.Text);
+        Assert.Equal("Long press Pen button", card.FindControl<TextBlock>("LongPressHeadingText")!.Text);   // V35 #342c
         Assert.False(card.FindControl<ToggleSwitch>("LongPressSwitch")!.IsChecked);
         Assert.Equal("Long press…", card.FindControl<Button>("BtnLongPress")!.Content);
         double Y(Control c) => c.TranslatePoint(new Avalonia.Point(0, 0), w)!.Value.Y;

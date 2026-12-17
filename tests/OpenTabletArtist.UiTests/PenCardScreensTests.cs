@@ -1,0 +1,135 @@
+using System.Linq;
+using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless.XUnit;
+using Avalonia.Layout;
+using Avalonia.Threading;
+using OpenTabletArtist.Domain;
+using OpenTabletArtist.Services;
+using OpenTabletArtist.ViewModels;
+using OpenTabletArtist.Views;
+using Xunit;
+
+namespace OpenTabletArtist.UiTests;
+
+/// <summary>V35 #342c (Digital Groceries' second mockup, 17 Dec 2026, an approximation; "Yes the screens should show the current chosen
+/// action"; "When a switch is Off, the screen shows 'OFF'"): titles "Long press Pen button" / "Double press Pen button", a small green
+/// screen beside each switch, the action box with Change… and Default in one sunken frame, Default at its right edge.</summary>
+public class PenCardScreensTests
+{
+    private static readonly AuxBinding VolumeDown =
+        new(AuxKind.Keyboard, new AuxCombo(false, false, false, "VolumeDown"), AuxKeyBinding.None, AuxKeyBinding.None);
+
+    private static (PenSwitchCard Card, PenSwitchRowViewModel Row, Window W) Open(AuxBinding longPress, bool longOn, AuxBinding dbl, bool dblOn)
+    {
+        var row = new PenSwitchRowViewModel(PenSwitchKind.PenButton, 1, null, true,
+            (_, _, _) => Task.CompletedTask, _ => Task.CompletedTask);
+        row.ChooseDoublePressAsync = _ => Task.CompletedTask;
+        row.ChooseLongPressAsync = _ => Task.CompletedTask;
+        row.ShowPresses(longPress, longOn, dbl, dblOn);
+        row.RefreshDoublePress();
+        var card = new PenSwitchCard { DataContext = row, Shout = true };
+        var w = new Window { Content = card, Width = 420, Height = 700 }; w.Show();
+        for (int i = 0; i < 4; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+        return (card, row, w);
+    }
+
+    [AvaloniaFact]
+    public void The_screens_show_the_chosen_actions_or_OFF()
+    {
+        using var mac = UiPlatform.PretendMac();
+        var (card, row, w) = Open(AuxBinding.OnScreenKeyboard, true, AuxBinding.Unbound, false);
+        Assert.Equal("Long press Pen button", card.FindControl<TextBlock>("LongPressHeadingText")!.Text);
+        Assert.Equal("Double press Pen button", card.FindControl<TextBlock>("DoublePressText")!.Text);
+        Assert.Equal("Floating keyboard", card.FindControl<TextBlock>("LongPressScreenText")!.Text);
+        Assert.Equal("OFF", card.FindControl<TextBlock>("DoublePressScreenText")!.Text);
+
+        row.LongPressOn = false;   // the user turns it Off: the screen says OFF, the action is kept
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal("OFF", card.FindControl<TextBlock>("LongPressScreenText")!.Text);
+        Assert.Equal(AuxKind.OnScreenKeyboard, row.LongPress.Kind);
+
+        row.ShowPresses(AuxBinding.OnScreenKeyboard, true, VolumeDown, true);
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal("Floating keyboard", card.FindControl<TextBlock>("LongPressScreenText")!.Text);
+        Assert.Equal(AuxKeyBinding.Describe(VolumeDown), card.FindControl<TextBlock>("DoublePressScreenText")!.Text);
+        w.Close();
+    }
+
+    [AvaloniaFact]
+    public void Each_screen_sits_right_of_its_switch_and_button()
+    {
+        using var mac = UiPlatform.PretendMac();
+        var (card, _, w) = Open(AuxBinding.OnScreenKeyboard, true, AuxBinding.Unbound, false);
+        Point P(Control c) => c.TranslatePoint(new Point(0, 0), w)!.Value;
+        foreach (var (screen, button) in new[] { ("LongPressScreenBox", "BtnLongPress"), ("DoublePressScreenBox", "BtnDoublePress") })
+        {
+            var s = card.FindControl<Border>(screen)!; var b = card.FindControl<Button>(button)!;
+            Assert.True(s.IsEffectivelyVisible);
+            Assert.True(P(s).X >= P(b).X + b.Bounds.Width, $"{screen} is not right of {button}");
+        }
+        w.Close();
+    }
+
+    [AvaloniaFact]
+    public void The_action_box_and_its_buttons_share_one_sunken_frame_with_Default_at_the_right()
+    {
+        using var mac = UiPlatform.PretendMac();
+        var (card, _, w) = Open(AuxBinding.Unbound, false, AuxBinding.Unbound, false);
+        var panel = card.FindControl<Border>("ActionPanel")!;
+        Assert.True(panel.Classes.Contains("actionPanel"));
+        Assert.True(panel.BoxShadow.Count > 0);
+        Point P(Control c) => c.TranslatePoint(new Point(0, 0), w)!.Value;
+        var box = card.FindControl<Border>("ValueBox")!; var change = card.FindControl<Button>("BtnChange")!; var def = card.FindControl<Button>("BtnDefault")!;
+        Assert.True(def.IsEffectivelyVisible);
+        foreach (Control c in new Control[] { box, change, def })
+            Assert.True(P(c).Y >= P(panel).Y && P(c).Y + c.Bounds.Height <= P(panel).Y + panel.Bounds.Height, $"{c.Name} is outside the frame");
+        Assert.Equal(HorizontalAlignment.Right, def.HorizontalAlignment);
+        Assert.True(System.Math.Abs((P(def).X + def.Bounds.Width) - (P(box).X + box.Bounds.Width)) <= 1, "Default does not end where the box ends");
+        w.Close();
+    }
+
+    [AvaloniaFact]
+    public void Elsewhere_the_card_has_no_frame()
+    {
+        using var mac = UiPlatform.PretendMac();
+        var row = new PenSwitchRowViewModel(PenSwitchKind.PenButton, 1, null, true,
+            (_, _, _) => Task.CompletedTask, _ => Task.CompletedTask);
+        var card = new PenSwitchCard { DataContext = row };
+        var w = new Window { Content = card, Width = 420, Height = 700 }; w.Show(); Dispatcher.UIThread.RunJobs();
+        Assert.False(card.FindControl<Border>("ActionPanel")!.Classes.Contains("actionPanel"));
+        Assert.Equal(HorizontalAlignment.Left, card.FindControl<Button>("BtnDefault")!.HorizontalAlignment);
+        w.Close();
+    }
+}
+
+/// <summary>V35 #342c: OFF fits its small screen on one line in every language (OpenGrok's words, 17 Dec 2026).</summary>
+[Collection(nameof(LanguageSwitchCollection))]
+public class PenCardScreenOffFitsTests
+{
+    [AvaloniaFact]
+    public void OFF_fits_on_one_line_in_every_language()
+    {
+        using var mac = UiPlatform.PretendMac();
+        try
+        {
+            foreach (var lang in Localizer.Languages.Select(l => l.Code).Where(c => c != Localizer.SystemCode))
+            {
+                Localizer.SetPreference(lang);
+                var row = new PenSwitchRowViewModel(PenSwitchKind.PenButton, 1, null, true, (_, _, _) => Task.CompletedTask, _ => Task.CompletedTask);
+                row.ChooseDoublePressAsync = _ => Task.CompletedTask; row.ChooseLongPressAsync = _ => Task.CompletedTask;
+                row.ShowPresses(AuxBinding.Unbound, false, AuxBinding.Unbound, false); row.RefreshDoublePress();
+                var card = new PenSwitchCard { DataContext = row, Shout = true };
+                var w = new Window { Content = card, Width = 420, Height = 700 }; w.Show();
+                for (int i = 0; i < 3; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+                var t = card.FindControl<TextBlock>("LongPressScreenText")!;
+                Assert.Equal(PenSwitchRowViewModel.ScreenOffText, t.Text);
+                var lines = t.TextLayout.TextLines.Count;
+                Assert.True(lines == 1 && !t.TextLayout.TextLines[0].HasCollapsed, $"{lang}: '{t.Text}' does not fit one line");
+                w.Close();
+            }
+        }
+        finally { Localizer.SetPreference("en"); }
+    }
+}

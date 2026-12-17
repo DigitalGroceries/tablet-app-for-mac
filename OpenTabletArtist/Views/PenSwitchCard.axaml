@@ -70,6 +70,45 @@
             <Setter Property="FontSize" Value="16" />
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <!-- V35 #342c (Digital Groceries' second mockup, 17 Dec 2026, an approximation: built in the app's own sizes): a small green
+             screen right of each switch and its button, showing the chosen action, or OFF. The same sunken box and wide lettering as
+             the action box; at most two lines. -->
+        <Style Selector="Border.penValueBox.screen">
+            <Setter Property="Width" Value="112" />
+            <Setter Property="MinHeight" Value="72" />
+            <Setter Property="Padding" Value="6,4" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Border.penValueBox.screen LayoutTransformControl">
+            <Setter Property="LayoutTransform" Value="scale(1.2,1)" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="TextBlock.penValue.screen">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="13" />
+            <!-- the box's 100 of room divided by the 1.2 -->
+            <Setter Property="Width" Value="83" />
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="MaxLines" Value="2" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+        <!-- V35 #342c: the action box with its Change… and Default buttons in one frame cut into the page (sunken), a little wider than
+             the card so the box keeps its place; Default at the frame's right edge. -->
+        <Style Selector="Button#BtnDefault">
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+        <Style Selector="v|PenSwitchCard[Shout=True] Button#BtnDefault">
+            <Setter Property="HorizontalAlignment" Value="Right" />
+        </Style>
+        <Style Selector="Border.actionPanel">
+            <Setter Property="Background" Value="{DynamicResource SunkenPanelBrush}" />
+            <Setter Property="BoxShadow" Value="{DynamicResource SunkenPanelShadow}" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="10" />
+            <Setter Property="Margin" Value="-10,0" />
         </Style>
         <Style Selector="TextBlock.switchEnd">
             <Setter Property="FontSize" Value="15" />
@@ -114,63 +153,87 @@
              the button that chooses what it does. -->
         <StackPanel x:Name="LongPressPart" Spacing="4" Margin="0,0,0,10" IsVisible="{Binding ShowLongPress}">
             <TextBlock x:Name="LongPressHeadingText" Classes="pressHeading" Text="{Binding LongPressHeading}" />
-            <StackPanel Orientation="Horizontal" Spacing="6">
-                <TextBlock Classes="switchEnd" Text="{Binding SwitchOffText}" />
-                <ToggleSwitch x:Name="LongPressSwitch" IsChecked="{Binding LongPressOn, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0"
-                              VerticalAlignment="Center" AutomationProperties.Name="{Binding LongPressHeading}" />
-                <TextBlock Classes="switchEnd" Text="{Binding SwitchOnText}" />
-            </StackPanel>
-            <Button x:Name="BtnLongPress" Classes="penAction" Content="{Binding LongPressButtonText}" Margin="0,4,0,0"
-                    Command="{Binding ChooseLongPressCommand}" HorizontalAlignment="Left" ToolTip.Tip="{Binding LongPressLabel}" />
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Classes="switchEnd" Text="{Binding SwitchOffText}" />
+                        <ToggleSwitch x:Name="LongPressSwitch" IsChecked="{Binding LongPressOn, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0"
+                                      VerticalAlignment="Center" AutomationProperties.Name="{Binding LongPressHeading}" />
+                        <TextBlock Classes="switchEnd" Text="{Binding SwitchOnText}" />
+                    </StackPanel>
+                    <Button x:Name="BtnLongPress" Classes="penAction" Content="{Binding LongPressButtonText}" Margin="0,4,0,0"
+                            Command="{Binding ChooseLongPressCommand}" HorizontalAlignment="Left" ToolTip.Tip="{Binding LongPressLabel}" />
+                </StackPanel>
+                <Border x:Name="LongPressScreenBox" Grid.Column="1" Classes="penValueBox screen">
+                    <LayoutTransformControl>
+                        <TextBlock x:Name="LongPressScreenText" Classes="penValue screen" Text="{Binding LongPressScreen}" />
+                    </LayoutTransformControl>
+                </Border>
+            </Grid>
         </StackPanel>
+        <!-- V35 #342c: on the Pen page, the action box and its buttons sit in one sunken frame (no frame elsewhere). -->
+        <Border x:Name="ActionPanel" Classes.actionPanel="{Binding #CardRoot.Shout}">
+        <StackPanel Spacing="12">
         <!-- Heading, with the current action on the same line for side buttons ("BUTTON 2:  Right click"). -->
-        <!-- R14 (the user's mock-up): the button's current action in a dark value box. The heading column has a fixed
-             width so every card's box starts at the same x; the boxes are one width (the two buttons below). -->
-        <StackPanel Orientation="Horizontal" Spacing="10">
-            <TextBlock Classes="penHeading" Text="{Binding SectionLabel}" MinWidth="84"
-                       IsVisible="{Binding !#CardRoot.Shout}" />
-            <!-- V29 #180 (Digital Groceries' mockup 21 Nov: "BUTTON 2", "BUTTON 1"; ~12:14 "These are all caps because they need to catch the
-                 user attention first"): the Pen page's cards show the heading in capitals, heavier. -->
-            <!-- V35 #342b (the mockup): the Pen page shows one card for the button chosen on the pen picture, with no BUTTON heading. -->
-            <TextBlock x:Name="ShoutHeading" Classes="penHeading shout" MinWidth="84"
-                       Text="{Binding SectionLabel, Converter={x:Static conv:UpperCaseConverter.Instance}}"
-                       IsVisible="False" />
-            <Border x:Name="ValueBox" Classes="penValueBox" Classes.wide="{Binding #CardRoot.Shout}" IsVisible="{Binding ShowChooseAction}">
-                <LayoutTransformControl x:Name="ValueStretch" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Panel>
-                    <TextBlock x:Name="ValueText" Classes="penValue" Classes.wide="{Binding #CardRoot.Shout}" Text="{Binding CurrentPlainLabel}" HorizontalAlignment="Center"
-                               IsVisible="{Binding !#CardRoot.Shout}" />
-                    <!-- V35 #342b: the Pen page's box (CardLabel: "Radial menu:" and every slice, two lines, "…") -->
-                    <TextBlock x:Name="CardValueText" Classes="penValue wide" Text="{Binding CardLabel}" IsVisible="{Binding #CardRoot.Shout}" />
-                    </Panel>
-                </LayoutTransformControl>
-            </Border>
-            <!-- V29 #177 (Digital Groceries 20 Nov ~20:18: "It would read better if the text is on one line and not two ... 'Pen Tip Default
-                 Setting'"): the default status sits on the heading's line, as plain text (no tick, Digital Groceries ~20:08). -->
-            <TextBlock x:Name="LblDefaultSetting" Classes="working" Text="Default setting" IsVisible="{Binding IsRecommended}"
-                       AutomationProperties.Name="Default setting"
-                       ToolTip.Tip="This input uses its default action. This is not a hardware test." />
-        </StackPanel>
+            <!-- R14 (the user's mock-up): the button's current action in a dark value box. The heading column has a fixed
+                 width so every card's box starts at the same x; the boxes are one width (the two buttons below). -->
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Classes="penHeading" Text="{Binding SectionLabel}" MinWidth="84"
+                           IsVisible="{Binding !#CardRoot.Shout}" />
+                <!-- V29 #180 (Digital Groceries' mockup 21 Nov: "BUTTON 2", "BUTTON 1"; ~12:14 "These are all caps because they need to catch the
+                     user attention first"): the Pen page's cards show the heading in capitals, heavier. -->
+                <!-- V35 #342b (the mockup): the Pen page shows one card for the button chosen on the pen picture, with no BUTTON heading. -->
+                <TextBlock x:Name="ShoutHeading" Classes="penHeading shout" MinWidth="84"
+                           Text="{Binding SectionLabel, Converter={x:Static conv:UpperCaseConverter.Instance}}"
+                           IsVisible="False" />
+                <Border x:Name="ValueBox" Classes="penValueBox" Classes.wide="{Binding #CardRoot.Shout}" IsVisible="{Binding ShowChooseAction}">
+                    <LayoutTransformControl x:Name="ValueStretch" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Panel>
+                        <TextBlock x:Name="ValueText" Classes="penValue" Classes.wide="{Binding #CardRoot.Shout}" Text="{Binding CurrentPlainLabel}" HorizontalAlignment="Center"
+                                   IsVisible="{Binding !#CardRoot.Shout}" />
+                        <!-- V35 #342b: the Pen page's box (CardLabel: "Radial menu:" and every slice, two lines, "…") -->
+                        <TextBlock x:Name="CardValueText" Classes="penValue wide" Text="{Binding CardLabel}" IsVisible="{Binding #CardRoot.Shout}" />
+                        </Panel>
+                    </LayoutTransformControl>
+                </Border>
+                <!-- V29 #177 (Digital Groceries 20 Nov ~20:18: "It would read better if the text is on one line and not two ... 'Pen Tip Default
+                     Setting'"): the default status sits on the heading's line, as plain text (no tick, Digital Groceries ~20:08). -->
+                <TextBlock x:Name="LblDefaultSetting" Classes="working" Text="Default setting" IsVisible="{Binding IsRecommended}"
+                           AutomationProperties.Name="Default setting"
+                           ToolTip.Tip="This input uses its default action. This is not a hardware test." />
+            </StackPanel>
 
-        <StackPanel Orientation="Horizontal" Spacing="12" IsVisible="{Binding ShowChooseAction}">
-            <Button x:Name="BtnChange" Classes="penAction" Content="Change…" Command="{Binding ChooseActionCommand}"
-                    ToolTip.Tip="Choose what this button or the eraser does" />
-            <Button x:Name="BtnDefault" Classes="penAction" Content="Default" Command="{Binding SetAutoCommand}"
-                    IsVisible="{Binding ShowUseAdaptive}"
-                    ToolTip.Tip="Put this button back to its normal behaviour" />
+            <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding ShowChooseAction}">
+                <Button x:Name="BtnChange" Classes="penAction" Content="Change…" Command="{Binding ChooseActionCommand}"
+                        ToolTip.Tip="Choose what this button or the eraser does" />
+                <!-- V35 #342c: on the Pen page Default sits at the frame's right edge -->
+                <Button x:Name="BtnDefault" Grid.Column="1" Classes="penAction" Content="Default" Command="{Binding SetAutoCommand}"
+                        IsVisible="{Binding ShowUseAdaptive}" Margin="12,0,0,0"
+                            ToolTip.Tip="Put this button back to its normal behaviour" />
+            </Grid>
         </StackPanel>
+        </Border>
 
         <!-- V35 #342 (jhalmos) / #342b (the mockup): the double press, its switch and the button that chooses what it does. -->
         <StackPanel x:Name="DoublePressRow" Spacing="4" Margin="0,10,0,0" IsVisible="{Binding ShowDoublePress}">
             <TextBlock x:Name="DoublePressText" Classes="pressHeading" Text="{Binding DoublePressHeading}" />
-            <StackPanel Orientation="Horizontal" Spacing="6">
-                <TextBlock Classes="switchEnd" Text="{Binding SwitchOffText}" />
-                <ToggleSwitch x:Name="DoublePressSwitch" IsChecked="{Binding DoublePressOn, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0"
-                              VerticalAlignment="Center" AutomationProperties.Name="{Binding DoublePressHeading}" />
-                <TextBlock Classes="switchEnd" Text="{Binding SwitchOnText}" />
-            </StackPanel>
-            <Button x:Name="BtnDoublePress" Classes="penAction" Content="{Binding DoublePressButtonText}" Margin="0,4,0,0"
-                    Command="{Binding ChooseDoublePressCommand}" HorizontalAlignment="Left" ToolTip.Tip="{Binding DoublePressLabel}" />
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Classes="switchEnd" Text="{Binding SwitchOffText}" />
+                        <ToggleSwitch x:Name="DoublePressSwitch" IsChecked="{Binding DoublePressOn, Mode=TwoWay}" OnContent="" OffContent="" MinWidth="0"
+                                      VerticalAlignment="Center" AutomationProperties.Name="{Binding DoublePressHeading}" />
+                        <TextBlock Classes="switchEnd" Text="{Binding SwitchOnText}" />
+                    </StackPanel>
+                    <Button x:Name="BtnDoublePress" Classes="penAction" Content="{Binding DoublePressButtonText}" Margin="0,4,0,0"
+                            Command="{Binding ChooseDoublePressCommand}" HorizontalAlignment="Left" ToolTip.Tip="{Binding DoublePressLabel}" />
+                </StackPanel>
+                <Border x:Name="DoublePressScreenBox" Grid.Column="1" Classes="penValueBox screen">
+                    <LayoutTransformControl>
+                        <TextBlock x:Name="DoublePressScreenText" Classes="penValue screen" Text="{Binding DoublePressScreen}" />
+                    </LayoutTransformControl>
+                </Border>
+            </Grid>
         </StackPanel>
 
         <StackPanel Spacing="8" IsVisible="{Binding IsNotRecommended}">

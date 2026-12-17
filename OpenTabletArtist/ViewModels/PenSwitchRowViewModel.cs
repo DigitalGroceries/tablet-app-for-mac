@@ -46,6 +46,10 @@ public partial class PenSwitchRowViewModel : ObservableObject
             OnPropertyChanged(nameof(SectionLabel));
             RefreshFromStore(_store, CanEdit);
             OnPropertyChanged(nameof(ModifiedLabel));
+            foreach (var n in new[] { nameof(LongPressHeading), nameof(DoublePressHeading), nameof(LongPressButtonText), nameof(DoublePressButtonText),
+                         nameof(SwitchOffText), nameof(SwitchOnText), nameof(LongPressLabel), nameof(DoublePressLabel),
+                         nameof(LongPressScreen), nameof(DoublePressScreen) })
+                OnPropertyChanged(n);
         };
     }
 
@@ -171,9 +175,9 @@ public partial class PenSwitchRowViewModel : ObservableObject
     public bool ShowDoublePress => _kind == PenSwitchKind.PenButton && ChooseDoublePressAsync != null && ShowChooseAction
         && PenDoublePress.Offered(_store);
 
-    public string LongPressHeading => Localizer.Te("tablet.pen.long_press_heading", "Long press button");
+    public string LongPressHeading => Localizer.Te("tablet.pen.long_press_heading", "Long press Pen button");
     public string LongPressButtonText => Localizer.Te("tablet.pen.long_press_button", "Long press…");
-    public string DoublePressHeading => Localizer.Te("tablet.pen.double_press_heading", "Double press button");
+    public string DoublePressHeading => Localizer.Te("tablet.pen.double_press_heading", "Double press Pen button");
     public string DoublePressButtonText => Localizer.Te("tablet.pen.double_press_button", "Double press…");
     public string SwitchOffText => Localizer.Te("tablet.switch.off", "Off");
     public string SwitchOnText => Localizer.Te("tablet.switch.on", "On");
@@ -183,17 +187,25 @@ public partial class PenSwitchRowViewModel : ObservableObject
     public string DoublePressLabel => Localizer.Te("tablet.pen.double_press", "Double press: {0}").Replace("{0}",
         DoublePress.IsBound ? AuxKeyBinding.Describe(DoublePress) : Localizer.Te("tablet.pen.double_press_off", "Off"), StringComparison.Ordinal);
 
-    partial void OnLongPressChanged(AuxBinding value) => OnPropertyChanged(nameof(LongPressLabel));
-    partial void OnDoublePressChanged(AuxBinding value) => OnPropertyChanged(nameof(DoublePressLabel));
+    /// <summary>V35 #342c (Digital Groceries' second mockup, 17 Dec 2026; "Yes the screens should show the current chosen action"; "When a
+    /// switch is Off, the screen shows 'OFF'"): the small green screen beside each switch.</summary>
+    public string LongPressScreen => LongPressOn && LongPress.IsBound ? AuxKeyBinding.Describe(LongPress) : ScreenOffText;
+    public string DoublePressScreen => DoublePressOn && DoublePress.IsBound ? AuxKeyBinding.Describe(DoublePress) : ScreenOffText;
+    public static string ScreenOffText => Localizer.Te("tablet.pen.screen_off", "OFF");
+
+    partial void OnLongPressChanged(AuxBinding value) { OnPropertyChanged(nameof(LongPressLabel)); OnPropertyChanged(nameof(LongPressScreen)); }
+    partial void OnDoublePressChanged(AuxBinding value) { OnPropertyChanged(nameof(DoublePressLabel)); OnPropertyChanged(nameof(DoublePressScreen)); }
 
     partial void OnLongPressOnChanged(bool value)
     {
+        OnPropertyChanged(nameof(LongPressScreen));
         if (_switchQuiet || SetLongPressOnAsync == null) return;
         _ = SetLongPressOnAsync(this, value);
     }
 
     partial void OnDoublePressOnChanged(bool value)
     {
+        OnPropertyChanged(nameof(DoublePressScreen));
         if (_switchQuiet || SetDoublePressOnAsync == null) return;
         _ = SetDoublePressOnAsync(this, value);
     }
