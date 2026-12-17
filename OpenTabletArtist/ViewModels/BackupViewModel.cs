@@ -117,15 +117,7 @@ public partial class BackupViewModel : ObservableObject
         var file = Path.GetFileName(path);
         var safety = await ApplyPendingAsync();
         if (safety == null) return;                   // cancelled or failed; already said
-        var backup = Path.GetFileName(safety);
-        try { AppSettings.Set(LastImportKey, Newtonsoft.Json.JsonConvert.SerializeObject(new[] { file, backup })); }
-        catch (Exception ex) { AppLog.Warn("Couldn't keep the import note.", ex); }
-        ReopenTablet.Note(chosen);   // build 12 / V34 #316: the app comes back on the tablet that was chosen when the import began
-        var restarting = RestartOverride != null ? RestartOverride() : AppRelaunch.Request();
-        Say((restarting
-                ? Localizer.Te("backup.import.done_restart", "Settings from {file} are in use. The app restarts now to finish. Your previous settings were backed up first ({backup}).")
-                : Localizer.Te("backup.import.done_reopen", "Settings from {file} are in use. Quit and reopen the app to finish. Your previous settings were backed up first ({backup})."))
-            .Replace("{file}", file).Replace("{backup}", backup));
+        FinishImport(file, safety, chosen);
     }
 
     /// <summary>After the restart: say once which file was imported and where the previous settings are.</summary>
@@ -222,6 +214,7 @@ public partial class BackupViewModel : ObservableObject
             var b = SettingsBundle.Read(path);
             var p = SettingsBundle.Preview(b);
             _pending = b;
+            _pendingPath = path;   // V35 #352
             PreviewTitle = Localizer.Te("backup.preview.title", "{file} — made by version {version} on {date}")
                 .Replace("{file}", Path.GetFileName(path))
                 .Replace("{version}", p.SourceVersion)
@@ -278,8 +271,35 @@ public partial class BackupViewModel : ObservableObject
         _ => L("backup.area.pref", "App setting"),
     };
 
+    private string? _pendingPath;
+
+    /// <summary>"Apply these settings" under a preview (an automatic backup or a dropped file). V35 #352 (Digital Groceries 17 Dec 08:47-08:55:
+    /// after applying an automatic backup the app did not restart, so the Application row kept the old list until he quit and reopened
+    /// it; "That restart should have been automatic"): it finishes the same way as Import…: back on the same tablet, and the app
+    /// restarts itself.</summary>
     [RelayCommand]
-    private async Task ApplyImport() => await ApplyPendingAsync();
+    private async Task ApplyImport()
+    {
+        var chosen = ChosenTablet?.Invoke() ?? _tabletName();
+        var file = Path.GetFileName(_pendingPath ?? "");
+        var safety = await ApplyPendingAsync();
+        if (safety == null) return;
+        FinishImport(file, safety, chosen);
+    }
+
+    private void FinishImport(string file, string safety, string? chosen)
+    {
+        var backup = Path.GetFileName(safety);
+        try { AppSettings.Set(LastImportKey, Newtonsoft.Json.JsonConvert.SerializeObject(new[] { file, backup })); }
+        catch (Exception ex) { AppLog.Warn("Couldn't keep the import note.", ex); }
+        ReopenTablet.Note(chosen);   // build 12 / V34 #316: the app comes back on the tablet that was chosen when the import began
+        var restarting = RestartOverride != null ? RestartOverride() : AppRelaunch.Request();
+        AppLog.Info($"Import of {file} finished; the app {(restarting ? "restarts now" : "asks to be reopened")} (#352).");
+        Say((restarting
+                ? Localizer.Te("backup.import.done_restart", "Settings from {file} are in use. The app restarts now to finish. Your previous settings were backed up first ({backup}).")
+                : Localizer.Te("backup.import.done_reopen", "Settings from {file} are in use. Quit and reopen the app to finish. Your previous settings were backed up first ({backup})."))
+            .Replace("{file}", file).Replace("{backup}", backup));
+    }
 
     /// <summary>Apply the file waiting in <see cref="Pending"/>. Returns the safety backup's path, or null when nothing was imported.</summary>
     private async Task<string?> ApplyPendingAsync()

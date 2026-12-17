@@ -183,6 +183,27 @@ public class ActionConfirmationTests
         Assert.Equal(["confirm.settings_imported"], shown);
     }
 
+    /// <summary>V35 #352 (Digital Groceries 17 Dec 08:47-08:55, applying an automatic backup: "That restart should have been automatic"): Apply
+    /// under a preview restarts the app, as Import… does; a cancelled or failed apply does not.</summary>
+    [Fact]
+    public async Task ApplyImport_RestartsTheApp_OnlyWhenTheSettingsWereWritten()
+    {
+        int restarts = 0;
+        var cancelled = new BackupViewModel(null, reloadDriver: () => Task.CompletedTask, resolveUnsaved: () => Task.FromResult(false))
+        { ApplyOverride = _ => "x", Pending = new SettingsBundle.Bundle(), RestartOverride = () => { restarts++; return true; } };
+        await cancelled.ApplyImportCommand.ExecuteAsync(null);
+        var failing = new BackupViewModel(null, reloadDriver: () => Task.CompletedTask, resolveUnsaved: () => Task.FromResult(true))
+        { ApplyOverride = _ => throw new IOException("disk full"), Pending = new SettingsBundle.Bundle(), RestartOverride = () => { restarts++; return true; } };
+        await failing.ApplyImportCommand.ExecuteAsync(null);
+        Assert.Equal(0, restarts);
+
+        var ok = new BackupViewModel(null, reloadDriver: () => Task.CompletedTask, resolveUnsaved: () => Task.FromResult(true))
+        { ApplyOverride = _ => "/tmp/safety.zip", Pending = new SettingsBundle.Bundle(), RestartOverride = () => { restarts++; return true; } };
+        await ok.ApplyImportCommand.ExecuteAsync(null);
+        Assert.Equal(1, restarts);
+        Assert.Contains("restarts now", ok.Status);
+    }
+
     [Fact]
     public void ExportTo_ConfirmsWhenTheFileIsWritten_NotWhenItCannotBe()
     {
