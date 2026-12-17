@@ -43,7 +43,8 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Keyboard
             { "NextSong", 17 },
             { "PreviousSong", 18 },
             // Digital Groceries 17 Dec 2026 ("Stop = Pause"): a Mac keyboard has no Stop key (no NX_KEYTYPE for it, and none for a
-            // plain pause), so Stop sends the Mac's Play/Pause key (F8): it pauses what is playing.
+            // plain pause), so an older binding to Stop sends the Mac's Play/Pause key (F8). The app no longer offers Stop on the Mac
+            // ("No duplicates"), since Play/Pause is already there.
             { "StopSong", 16 },
         };
 
