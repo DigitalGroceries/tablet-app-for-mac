@@ -14,6 +14,9 @@ namespace OpenTabletDriver.Desktop.Interop.Input
     {
         public const float Inset = 1f / 64f;
 
+        /// <summary>#338: how long a pen that stopped on an outer edge keeps reporting a push (long enough for the Dock to show).</summary>
+        public const int PushMs = 1500;
+
         public readonly record struct Rect(Vector2 Position, Vector2 Size);
 
         /// <summary>Clamps <paramref name="pos"/> into the display that contains it (or the nearest one),

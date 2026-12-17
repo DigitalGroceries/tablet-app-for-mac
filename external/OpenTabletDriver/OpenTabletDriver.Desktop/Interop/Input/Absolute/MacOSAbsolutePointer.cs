@@ -14,6 +14,7 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Absolute
         private Vector2 _offset;
         private Vector2? _lastPos;
         private Vector2? _delta;
+        private long? _edgeSince;   // #338: when the pen stopped on an outer edge
 
         public MacOSAbsolutePointer()
         {
@@ -40,8 +41,20 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Absolute
             // Version 25 (OTD #4726): keep the pointer 1/64 px inside the display so the Dock and hot corners trigger.
             var newPos = MacOSScreenEdge.Clamp(pos - _offset, _displays, _virtualScreen);
             _delta = newPos - _lastPos;
-            // Version 35 (#338): at an outer edge, report a push outwards, as a mouse does, so the hidden Dock shows.
-            if (_delta is { } d) _delta = MacOSScreenEdge.EdgePush(newPos, d, _displays);
+            // Version 35 (#338): at an outer edge, report a push outwards, as a mouse does, so the hidden Dock shows. Only for the
+            // first PushMs after the pen stops there (OpenGrok's review: a pen parked on the edge, or in a hot corner, must not push
+            // for ever: apps that add up deltas would see a steady drift).
+            if (_delta is { } d)
+            {
+                var pushed = MacOSScreenEdge.EdgePush(newPos, d, _displays);
+                if (pushed != d)
+                {
+                    long now = System.Environment.TickCount64;
+                    _edgeSince ??= now;
+                    if (now - _edgeSince.Value <= MacOSScreenEdge.PushMs) _delta = pushed;
+                }
+                else _edgeSince = null;
+            }
             _lastPos = newPos;
 
             QueuePendingPosition(newPos.X, newPos.Y);
@@ -73,6 +86,7 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Absolute
         {
             _lastPos = null;
             _delta = null;
+            _edgeSince = null;
         }
     }
 }

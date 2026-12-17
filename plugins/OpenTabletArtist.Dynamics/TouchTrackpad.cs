@@ -308,6 +308,22 @@ public class TouchToggleBinding : IStateBinding
 
 public static class TouchTrackpadMath
 {
+    /// <summary>V35 #338 (OpenGrok's review): a touch move that would leave every screen goes to the last pixel of the screen it
+    /// started on (1/64 px inside its far edge: macOS's own range), not past it, so the Dock and hot corners see the edge. A point on
+    /// any screen is left as it is, so the pointer still crosses between screens.</summary>
+    public static (double X, double Y) KeepOnScreen((double X, double Y) from, (double X, double Y) to,
+        System.Collections.Generic.IReadOnlyList<(double X, double Y, double W, double H)> screens)
+    {
+        static bool In((double X, double Y) p, (double X, double Y, double W, double H) r) =>
+            p.X >= r.X && p.X < r.X + r.W && p.Y >= r.Y && p.Y < r.Y + r.H;
+        if (screens.Count == 0) return to;
+        foreach (var r in screens) if (In(to, r)) return to;
+        var home = screens[0];
+        foreach (var r in screens) if (In(from, r)) { home = r; break; }
+        const double inset = 1.0 / 64;
+        return (Math.Clamp(to.X, home.X, home.X + home.W - inset), Math.Clamp(to.Y, home.Y, home.Y + home.H - inset));
+    }
+
     public const float PixelsPerMm = 8f;
     public const float ScrollPixelsPerMm = 6f;
     public static readonly TimeSpan PenGuard = TimeSpan.FromMilliseconds(500);
@@ -419,7 +435,8 @@ internal static class MacPointer
         if (probe == IntPtr.Zero) return;
         CGPoint at;
         try { at = CGEventGetLocation(probe); } finally { CFRelease(probe); }
-        at.X += dx; at.Y += dy;
+        var from = (at.X, at.Y);
+        (at.X, at.Y) = TouchTrackpadMath.KeepOnScreen(from, (at.X + dx, at.Y + dy), MacScreens.All());   // #338
         // While the button is held (a touch drag) the move must be a drag, or apps see a move with no button.
         var e = CGEventCreateMouseEvent(IntPtr.Zero, dragging ? LeftDragged : MouseMoved, at, 0);
         if (e == IntPtr.Zero) return;
