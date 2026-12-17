@@ -35,6 +35,19 @@ public static class InWindowSheet
 
     static Panel? Host(MainWindow? mw) => mw?.FindControl<Panel>(HostName);
 
+    /// <summary>V35 #353 (test build 2, Digital Groceries 17 Dec 2026: "no matter how big the app window size is it always stays half
+    /// hidden"): a fixed-height dialog that implements this grows, as a sheet, to show all of its scrolled content when the app
+    /// window has room, and is given room again when the window is resized. It never shrinks below its own Height while open.</summary>
+    public interface IGrowToFit { }
+
+    /// <summary>The height a growing sheet wants: its height now plus what its visible scrolled parts still hide, within the
+    /// room the window gives (<paramref name="room"/>), never less than <paramref name="least"/> (also capped by the room).</summary>
+    internal static double GrowHeight(double now, IEnumerable<(double Extent, double Viewport)> scrolled, double least, double room)
+    {
+        var hidden = scrolled.Sum(s => Math.Max(0, s.Extent - s.Viewport));
+        return Math.Min(room, Math.Max(least, now + hidden));
+    }
+
     /// <summary>True when a sheet is open in the main window.</summary>
     public static bool IsOpen => _stack.Count > 0;
 
@@ -178,6 +191,22 @@ public static class InWindowSheet
         if (!double.IsNaN(dialog.Width)) sheet.Width = dialog.Width;
         else if (dialog.MinWidth > 0) sheet.MinWidth = dialog.MinWidth;
         if (fixedHeight) sheet.Height = Math.Min(dialog.Height, hostH);
+        if (fixedHeight && dialog is IGrowToFit)
+        {
+            double least = dialog.Height;
+            void Grow(object? _, EventArgs __)
+            {
+                var room = Math.Max(300, (mw.Bounds.Height > 0 ? mw.Bounds.Height : 720) - 48);
+                var scrolled = sheet.GetVisualDescendants().OfType<ScrollViewer>().Where(v => v.IsEffectivelyVisible)
+                    .Select(v => (v.Extent.Height, v.Viewport.Height));
+                var want = GrowHeight(sheet.Bounds.Height > 0 ? sheet.Bounds.Height : sheet.Height, scrolled, least, room);
+                least = Math.Max(least, Math.Min(want, room));   // never shrinks back while open (a tab change)
+                sheet.MaxHeight = room;
+                if (Math.Abs(want - sheet.Height) > 1) sheet.Height = want;
+            }
+            sheet.LayoutUpdated += Grow;
+            dialog.Closed += (_, _) => sheet.LayoutUpdated -= Grow;
+        }
 
         // Carry the window's own resources, styles and key bindings over to the sheet.
         foreach (var kv in dialog.Resources.ToList()) sheet.Resources[kv.Key] = kv.Value;

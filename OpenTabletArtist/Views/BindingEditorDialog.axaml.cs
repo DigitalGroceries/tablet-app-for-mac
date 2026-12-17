@@ -13,7 +13,7 @@ namespace OpenTabletArtist.Views;
 /// Scroll). Returns the chosen binding on Save, <see cref="AuxBinding.Unbound"/> on Clear, or null on
 /// Cancel. Opened via <see cref="ShowAsync"/>.
 /// </summary>
-public partial class BindingEditorDialog : Window
+public partial class BindingEditorDialog : Window, OpenTabletArtist.Helpers.InWindowSheet.IGrowToFit
 {
     private readonly TaskCompletionSource<AuxBinding?> _resultTcs = new();
 
