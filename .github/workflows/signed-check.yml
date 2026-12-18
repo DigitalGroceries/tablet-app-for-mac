@@ -20,6 +20,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      # 18 Dec 2026 (Team/OpenClaude/MAC-RUNNER-SAFETY-2026-12-18.md): no job on the team's Mac may be startable by an
+      # outside event (issues, comments, discussions, pull_request_target, fork pull requests).
+      - name: Self-hosted fence
+        run: python3 .github/scripts/self-hosted-fence.py .github/workflows
       - name: Check author and message of the new commits
         env:
           BEFORE: ${{ github.event.before }}
