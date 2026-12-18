@@ -66,7 +66,7 @@ public class V29List1Tests
             foreach (var c in new[] { eraser, tip })
             {
                 Assert.Equal(0, Alpha(c.Background), 3);                       // hollow: nothing hides the pen inside
-                Assert.False(c.IsHitTestVisible);
+                Assert.True(c.IsHitTestVisible);                                   // Digital Groceries 18 Dec: a click on the inside is taken
             }
             // Tip Feel selected (the default): the Tip circle is the more opaque one, and both stay see-through
             Assert.False(vm.EraserSettingsShown);
@@ -83,6 +83,25 @@ public class V29List1Tests
             vm.EraserPressed = true; vm.TipPressed = true; Settle(w);
             Assert.Equal(before, (Alpha(eraser.BorderBrush), Alpha(tip.BorderBrush), Alpha(eraser.Background), Alpha(tip.Background)));
             Assert.DoesNotContain("pressed", eraser.Classes); Assert.DoesNotContain("pressed", tip.Classes);
+        }
+        finally { w.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void CircleClick_DoesTheSameAsTheFeelButton()
+    {
+        var (vm, view, w) = Open();
+        try
+        {
+            Assert.False(vm.EraserSettingsShown);
+            view.ShowPenEndFromCircle(eraser: true);
+            Settle(w);
+            Assert.True(vm.EraserSettingsShown);
+            Assert.True(Find<RadioButton>(view, "EraserFeelChip").IsChecked);
+            view.ShowPenEndFromCircle(eraser: false);
+            Settle(w);
+            Assert.False(vm.EraserSettingsShown);
+            Assert.True(Find<RadioButton>(view, "TipFeelChip").IsChecked);
         }
         finally { w.Close(); }
     }

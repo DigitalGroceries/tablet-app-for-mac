@@ -102,6 +102,8 @@ One row per change, newest at the bottom, times in UTC:
 
 | 2026-12-18 20:16 | OpenGrok | claude/v35 | The 50 Dial, Touch Strip, import and key-menu lines that were still English now have their own text in all 12 languages. A test fails if one is English again. A second reader has not checked them yet. | V35 #344 |
 
+| 2026-12-18 21:00 | OpenGrok | claude/v35 | Clicking the inside of the Eraser circle does the same as Eraser Feel, and the Tip circle does the same as Tip Feel. The circles look the same. | Digital Groceries 18 Dec |
+
 > **END - TWO COPIES - UPDATE BOTH.** Add new rows ABOVE this note, then put the same row in the other copy:
 > 1. In the app's code: `TABLET-APP-CHANGES.md` at the top of the GitHub repo DigitalGroceries/tablet-app-for-mac (the working branch).
 > 2. In the team folder: `/Volumes/4TB T7/AI/Team/MDs/TABLET-APP-CHANGES.md`.

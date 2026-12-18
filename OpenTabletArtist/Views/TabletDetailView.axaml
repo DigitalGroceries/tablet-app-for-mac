@@ -107,7 +107,6 @@
             <Setter Property="Width" Value="76" /><Setter Property="Height" Value="76" /><Setter Property="CornerRadius" Value="38" />
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderBrush" Value="{DynamicResource PenEndCircleBrush}" /><Setter Property="BorderThickness" Value="3" />
-            <Setter Property="IsHitTestVisible" Value="False" />
         </Style>
         <Style Selector="Border.penEndLabel.selected">
             <Setter Property="BorderBrush" Value="{DynamicResource PenEndCircleSelectedBrush}" />
@@ -2084,11 +2083,13 @@
                         <Panel x:Name="PenDiagramColumn" Width="80" Height="460" HorizontalAlignment="Center" VerticalAlignment="Top">
                             <views:PenDiagram x:Name="PenDrawing" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,55,0,0" />
                             <Border x:Name="EraserEndLabel" Classes="penEndLabel" Classes.selected="{Binding EraserSettingsShown}"
-                                    HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,0,0,0" AutomationProperties.Name="Eraser">
+                                    HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,0,0,0" AutomationProperties.Name="Eraser"
+                                    PointerPressed="OnEraserCirclePressed">
                                 <Viewbox><TextBlock Text="{Binding EraserLabel}" /></Viewbox>
                             </Border>
                             <Border x:Name="TipEndLabel" Classes="penEndLabel" Classes.selected="{Binding TipSettingsShown}"
-                                    HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,384,0,0" AutomationProperties.Name="Tip">
+                                    HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,384,0,0" AutomationProperties.Name="Tip"
+                                    PointerPressed="OnTipCirclePressed">
                                 <Viewbox><TextBlock Text="{Binding TipLabel}" /></Viewbox>
                             </Border>
                         </Panel>

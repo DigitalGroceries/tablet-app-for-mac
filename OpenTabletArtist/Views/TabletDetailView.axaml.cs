@@ -81,6 +81,7 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         ApplyLanguage();
         HookRadialSliders();
         HookAppDrag();   // V33 #296
+        // Digital Groceries 18 Dec: the inside of the Eraser and Tip circles does the same as Eraser Feel and Tip Feel. No new drawing.
         AppRowAddItem.Header = AppProfileTile.AddMenuLabel;   // V33 #298
         // Digital Groceries 9 Nov: About ExpressKeys beside the key list when there is room, under it when there is not.
         ExpressKeysPage.SizeChanged += (_, e) => LayoutExpressKeysPage(e.NewSize.Width);
@@ -93,6 +94,26 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         PenPageOuter.LayoutUpdated += (_, _) => LayoutPenPage();
         Localizer.LanguageChanged += ApplyLanguage;
         DetachedFromLogicalTree += (_, _) => Localizer.LanguageChanged -= ApplyLanguage;
+    }
+
+    // Digital Groceries 18 Dec 2026: clicking the inside of the Eraser circle does what the Eraser Feel button does, and the Tip circle does what Tip Feel does. The drawing stays as it is.
+    private void OnEraserCirclePressed(object? sender, PointerPressedEventArgs e) => SelectPenEndFromCircle(eraser: true, e);
+
+    private void OnTipCirclePressed(object? sender, PointerPressedEventArgs e) => SelectPenEndFromCircle(eraser: false, e);
+
+    private void SelectPenEndFromCircle(bool eraser, PointerPressedEventArgs e)
+    {
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+        ShowPenEndFromCircle(eraser);
+        e.Handled = true;
+    }
+
+    /// <summary>Digital Groceries 18 Dec 2026: the inside of the circle does the same as the Eraser Feel or Tip Feel button. The drawing does not change.</summary>
+    internal void ShowPenEndFromCircle(bool eraser)
+    {
+        if (DataContext is not ViewModels.TabletDetailViewModel vm) return;
+        if (eraser) vm.EraserSettingsShown = true;
+        else vm.TipSettingsShown = true;
     }
 
     /// <summary>V33 (Digital Groceries 2 Dec 2026: "Make the default frame width size as big as the ExpressKeys menu frame width", and "Not
