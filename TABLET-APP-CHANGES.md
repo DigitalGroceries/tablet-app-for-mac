@@ -100,6 +100,8 @@ One row per change, newest at the bottom, times in UTC:
 
 | 2026-12-18 20:00 | OpenGrok | claude/v35 | #142: if the app is closed by a surprise error, app.log now gets a line that says why. Before, that kind of close left the log empty. | GitHub #142 |
 
+| 2026-12-18 20:16 | OpenGrok | claude/v35 | The 50 Dial, Touch Strip, import and key-menu lines that were still English now have their own text in all 12 languages. A test fails if one is English again. A second reader has not checked them yet. | V35 #344 |
+
 > **END - TWO COPIES - UPDATE BOTH.** Add new rows ABOVE this note, then put the same row in the other copy:
 > 1. In the app's code: `TABLET-APP-CHANGES.md` at the top of the GitHub repo DigitalGroceries/tablet-app-for-mac (the working branch).
 > 2. In the team folder: `/Volumes/4TB T7/AI/Team/MDs/TABLET-APP-CHANGES.md`.
