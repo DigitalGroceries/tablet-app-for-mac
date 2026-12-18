@@ -26,6 +26,18 @@ public class MacOSEdgeAndActivationTests
     }
 
     [Fact]
+    public void APointInsideAMask_LeavesByTheNearestEdge()
+    {
+        var mask = new Rect(Vector2.Zero, new Vector2(100, 40));
+        var outTop = MacOSScreenEdge.Exclude(new Vector2(50, 10), new[] { mask });
+        Assert.True(outTop.Y < 0);
+        Assert.Equal(50, outTop.X);
+        var outLeft = MacOSScreenEdge.Exclude(new Vector2(5, 20), new[] { mask });
+        Assert.True(outLeft.X < 0);
+        Assert.Equal(new Vector2(150, 10), MacOSScreenEdge.Exclude(new Vector2(150, 10), new[] { mask }));
+    }
+
+    [Fact]
     public void Points_inside_are_unchanged_and_below_minimum_are_raised()
     {
         Assert.Equal(new Vector2(700, 400), MacOSScreenEdge.Clamp(new Vector2(700, 400), new[] { Main }, Main));

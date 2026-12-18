@@ -307,6 +307,8 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         if (LblInUse != null) LblInUse.Text = Localizer.T("tablet.mapping.in_use");
         if (LblOrClickOne != null) LblOrClickOne.Text = Localizer.T("tablet.mapping.or_click_one");
         if (ChkForceProportions != null) ChkForceProportions.Content = Localizer.T("tablet.mapping.force_proportions");
+        if (LblScreenMasks != null) LblScreenMasks.Text = Localizer.Te("tablet.mapping.masks_help",
+            "Right-click a screen to block a patch. Drag a box to move it, or a corner to resize it. Right-click a box to remove it. The pen stays outside the boxes.");
 
         if (LblEnableButtons != null) LblEnableButtons.Text = Localizer.Te("tablet.expresskeys.enable", "All buttons");
         if (LblExpressKeysBody != null) LblExpressKeysBody.Text = Localizer.T("tablet.expresskeys.body");

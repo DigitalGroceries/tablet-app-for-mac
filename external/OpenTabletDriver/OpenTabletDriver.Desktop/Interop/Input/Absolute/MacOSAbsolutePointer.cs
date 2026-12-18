@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Numerics;
 using OpenTabletDriver.Native.OSX;
@@ -32,6 +34,29 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Absolute
 
         private readonly MacOSScreenEdge.Rect[] _displays;
         private readonly MacOSScreenEdge.Rect _virtualScreen;
+        private readonly List<MacOSScreenEdge.Rect> _masks = new();
+        private long _masksChecked;
+        private long _masksStamp = -1;
+
+        // Same file ScreenMasks.FilePath writes. Boxes are in desktop pixels; this reader works relative to the primary display.
+        private void RefreshMasks()
+        {
+            var now = Environment.TickCount64;
+            if (now - _masksChecked < 200) return;
+            _masksChecked = now;
+            try
+            {
+                var path = Path.Combine(Path.GetTempPath(), "OpenTabletArtist", "screen-masks");
+                if (!File.Exists(path)) { _masks.Clear(); _masksStamp = 0; return; }
+                var stamp = File.GetLastWriteTimeUtc(path).Ticks;
+                if (stamp == _masksStamp) return;
+                _masksStamp = stamp;
+                _masks.Clear();
+                foreach (var m in MacOSScreenEdge.ParseMasks(File.ReadAllText(path)))
+                    _masks.Add(new MacOSScreenEdge.Rect(m.Position - _offset, m.Size));
+            }
+            catch { /* a half-written file is read on the next pass */ }
+        }
 
         protected override System.Collections.Generic.IReadOnlyList<MacOSScreenEdge.Rect>? DisplayRects => _displays;
 
@@ -42,6 +67,8 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Absolute
             // Version 25 (OTD #4726): keep the pointer 1/64 px inside the display so the Dock and hot corners trigger.
             var newPos = MacOSScreenEdge.Clamp(pos - _offset, _displays, _virtualScreen);
             newPos = MacOSScreenEdge.SnapToOuterEdge(newPos, _displays);   // V35 #338c: every outer edge and corner reachable
+            RefreshMasks();
+            if (_masks.Count > 0) newPos = MacOSScreenEdge.Exclude(newPos, _masks);
             _delta = newPos - _lastPos;
             // Version 35 (#338): at an outer edge, report a push outwards, as a mouse does, so the hidden Dock shows. Only for the
             // first PushMs after the pen stops there (OpenGrok's review: a pen parked on the edge, or in a hot corner, must not push

@@ -1022,6 +1022,9 @@
                             <CheckBox x:Name="ChkForceProportions" Content="Force proportions" IsChecked="{Binding ForceProportions}"
                                       ToolTip.Tip="Keep the desktop's shape so circles stay round (force proportions)" />
                         </StackPanel>
+                        <TextBlock x:Name="LblScreenMasks" TextWrapping="Wrap" Margin="0,0,0,8"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   Text="Right-click a screen to block a patch. Drag a box to move it, or a corner to resize it. Right-click a box to remove it. The pen stays outside the boxes." />
                         <ctrl:ScreenMappingDiagram Displays="{Binding Displays}"
                                                    SelectedNumber="{Binding SelectedDisplayNumber, Mode=TwoWay}"
                                                    Area="{Binding TabletArea}"

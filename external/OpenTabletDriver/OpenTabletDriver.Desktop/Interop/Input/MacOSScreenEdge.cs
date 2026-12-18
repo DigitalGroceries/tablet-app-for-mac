@@ -110,6 +110,64 @@ namespace OpenTabletDriver.Desktop.Interop.Input
         /// <summary>#338c: how close (px) to an outer edge a position is put onto it.</summary>
         public const float SnapBand = 1f;
 
+        /// <summary>
+        /// Push <paramref name="pos"/> out of every mask. A point inside a box leaves by the nearest edge.
+        /// Digital Groceries 18 Dec 2026: boxes on the screen map that the pen must not enter.
+        /// </summary>
+        public static Vector2 Exclude(Vector2 pos, IReadOnlyList<Rect>? masks)
+        {
+            if (masks is not { Count: > 0 }) return pos;
+            for (int n = 0; n < 8; n++)
+            {
+                var moved = false;
+                foreach (var m in masks)
+                {
+                    if (m.Size.X <= 0 || m.Size.Y <= 0) continue;
+                    var max = m.Position + m.Size;
+                    if (pos.X < m.Position.X || pos.X >= max.X || pos.Y < m.Position.Y || pos.Y >= max.Y) continue;
+                    float left = pos.X - m.Position.X, right = max.X - pos.X;
+                    float top = pos.Y - m.Position.Y, bottom = max.Y - pos.Y;
+                    float best = left;
+                    int side = 0;
+                    if (right < best) { best = right; side = 1; }
+                    if (top < best) { best = top; side = 2; }
+                    if (bottom < best) { best = bottom; side = 3; }
+                    pos = side switch
+                    {
+                        0 => new Vector2(m.Position.X - 0.01f, pos.Y),
+                        1 => new Vector2(max.X, pos.Y),
+                        2 => new Vector2(pos.X, m.Position.Y - 0.01f),
+                        _ => new Vector2(pos.X, max.Y),
+                    };
+                    moved = true;
+                    break;
+                }
+                if (!moved) break;
+            }
+            return pos;
+        }
+
+        /// <summary>One mask per line: "x y w h" in desktop pixels. Blank lines are skipped.</summary>
+        public static List<Rect> ParseMasks(string? text)
+        {
+            var list = new List<Rect>();
+            if (string.IsNullOrWhiteSpace(text)) return list;
+            foreach (var raw in text.Split('\n'))
+            {
+                var line = raw.Trim();
+                if (line.Length == 0 || line[0] == '#') continue;
+                var p = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                if (p.Length < 4) continue;
+                if (!float.TryParse(p[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var x)) continue;
+                if (!float.TryParse(p[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var y)) continue;
+                if (!float.TryParse(p[2], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var w)) continue;
+                if (!float.TryParse(p[3], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var h)) continue;
+                if (w <= 0 || h <= 0) continue;
+                list.Add(new Rect(new Vector2(x, y), new Vector2(w, h)));
+            }
+            return list;
+        }
+
         private static float DistanceSquared(Vector2 p, Rect r)
         {
             // A point on the far edge (max) belongs to this display, as OTD maps to [min, max].

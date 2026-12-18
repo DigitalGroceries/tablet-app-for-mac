@@ -145,32 +145,13 @@ public sealed class ScreenMappingDiagram : Control
         var tabRegion = new Rect(inner.X, inner.Bottom - tabH, inner.Width, tabH);
 
         // ── Displays ──
-        double minX = displays.Min(d => d.X), minY = displays.Min(d => d.Y);
-        double monW = displays.Max(d => d.X + d.Width) - minX, monH = displays.Max(d => d.Y + d.Height) - minY;
-        if (monW <= 0 || monH <= 0) return;
-
-        // When the stored mapping is off-screen/custom, overlay its output rectangle (0-based desktop
-        // coords — same origin as the monitors) so the problem is shown, not just described. Expand the
-        // fitted viewbox to include it, so an off-screen area is visibly seen spilling past the monitors.
+        if (!LayoutDisplays()) return;
         var overlay = MappedOutput;
         bool showOverlay = overlay is not null && (MappingValidity == DisplayMappingValidity.OffScreen
                                                    || MappingValidity == DisplayMappingValidity.Custom);
-        double vbMinX = 0, vbMinY = 0, vbMaxX = monW, vbMaxY = monH;
-        if (showOverlay && overlay is { } ov0)
-        {
-            vbMinX = Math.Min(vbMinX, ov0.Left);
-            vbMinY = Math.Min(vbMinY, ov0.Top);
-            vbMaxX = Math.Max(vbMaxX, ov0.Left + ov0.Width);
-            vbMaxY = Math.Max(vbMaxY, ov0.Top + ov0.Height);
-        }
-        double vbW = vbMaxX - vbMinX, vbH = vbMaxY - vbMinY;
-        if (vbW <= 0 || vbH <= 0) return;
-        double dScale = Math.Min(dispRegion.Width / vbW, dispRegion.Height / vbH);
         // Project a rectangle given in 0-based desktop coords (monitor origin) into the fitted region.
-        double dBaseX = dispRegion.X + (dispRegion.Width - vbW * dScale) / 2 - vbMinX * dScale;
-        double dBaseY = dispRegion.Y + (dispRegion.Height - vbH * dScale) / 2 - vbMinY * dScale;
         Rect Project0(double left0, double top0, double w, double h) =>
-            new(dBaseX + left0 * dScale, dBaseY + top0 * dScale, w * dScale, h * dScale);
+            new(_baseX + left0 * _scale, _baseY + top0 * _scale, w * _scale, h * _scale);
 
         Rect? selectedBox = null;
         DisplayInfo? selDisplay = null;
@@ -178,7 +159,7 @@ public sealed class ScreenMappingDiagram : Control
         {
             // No inset: adjacent monitors touch, matching how Windows Display Settings and OTD draw them
             // (a gap would misrepresent the real desktop layout).
-            var box = Project0(d.X - minX, d.Y - minY, d.Width, d.Height);
+            var box = Project0(d.X - _minX, d.Y - _minY, d.Width, d.Height);
             if (box.Width <= 1 || box.Height <= 1) continue;
             _hitRects.Add((d, box));
             if (SelectedNumber == d.Number) { selectedBox = box; selDisplay = d; continue; } // drawn last
@@ -367,6 +348,8 @@ public sealed class ScreenMappingDiagram : Control
             }
         }
 
+        DrawMasks(ctx, Project0);
+
         // TEMP (gradient-direction scratch): label the 8 points of the selected display (A–H) and the
         // active area (J–Q), clockwise from each box's top-left, so we can name a gradient's begin/end.
         // Commented out for now — re-enable both calls (and DrawCornerLabels stays below) when tuning beams.
@@ -417,13 +400,174 @@ public sealed class ScreenMappingDiagram : Control
 
     private static double Clamp01(double v) => v < 0 ? 0 : v > 1 ? 1 : v;
 
+    private readonly List<ScreenMasks.Mask> _masks = new();
+    private bool _dragging;
+    private int _dragIndex = -1;
+    private int _dragCorner = -1;
+    private Point _grab;
+    private ScreenMasks.Mask _dragOrigin;
+    private double _minX, _minY, _baseX, _baseY, _scale;
+
+    private bool LayoutDisplays()
+    {
+        var displays = Displays;
+        if (displays == null || displays.Count == 0) return false;
+        const double pad = 20;
+        var inner = new Rect(Bounds.Size).Deflate(pad);
+        if (inner.Width <= 0 || inner.Height <= 0) return false;
+        var dispRegion = new Rect(inner.X, inner.Y, inner.Width, inner.Height * 0.52);
+        _minX = displays.Min(d => d.X);
+        _minY = displays.Min(d => d.Y);
+        double monW = displays.Max(d => d.X + d.Width) - _minX;
+        double monH = displays.Max(d => d.Y + d.Height) - _minY;
+        if (monW <= 0 || monH <= 0) return false;
+        var overlay = MappedOutput;
+        bool showOverlay = overlay is not null && (MappingValidity == DisplayMappingValidity.OffScreen
+                                                   || MappingValidity == DisplayMappingValidity.Custom);
+        double vbMinX = 0, vbMinY = 0, vbMaxX = monW, vbMaxY = monH;
+        if (showOverlay && overlay is { } ov0)
+        {
+            vbMinX = Math.Min(vbMinX, ov0.Left);
+            vbMinY = Math.Min(vbMinY, ov0.Top);
+            vbMaxX = Math.Max(vbMaxX, ov0.Left + ov0.Width);
+            vbMaxY = Math.Max(vbMaxY, ov0.Top + ov0.Height);
+        }
+        double vbW = vbMaxX - vbMinX, vbH = vbMaxY - vbMinY;
+        if (vbW <= 0 || vbH <= 0) return false;
+        _scale = Math.Min(dispRegion.Width / vbW, dispRegion.Height / vbH);
+        if (_scale <= 0) return false;
+        _baseX = dispRegion.X + (dispRegion.Width - vbW * _scale) / 2 - vbMinX * _scale;
+        _baseY = dispRegion.Y + (dispRegion.Height - vbH * _scale) / 2 - vbMinY * _scale;
+        return true;
+    }
+
+    private void ReloadMasks()
+    {
+        if (_dragging) return;
+        _masks.Clear();
+        _masks.AddRange(ScreenMasks.Load());
+    }
+
+    private void DrawMasks(DrawingContext ctx, Func<double, double, double, double, Rect> project)
+    {
+        ReloadMasks();
+        if (_masks.Count == 0) return;
+        var warn = (WarningBrush as ISolidColorBrush)?.Color ?? FallbackWarning;
+        var fill = new SolidColorBrush(Color.FromArgb(0x55, warn.R, warn.G, warn.B));
+        var pen = new Pen(new SolidColorBrush(warn), 1.5);
+        foreach (var m in _masks)
+            ctx.DrawRectangle(fill, pen, project(m.X - _minX, m.Y - _minY, m.Width, m.Height));
+    }
+
+    private int HitMask(Point p, out int corner)
+    {
+        corner = -1;
+        for (int i = _masks.Count - 1; i >= 0; i--)
+        {
+            var m = _masks[i];
+            var box = new Rect(_baseX + (m.X - _minX) * _scale, _baseY + (m.Y - _minY) * _scale, m.Width * _scale, m.Height * _scale);
+            if (!box.Contains(p)) continue;
+            corner = HitCorner(box, p);
+            return i;
+        }
+        return -1;
+    }
+
+    private static int HitCorner(Rect box, Point p)
+    {
+        const double reach = 9;
+        var corners = new[] { box.TopLeft, box.TopRight, box.BottomRight, box.BottomLeft };
+        for (int i = 0; i < corners.Length; i++)
+            if (Math.Abs(p.X - corners[i].X) <= reach && Math.Abs(p.Y - corners[i].Y) <= reach) return i;
+        return -1;
+    }
+
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
-        Focus(); // clicking should also focus, so the keyboard can take over from there
+        Focus();
+        if (!LayoutDisplays()) return;
+        ReloadMasks();
         var p = e.GetPosition(this);
+        int hit = HitMask(p, out var corner);
+        if (e.GetCurrentPoint(this).Properties.IsRightButtonPressed)
+        {
+            if (hit >= 0) _masks.RemoveAt(hit);
+            else if (DisplayAt(p) is { } d) _masks.Add(NewMask(d, p));
+            else return;
+            ScreenMasks.Save(_masks);
+            InvalidateVisual();
+            e.Handled = true;
+            return;
+        }
+        if (hit >= 0)
+        {
+            _dragging = true;
+            _dragIndex = hit;
+            _dragCorner = corner;
+            _grab = p;
+            _dragOrigin = _masks[hit];
+            e.Pointer.Capture(this);
+            e.Handled = true;
+            return;
+        }
         foreach (var (display, box) in _hitRects)
             if (box.Contains(p)) { SelectedNumber = display.Number; break; }
+    }
+
+    protected override void OnPointerMoved(PointerEventArgs e)
+    {
+        base.OnPointerMoved(e);
+        if (!_dragging || _dragIndex < 0 || _dragIndex >= _masks.Count || _scale <= 0) return;
+        var p = e.GetPosition(this);
+        double dx = (p.X - _grab.X) / _scale, dy = (p.Y - _grab.Y) / _scale;
+        _masks[_dragIndex] = Moved(_dragOrigin, _dragCorner, dx, dy);
+        InvalidateVisual();
+        e.Handled = true;
+    }
+
+    protected override void OnPointerReleased(PointerReleasedEventArgs e)
+    {
+        base.OnPointerReleased(e);
+        if (!_dragging) return;
+        _dragging = false;
+        _dragIndex = -1;
+        e.Pointer.Capture(null);
+        ScreenMasks.Save(_masks);
+    }
+
+    private static ScreenMasks.Mask Moved(ScreenMasks.Mask o, int corner, double dx, double dy)
+    {
+        double l = o.X, t = o.Y, r = o.X + o.Width, b = o.Y + o.Height;
+        switch (corner)
+        {
+            case 0: l += dx; t += dy; break;
+            case 1: r += dx; t += dy; break;
+            case 2: r += dx; b += dy; break;
+            case 3: l += dx; b += dy; break;
+            default: l += dx; t += dy; r += dx; b += dy; break;
+        }
+        if (r < l + ScreenMasks.MinSize) r = l + ScreenMasks.MinSize;
+        if (b < t + ScreenMasks.MinSize) b = t + ScreenMasks.MinSize;
+        return new ScreenMasks.Mask(l, t, r - l, b - t);
+    }
+
+    private DisplayInfo? DisplayAt(Point p)
+    {
+        foreach (var (display, box) in _hitRects)
+            if (box.Contains(p)) return display;
+        return null;
+    }
+
+    private ScreenMasks.Mask NewMask(DisplayInfo d, Point p)
+    {
+        double x = _minX + (p.X - _baseX) / _scale - 32;
+        double y = _minY + (p.Y - _baseY) / _scale - 32;
+        x = Math.Clamp(x, d.X, Math.Max(d.X, d.X + d.Width - ScreenMasks.MinSize));
+        y = Math.Clamp(y, d.Y, Math.Max(d.Y, d.Y + d.Height - ScreenMasks.MinSize));
+        double w = Math.Min(64, d.X + d.Width - x);
+        double h = Math.Min(64, d.Y + d.Height - y);
+        return new ScreenMasks.Mask(x, y, Math.Max(ScreenMasks.MinSize, w), Math.Max(ScreenMasks.MinSize, h));
     }
 
     // Arrow keys move the selection through the connected displays (radio-group semantics — moving the

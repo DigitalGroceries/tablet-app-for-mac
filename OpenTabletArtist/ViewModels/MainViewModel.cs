@@ -369,6 +369,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         Startup.StatusLedChanged = _statusLed.SettingChangedAsync;
         // Mark Wilczenski, PTH-651: the four Touch Ring lights follow the ring mode.
         _ringLeds = new IntuosProRingLeds(_session.Daemon, _session);
+        ScreenMasks.Publish();
         // #7 / #18: the words on the Intuos4 ExpressKey screens follow the live bindings (edits, per-app, per-pen).
         _oledLabels = new Intuos4OledLabels(_session.Daemon, _session,
             name => _session.CurrentSettings?.Profiles.FirstOrDefault(p => p.Tablet == name));
