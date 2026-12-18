@@ -15,6 +15,8 @@ public partial class SettingsFooterView : UserControl
 
     void ApplyLanguage()
     {
+        if (UndoButton != null) UndoButton.Content = Localizer.T("radial.default.undo");
+        if (RedoButton != null) RedoButton.Content = Localizer.T("radial.default.redo");
         if (SaveButton != null) SaveButton.Content = Localizer.T("save.button");
         if (SaveAsDefaultButton != null)
         {

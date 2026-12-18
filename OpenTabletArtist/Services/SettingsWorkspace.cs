@@ -1,6 +1,7 @@
 using System;
 using OpenTabletDriver.Desktop;
 using OpenTabletDriver.Desktop.Profiles;
+using OpenTabletArtist.Domain;
 using OtdInterop;
 
 namespace OpenTabletArtist.Services;
@@ -59,6 +60,13 @@ public sealed class SettingsWorkspace
     /// <summary>Counts restores and reloads (the document replaced from outside the edits).</summary>
     private int _replaced;
 
+    // Digital Groceries 18 Dec 2026: Undo and Redo step through settings changes. A restore does not record itself.
+    private readonly UndoHistory<Settings> _history = new(30, long.MaxValue, _ => 1);
+    private bool _recordHistory = true;
+
+    public bool CanUndo => _history.CanUndo;
+    public bool CanRedo => _history.CanRedo;
+
     public SettingsWorkspace(IOtdSettingsSession session, bool owned)
     {
         _session = session;
@@ -101,11 +109,15 @@ public sealed class SettingsWorkspace
     /// </remarks>
     public int Generation { get; private set; }
 
-    public Task<SettingsApplyOutcome> ApplyAsync(Settings requested)
+    public Task<SettingsApplyOutcome> ApplyAsync(Settings requested) => ApplyAsync(requested, record: true);
+
+    private Task<SettingsApplyOutcome> ApplyAsync(Settings requested, bool record)
     {
         if (IsPaused) return Task.FromResult(SettingsApplyOutcome.ChangedElsewhere);
         var copy = SettingsCodec.Clone(requested);
         OtaSettingsPolicy.Prepare(copy, _owned);
+        if (record && _recordHistory && _draft is { } before && !SettingsCodec.Same(before, copy))
+            _history.Record(SettingsCodec.Clone(before));
         _draft = copy;
         var edit = ++_edit;
         Generation++;
@@ -115,6 +127,28 @@ public sealed class SettingsWorkspace
             return ApplyHeldAsync(copy, edit, _replaced);
         }
         return _pending = ApplyCoreAsync(copy, edit);
+    }
+
+    public Task<SettingsApplyOutcome?> UndoAsync()
+    {
+        if (_draft is null || !_history.CanUndo) return Task.FromResult<SettingsApplyOutcome?>(null);
+        var previous = _history.Undo(SettingsCodec.Clone(_draft));
+        return previous is null ? Task.FromResult<SettingsApplyOutcome?>(null) : RestoreHistoryAsync(previous);
+    }
+
+    public Task<SettingsApplyOutcome?> RedoAsync()
+    {
+        if (_draft is null || !_history.CanRedo) return Task.FromResult<SettingsApplyOutcome?>(null);
+        var next = _history.Redo(SettingsCodec.Clone(_draft));
+        return next is null ? Task.FromResult<SettingsApplyOutcome?>(null) : RestoreHistoryAsync(next);
+    }
+
+    private async Task<SettingsApplyOutcome?> RestoreHistoryAsync(Settings settings)
+    {
+        var was = _recordHistory;
+        _recordHistory = false;
+        try { return await ApplyAsync(settings, record: false); }
+        finally { _recordHistory = was; }
     }
 
     public Task<SettingsApplyOutcome> ApplyProfileAsync(Profile profile)
@@ -240,12 +274,23 @@ public sealed class SettingsWorkspace
         var outcome = await _session.ReloadAsync();
         if (outcome.Adopted is { } adopted)
         {
-            _draft = adopted.Settings;
+            RememberReplacedDraft(adopted.Settings);
             _failed = false;
             _awaitingDecision = false;
             Generation++;
         }
         return outcome;
+    }
+
+    /// <summary>
+    /// A reload or a revert replaced the document. Remember what it was, so Undo can step back.
+    /// Digital Groceries 18 Dec 2026. An undo restore itself does not record.
+    /// </summary>
+    private void RememberReplacedDraft(Settings? next)
+    {
+        if (_recordHistory && _draft is { } before && next is not null && !SettingsCodec.Same(before, next))
+            _history.Record(SettingsCodec.Clone(before));
+        _draft = next;
     }
 
     public async Task<SettingsRestoreOutcome> RestoreAsync()
@@ -265,7 +310,7 @@ public sealed class SettingsWorkspace
             }
             ++_edit;
             ++_replaced;
-            _draft = outcome.Prepared?.Settings ?? _session.GetCurrent()?.Settings;
+            RememberReplacedDraft(outcome.Prepared?.Settings ?? _session.GetCurrent()?.Settings);
             _failed = false;
             Generation++;
             return SettingsRestoreOutcome.Restored;
@@ -289,7 +334,7 @@ public sealed class SettingsWorkspace
             }
             ++_edit;
             ++_replaced;
-            _draft = outcome.Prepared?.Settings ?? _session.GetCurrent()?.Settings;
+            RememberReplacedDraft(outcome.Prepared?.Settings ?? _session.GetCurrent()?.Settings);
             _failed = false;
             Generation++;
             return SettingsRestoreOutcome.Restored;

@@ -858,6 +858,12 @@ public partial class MainViewModel : ObservableObject, IDisposable
         session.HasPendingEditorInput = () => HasPendingInput;
 
     [RelayCommand]
+    private Task UndoSettings() => _session.UndoSettingsAsync();
+
+    [RelayCommand]
+    private Task RedoSettings() => _session.RedoSettingsAsync();
+
+    [RelayCommand]
     private async Task SaveSettings()
     {
         if (await SaveNowAsync())

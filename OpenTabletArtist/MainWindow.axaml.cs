@@ -31,6 +31,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        AddHandler(KeyDownEvent, OnSettingsUndoKey, RoutingStrategies.Tunnel);
         // Title stays the bare app name so the taskbar / Alt-Tab entry reads "OpenTabletArtist" (it also
         // shows small in the extended-chrome caption top-left); the version lives on Home's About card.
         Title = "Tablet App for Mac";
@@ -74,6 +75,17 @@ public partial class MainWindow : Window
     }
 
     // Report manual preset and monitor hotkey actions even while the app is in the tray.
+    // Digital Groceries 18 Dec 2026: Command+Z and Command+Shift+Z undo and redo a settings change. A text box keeps its own undo.
+    private void OnSettingsUndoKey(object? sender, KeyEventArgs e)
+    {
+        if (e.Source is TextBox) return;
+        if (!e.KeyModifiers.HasFlag(KeyModifiers.Meta) || e.Key != Key.Z) return;
+        if (DataContext is not MainViewModel vm) return;
+        e.Handled = true;
+        if (e.KeyModifiers.HasFlag(KeyModifiers.Shift)) _ = vm.RedoSettingsCommand.ExecuteAsync(null);
+        else _ = vm.UndoSettingsCommand.ExecuteAsync(null);
+    }
+
     private void OnScreensChanged(object? sender, EventArgs e) =>
         Avalonia.Threading.Dispatcher.UIThread.Post(() => (DataContext as MainViewModel)?.RefitAllDisplaysQuietly());
 

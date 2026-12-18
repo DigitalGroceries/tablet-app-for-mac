@@ -300,6 +300,10 @@ public partial class AppSession : ObservableObject, IConnectionState, ISettingsC
         || DeveloperSettings.Instance.ForcePaused;
 
     public bool CanEditSettings => !SettingsBusy && _session.CanEditSettings && !SettingsPaused;
+
+    /// <summary>Digital Groceries 18 Dec 2026: a settings change can be stepped back, or forward again.</summary>
+    [ObservableProperty] private bool _canUndoSettings;
+    [ObservableProperty] private bool _canRedoSettings;
     public bool SaveFailed => SaveState is SettingsSaveState.Failed or SettingsSaveState.ApplyFailed
         or SettingsSaveState.Disconnected or SettingsSaveState.ChangedElsewhere or SettingsSaveState.CouldNotCheck;
     public string SaveStatusText => !string.IsNullOrEmpty(_session.SettingsProblem) ? _session.SettingsProblem : SaveState switch
@@ -1259,6 +1263,28 @@ public partial class AppSession : ObservableObject, IConnectionState, ISettingsC
         return ApplyThroughAsync(workspace => workspace.ApplyAsync(settings));
     }
 
+    /// <summary>Digital Groceries 18 Dec 2026: step back one settings change, or forward again.</summary>
+    public Task UndoSettingsAsync() => StepSettingsHistoryAsync(undo: true);
+
+    public Task RedoSettingsAsync() => StepSettingsHistoryAsync(undo: false);
+
+    private async Task StepSettingsHistoryAsync(bool undo)
+    {
+        Dispatcher.UIThread.VerifyAccess();
+        var workspace = _workspace;
+        if (workspace is null || !_session.CanEditSettings) return;
+        var outcome = undo ? await workspace.UndoAsync() : await workspace.RedoAsync();
+        if (outcome is null) { RefreshHistoryButtons(); return; }
+        await ApplyThroughAsync(_ => Task.FromResult(outcome.Value));
+        RefreshHistoryButtons();
+    }
+
+    private void RefreshHistoryButtons()
+    {
+        CanUndoSettings = _workspace?.CanUndo ?? false;
+        CanRedoSettings = _workspace?.CanRedo ?? false;
+    }
+
     public Task<SettingsApplyOutcome> ApplyProfileAsync(OpenTabletDriver.Desktop.Profiles.Profile profile)
     {
         Domain.RingModeBinding.StampWheels(profile.BindingSettings);   // V33 #267
@@ -1285,6 +1311,7 @@ public partial class AppSession : ObservableObject, IConnectionState, ISettingsC
                     : SettingsSaveState.ApplyFailed;
             PublishSettings();
         }
+        RefreshHistoryButtons();
         return outcome;
     }
 

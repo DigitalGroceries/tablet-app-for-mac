@@ -31,8 +31,20 @@
          padding — it is the vertical that was buying nothing. -->
     <Border Padding="24,6" Background="{DynamicResource GlassBgBrush}"
             BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="0,1,0,0">
-        <Grid ColumnDefinitions="*,Auto">
-            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="0,0,16,0"
+                        IsVisible="{Binding !SettingsSession.SettingsPaused}"
+                        IsEnabled="{Binding !SettingsSession.SettingsBusy}">
+                <Button x:Name="UndoButton" Content="Undo" Command="{Binding UndoSettingsCommand}"
+                        Theme="{StaticResource GhostButton}" Padding="16,5"
+                        IsEnabled="{Binding SettingsSession.CanUndoSettings}"
+                        ToolTip.Tip="Undo the last settings change (Command+Z)." />
+                <Button x:Name="RedoButton" Content="Redo" Command="{Binding RedoSettingsCommand}"
+                        Theme="{StaticResource GhostButton}" Padding="16,5"
+                        IsEnabled="{Binding SettingsSession.CanRedoSettings}"
+                        ToolTip.Tip="Redo the settings change (Command+Shift+Z)." />
+            </StackPanel>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
                 <TextBlock Text="{Binding FooterStatusText}" TextWrapping="Wrap" />
                 <!-- V28 #80: what "Unsaved changes" means for the artist, while there are some. -->
                 <TextBlock x:Name="UnsavedHint" Text="{Binding UnsavedHint}" TextWrapping="Wrap" FontSize="14"
@@ -77,7 +89,7 @@
             <!-- Save / Save as default / Revert to saved / Revert to default / Restore factory
                  settings. Affirmative actions first (#502). Factory is a real GhostButton (same hover
                  as the others) and always asks for confirmation (#22). -->
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8"
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8"
                         IsVisible="{Binding !SettingsSession.SettingsPaused}"
                         IsEnabled="{Binding !SettingsSession.SettingsBusy}">
                 <Button x:Name="SaveButton" Content="Save" Command="{Binding SaveSettingsCommand}"

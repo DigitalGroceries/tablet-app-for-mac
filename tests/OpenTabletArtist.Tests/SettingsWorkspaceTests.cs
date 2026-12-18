@@ -459,6 +459,62 @@ public class SettingsWorkspaceTests
         Assert.True((await second).IsSaved);
     }
 
+    /// <summary>Digital Groceries 18 Dec 2026: Undo and Redo step a settings change, and a new change forgets Redo.</summary>
+    [Fact]
+    public async Task UndoAndRedo_StepASettingsChange_AndANewChangeForgetsRedo()
+    {
+        var (session, daemon, _) = await Connected();
+        using var lifetime = session;
+        var workspace = new SettingsWorkspace(session.Settings!, false);
+        Assert.False(workspace.CanUndo);
+        Assert.False(workspace.CanRedo);
+
+        var edit = workspace.Current!;
+        edit.Profiles[0].BindingSettings.DisablePressure = true;
+        Assert.True((await workspace.ApplyAsync(edit)).IsLive);
+        Assert.True(workspace.CanUndo);
+        Assert.True(daemon.Settings!.Profiles[0].BindingSettings.DisablePressure);
+
+        Assert.NotNull(await workspace.UndoAsync());
+        Assert.False(workspace.Current!.Profiles[0].BindingSettings.DisablePressure);
+        Assert.False(daemon.Settings!.Profiles[0].BindingSettings.DisablePressure);
+        Assert.False(workspace.CanUndo);
+        Assert.True(workspace.CanRedo);
+
+        Assert.NotNull(await workspace.RedoAsync());
+        Assert.True(workspace.Current!.Profiles[0].BindingSettings.DisablePressure);
+        Assert.True(daemon.Settings!.Profiles[0].BindingSettings.DisablePressure);
+        Assert.True(workspace.CanUndo);
+        Assert.False(workspace.CanRedo);
+
+        var again = workspace.Current!;
+        again.Profiles[0].BindingSettings.DisableTilt = true;
+        Assert.True((await workspace.ApplyAsync(again)).IsLive);
+        Assert.False(workspace.CanRedo);
+        Assert.True(workspace.CanUndo);
+    }
+
+    /// <summary>A reload is a settings change too, so Undo can step back to what the page showed before it.</summary>
+    [Fact]
+    public async Task Undo_StepsBackOverAReload()
+    {
+        var (session, daemon, _) = await Connected();
+        using var lifetime = session;
+        var workspace = new SettingsWorkspace(session.Settings!, false);
+
+        var theirs = SettingsCodec.Clone(daemon.Settings!);
+        theirs.Profiles[0].BindingSettings.DisableTilt = true;
+        daemon.Settings = theirs;
+
+        Assert.Equal(SettingsReloadStatus.Adopted, (await workspace.ReloadAsync()).Status);
+        Assert.True(workspace.Current!.Profiles[0].BindingSettings.DisableTilt);
+        Assert.True(workspace.CanUndo);
+
+        Assert.NotNull(await workspace.UndoAsync());
+        Assert.False(workspace.Current!.Profiles[0].BindingSettings.DisableTilt);
+        Assert.False(daemon.Settings!.Profiles[0].BindingSettings.DisableTilt);
+    }
+
     /// <summary>Nothing is half-edited in the host — the ordinary state while a poll runs.</summary>
     private static bool Idle() => true;
 
