@@ -40,4 +40,25 @@ public class PermissionResetAsyncTests
 
     [Fact]
     public void TimeoutIsShorterThanBefore() => Assert.True(PermissionReset.CallTimeout < TimeSpan.FromSeconds(10));
+
+    /// <summary>18 Dec 2026: the sweep pressed Reset permissions on the owner's Mac and the real tccutil cleared the app's
+    /// permissions. Inside a test, the real runner must refuse and start nothing.</summary>
+    [Fact]
+    public async Task RealRunner_RefusesInsideTests()
+    {
+        Assert.True(PermissionReset.IsTestProcess());
+        Assert.False(await PermissionReset.RunAsync());
+    }
+
+    [Theory]
+    [InlineData("1", "OpenTabletArtist", true)]
+    [InlineData(null, "testhost", true)]
+    [InlineData(null, "OpenTabletArtist", false)]
+    [InlineData("0", "OpenTabletArtist", false)]
+    public void TestProcessDetection(string? env, string proc, bool expected)
+        => Assert.Equal(expected, PermissionReset.IsTestProcess(env, proc, new[] { "OpenTabletArtist", "Avalonia.Base", "System.Private.CoreLib" }));
+
+    [Fact]
+    public void TestFrameworkLoaded_CountsAsTest()
+        => Assert.True(PermissionReset.IsTestProcess(null, "OpenTabletArtist", new[] { "OpenTabletArtist", "xunit.core" }));
 }

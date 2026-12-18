@@ -36,6 +36,27 @@ public static class PermissionReset
     public static bool IsRunningFromDiskImageOrTranslocated()
         => OperatingSystem.IsMacOS() && IsRunningFromDiskImageOrTranslocated(AppContext.BaseDirectory);
 
+    /// <summary>True inside a test run: OTA_UNDER_TEST=1 (set by mac-safe-run), the test host process, or a test
+    /// framework loaded into this process (pure, unit-tested).</summary>
+    public static bool IsTestProcess(string? underTestEnv, string? processName, IEnumerable<string?> assemblyNames)
+    {
+        if (underTestEnv is "1" or "true") return true;
+        if (processName != null && processName.StartsWith("testhost", StringComparison.OrdinalIgnoreCase)) return true;
+        foreach (var a in assemblyNames)
+            if (a != null && (a.StartsWith("xunit", StringComparison.OrdinalIgnoreCase)
+                || a.StartsWith("Microsoft.TestPlatform", StringComparison.OrdinalIgnoreCase)
+                || a.StartsWith("Avalonia.Headless", StringComparison.OrdinalIgnoreCase))) return true;
+        return false;
+    }
+
+    public static bool IsTestProcess()
+    {
+        string? proc = null;
+        try { proc = Process.GetCurrentProcess().ProcessName; } catch { /* unknown */ }
+        return IsTestProcess(Environment.GetEnvironmentVariable("OTA_UNDER_TEST"), proc,
+            System.Linq.Enumerable.Select(AppDomain.CurrentDomain.GetAssemblies(), a => a.GetName().Name));
+    }
+
     /// <summary>How long one tccutil call may take before we give up on it (item 5 / #15: was 10 s, on the UI thread).</summary>
     public static readonly TimeSpan CallTimeout = TimeSpan.FromSeconds(5);
 
@@ -48,6 +69,13 @@ public static class PermissionReset
     public static async Task<bool> RunAsync(Runner? runner = null)
     {
         if (runner == null && !OperatingSystem.IsMacOS()) return false;
+        // 18 Dec 2026: a test run on the owner's Mac pressed this button and really cleared the app's Input Monitoring
+        // and Accessibility. The real tccutil never runs inside a test process; tests pass their own runner.
+        if (runner == null && IsTestProcess())
+        {
+            AppLog.Warn("Permission reset: refused, this is a test run (the real tccutil never runs inside tests).");
+            return false;
+        }
         runner ??= RunTccutilAsync;
         bool ok = true;
         foreach (var args in Commands())

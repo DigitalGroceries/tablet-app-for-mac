@@ -277,7 +277,7 @@ internal static class Sweep
     }
 
     private static readonly Regex Danger = new(
-        @"\b(stop|restart|start daemon|install|uninstall|remove|clean|purge|kill|quit|browse|choose (file|folder|image)|import|export|reveal|open (folder|log|config|settings folder)|display settings|login|calibrat|start$|record|screenshot|capture|copy|reset all|forget|delete driver|disable driver|run|send|report|launch)",
+        @"\b(stop|restart|start daemon|install|uninstall|remove|clean|purge|kill|quit|browse|choose (file|folder|image)|import|export|reveal|open (folder|log|config|settings folder)|display settings|login|calibrat|start$|record|screenshot|capture|copy|reset all|permission|forget|delete driver|disable driver|run|send|report|launch)",
         RegexOptions.IgnoreCase);
 
     /// <summary>Click every visible, enabled button/toggle, drive sliders/combos/text boxes, and record what
