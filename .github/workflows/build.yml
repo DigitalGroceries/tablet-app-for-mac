@@ -27,6 +27,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # 18 Dec 2026 (Team/OpenClaude/MAC-RUNNER-SAFETY-2026-12-18.md): no job on the team's Mac may be startable by an outside
+  # event (issues, comments, discussions, pull requests). Our own pushes are checked on the Mac (rule 7.16); a pull request
+  # stays on GitHub's machine.
+  self-hosted-fence:
+    runs-on: ${{ github.event_name == 'push' && github.repository == 'DigitalGroceries/tablet-app-for-mac' && fromJSON('["self-hosted","macOS","ARM64","tabletci"]') || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Self-hosted fence
+        run: python3 .github/scripts/self-hosted-fence.py .github/workflows
+
   build-test:
     # Windows is the shipping platform. The Linux lane guards against Windows-only assumptions creeping
     # back in (hardcoded '\' / '.exe' paths, unguarded P/Invoke, CA1416). The macOS lane is the actual
