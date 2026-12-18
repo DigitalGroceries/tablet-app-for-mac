@@ -30,6 +30,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private readonly IDialogService _dialogs;
     private readonly DriverConflictMonitor _conflicts;
     private readonly Intuos4StatusLed _statusLed;
+    private readonly IntuosProRingLeds _ringLeds;
     private readonly Intuos4OledLabels _oledLabels;
     private readonly Avalonia.Threading.DispatcherTimer _oledTimer;
     private readonly HealthService _health;
@@ -366,6 +367,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
         // (#572) are folded in as tabs.
         _statusLed = new Intuos4StatusLed(_session.Daemon, _session);
         Startup.StatusLedChanged = _statusLed.SettingChangedAsync;
+        // Mark Wilczenski, PTH-651: the four Touch Ring lights follow the ring mode.
+        _ringLeds = new IntuosProRingLeds(_session.Daemon, _session);
         // #7 / #18: the words on the Intuos4 ExpressKey screens follow the live bindings (edits, per-app, per-pen).
         _oledLabels = new Intuos4OledLabels(_session.Daemon, _session,
             name => _session.CurrentSettings?.Profiles.FirstOrDefault(p => p.Tablet == name));
@@ -1406,6 +1409,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         Diagnostics.Dispose();    // stops debugging + unsubscribes connection sync
         Dashboard.Dispose();      // cancels VMulti install/uninstall token + unsubscribes
         _statusLed.Dispose();
+        _ringLeds.Dispose();
         _oledTimer.Stop();
         _oledLabels.Dispose();
         Presets.Dispose();        // unsubscribes DataLoaded
