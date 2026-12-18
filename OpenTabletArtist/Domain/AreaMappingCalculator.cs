@@ -101,8 +101,21 @@ public static class AreaMappingCalculator
 
         footW = perp ? height : width;
         footH = perp ? width : height;
-        centerX = Math.Clamp(centerX, footW / 2f, fullWidth - footW / 2f);
-        centerY = Math.Clamp(centerY, footH / 2f, fullHeight - footH / 2f);
+        centerX = ClampSpan(centerX, footW / 2f, fullWidth - footW / 2f);
+        centerY = ClampSpan(centerY, footH / 2f, fullHeight - footH / 2f);
         return new TabletArea(width, height, centerX, centerY);
+    }
+
+    /// <summary>
+    /// Math.Clamp throws when the low bound is a hair above the high bound.
+    /// A corner drag that sizes the area to the whole tablet can do that
+    /// (float rounding). The only legal centre then is the middle, so the
+    /// drag must not close the app (#142).
+    /// </summary>
+    private static float ClampSpan(float value, float low, float high)
+    {
+        if (low > high)
+            return (low + high) / 2f;
+        return Math.Clamp(value, low, high);
     }
 }
