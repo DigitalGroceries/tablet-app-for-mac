@@ -127,8 +127,10 @@ public class SettingsFooterTests
         window.Arrange(new Rect(0, 0, width, 600));
         Dispatcher.UIThread.RunJobs();
 
-        // The two actions. The notices' Dismiss link is a Button too, and has its own tests below.
-        var buttons = footer.GetVisualDescendants().OfType<Button>().Where(b => b.Name != "DismissNotices").ToArray();
+        // The actions. The notices' Dismiss link is a Button too, and has its own tests below; Undo and Redo
+        // (Digital Groceries 18 Dec 2026) sit at the left and have their own tests in SettingsWorkspaceTests.
+        var buttons = footer.GetVisualDescendants().OfType<Button>()
+            .Where(b => b.Name is not ("DismissNotices" or "UndoButton" or "RedoButton")).ToArray();
         return (window, state, buttons);
     }
 
@@ -341,7 +343,7 @@ public class SettingsFooterTests
     {
         var (window, _, _) = Footer(canEdit: true, status: status);
 
-        var line = window.GetVisualDescendants().OfType<TextBlock>().First();
+        var line = window.GetVisualDescendants().OfType<TextBlock>().First(t => t.FindAncestorOfType<Button>() == null);
         Assert.Equal(status, line.Text);
     }
 
@@ -356,7 +358,7 @@ public class SettingsFooterTests
     /// still the widest thing this row is ever asked to hold beside them.
     /// </para>
     /// <para>
-    /// 800 is <c>MainWindow.MinWidth</c>. Below that the window cannot go, so this is the worst case
+    /// 1040 is <c>MainWindow.MinWidth</c> (it was 800 when this test was written). Below that the window cannot go, so this is the worst case
     /// rather than an arbitrary narrow one.
     /// </para>
     /// </remarks>
@@ -366,14 +368,14 @@ public class SettingsFooterTests
         const string longest = "Driver settings changed. Reload to continue. Attaching a new tablet "
             + "can cause this, as can another settings app.";
 
-        var (window, _, buttons) = Footer(canEdit: false, status: longest, width: 800);
+        var (window, _, buttons) = Footer(canEdit: false, status: longest, width: 1040);
 
         foreach (var button in buttons)
         {
             Assert.True(button.Bounds.Width > 0, $"'{button.Content}' was squeezed to nothing");
             var right = button.TranslatePoint(new Point(button.Bounds.Width, 0), window);
             Assert.True(right is { } p && p.X <= window.Width,
-                $"'{button.Content}' runs past the window edge at 800px");
+                $"'{button.Content}' runs past the window edge at 1040px");
         }
     }
 
@@ -425,5 +427,4 @@ public class SettingsFooterTests
         Assert.Equal(Named(buttons, "Save as default").Padding, factory.Padding);
         window.Close();
     }
-
 }
