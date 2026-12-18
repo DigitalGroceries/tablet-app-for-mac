@@ -98,6 +98,8 @@ One row per change, newest at the bottom, times in UTC:
 
 | 2026-12-18 19:57 | OpenGrok | claude/v35 | #142: dragging a mapping-area corner to the tablet edge no longer closes the app. The clamp used to be given a low bound a hair above the high bound (float rounding) and threw; the centre now stays in the middle. 200,000 corner-drag cases on the reported PTH-651 area, 0 failures. Not in a test build yet. The user reply is not sent. | GitHub #142 (publ-media, 18 Dec) |
 
+| 2026-12-18 20:00 | OpenGrok | claude/v35 | #142: if the app is closed by a surprise error, app.log now gets a line that says why. Before, that kind of close left the log empty. | GitHub #142 |
+
 > **END - TWO COPIES - UPDATE BOTH.** Add new rows ABOVE this note, then put the same row in the other copy:
 > 1. In the app's code: `TABLET-APP-CHANGES.md` at the top of the GitHub repo DigitalGroceries/tablet-app-for-mac (the working branch).
 > 2. In the team folder: `/Volumes/4TB T7/AI/Team/MDs/TABLET-APP-CHANGES.md`.

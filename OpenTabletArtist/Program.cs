@@ -18,6 +18,13 @@ class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        // #142: a surprise error used to close the app and leave nothing in app.log.
+        AppDomain.CurrentDomain.UnhandledException += (_, e) =>
+        {
+            if (e.ExceptionObject is Exception ex)
+                AppLog.Error("Unhandled exception. The app is closing. " + ex);
+        };
+
         // Runs before the single-instance guard and before any Avalonia setup: this is a check the
         // release workflow runs against the packaged output, and it must not depend on — or interfere
         // with — a copy of the app the developer happens to have open.
