@@ -91,7 +91,7 @@ Tablet App for Mac sets up a pen tablet on macOS: pen feel, buttons, mapping, Ex
 
 ## Home
 
-![Home: your tablets, Check for updates now and Earlier versions](img/02-home-overview.png)
+![Home (Version 35): Setting search, the links on the right, Check for updates now and Earlier versions, and Your tablets: a connected PTK-440 and a remembered PTK-870](img/02-home-overview.png)
 
 - **Setting search** (the box under the tabs, with **Find any setting or function** under it): type what you are looking for, in the app's language. A list shows the matching settings and where they are, for example **Settings › System**. Click one, or press Enter for the first: its page opens and the setting is framed for a moment. Down and Up move through the list; Escape empties the box. Settings of the Tablet page open on the tablet shown there; with no tablet set up, the Tablet page opens without them.
 - **Your tablets**: one card per connected or remembered tablet. Click a card to choose that tablet: Home stays, and the chosen tablet's name is in yellow; **double-click** a card to open its settings. With two or more tablets, a line under the frame says so.
@@ -118,7 +118,7 @@ Tablet App for Mac sets up a pen tablet on macOS: pen feel, buttons, mapping, Ex
 
 ## Tablet › Pen
 
-![Pen](img/05-pen-tool-row.png)
+![Pen (Version 35): Tilt, Tip Feel and Eraser Feel, the pen drawing with the Eraser and Tip circles, the pen button card with Long press and Double press, the radial menu and the colour palette](img/05-pen-tool-row.png)
 
 | Control | Default | Function |
 |---|---|---|
@@ -141,6 +141,8 @@ Tablet App for Mac sets up a pen tablet on macOS: pen feel, buttons, mapping, Ex
 | Disable pressure sensitivity | Off | Every stroke uses the Manual Pen Tip Pressure while pressed, in every app. |
 | Manual Pressure | 50% | Own frame under the Feel slider (the tip's or the eraser's, as chosen with Tip Feel / Eraser Feel). The pressure used while pressure sensitivity is off (0 to 100%). |
 
+![Change… on a pen button with Adobe Illustrator chosen in the Application row: Search tool or action, Illustrator actions › Edit › Undo (⌘Z) and the rest, Edit…, Clear and Turn off](img/91-pen-button-menu.png)
+
 **Extra pens:** each pen you use on the tablet gets its own tile in the Tool row, with its own tip, eraser and side-button settings (a copy of the main pen's to start with). Tip Feel, pressure, tilt and mapping are shared by all pens.
 
 ## The eraser
@@ -157,7 +159,7 @@ The **Keyboard** tab (Version 29, between Pen and Mapping) holds the **Floating 
 
 ## Tablet › Mapping
 
-![Mapping](img/22-mapping-display.png)
+![Mapping (Version 35): the screens box with three screens, the list of screens with their own names, the SCREEN AREA switch on All Displays and Force proportions; under it the tablet box with the patch help line, the active area, Size and Rotation](img/22-mapping-display.png)
 
 Version 35: the page has two boxes, one above the other: your screens on top, the tablet under them. **Display Settings**, the tall button beside the **Mapping** tab, opens macOS Displays settings.
 
@@ -177,7 +179,7 @@ Version 35: the page has two boxes, one above the other: your screens on top, th
 
 ## Tablet › Functions › ExpressKeys
 
-![ExpressKeys](img/25-functions-tool.png)
+![ExpressKeys with Adobe Illustrator chosen: All buttons, Set up my buttons, Default, the six keys with their shortcuts and actions, and About ExpressKeys](img/25-functions-tool.png)
 
 - Press a key on the tablet to light its row.
 - **Click a button to choose what it does** (Version 33, the yellow line at the top of the frame): click a key's number, its icon or its name (**Button 1**) to open its menu: **Edit…** opens the function editor, **Clear** removes the action, **Turn off** / **Turn on** switches just that key (an Off key is greyed and keeps its shortcut). Each application keeps its own On/Off for every key. (Before Version 33 this menu was behind a **⋯** at the right of each row.) The key's shortcut is shown in yellow under its name.
@@ -206,6 +208,8 @@ The driver numbers a tablet's keys, but it cannot know where each key sits. **Se
 While it is open, your ExpressKeys do nothing else; their settings come back when it closes. The drawing is the right shape for the tablet families whose Wacom manual shows where the keys are; for other tablets it is a plain column of keys, top to bottom. You can run it again at any time: the new order replaces the old one.
 
 The first time a tablet with ExpressKeys is connected, the app asks once: **Set up your tablet's buttons?** **Later** closes the question for good; the button on this page stays.
+
+![The function editor for a pen button's double press: Keyboard, Media, Mouse, Scroll and App; the keyboard, More keys, Show the floating keyboard, Keyboard settings…, and the chosen shortcut Cmd + Shift + Z](img/92-function-editor.png)
 
 Function editor: **Keyboard** (a shortcut; Cmd, Ctrl, Shift and Option are held modifiers; since Version 33 a modifier on its own, such as just **Shift**, can be saved too: the button holds it down while you press), **Mouse** (Left click, Right click, Middle click, Back button, Forward button, or **Double click**), **Scroll** (up, down, left, right, or a pen gesture), **Media** (Mute, Volume down, Volume up, Play / Pause, Previous track, Next track, and since Version 29 **Brightness down** and **Brightness up**, which work like the Mac's own brightness keys: they change the screen of the window you last clicked in, and with Control held the other screen (from the Mac's own screen an external one, from an external screen the Mac's own), as the Mac's keyboard does; a screen the Mac's own keys can't dim won't change either; set them on the Touch Ring's Clockwise and Anticlockwise to turn the brightness with the ring). **Radial menu** is on its own tab (see Radial menu). **App** (since Version 35): **Choose app…** picks an app from your Applications folder; each press of the button then opens that app, or brings it to the front if it is already open (see Open an app key). **Save**, **Cancel**, **Clear**.
 
@@ -248,9 +252,13 @@ A pen button or an ExpressKey can open a radial menu, like the one in Wacom's dr
 
 ## Tablet › Functions › Touch ring
 
+![Touch Ring with Adobe Illustrator chosen: the Touch Ring switch, the centre button, the four modes with their shortcuts and Speed, and About the Touch Ring](img/33-ring-page.png)
+
 - **The tab's name** (Version 33) is the part your tablet has: **Touch Ring** on a tablet with a ring, **Touch Strip** on a tablet with touch strips (Intuos3, Cintiq 21UX, 12WX, 22HD), and **Dial** on the 2025 Intuos Pro (PTK-670, PTK-870), whose two dials turn in clicks and can't be pressed.
 - **Two rings, dials or strips** (Version 33): a switch above the box has one button for each, for example **Dial 1** and **Dial 2**, **Touch Ring 1** and **Touch Ring 2**, or **Left Touch Strip** and **Right Touch Strip**. Click one to see and change its settings; each keeps its own.
 - **The picture** (Version 33) is the part your tablet has: the ring, drawn with a raised rim and a sunken groove round a flat middle with its centre button, a **dial** with ridges round its rim and no button (the 2025 Intuos Pro's dials can't be pressed; under it, the way you turn it), or a **Touch Strip**, a slim slot sunk into the tablet (up to Version 32 a strip tablet showed no picture). The box on the right is about the part too: **About the Touch Ring**, **About the Dials** or **About the Touch Strips**.
+![Dial on the 2025 Intuos Pro: Dial 1 and Dial 2, ExpressKey 5 switching the modes, and the four modes with their shortcuts and Speed](img/93-dial-page.png)
+
 - **The dials' four modes** (Version 33): each dial of the 2025 Intuos Pro has the Touch Ring's four modes, with the same menus and Speed sliders. A dial can't be pressed, so the ExpressKey in the middle of the keys next to it switches its modes, as Wacom's **Dial toggle** does: **ExpressKey 5** for Dial 1 and **ExpressKey 10** for Dial 2. On the Dial tab the menu with that key's name (where a ring has **Centre button**) sets what the key does: **Next mode**, **Do nothing** or a shortcut (then the dial always uses mode 1). On the ExpressKeys page the key reads **Dial 1 toggle**, and its **Change…** has a **Dial** tab to put the toggle back. A dial nobody has set up gets the four modes and its toggle key the first time you open the Dial tab, but only if that key has nothing on it yet; a key you set up keeps what it does. Each mode says how many clicks of the dial send its keys once. (Which key is the middle one is worked out from the tablet's report and not yet tested on the tablet itself: press the key on the ExpressKeys page and its tile lights.)
 - **The Touch Strips' four modes** (Version 33): each Touch Strip has the same four modes, menus and Speed sliders as the Touch Ring, with **Up** and **Down** instead of Clockwise and Anticlockwise. A strip has no button of its own, so **Switch modes with** (where a ring has **Centre button**) chooses the ExpressKey that switches its modes, like Wacom's **Touch Strip Toggle**: the menu lists every key with what it does now, and the key you choose stops doing that. **No key** (the start) keeps the strip on mode 1. On the ExpressKeys page the key reads **Touch Strip toggle** (or **Left** / **Right Touch Strip toggle**). Keys you had on a strip's Up and Down carry over as mode 1, so the strip does what it did before; a strip nobody set up still does nothing until you choose. Each mode says how many steps along the strip send its keys once.
 - **Ready-made actions on the ring** (Version 33): when the application chosen in the Application row is one the app knows, each mode has a button such as **Photoshop actions…**. It starts with **Search tool or action**, then the application's actions in pairs: one pick sets both directions and names the mode, for example **Brush Size** (clockwise **Increase Brush Size**, anticlockwise **Decrease Brush Size**), **Zoom** or **Redo / Undo**. A mode's number circle opens the same menu. Each pair is listed with both halves and both shortcuts, for example **Next Marker / Previous Marker**. A mode only takes pairs, one action for each turning direction: if you search a mode for a single action such as **Stop**, the search says so and points you to the centre button. The centre button has the same button for single actions, like an ExpressKey, and its menu ends with **Edit…** (the full editor, every tab, as on an ExpressKey) and **Clear** (without an application list the button reads **Edit or clear…** and has just those two). Its name is in the small dark screen beside it: an action you pick names it, or click the screen and type your own. A mode's menu ends with **Clear** too: the mode then does nothing and loses its name.
