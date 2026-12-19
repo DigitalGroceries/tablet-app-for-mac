@@ -275,6 +275,18 @@ public static class DisplayMappingApplier
         return null;
     }
 
+    /// <summary>The size of the screen area the tablet is mapped to: one whole monitor when it matches one, otherwise the stored
+    /// display area itself (All displays, or a part of the screens). Null when nothing usable is stored. Digital Groceries 19 Dec 2026
+    /// (test build 3a5: "No matter what % I use the mapping square stays the same size"): the Size slider asked for one whole monitor
+    /// only, so with All displays it did nothing.</summary>
+    public static (float Width, float Height)? MappedOutputSize(Profile profile, IReadOnlyList<DisplayInfo> displays)
+    {
+        if (CurrentlyMapped(profile, displays) is { } d) return (d.Width, d.Height);
+        var disp = profile.AbsoluteModeSettings?.Display;
+        if (disp == null || disp.Width <= 0 || disp.Height <= 0) return null;
+        return (disp.Width, disp.Height);
+    }
+
     private static bool Approx(float a, float b) => System.Math.Abs(a - b) <= MatchTolerance;
 
     /// <summary>

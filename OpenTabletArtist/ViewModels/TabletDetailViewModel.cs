@@ -3745,8 +3745,8 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     {
         DraftSubmitted(DraftGroup.Size);
         var dig = _deviceData?.GetTabletDigitizer(_profile.Tablet ?? "") ?? _tabletDigitizer;
-        var display = DisplayMappingApplier.CurrentlyMapped(_profile, Displays);
-        if (dig is not { } d || display == null) { _sizeEditPending = false; return; }
+        var output = DisplayMappingApplier.MappedOutputSize(_profile, Displays);   // one monitor, or All displays (19 Dec 2026)
+        if (dig is not { } d || output is not { } display) { _sizeEditPending = false; return; }
 
         var max = AreaMappingCalculator.FitForRotation(d.Width, d.Height, display.Width, display.Height, TabletRotation);
         float frac = (float)Math.Clamp(ActiveAreaSizePercent / 100.0, 0.1, 1.0);
@@ -3766,8 +3766,8 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         if (_sizeEditPending) return;   // don't overwrite an in-flight user edit with the pre-commit value
         var t = _profile.AbsoluteModeSettings?.Tablet;
         var dig = _deviceData?.GetTabletDigitizer(_profile.Tablet ?? "") ?? _tabletDigitizer;
-        var display = DisplayMappingApplier.CurrentlyMapped(_profile, Displays);
-        if (t == null || dig is not { } d || display == null) return;
+        var output = DisplayMappingApplier.MappedOutputSize(_profile, Displays);
+        if (t == null || dig is not { } d || output is not { } display) return;
         var max = AreaMappingCalculator.FitForRotation(d.Width, d.Height, display.Width, display.Height, TabletRotation);
         if (max.Width <= 0) return;
         _syncingSize = true;
