@@ -56,13 +56,17 @@ public static class ScreenMasks
     public static string Raw() => AppSettings.Get(Key) ?? "";
 
     /// <summary>Put the boxes back from <see cref="Raw"/> text (Undo / Redo), or clear them with "" (Revert to default, factory).</summary>
-    public static void SetRaw(string raw)
+    public static void SetRaw(string raw, [System.Runtime.CompilerServices.CallerMemberName] string why = "")
     {
         if (raw == Raw()) return;
+        // 19 Dec 2026 (Digital Groceries' 3a10 test: all four patches were gone and nothing in the log said why): every change is logged.
+        AppLog.Info($"Screen patches: {Count(Raw())} -> {Count(raw)} ({why}).");
         if (raw.Length == 0) AppSettings.Remove(Key); else AppSettings.Set(Key, raw);
         Publish(Load());
         Changed?.Invoke();
     }
+
+    private static int Count(string raw) => raw.Split('\n', StringSplitOptions.RemoveEmptyEntries).Length;
 
     /// <summary>The boxes changed (drawn again by the screens drawing).</summary>
     public static event Action? Changed;
@@ -74,6 +78,7 @@ public static class ScreenMasks
     public static void SaveEdit(IReadOnlyList<Mask> masks, string before)
     {
         Save(masks);
+        if (Raw() != before) AppLog.Info($"Screen patches: {Count(before)} -> {masks.Count} (changed by hand).");
         if (Raw() != before) Edited?.Invoke(before);
     }
 
