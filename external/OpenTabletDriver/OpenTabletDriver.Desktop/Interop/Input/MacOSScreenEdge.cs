@@ -162,6 +162,36 @@ namespace OpenTabletDriver.Desktop.Interop.Input
             return pos;
         }
 
+        /// <summary>How close (px) a mask's side may come to the side of a screen it lies on and still count as touching it.</summary>
+        public const float MaskEdgeBand = 40f;
+
+        /// <summary>
+        /// Version 35 (Digital Groceries' 3a9 test, 19 Dec 2026, diagnostic 2026-12-19-2056: the top-right patch sat 7 px under the screen's
+        /// top, less than a dot in the drawing, and the pen slid along that strip into the hot corner): a mask side within
+        /// <see cref="MaskEdgeBand"/> of the same side of a screen it lies on is stretched out to it, so no thin gap is left at a screen
+        /// edge. Masks are only ever made bigger.
+        /// </summary>
+        public static List<Rect> SnapMasksToScreenEdges(IReadOnlyList<Rect> masks, IReadOnlyList<Rect>? displays, float band = MaskEdgeBand)
+        {
+            var result = new List<Rect>(masks.Count);
+            foreach (var m in masks)
+            {
+                float l = m.Position.X, t = m.Position.Y, r = l + m.Size.X, b = t + m.Size.Y;
+                if (displays != null && m.Size.X > 0 && m.Size.Y > 0)
+                    foreach (var d in displays)
+                    {
+                        float dl = d.Position.X, dt = d.Position.Y, dr = dl + d.Size.X, db = dt + d.Size.Y;
+                        if (r <= dl || l >= dr || b <= dt || t >= db) continue;   // not on this screen
+                        if (l > dl && l - dl <= band) l = dl;
+                        if (t > dt && t - dt <= band) t = dt;
+                        if (r < dr && dr - r <= band) r = dr;
+                        if (b < db && db - b <= band) b = db;
+                    }
+                result.Add(new Rect(new Vector2(l, t), new Vector2(r - l, b - t)));
+            }
+            return result;
+        }
+
         /// <summary>One mask per line: "x y w h" in desktop pixels. Blank lines are skipped.</summary>
         public static List<Rect> ParseMasks(string? text)
         {

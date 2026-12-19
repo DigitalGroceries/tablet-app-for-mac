@@ -89,6 +89,33 @@ public class MacOSEdgeAndActivationTests
         }
     }
 
+    /// <summary>Digital Groceries' 3a9 test (19 Dec 2026, diagnostic 2026-12-19-2056): the top-right patch sat 7 px under the Sony's top and the pen
+    /// slid along that strip into the corner. A patch side that close to a screen side is stretched to it.</summary>
+    [Fact]
+    public void A_patch_a_few_pixels_from_the_screen_edge_still_closes_the_corner()
+    {
+        var displays = new[]
+        {
+            new Rect(new Vector2(0, 0), new Vector2(1728, 1117)),
+            new Rect(new Vector2(152, -2160), new Vector2(3840, 2160)),
+            new Rect(new Vector2(1728, 0), new Vector2(1600, 1000)),
+        };
+        var desktop = new Rect(new Vector2(0, -2160), new Vector2(3992, 3277));
+        var masks = MacOSScreenEdge.SnapMasksToScreenEdges(
+            OpenTabletDriver.Desktop.Interop.Input.Absolute.MacOSAbsolutePointer.MasksFromFile(
+                "0 297.75 819.25 819.25\n3172.75 297.75 819.25 819.25\n3452 -2153.36623 540 540\n152 -2160 540 540\n"), displays);
+        Assert.Equal(-2160f, masks[2].Position.Y);                    // stretched up to the Sony's top
+        Assert.Equal(-2153.36623f + 540, masks[2].Position.Y + masks[2].Size.Y, 2);   // its bottom stays where it was
+        Assert.Equal(new Vector2(0, 297.75f), masks[0].Position);     // far from any side it doesn't touch: unchanged
+
+        foreach (var pen in new[] { new Vector2(3992, -2160), new Vector2(3991.9f, -2159.9f), new Vector2(3754.9f, -2160), new Vector2(3873.5f, -2156) })
+        {
+            var p = MacOSScreenEdge.SnapToOuterEdge(MacOSScreenEdge.Clamp(pen, displays, desktop), displays);
+            p = MacOSScreenEdge.Exclude(p, masks, displays);
+            Assert.False(p.X >= 3452 && p.Y < -2153.36623f + 540, $"pen {pen} ended at {p}, inside the top-right patch");
+        }
+    }
+
     [Fact]
     public void A_mask_on_the_seam_between_two_screens_may_still_leave_onto_the_other_screen()
     {

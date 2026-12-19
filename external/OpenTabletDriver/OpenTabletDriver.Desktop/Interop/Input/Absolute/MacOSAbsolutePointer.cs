@@ -59,7 +59,7 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Absolute
                 if (stamp == _masksStamp) return;
                 _masksStamp = stamp;
                 _masks.Clear();
-                _masks.AddRange(MasksFromFile(File.ReadAllText(path)));
+                _masks.AddRange(MacOSScreenEdge.SnapMasksToScreenEdges(MasksFromFile(File.ReadAllText(path)), _displays));   // no thin gap at a screen edge
             }
             catch { /* a half-written file is read on the next pass */ }
         }
