@@ -1006,8 +1006,10 @@
                              self-refreshes.) -->
                         <!-- Screen area (Wacom's "Full" vs one monitor): "All displays" maps the pen across the
                              whole extended desktop; clicking a display in the diagram maps it to that one. -->
-                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,10"
-                                    IsVisible="{Binding HasSeveralDisplays}">
+                        <!-- Digital Groceries 19 Dec 2026 (test build 3a5: "the text next to the checkbox Force proportions is not diplayed properly"):
+                             one fixed line ran past the panel's edge when "or click one display below" was shown; the row now wraps. -->
+                        <WrapPanel x:Name="ScreenAreaRow" ItemSpacing="10" LineSpacing="6" Margin="0,0,0,10"
+                                   IsVisible="{Binding HasSeveralDisplays}">
                             <TextBlock x:Name="LblScreenArea" Text="Screen area:" VerticalAlignment="Center"
                                        Foreground="{DynamicResource TextMutedBrush}" />
                             <Button x:Name="BtnAllDisplays" Content="All displays" Padding="10,5"
@@ -1021,7 +1023,7 @@
                                        Foreground="{DynamicResource TextMutedBrush}" />
                             <CheckBox x:Name="ChkForceProportions" Content="Force proportions" IsChecked="{Binding ForceProportions}"
                                       ToolTip.Tip="Keep the desktop's shape so circles stay round (force proportions)" />
-                        </StackPanel>
+                        </WrapPanel>
                         <TextBlock x:Name="LblScreenMasks" TextWrapping="Wrap" Margin="0,0,0,8"
                                    Foreground="{DynamicResource TextMutedBrush}"
                                    Text="Right-click a screen to block a patch. Drag a box to move it, or a corner to resize it. Right-click a box to remove it. The pen stays outside the boxes." />
