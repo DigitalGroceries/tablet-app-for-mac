@@ -51,6 +51,44 @@ public class MacOSEdgeAndActivationTests
         Assert.True(q.X < 1512 && q.Y < 982);
     }
 
+    /// <summary>Digital Groceries' 3a8 test (19 Dec 2026, diagnostic 2026-12-19-1914): Sony above the Mac, a third screen to its right, a patch on
+    /// each of the four corners as the app saved them. No screen corner inside a patch can be reached; the boxes are read unshifted.</summary>
+    [Fact]
+    public void The_owners_three_screens_and_four_corner_patches_keep_the_pen_out_of_every_corner()
+    {
+        var displays = new[]
+        {
+            new Rect(new Vector2(0, 0), new Vector2(1728, 1117)),         // main, built-in
+            new Rect(new Vector2(152, -2160), new Vector2(3840, 2160)),   // Sony, above
+            new Rect(new Vector2(1728, 0), new Vector2(1600, 1000)),      // third screen, right of the main one
+        };
+        var desktop = new Rect(new Vector2(0, -2160), new Vector2(3992, 3277));
+        var masks = OpenTabletDriver.Desktop.Interop.Input.Absolute.MacOSAbsolutePointer.MasksFromFile(
+            "0 -2160 819.25 819.25\n3172.75 -2160 819.25 819.25\n0 297.75 819.25 819.25\n3172.75 297.75 819.25 819.25\n");
+        Assert.Equal(new Vector2(0, -2160), masks[0].Position);   // as the app wrote it, not shifted by the main screen's offset
+
+        bool InMask(Vector2 p)
+        {
+            foreach (var m in masks)
+                if (p.X >= m.Position.X && p.X < m.Position.X + m.Size.X && p.Y >= m.Position.Y && p.Y < m.Position.Y + m.Size.Y) return true;
+            return false;
+        }
+        var pens = new[]
+        {
+            new Vector2(0, -2160), new Vector2(3992, -2160), new Vector2(0, 1117), new Vector2(3992, 1117),   // the tablet's corners
+            new Vector2(152, -2160), new Vector2(3991.9f, -2160), new Vector2(0, 1116.9f), new Vector2(3327.9f, 999.9f),
+            new Vector2(1, 1110), new Vector2(3320, 990),
+        };
+        foreach (var pen in pens)
+        {
+            var p = MacOSScreenEdge.Clamp(pen, displays, desktop);
+            p = MacOSScreenEdge.SnapToOuterEdge(p, displays);
+            p = MacOSScreenEdge.Exclude(p, masks, displays);
+            Assert.False(InMask(p), $"pen {pen} ended at {p}, inside a patch");
+            Assert.Contains(displays, d => p.X >= d.Position.X && p.X < d.Position.X + d.Size.X && p.Y >= d.Position.Y && p.Y < d.Position.Y + d.Size.Y);
+        }
+    }
+
     [Fact]
     public void A_mask_on_the_seam_between_two_screens_may_still_leave_onto_the_other_screen()
     {

@@ -38,7 +38,14 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Absolute
         private long _masksChecked;
         private long _masksStamp = -1;
 
-        // Same file ScreenMasks.FilePath writes. Boxes are in desktop pixels; this reader works relative to the primary display.
+        /// <summary>The boxes in the file ScreenMasks.FilePath writes, in the frame this pointer works in. Version 35 (Digital Groceries'
+        /// 3a8 test, 19 Dec 2026: corner patches still let the pen into the corners): the app writes the boxes in macOS global
+        /// coordinates (the main screen's top left is 0,0), the same frame as <see cref="_displays"/>, so they are taken as they are.
+        /// They used to have the main screen's offset taken off a second time: with a screen above the main one every box sat that
+        /// screen's height too high, so no corner was covered.</summary>
+        public static List<MacOSScreenEdge.Rect> MasksFromFile(string? text) => MacOSScreenEdge.ParseMasks(text);
+
+        // Same file ScreenMasks.FilePath writes (see MasksFromFile for its frame).
         private void RefreshMasks()
         {
             var now = Environment.TickCount64;
@@ -52,8 +59,7 @@ namespace OpenTabletDriver.Desktop.Interop.Input.Absolute
                 if (stamp == _masksStamp) return;
                 _masksStamp = stamp;
                 _masks.Clear();
-                foreach (var m in MacOSScreenEdge.ParseMasks(File.ReadAllText(path)))
-                    _masks.Add(new MacOSScreenEdge.Rect(m.Position - _offset, m.Size));
+                _masks.AddRange(MasksFromFile(File.ReadAllText(path)));
             }
             catch { /* a half-written file is read on the next pass */ }
         }
