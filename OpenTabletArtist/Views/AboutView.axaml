@@ -33,7 +33,8 @@
         </Style>
     </UserControl.Styles>
     <StackPanel x:Name="HomeLinks" Width="394" HorizontalAlignment="Right" VerticalAlignment="Top">
-            <UniformGrid x:Name="LinkGrid" Columns="3" Rows="3" ColumnSpacing="8" RowSpacing="6">
+            <!-- Digital Groceries 19 Dec 2026 (test build 3a5): the same gap as the tab row (8), and the full height kept: "More 3d = better". -->
+            <UniformGrid x:Name="LinkGrid" Columns="3" Rows="3" ColumnSpacing="8" RowSpacing="8">
                 <Button x:Name="HelpLink" Command="{Binding OpenUrlCommand}" CommandParameter="{Binding HelpUrl}" Classes="homeLink" ToolTip.Tip="{Binding HelpTip}"
                         HorizontalAlignment="Stretch" FontSize="12" Cursor="Hand">
                     <TextBlock Text="{Binding GetHelpLabel}" />

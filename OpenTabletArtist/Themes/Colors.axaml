@@ -103,7 +103,8 @@
     <CornerRadius x:Key="ButtonCornerRadius">6</CornerRadius>
     <Thickness x:Key="NavButtonPadding">16,0</Thickness>
     <!-- Build R6: one fixed tab height, shared by the Home links so their first row matches the tabs. -->
-    <x:Double x:Key="NavTabHeight">36</x:Double>
+    <!-- Digital Groceries 19 Dec 2026: "Taller = more 3d = better": the tabs as tall as Home's link tiles. -->
+    <x:Double x:Key="NavTabHeight">48</x:Double>
     <!-- Build R2: Scribble canvas cover / paper, soft grey (LightnessService overrides it per step). -->
     <SolidColorBrush x:Key="ScribbleCanvasBrush" Color="#E6CFCFCB" />
 

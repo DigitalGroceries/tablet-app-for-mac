@@ -110,7 +110,7 @@
             <sys:Double x:Key="SubtabRailWidth">160</sys:Double>
             <!-- Build M: nav buttons (top row, sub-page rows, side rails) share one size. -->
             <sys:Double x:Key="NavButtonMinWidth">96</sys:Double>
-            <sys:Double x:Key="NavButtonHeight">36</sys:Double>
+            <sys:Double x:Key="NavButtonHeight">48</sys:Double>
             <sys:Double x:Key="NavButtonFontSize">15</sys:Double>
 
             <!-- Default (no) glow bands, one per edge; the code-generated Sakura backdrop overrides them

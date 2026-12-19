@@ -20,6 +20,7 @@ public partial class App : Application
         // No effect on Windows/Linux. Set before XAML load so it's in place when the native menu is built.
         Name = "Tablet App for Mac";
         AvaloniaXamlLoader.Load(this);
+        Services.ButtonHeights.Install();   // Digital Groceries 19 Dec 2026: two button heights only
         // macOS app menu, set before Avalonia builds its default one: our own About Tablet App for Mac
         // (shows Home, no popup) replaces "About Avalonia"; Export / Import settings follow.
         if (System.OperatingSystem.IsMacOS())
