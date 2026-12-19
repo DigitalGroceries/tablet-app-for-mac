@@ -7,6 +7,55 @@
         xmlns:svc="using:OpenTabletArtist.Services">
 
     <Styles.Resources>
+        <!-- Digital Groceries 19 Dec 2026 (Mapping mockup, then "In any gui can be only 1 direction from where the light comes"): an
+             upright switch made of the same parts as every On/Off switch above - the black slot shaded under its top edge with a hair of
+             light on its lower lip, and the chrome lever lit from the top left with its shadow down and right. Not a turned switch, which
+             would turn its light too. Unchecked = lever up (the upper word), checked = lever down (the lower word). 56 high: two rows
+             of 28, so the lever sits level with each word. -->
+        <ControlTheme x:Key="VerticalSlideSwitch" TargetType="ToggleButton">
+            <Setter Property="Width" Value="26" />
+            <Setter Property="Height" Value="56" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border x:Name="Slot" CornerRadius="13" BorderBrush="#000000" BorderThickness="1"
+                            BoxShadow="inset 0 2 3 0 #E0000000, 0 1 0 0 #66E4E4E4">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                                <GradientStop Color="#030303" Offset="0" />
+                                <GradientStop Color="#0B0B0B" Offset="0.5" />
+                                <GradientStop Color="#1C1C1C" Offset="1" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Panel x:Name="LeverHost" Margin="3,6">
+                            <Panel.Effect>
+                                <DropShadowEffect Color="#000000" OffsetX="1.5" OffsetY="2" BlurRadius="3" Opacity="0.75" />
+                            </Panel.Effect>
+                            <Ellipse x:Name="Lever" Width="18" Height="16" VerticalAlignment="Top" HorizontalAlignment="Center"
+                                     Stroke="#101010" StrokeThickness="0.8">
+                                <Ellipse.Fill>
+                                    <LinearGradientBrush StartPoint="35%,0%" EndPoint="65%,100%">
+                                        <GradientStop Color="#E4E4E4" Offset="0" />
+                                        <GradientStop Color="#D2D2D2" Offset="0.28" />
+                                        <GradientStop Color="#6A6A6A" Offset="0.52" />
+                                        <GradientStop Color="#9A9A9A" Offset="0.76" />
+                                        <GradientStop Color="#D4D4D4" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                        </Panel>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:checked /template/ Ellipse#Lever">
+                <Setter Property="VerticalAlignment" Value="Bottom" />
+            </Style>
+            <Style Selector="^:disabled /template/ Panel#LeverHost">
+                <Setter Property="Opacity" Value="0.45" />
+            </Style>
+        </ControlTheme>
+
         <!-- Local converter instance so the ControlThemes below can hide empty title/description lines. -->
         <conv:NonEmptyToBoolConverter x:Key="NonEmpty" />
 
@@ -1483,6 +1532,7 @@
             </LinearGradientBrush>
         </Setter>
     </Style>
+
     <Style Selector="ToggleSwitch:disabled /template/ Grid#PART_MovingKnobs">
         <Setter Property="Opacity" Value="0.45" />
     </Style>

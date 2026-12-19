@@ -5,7 +5,7 @@ using Xunit;
 namespace OpenTabletArtist.Tests;
 
 /// <summary>Digital Groceries 19 Dec 2026 (test build 3a5): Undo / Command+Z did not change the screen boxes.</summary>
-[Collection("AppSettings")]
+[Collection("ScreenMasksAlone")]
 public class ScreenMaskUndoTests
 {
     [Fact]
@@ -32,3 +32,7 @@ public class ScreenMaskUndoTests
         ScreenMasks.SetRaw("");
     }
 }
+
+/// <summary>The screen boxes are app-wide; tests that restore factory settings clear them. This test runs with nothing beside it.</summary>
+[CollectionDefinition("ScreenMasksAlone", DisableParallelization = true)]
+public class ScreenMasksAloneCollection { }

@@ -714,6 +714,7 @@ public partial class TabletDetailView : UserControl, ITabbedContent
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
+        HookListToDrawing();
         base.OnAttachedToVisualTree(e);
 
         // Health-issue "Fix" deep-link: open on the tab that carries the fix (e.g. Display Mapping for an
@@ -988,5 +989,18 @@ public partial class TabletDetailView : UserControl, ITabbedContent
     {
         if (DataContext is ViewModels.TabletDetailViewModel vm) vm.AllDisplaysSwitch = true;
         e.Handled = true;
+    }
+
+    // 19 Dec 2026: the screens list starts level with the top of the drawn screens.
+    bool _listFollowsDrawing;
+    void HookListToDrawing()
+    {
+        if (_listFollowsDrawing || ScreenDiagram == null || DisplayList == null) return;
+        _listFollowsDrawing = true;
+        ScreenDiagram.DisplaysTopChanged += top => DisplayList.Margin = new Thickness(0, Math.Max(0, top), 0, 0);
+        ScreenDiagram.DrawingBottomChanged += bottom =>
+        {
+            if (ScreenAreaBlock != null) ScreenAreaBlock.Margin = new Thickness(0, 12, 0, Math.Max(0, ScreenDiagram.Bounds.Height - bottom));
+        };
     }
 }

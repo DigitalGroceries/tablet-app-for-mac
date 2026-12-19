@@ -100,6 +100,21 @@ public sealed class ScreenMappingDiagram : Control
     public static readonly StyledProperty<bool> ShowMasksProperty =
         AvaloniaProperty.Register<ScreenMappingDiagram, bool>(nameof(ShowMasks), true);
     public bool ShowMasks { get => GetValue(ShowMasksProperty); set => SetValue(ShowMasksProperty, value); }
+
+    /// <summary>19 Dec 2026 (3a6: "Your 1 2 and 3 buttons are higher and dont sit on the same horizontal line with the top Screen 2"):
+    /// where the top of the drawn screens is, so the list beside the drawing can start level with it.</summary>
+    public double DisplaysTop { get; private set; }
+
+    /// <summary>19 Dec 2026 (the owner's guide lines): take only the width the drawing needs at this height, so it can sit at the
+    /// left of its box (on the same line as the tablet drawing below) instead of floating in the middle.</summary>
+    public static readonly StyledProperty<bool> FitToDrawingProperty =
+        AvaloniaProperty.Register<ScreenMappingDiagram, bool>(nameof(FitToDrawing));
+    public bool FitToDrawing { get => GetValue(FitToDrawingProperty); set => SetValue(FitToDrawingProperty, value); }
+    public event Action<double>? DisplaysTopChanged;
+
+    /// <summary>Where the bottom of the drawn tablet is, so SCREEN AREA beside the drawing can end level with it (19 Dec 2026).</summary>
+    public double DrawingBottom { get; private set; }
+    public event Action<double>? DrawingBottomChanged;
     public TabletAreaInfo? Area { get => GetValue(AreaProperty); set => SetValue(AreaProperty, value); }
     public IBrush? AccentBrush { get => GetValue(AccentBrushProperty); set => SetValue(AccentBrushProperty, value); }
     public MappedOutputArea? MappedOutput { get => GetValue(MappedOutputProperty); set => SetValue(MappedOutputProperty, value); }
@@ -110,6 +125,7 @@ public sealed class ScreenMappingDiagram : Control
     static ScreenMappingDiagram()
     {
         AffectsRender<ScreenMappingDiagram>(HighlightBrushProperty, AllSelectedProperty, ShowMasksProperty);
+        AffectsMeasure<ScreenMappingDiagram>(FitToDrawingProperty, DisplaysProperty);
         AffectsRender<ScreenMappingDiagram>(DisplaysProperty, SelectedNumberProperty, AreaProperty,
             AccentBrushProperty, MappedOutputProperty, MappingValidityProperty, WarningBrushProperty,
             InkBrushProperty);
@@ -131,7 +147,19 @@ public sealed class ScreenMappingDiagram : Control
     protected override Size MeasureOverride(Size availableSize)
     {
         double w = double.IsInfinity(availableSize.Width) ? 400 : availableSize.Width;
-        return new Size(w, 320);
+        double h = double.IsNaN(Height) ? 320 : Height;
+        if (FitToDrawing && Displays is { Count: > 0 } ds)
+        {
+            double monW = ds.Max(d => d.X + d.Width) - ds.Min(d => d.X);
+            double monH = ds.Max(d => d.Y + d.Height) - ds.Min(d => d.Y);
+            if (monW > 0 && monH > 0)
+            {
+                const double pad = 20;
+                double natural = monW / monH * ((h - 2 * pad) * 0.52) + 2 * pad;
+                w = Math.Min(w, Math.Max(200, natural));
+            }
+        }
+        return new Size(w, h);
     }
 
     public override void Render(DrawingContext ctx)
@@ -162,6 +190,12 @@ public sealed class ScreenMappingDiagram : Control
 
         // ── Displays ──
         if (!LayoutDisplays()) return;
+        if (Math.Abs(_baseY - DisplaysTop) > 0.5)
+        {
+            DisplaysTop = _baseY;
+            var top = _baseY;
+            Avalonia.Threading.Dispatcher.UIThread.Post(() => DisplaysTopChanged?.Invoke(top));
+        }
         var overlay = MappedOutput;
         bool showOverlay = overlay is not null && (MappingValidity == DisplayMappingValidity.OffScreen
                                                    || MappingValidity == DisplayMappingValidity.Custom);
@@ -205,6 +239,17 @@ public sealed class ScreenMappingDiagram : Control
                                 fullW * tScale, fullH * tScale);
         var (tabFill, tabBorder) = DiagramDrawing.Tablet(ink);
         DiagramDrawing.DrawRotatedOutline(ctx, fullRect, tCenter, rotRad, tabFill, tabBorder);
+        {
+            // the drawn tablet's lowest point (its outline may be turned)
+            double halfW = fullRect.Width / 2, halfH = fullRect.Height / 2;
+            double extentY = Math.Abs(Math.Sin(rotRad)) * halfW + Math.Abs(Math.Cos(rotRad)) * halfH;
+            double bottom = tCenter.Y + extentY;
+            if (Math.Abs(bottom - DrawingBottom) > 0.5)
+            {
+                DrawingBottom = bottom;
+                Avalonia.Threading.Dispatcher.UIThread.Post(() => DrawingBottomChanged?.Invoke(bottom));
+            }
+        }
 
         // Effective area — upright, positioned within the (possibly turned) tablet (mirrors the Active
         // Area diagram's TabletToScreen mapping).

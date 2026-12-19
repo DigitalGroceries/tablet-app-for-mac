@@ -24,7 +24,7 @@ public readonly record struct ActiveAreaEdit(double Width, double Height, double
 /// </summary>
 public sealed class ActiveAreaDiagram : Control
 {
-    private const double Pad = 10;
+    private const double Pad = 20;   // 19 Dec 2026: the same inner margin as the screens drawing above it (one left and right line)
     private const double HandleHit = 11;   // px radius for grabbing a corner
     private const double HandleSize = 8;    // px drawn handle square
 
@@ -182,7 +182,7 @@ public sealed class ActiveAreaDiagram : Control
         AffectsMeasure<ActiveAreaDiagram>(AreaProperty);
     }
 
-    private const double MaxDiagramHeight = 460;   // 19 Dec 2026: the box has the page's full width now (stacked), so it may be taller
+    private const double MaxDiagramHeight = 640;   // 19 Dec 2026: full width (stacked); "The mapped screen size should be larger with minimum space"
 
     protected override Size MeasureOverride(Size availableSize)
     {
