@@ -383,6 +383,8 @@
   "tablet.expresskeys.per_app": "Cada aplicación puede tener sus propios ajustes: elígela en la fila «Aplicación» de arriba.",
   "tablet.mapping.screen_area": "Área de pantalla:",
   "tablet.mapping.all_displays": "Todas las pantallas",
+  "tablet.mapping.one_display": "Una pantalla",
+  "tablet.mapping.patch_help": "Haz clic derecho en la pantalla asignada para bloquear una zona.\nArrastra un recuadro de zona para moverlo, o una esquina para cambiar su tamaño.\nHaz clic derecho en un recuadro de zona para quitarlo.\nEl lápiz se quedará fuera de tus recuadros (ejemplo: para no activar las esquinas activas)",
   "tablet.mapping.in_use": "✓ en uso",
   "tablet.mapping.force_proportions": "Forzar proporciones",
   "tablet.mapping.or_click_one": "o haz clic en una pantalla abajo",

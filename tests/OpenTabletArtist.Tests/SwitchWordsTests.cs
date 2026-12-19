@@ -40,6 +40,9 @@ public class SwitchWordsTests
                         var after = Regex.Match(xaml[(m.Index + m.Length)..], @"<(\w+)").Groups[1].Value;
                         return before != "TextBlock" || after != "TextBlock";
                     })
+                    // Digital Groceries' Mapping mockup (19 Dec 2026): SCREEN AREA is an up/down switch with One Display above and
+                    // All Displays below, both words beside it. His own design, so the one switch not read left to right.
+                    .Where(m => !m.Value.Contains("x:Name=\"AllDisplaysSwitch\""))
                     .Select(m => Path.GetFileName(f) + ": " + Regex.Replace(m.Value, @"\s+", " "));
             })
             .ToList();

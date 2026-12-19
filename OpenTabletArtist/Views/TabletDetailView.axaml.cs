@@ -302,13 +302,13 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         if (LblFeatures != null) LblFeatures.Text = Localizer.T("tablet.about.features");
         if (LblTouchTrackpad != null) LblTouchTrackpad.Text = Localizer.Te("tablet.about.touch_trackpad_switch", "Touch trackpad (BETA)");
 
-        if (LblScreenArea != null) LblScreenArea.Text = Localizer.T("tablet.mapping.screen_area");
-        if (BtnAllDisplays != null) BtnAllDisplays.Content = Localizer.T("tablet.mapping.all_displays");
-        if (LblInUse != null) LblInUse.Text = Localizer.T("tablet.mapping.in_use");
-        if (LblOrClickOne != null) LblOrClickOne.Text = Localizer.T("tablet.mapping.or_click_one");
+        if (LblScreenArea != null) LblScreenArea.Text = Localizer.T("tablet.mapping.screen_area").TrimEnd(':', ' ', '：').ToUpper(System.Globalization.CultureInfo.CurrentUICulture);
+        if (BtnDisplaySettings != null) BtnDisplaySettings.Content = Localizer.Te("tablet.mapping.display_settings", "Display Settings");
+        if (LblAllDisplays != null) LblAllDisplays.Text = Localizer.T("tablet.mapping.all_displays");
+        if (LblOneDisplay != null) LblOneDisplay.Text = Localizer.T("tablet.mapping.one_display");
         if (ChkForceProportions != null) ChkForceProportions.Content = Localizer.T("tablet.mapping.force_proportions");
-        if (LblScreenMasks != null) LblScreenMasks.Text = Localizer.Te("tablet.mapping.masks_help",
-            "Right-click a screen to block a patch. Drag a box to move it, or a corner to resize it. Right-click a box to remove it. The pen stays outside the boxes.");
+        if (LblScreenMasks != null) LblScreenMasks.Text = Localizer.Te("tablet.mapping.patch_help",
+            "Right-click the mapped screen to block a patch.\nDrag a patch box to move it, or a corner to resize it.\nRight-click a patch box to remove it.\nThe pen will stay outside your patch boxes (example: avoiding Hot Corners action triggering)");
 
         if (LblEnableButtons != null) LblEnableButtons.Text = Localizer.Te("tablet.expresskeys.enable", "All buttons");
         if (LblExpressKeysBody != null) LblExpressKeysBody.Text = Localizer.T("tablet.expresskeys.body");
@@ -947,4 +947,46 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         else vm.StopLiveInput();
     }
 
+    // ── 19 Dec 2026: the screens list beside the Mapping drawing (DisplayRow) ──
+    void OnDisplayNamePressed(object? sender, Avalonia.Input.PointerPressedEventArgs e)
+    {
+        if ((sender as Control)?.DataContext is not ViewModels.DisplayRow row) return;
+        if (e.GetCurrentPoint(sender as Control).Properties.IsRightButtonPressed) row.BeginEdit();
+        else row.SelectCommand.Execute(null);
+        e.Handled = true;
+    }
+
+    void OnDisplayNameKeyDown(object? sender, Avalonia.Input.KeyEventArgs e)
+    {
+        if ((sender as Control)?.DataContext is not ViewModels.DisplayRow row) return;
+        if (e.Key == Avalonia.Input.Key.Enter || e.Key == Avalonia.Input.Key.Return) { row.EndEdit(keep: true); e.Handled = true; }
+        else if (e.Key == Avalonia.Input.Key.Escape) { row.EndEdit(keep: false); e.Handled = true; }
+    }
+
+    void OnDisplayNameLostFocus(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        if ((sender as Control)?.DataContext is ViewModels.DisplayRow row) row.EndEdit(keep: true);
+    }
+
+    void OnDisplayNameBoxShown(object? sender, Avalonia.VisualTreeAttachmentEventArgs e)
+    {
+        if (sender is TextBox box)
+            box.PropertyChanged += (_, a) =>
+            {
+                if (a.Property == Visual.IsVisibleProperty && box.IsVisible)
+                    Avalonia.Threading.Dispatcher.UIThread.Post(() => { box.Focus(); box.SelectAll(); });
+            };
+    }
+
+    void OnOneDisplayPressed(object? sender, Avalonia.Input.PointerPressedEventArgs e)
+    {
+        if (DataContext is ViewModels.TabletDetailViewModel vm) vm.AllDisplaysSwitch = false;
+        e.Handled = true;
+    }
+
+    void OnAllDisplaysPressed(object? sender, Avalonia.Input.PointerPressedEventArgs e)
+    {
+        if (DataContext is ViewModels.TabletDetailViewModel vm) vm.AllDisplaysSwitch = true;
+        e.Handled = true;
+    }
 }

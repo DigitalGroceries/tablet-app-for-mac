@@ -85,6 +85,21 @@ public sealed class ScreenMappingDiagram : Control
 
     public IReadOnlyList<DisplayInfo>? Displays { get => GetValue(DisplaysProperty); set => SetValue(DisplaysProperty, value); }
     public int? SelectedNumber { get => GetValue(SelectedNumberProperty); set => SetValue(SelectedNumberProperty, value); }
+
+    /// <summary>Digital Groceries 19 Dec 2026 (Mapping mockup): the screen the pen uses is outlined in this (green). Null = the accent, as before.</summary>
+    public static readonly StyledProperty<IBrush?> HighlightBrushProperty =
+        AvaloniaProperty.Register<ScreenMappingDiagram, IBrush?>(nameof(HighlightBrush));
+    public IBrush? HighlightBrush { get => GetValue(HighlightBrushProperty); set => SetValue(HighlightBrushProperty, value); }
+
+    /// <summary>All displays is on: every screen is outlined (the pen covers them all).</summary>
+    public static readonly StyledProperty<bool> AllSelectedProperty =
+        AvaloniaProperty.Register<ScreenMappingDiagram, bool>(nameof(AllSelected));
+    public bool AllSelected { get => GetValue(AllSelectedProperty); set => SetValue(AllSelectedProperty, value); }
+
+    /// <summary>Show and edit the screen boxes here. Off on the Mapping page since 19 Dec 2026: the boxes are made on the tablet drawing.</summary>
+    public static readonly StyledProperty<bool> ShowMasksProperty =
+        AvaloniaProperty.Register<ScreenMappingDiagram, bool>(nameof(ShowMasks), true);
+    public bool ShowMasks { get => GetValue(ShowMasksProperty); set => SetValue(ShowMasksProperty, value); }
     public TabletAreaInfo? Area { get => GetValue(AreaProperty); set => SetValue(AreaProperty, value); }
     public IBrush? AccentBrush { get => GetValue(AccentBrushProperty); set => SetValue(AccentBrushProperty, value); }
     public MappedOutputArea? MappedOutput { get => GetValue(MappedOutputProperty); set => SetValue(MappedOutputProperty, value); }
@@ -94,6 +109,7 @@ public sealed class ScreenMappingDiagram : Control
 
     static ScreenMappingDiagram()
     {
+        AffectsRender<ScreenMappingDiagram>(HighlightBrushProperty, AllSelectedProperty, ShowMasksProperty);
         AffectsRender<ScreenMappingDiagram>(DisplaysProperty, SelectedNumberProperty, AreaProperty,
             AccentBrushProperty, MappedOutputProperty, MappingValidityProperty, WarningBrushProperty,
             InkBrushProperty);
@@ -163,7 +179,7 @@ public sealed class ScreenMappingDiagram : Control
             if (box.Width <= 1 || box.Height <= 1) continue;
             _hitRects.Add((d, box));
             if (SelectedNumber == d.Number) { selectedBox = box; selDisplay = d; continue; } // drawn last
-            ctx.DrawRectangle(pal.UnselFill, pal.UnselBorder, box);
+            ctx.DrawRectangle(pal.UnselFill, AllSelected && HighlightBrush is { } hl ? new Pen(hl, 2) : pal.UnselBorder, box);
             DrawDisplayLabels(ctx, box, d, pal);
         }
         // (The selected display is drawn later — after the connector beams — so it sits above them.)
@@ -324,7 +340,7 @@ public sealed class ScreenMappingDiagram : Control
         // translucent fill shows the page behind rather than the beams.
         if (selectedBox is { } sbx && selDisplay is { } sdd)
         {
-            ctx.DrawRectangle(pal.SelFill, pal.SelBorder, new RoundedRect(sbx), pal.Glow);
+            ctx.DrawRectangle(pal.SelFill, HighlightBrush is { } hb ? new Pen(hb, 2) : pal.SelBorder, new RoundedRect(sbx), pal.Glow);
             DrawDisplayLabels(ctx, sbx, sdd, pal);
         }
 
@@ -348,7 +364,7 @@ public sealed class ScreenMappingDiagram : Control
             }
         }
 
-        DrawMasks(ctx, Project0);
+        if (ShowMasks) DrawMasks(ctx, Project0);
 
         // TEMP (gradient-direction scratch): label the 8 points of the selected display (A–H) and the
         // active area (J–Q), clockwise from each box's top-left, so we can name a gradient's begin/end.
@@ -505,8 +521,9 @@ public sealed class ScreenMappingDiagram : Control
         if (!LayoutDisplays()) return;
         ReloadMasks();
         var p = e.GetPosition(this);
-        int hit = HitMask(p, out var corner);
-        if (e.GetCurrentPoint(this).Properties.IsRightButtonPressed)
+        int corner = -1;
+        int hit = ShowMasks ? HitMask(p, out corner) : -1;
+        if (ShowMasks && e.GetCurrentPoint(this).Properties.IsRightButtonPressed)
         {
             var before = ScreenMasks.Raw();
             if (hit >= 0) _masks.RemoveAt(hit);
@@ -554,7 +571,7 @@ public sealed class ScreenMappingDiagram : Control
         ScreenMasks.SaveEdit(_masks, _dragBefore);
     }
 
-    private static ScreenMasks.Mask Moved(ScreenMasks.Mask o, int corner, double dx, double dy)
+    internal static ScreenMasks.Mask Moved(ScreenMasks.Mask o, int corner, double dx, double dy)
     {
         double l = o.X, t = o.Y, r = o.X + o.Width, b = o.Y + o.Height;
         switch (corner)

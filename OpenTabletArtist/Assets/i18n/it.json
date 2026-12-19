@@ -383,6 +383,8 @@
   "tablet.expresskeys.per_app": "Ogni applicazione può avere le sue impostazioni: sceglila nella riga Applicazione qui sopra.",
   "tablet.mapping.screen_area": "Area dello schermo:",
   "tablet.mapping.all_displays": "Tutti i monitor",
+  "tablet.mapping.one_display": "Un monitor",
+  "tablet.mapping.patch_help": "Fai clic destro sullo schermo associato per bloccare una zona.\nTrascina un riquadro per spostarlo, o un angolo per ridimensionarlo.\nFai clic destro su un riquadro per rimuoverlo.\nLa penna resterà fuori dai tuoi riquadri (esempio: per non attivare gli angoli attivi)",
   "tablet.mapping.in_use": "✓ in uso",
   "tablet.mapping.force_proportions": "Forza proporzioni",
   "tablet.mapping.or_click_one": "oppure fai clic su un monitor qui sotto",

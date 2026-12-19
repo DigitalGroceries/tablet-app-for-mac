@@ -379,6 +379,8 @@
   "tablet.expresskeys.per_app": "Chaque application peut avoir ses propres réglages : choisissez-la dans la ligne « Application » ci-dessus.",
   "tablet.mapping.screen_area": "Zone d'écran :",
   "tablet.mapping.all_displays": "Tous les écrans",
+  "tablet.mapping.one_display": "Un écran",
+  "tablet.mapping.patch_help": "Cliquez avec le bouton droit sur l'écran associé pour bloquer une zone.\nFaites glisser une zone pour la déplacer, ou un coin pour la redimensionner.\nCliquez avec le bouton droit sur une zone pour la supprimer.\nLe stylet restera en dehors de vos zones (exemple : éviter de déclencher les coins actifs)",
   "tablet.mapping.in_use": "✓ en cours",
   "tablet.mapping.force_proportions": "Forcer les proportions",
   "tablet.mapping.or_click_one": "ou cliquez sur un écran ci-dessous",

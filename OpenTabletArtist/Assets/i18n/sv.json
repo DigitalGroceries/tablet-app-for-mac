@@ -383,6 +383,8 @@
   "tablet.expresskeys.per_app": "Varje app kan ha egna inställningar: välj den i raden App ovan.",
   "tablet.mapping.screen_area": "Skärmyta:",
   "tablet.mapping.all_displays": "Alla skärmar",
+  "tablet.mapping.one_display": "En skärm",
+  "tablet.mapping.patch_help": "Högerklicka på den mappade skärmen för att spärra ett område.\nDra en områdesruta för att flytta den, eller ett hörn för att ändra storlek.\nHögerklicka på en områdesruta för att ta bort den.\nPennan håller sig utanför dina rutor (exempel: så att aktiva hörn inte utlöses)",
   "tablet.mapping.in_use": "✓ används",
   "tablet.mapping.force_proportions": "Tvinga proportioner",
   "tablet.mapping.or_click_one": "eller klicka på en skärm nedan",

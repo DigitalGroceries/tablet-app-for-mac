@@ -1,4 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using Avalonia.VisualTree;
+using OpenTabletArtist.Services;
 using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
@@ -41,17 +45,144 @@ public sealed class ActiveAreaDiagram : Control
     /// <summary>Allow dragging to move / corner-dragging to resize the effective area (#199).</summary>
     public bool Editable { get => GetValue(EditableProperty); set => SetValue(EditableProperty, value); }
 
+    // ── Digital Groceries 19 Dec 2026 (Mapping mockup): patches the pen stays out of are made on this drawing. They are
+    //    still kept as boxes on the screens (ScreenMasks, desktop pixels, what the driver uses); this drawing shows them
+    //    inside the active area, which is the mapped screen area the right way up. ──
+
+    /// <summary>The mapped screen area in desktop pixels (the same space as the boxes). Null = no patches here.</summary>
+    public static readonly StyledProperty<Rect?> PatchFrameProperty =
+        AvaloniaProperty.Register<ActiveAreaDiagram, Rect?>(nameof(PatchFrame));
+    public Rect? PatchFrame { get => GetValue(PatchFrameProperty); set => SetValue(PatchFrameProperty, value); }
+
+    /// <summary>The patches' colour (green in the mockup).</summary>
+    public static readonly StyledProperty<IBrush?> PatchBrushProperty =
+        AvaloniaProperty.Register<ActiveAreaDiagram, IBrush?>(nameof(PatchBrush));
+    public IBrush? PatchBrush { get => GetValue(PatchBrushProperty); set => SetValue(PatchBrushProperty, value); }
+
+    private List<ScreenMasks.Mask> _patches = new();
+    private int _patchIndex = -1, _patchCorner = -1;
+    private Point _patchGrab;
+    private ScreenMasks.Mask _patchOrigin;
+    private string _patchBefore = "";
+
+    private void OnMasksChanged() => Avalonia.Threading.Dispatcher.UIThread.Post(InvalidateVisual);
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        ScreenMasks.Changed += OnMasksChanged;
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        ScreenMasks.Changed -= OnMasksChanged;
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    /// <summary>A box (desktop pixels) as a rectangle in the drawn active area, clipped to it (pure, unit-tested).</summary>
+    internal static Rect? PatchToScreen(ScreenMasks.Mask m, Rect frame, Rect eff)
+    {
+        if (frame.Width <= 0 || frame.Height <= 0) return null;
+        double sx = eff.Width / frame.Width, sy = eff.Height / frame.Height;
+        var r = new Rect(eff.X + (m.X - frame.X) * sx, eff.Y + (m.Y - frame.Y) * sy, m.Width * sx, m.Height * sy).Intersect(eff);
+        return r.Width > 0.5 && r.Height > 0.5 ? r : null;
+    }
+
+    /// <summary>A new patch: a quarter of the mapped area's shorter side, centred on the click, kept inside the area (pure, unit-tested).</summary>
+    internal static ScreenMasks.Mask NewPatch(Point click, Rect frame, Rect eff)
+    {
+        double size = Math.Max(ScreenMasks.MinSize, Math.Min(frame.Width, frame.Height) / 4.0);
+        double cx = frame.X + (click.X - eff.X) / eff.Width * frame.Width;
+        double cy = frame.Y + (click.Y - eff.Y) / eff.Height * frame.Height;
+        double x = Math.Clamp(cx - size / 2, frame.X, frame.Right - size);
+        double y = Math.Clamp(cy - size / 2, frame.Y, frame.Bottom - size);
+        return new ScreenMasks.Mask(x, y, size, size);
+    }
+
+    private Rect? CurrentEff()
+    {
+        if (Area is not { } a) return null;
+        var l = Compute();
+        if (!l.Valid) return null;
+        return AreaRect(l, a.EffWidth, a.EffHeight, a.EffCenterX, a.EffCenterY);
+    }
+
+    private int HitPatch(Point p, Rect frame, Rect eff, out int corner)
+    {
+        corner = -1;
+        for (int i = _patches.Count - 1; i >= 0; i--)
+        {
+            if (PatchToScreen(_patches[i], frame, eff) is not { } r) continue;
+            var cs = Corners(r);
+            for (int c = 0; c < 4; c++)
+                if (Distance(p, cs[c]) <= HandleHit) { corner = c; return i; }
+            if (r.Contains(p)) return i;
+        }
+        return -1;
+    }
+
+    /// <summary>Right-click: add or remove a patch. Left press on a patch: move it, or resize it by a corner. True when handled.</summary>
+    private bool PatchPressed(PointerPressedEventArgs e)
+    {
+        if (PatchFrame is not { } frame || CurrentEff() is not { } eff) return false;
+        _patches = ScreenMasks.Load().ToList();
+        var p = e.GetPosition(this);
+        int hit = HitPatch(p, frame, eff, out var corner);
+        if (e.GetCurrentPoint(this).Properties.IsRightButtonPressed)
+        {
+            var before = ScreenMasks.Raw();
+            if (hit >= 0) _patches.RemoveAt(hit);
+            else if (eff.Contains(p)) _patches.Add(NewPatch(p, frame, eff));
+            else return false;
+            ScreenMasks.SaveEdit(_patches, before);
+            InvalidateVisual();
+            e.Handled = true;
+            return true;
+        }
+        if (hit < 0) return false;
+        _patchIndex = hit; _patchCorner = corner; _patchGrab = p; _patchOrigin = _patches[hit];
+        _patchBefore = ScreenMasks.Raw();
+        e.Pointer.Capture(this);
+        e.Handled = true;
+        return true;
+    }
+
+    private bool PatchMoved(PointerEventArgs e)
+    {
+        if (_patchIndex < 0 || PatchFrame is not { } frame || CurrentEff() is not { } eff || _patchIndex >= _patches.Count) return false;
+        var p = e.GetPosition(this);
+        double dx = (p.X - _patchGrab.X) / eff.Width * frame.Width, dy = (p.Y - _patchGrab.Y) / eff.Height * frame.Height;
+        var m = ScreenMappingDiagram.Moved(_patchOrigin, _patchCorner, dx, dy);
+        double x = Math.Clamp(m.X, frame.X, Math.Max(frame.X, frame.Right - m.Width));
+        double y = Math.Clamp(m.Y, frame.Y, Math.Max(frame.Y, frame.Bottom - m.Height));
+        _patches[_patchIndex] = m with { X = x, Y = y };
+        InvalidateVisual();
+        e.Handled = true;
+        return true;
+    }
+
+    private bool PatchReleased(PointerReleasedEventArgs e)
+    {
+        if (_patchIndex < 0) return false;
+        _patchIndex = -1;
+        e.Pointer.Capture(null);
+        ScreenMasks.SaveEdit(_patches, _patchBefore);
+        e.Handled = true;
+        return true;
+    }
+
     /// <summary>Raised on drag release with the new area (tablet mm), for the view model to persist.</summary>
     public event EventHandler<ActiveAreaEdit>? AreaCommitted;
 
     static ActiveAreaDiagram()
     {
+        AffectsRender<ActiveAreaDiagram>(PatchFrameProperty, PatchBrushProperty);
         AffectsRender<ActiveAreaDiagram>(AreaProperty, AccentBrushProperty, EditableProperty,
             InkBrushProperty);
         AffectsMeasure<ActiveAreaDiagram>(AreaProperty);
     }
 
-    private const double MaxDiagramHeight = 320;
+    private const double MaxDiagramHeight = 460;   // 19 Dec 2026: the box has the page's full width now (stacked), so it may be taller
 
     protected override Size MeasureOverride(Size availableSize)
     {
@@ -141,6 +272,7 @@ public sealed class ActiveAreaDiagram : Control
     {
         base.OnPointerPressed(e);
         if (!Editable || Area is not { } a) return;
+        if (PatchPressed(e)) return;
         var l = Compute();
         if (!l.Valid) return;
 
@@ -179,6 +311,7 @@ public sealed class ActiveAreaDiagram : Control
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
+        if (PatchMoved(e)) return;
         if (_mode == Mode.None || Area is not { } a) return;
         var l = Compute();
         if (!l.Valid) return;
@@ -246,6 +379,7 @@ public sealed class ActiveAreaDiagram : Control
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         base.OnPointerReleased(e);
+        if (PatchReleased(e)) return;
         if (_mode == Mode.None) return;
         _mode = Mode.None;
         e.Pointer.Capture(null);
@@ -316,6 +450,23 @@ public sealed class ActiveAreaDiagram : Control
             foreach (var c in Corners(effRect))
                 ctx.DrawRectangle(handleFill, handlePen,
                     new Rect(c.X - HandleSize / 2, c.Y - HandleSize / 2, HandleSize, HandleSize));
+        }
+
+        // The patches (green, thick outline) with light corner squares to grab.
+        if (PatchFrame is { } frame)
+        {
+            if (_patchIndex < 0) _patches = ScreenMasks.Load().ToList();
+            var green = (PatchBrush as ISolidColorBrush)?.Color ?? Color.FromRgb(0x22, 0xCC, 0x44);
+            var pfill = new SolidColorBrush(green, 0.12);
+            var ppen = new Pen(new SolidColorBrush(green), 3);
+            var hpen = new Pen(new SolidColorBrush(green), 1.5);
+            foreach (var m in _patches)
+            {
+                if (PatchToScreen(m, frame, effRect) is not { } r) continue;
+                ctx.DrawRectangle(pfill, ppen, r);
+                foreach (var c in Corners(r))
+                    ctx.DrawRectangle(OpenTabletArtist.Services.UiColors.SoftWhiteBrush, hpen, new Rect(c.X - 4, c.Y - 4, 8, 8));
+            }
         }
     }
 

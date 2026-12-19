@@ -383,6 +383,8 @@
   "tablet.expresskeys.per_app": "Kila programu inaweza kuwa na mipangilio yake: ichague katika safu ya Programu hapo juu.",
   "tablet.mapping.screen_area": "Eneo la skrini:",
   "tablet.mapping.all_displays": "Maonyesho yote",
+  "tablet.mapping.one_display": "Onyesho moja",
+  "tablet.mapping.patch_help": "Bofya kulia skrini iliyopangwa ili kuzuia eneo.\nBuruta kisanduku cha eneo ili kukisogeza, au kona ili kubadilisha ukubwa.\nBofya kulia kisanduku cha eneo ili kukiondoa.\nKalamu itabaki nje ya visanduku vyako (mfano: kuepuka kitendo cha Hot Corners)",
   "tablet.mapping.in_use": "✓ inatumika",
   "tablet.mapping.force_proportions": "Lazimisha uwiano",
   "tablet.mapping.or_click_one": "au bofya onyesho moja hapa chini",

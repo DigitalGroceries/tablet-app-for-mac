@@ -379,6 +379,8 @@
   "tablet.expresskeys.per_app": "Jede Anwendung kann eigene Einstellungen haben: Wähle sie oben in der Zeile „Anwendung“.",
   "tablet.mapping.screen_area": "Bildschirmbereich:",
   "tablet.mapping.all_displays": "Alle Displays",
+  "tablet.mapping.one_display": "Ein Display",
+  "tablet.mapping.patch_help": "Klicke mit rechts auf den zugeordneten Bildschirm, um einen Bereich zu sperren.\nZiehe ein Bereichsfeld, um es zu verschieben, oder eine Ecke, um die Größe zu ändern.\nKlicke mit rechts auf ein Bereichsfeld, um es zu entfernen.\nDer Stift bleibt außerhalb deiner Bereichsfelder (Beispiel: damit aktive Ecken nicht auslösen)",
   "tablet.mapping.in_use": "✓ aktiv",
   "tablet.mapping.force_proportions": "Proportionen erzwingen",
   "tablet.mapping.or_click_one": "oder klicke unten auf ein Display",

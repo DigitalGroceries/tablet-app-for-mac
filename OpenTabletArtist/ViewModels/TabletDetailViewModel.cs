@@ -155,6 +155,29 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     [ObservableProperty] private IReadOnlyList<DisplayInfo> _displays = [];
     [ObservableProperty] private int? _selectedDisplayNumber;
 
+    /// <summary>The mapped screen area in desktop pixels, for the patches on the tablet drawing (19 Dec 2026).</summary>
+    [ObservableProperty] private Avalonia.Rect? _patchFrame;
+
+    /// <summary>Digital Groceries 19 Dec 2026: the list of screens beside the drawing, as clickable rows (see <see cref="DisplayRow"/>).</summary>
+    [ObservableProperty] private System.Collections.Generic.IReadOnlyList<DisplayRow> _displayRows = Array.Empty<DisplayRow>();
+
+    private void RebuildDisplayRows()
+    {
+        bool all = IsAllDisplaysMapped;
+        var mapped = CurrentlyMappedNumber();
+        DisplayRows = Displays.Select(d => new DisplayRow(d, all || d.Number == mapped, n =>
+        {
+            if (SelectedDisplayNumber == n && !IsAllDisplaysMapped) return;
+            SelectedDisplayNumber = n;
+        })).ToList();
+    }
+
+    partial void OnDisplaysChanged(System.Collections.Generic.IReadOnlyList<DisplayInfo> value)
+    {
+        RebuildDisplayRows();
+        OnPropertyChanged(nameof(HasSeveralDisplays));
+    }
+
     /// <summary>How the stored display mapping relates to the connected monitors, so the tab can flag an
     /// off-screen or custom mapping instead of silently rendering it. Recomputed via
     /// <see cref="RefreshTabletArea"/> on every mapping/display change.</summary>
@@ -165,6 +188,25 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     /// <summary>True when the tablet maps to the whole extended desktop (every monitor) — the "All displays"
     /// choice, which is Wacom's default "Full" screen area.</summary>
     public bool IsAllDisplaysMapped => DisplayMappingApplier.IsAllDisplays(_profile, Displays);
+
+    /// <summary>Digital Groceries 19 Dec 2026: the One display / All displays switch. On = the whole desktop; switching it off maps the
+    /// main screen (a click on a screen in the drawing maps that one and moves the switch off by itself).</summary>
+    public bool AllDisplaysSwitch
+    {
+        get => IsAllDisplaysMapped;
+        set
+        {
+            if (value == IsAllDisplaysMapped) return;
+            if (value) _ = MapAllDisplays();
+            else
+            {
+                AllDisplaysChosen = false;
+                var one = Displays.FirstOrDefault(d => d.IsPrimary) ?? Displays.FirstOrDefault();
+                if (one != null) SelectedDisplayNumber = one.Number;
+            }
+            OnPropertyChanged();
+        }
+    }
 
     /// <summary>Show the "All displays" choice only when there is more than one monitor to span.</summary>
     public bool HasSeveralDisplays => Displays.Count > 1;
@@ -206,6 +248,8 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         try { SelectedDisplayNumber = null; }   // no single monitor is "the" mapping any more
         finally { _suppressMappingApply = false; }
         OnPropertyChanged(nameof(IsAllDisplaysMapped));
+        OnPropertyChanged(nameof(AllDisplaysSwitch));
+        RebuildDisplayRows();
     }
 
     /// <summary>The tablet's size, read live: it can arrive after this page was created (tablet detected
@@ -3679,6 +3723,10 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         MappedOutput = disp is { Width: > 0, Height: > 0 }
             ? new MappedOutputArea(disp.X - disp.Width / 2f, disp.Y - disp.Height / 2f, disp.Width, disp.Height)
             : null;
+        // 19 Dec 2026 (Mapping mockup): the same area in desktop pixels, where the patch boxes live (the tablet drawing shows them).
+        PatchFrame = MappedOutput is { } mo && Displays.Count > 0
+            ? new Avalonia.Rect(mo.Left + Displays.Min(d => d.X), mo.Top + Displays.Min(d => d.Y), mo.Width, mo.Height)
+            : null;
         // The mapped display drives where the calibration overlay pops up (Calibration tab hint).
         OnPropertyChanged(nameof(CalibrationDisplayText));
         OnPropertyChanged(nameof(CalibrationNotNeeded));
@@ -3686,6 +3734,8 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         // The stored mapping's validity drives the Display Mapping tab's warning/note.
         OnPropertyChanged(nameof(MappingValidity));
         OnPropertyChanged(nameof(IsAllDisplaysMapped));
+        OnPropertyChanged(nameof(AllDisplaysSwitch));
+        RebuildDisplayRows();
         OnPropertyChanged(nameof(HasSeveralDisplays));
         OnPropertyChanged(nameof(ShowMappingOffScreen));
         OnPropertyChanged(nameof(ShowMappingCustom));

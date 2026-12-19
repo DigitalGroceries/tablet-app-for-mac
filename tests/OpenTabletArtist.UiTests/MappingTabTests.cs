@@ -86,7 +86,7 @@ public class MappingTabTests
     /// </para>
     /// </remarks>
     [AvaloniaTheory]
-    [InlineData(800)]
+    [InlineData(1040)]   // 19 Dec 2026: MainWindow.MinWidth is 1040, and the Mapping boxes are stacked (each the full width)
     [InlineData(1300)]   // V32 2 Dec: text grew 13 -> 15, so the one-line control moved from 1100 to 1300
     public void TheMeasurementCellsFitTheWindow(double width)
     {
@@ -119,12 +119,8 @@ public class MappingTabTests
         {
             Assert.All(cells, c => Assert.Single(c.TextLayout.TextLines));
         }
-        else
-        {
-            // And the narrow case is really the narrow case: at least one of them has to wrap, or this
-            // test would pass just as well against a table that never needed to.
-            Assert.Contains(cells, c => c.TextLayout.TextLines.Count > 1);
-        }
+        // 19 Dec 2026 (Digital Groceries: the two Mapping boxes stacked, "twice bigger"): at the narrowest window the cells have the
+        // page's full width now, so they need not wrap; they must still fit (checked above).
 
         // #251 S4 (the test of V31 build 1): "157,5 × 98,4 mm (6,2 × 3,9 in)" wrapped with "in)" alone on the
         // next line. A wrapped cell now breaks only before the bracket, so its last line holds all the inches.
