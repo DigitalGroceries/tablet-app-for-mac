@@ -62,6 +62,20 @@ public static class ObjCSelectors
     public const string Length = "length";
     public const string Bytes = "bytes";
     public const string Release = "release";
+    // V35 3a7 test A9: "Choose app…" asks macOS's own open panel for an app (MacAppPicker); Avalonia's picker drops an app, which is a folder.
+    public const string OpenPanel = "openPanel";
+    public const string SetCanChooseFiles = "setCanChooseFiles:";
+    public const string SetCanChooseDirectories = "setCanChooseDirectories:";
+    public const string SetAllowsMultipleSelection = "setAllowsMultipleSelection:";
+    public const string SetTreatsFilePackagesAsDirectories = "setTreatsFilePackagesAsDirectories:";
+    public const string TypeWithIdentifier = "typeWithIdentifier:";
+    public const string ArrayWithObject = "arrayWithObject:";
+    public const string SetAllowedContentTypes = "setAllowedContentTypes:";
+    public const string FileUrlWithPath = "fileURLWithPath:";
+    public const string SetDirectoryUrl = "setDirectoryURL:";
+    public const string SetMessage = "setMessage:";
+    public const string RunModal = "runModal";
+    public const string Urls = "URLs";
 
     public static IReadOnlyList<string> All { get; } = new[]
     {
@@ -75,6 +89,8 @@ public static class ObjCSelectors
         SetMovable, SetMovableByWindowBackground,
         UrlForApplicationWithBundleIdentifier, Path, IconForFile, SetSize, CgImageForProposedRect, Alloc, InitWithCgImage, Dictionary,
         RepresentationUsingType, Length, Bytes, Release,
+        OpenPanel, SetCanChooseFiles, SetCanChooseDirectories, SetAllowsMultipleSelection, SetTreatsFilePackagesAsDirectories,
+        TypeWithIdentifier, ArrayWithObject, SetAllowedContentTypes, FileUrlWithPath, SetDirectoryUrl, SetMessage, RunModal, Urls,
     };
 }
 

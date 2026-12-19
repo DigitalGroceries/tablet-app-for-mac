@@ -1099,7 +1099,7 @@
                                                   IsChecked="{Binding AllDisplaysSwitch, Mode=TwoWay}"
                                                   ToolTip.Tip="Map the pen to one screen or across every screen"
                                                   AutomationProperties.Name="All displays" />
-                                    <Grid Grid.Row="1" Grid.Column="1" RowDefinitions="28,28">
+                                    <Grid x:Name="ScreenAreaWords" Grid.Row="1" Grid.Column="1" RowDefinitions="28,28">
                                         <TextBlock x:Name="LblOneDisplay" Grid.Row="0" Text="One Display" FontWeight="Bold" FontSize="15" Cursor="Hand"
                                                    VerticalAlignment="Center" HorizontalAlignment="Right"
                                                    Classes="screenAreaChoice" Classes.lit="{Binding !IsAllDisplaysMapped}"

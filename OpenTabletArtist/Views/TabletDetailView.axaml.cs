@@ -1002,5 +1002,26 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         {
             if (ScreenAreaBlock != null) ScreenAreaBlock.Margin = new Thickness(0, 12, 0, Math.Max(0, ScreenDiagram.Bounds.Height - bottom));
         };
+        if (ScreenAreaWords != null) ScreenAreaWords.LayoutUpdated += (_, _) => FitScreenAreaLabel();
+    }
+
+    /// <summary>Version 35 (Digital Groceries' 3a7 test, 19 Dec 2026: "SCREEN AREA font isnt big enough to reach the end of the One Display
+    /// and All Displays"): as in the mockup, the SCREEN AREA label runs from the switch's left edge to the words' right edge, in every
+    /// language. Its font size is set from the measured widths (desired sizes, so the result can't feed back into itself).</summary>
+    internal void FitScreenAreaLabel()
+    {
+        if (LblScreenArea == null || AllDisplaysSwitch == null || ScreenAreaWords == null) return;
+        if (!ScreenAreaWords.IsMeasureValid || ScreenAreaWords.DesiredSize.Width <= 0) return;
+        double target = AllDisplaysSwitch.DesiredSize.Width + 8 + ScreenAreaWords.DesiredSize.Width;   // 8 = the grid's ColumnSpacing
+        var probe = new TextBlock
+        {
+            Text = LblScreenArea.Text, FontWeight = LblScreenArea.FontWeight, FontFamily = LblScreenArea.FontFamily,
+            FontStyle = LblScreenArea.FontStyle, LetterSpacing = LblScreenArea.LetterSpacing, FontSize = 100,
+        };
+        probe.Measure(Size.Infinity);
+        if (probe.DesiredSize.Width <= 0) return;
+        double size = Math.Floor(100 * target / probe.DesiredSize.Width * 10) / 10;   // a tenth down, so it never grows the column
+        size = Math.Clamp(size, 11, 40);
+        if (Math.Abs(LblScreenArea.FontSize - size) > 0.05) LblScreenArea.FontSize = size;
     }
 }

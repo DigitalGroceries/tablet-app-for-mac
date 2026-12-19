@@ -69,6 +69,18 @@ public sealed class RadialMenuEditorDialog : Window
 
     internal static async Task<string?> PickAppAsync(Window owner)
     {
+        // V35 3a7 test A9 (Digital Groceries, 19 Dec 2026: "When I choose app the tablet app still shows «No app chosen yet»"): an .app is a
+        // folder, and Avalonia's file picker turns the chosen path into a folder item and then keeps only files (Avalonia.Native
+        // StorageProviderApi.OpenFileDialog: items.OfType<IStorageFile>()), so the app the user picked came back as nothing. On the Mac
+        // the picker is now macOS's own open panel, asked for apps (MacAppPicker).
+        var title = Services.Localizer.Te("radial.choose_app", "Choose app…");
+        if (Services.MacAppPicker.Pick(title) is { } mac)
+        {
+            if (!mac.Ran) { Services.AppLog.Warn("Choose app: macOS's open panel could not be shown; using the app's own picker."); }
+            else if (mac.Path == null) { Services.AppLog.Info("Choose app: closed without an app."); return null; }
+            else if (IsApp(mac.Path)) return mac.Path.TrimEnd('/');
+            else { Services.AppLog.Info($"Choose app: '{mac.Path}' is not an app (no .app or no Contents/Info.plist), so it was not used (#346)."); return null; }
+        }
         var top = TopLevel.GetTopLevel(owner);
         if (top?.StorageProvider == null) return null;
         IStorageFolder? start = null;
@@ -86,7 +98,7 @@ public sealed class RadialMenuEditorDialog : Window
             FileTypeFilter = new[] { AppsFileType },
         });
         var path = files.FirstOrDefault()?.TryGetLocalPath();
-        if (path == null) return null;
+        if (path == null) { Services.AppLog.Info($"Choose app: the picker gave back no file ({files.Count} items)."); return null; }
         if (IsApp(path)) return path.TrimEnd('/');
         Services.AppLog.Info($"Choose app: '{path}' is not an app (no .app or no Contents/Info.plist), so it was not used (#346).");
         return null;

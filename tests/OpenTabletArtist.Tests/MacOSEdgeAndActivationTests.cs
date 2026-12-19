@@ -38,6 +38,29 @@ public class MacOSEdgeAndActivationTests
     }
 
     [Fact]
+    public void A_corner_mask_pushes_the_pen_inward_never_off_the_screen()
+    {
+        // 3a7 test, 19 Dec 2026: corner patches let the pen into the corner (it was pushed off-screen, then clamped back)
+        var corner = new Rect(Vector2.Zero, new Vector2(120, 120));
+        var p = MacOSScreenEdge.Exclude(new Vector2(3, 2), new[] { corner }, new[] { Main });
+        Assert.True(p.X >= 120 || p.Y >= 120);
+        Assert.True(p.X >= 0 && p.Y >= 0);
+        var br = new Rect(new Vector2(1392, 862), new Vector2(120, 120));
+        var q = MacOSScreenEdge.Exclude(new Vector2(1511, 981), new[] { br }, new[] { Main });
+        Assert.True(q.X < 1392 || q.Y < 862);
+        Assert.True(q.X < 1512 && q.Y < 982);
+    }
+
+    [Fact]
+    public void A_mask_on_the_seam_between_two_screens_may_still_leave_onto_the_other_screen()
+    {
+        var right = new Rect(new Vector2(1512, 0), new Vector2(1920, 1080));
+        var mask = new Rect(new Vector2(1500, 100), new Vector2(30, 200));
+        var p = MacOSScreenEdge.Exclude(new Vector2(1527, 150), new[] { mask }, new[] { Main, right });
+        Assert.Equal(new Vector2(1530, 150), p);
+    }
+
+    [Fact]
     public void Points_inside_are_unchanged_and_below_minimum_are_raised()
     {
         Assert.Equal(new Vector2(700, 400), MacOSScreenEdge.Clamp(new Vector2(700, 400), new[] { Main }, Main));

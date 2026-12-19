@@ -64,6 +64,9 @@ public class ObjCSelectorTests
             "setMovable:", "setMovableByWindowBackground:",
             "URLForApplicationWithBundleIdentifier:", "path", "iconForFile:", "setSize:", "CGImageForProposedRect:context:hints:", "alloc",
             "initWithCGImage:", "dictionary", "representationUsingType:properties:", "length", "bytes", "release",
+            "openPanel", "setCanChooseFiles:", "setCanChooseDirectories:", "setAllowsMultipleSelection:", "setTreatsFilePackagesAsDirectories:",
+            "typeWithIdentifier:", "arrayWithObject:", "setAllowedContentTypes:", "fileURLWithPath:", "setDirectoryURL:", "setMessage:",
+            "runModal", "URLs",
         };
         Assert.Equal(expected, OpenTabletArtist.Services.ObjCSelectors.All);
         Assert.DoesNotContain("mainApp", OpenTabletArtist.Services.ObjCSelectors.All);

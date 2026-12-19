@@ -114,9 +114,24 @@ namespace OpenTabletDriver.Desktop.Interop.Input
         /// Push <paramref name="pos"/> out of every mask. A point inside a box leaves by the nearest edge.
         /// Digital Groceries 18 Dec 2026: boxes on the screen map that the pen must not enter.
         /// </summary>
-        public static Vector2 Exclude(Vector2 pos, IReadOnlyList<Rect>? masks)
+        public static Vector2 Exclude(Vector2 pos, IReadOnlyList<Rect>? masks) => Exclude(pos, masks, null);
+
+        /// <summary>
+        /// Push a point out of every mask. Version 35 (Digital Groceries' 3a7 test, 19 Dec 2026: "The cursor still reaches the
+        /// corners even though it glitches around them"): a mask in a screen corner has the screen's outer edge as its nearest side,
+        /// so pushing through it put the point off the desktop and macOS put it straight back in the corner. With the displays
+        /// given, the point leaves only through a side that lands on a display, the nearest such side.
+        /// </summary>
+        public static Vector2 Exclude(Vector2 pos, IReadOnlyList<Rect>? masks, IReadOnlyList<Rect>? displays)
         {
             if (masks is not { Count: > 0 }) return pos;
+            bool OnDisplay(Vector2 p)
+            {
+                if (displays is not { Count: > 0 }) return true;
+                foreach (var d in displays)
+                    if (p.X >= d.Position.X && p.X < d.Position.X + d.Size.X && p.Y >= d.Position.Y && p.Y < d.Position.Y + d.Size.Y) return true;
+                return false;
+            }
             for (int n = 0; n < 8; n++)
             {
                 var moved = false;
@@ -125,20 +140,20 @@ namespace OpenTabletDriver.Desktop.Interop.Input
                     if (m.Size.X <= 0 || m.Size.Y <= 0) continue;
                     var max = m.Position + m.Size;
                     if (pos.X < m.Position.X || pos.X >= max.X || pos.Y < m.Position.Y || pos.Y >= max.Y) continue;
-                    float left = pos.X - m.Position.X, right = max.X - pos.X;
-                    float top = pos.Y - m.Position.Y, bottom = max.Y - pos.Y;
-                    float best = left;
-                    int side = 0;
-                    if (right < best) { best = right; side = 1; }
-                    if (top < best) { best = top; side = 2; }
-                    if (bottom < best) { best = bottom; side = 3; }
-                    pos = side switch
+                    var candidates = new (float Dist, Vector2 Pos)[]
                     {
-                        0 => new Vector2(m.Position.X - 0.01f, pos.Y),
-                        1 => new Vector2(max.X, pos.Y),
-                        2 => new Vector2(pos.X, m.Position.Y - 0.01f),
-                        _ => new Vector2(pos.X, max.Y),
+                        (pos.X - m.Position.X, new Vector2(m.Position.X - 0.01f, pos.Y)),
+                        (max.X - pos.X, new Vector2(max.X, pos.Y)),
+                        (pos.Y - m.Position.Y, new Vector2(pos.X, m.Position.Y - 0.01f)),
+                        (max.Y - pos.Y, new Vector2(pos.X, max.Y)),
                     };
+                    (float Dist, Vector2 Pos)? best = null;
+                    foreach (var c in candidates)
+                        if (OnDisplay(c.Pos) && (best is null || c.Dist < best.Value.Dist)) best = c;
+                    if (best is null)   // no side lands on a display (should not happen): the nearest side, as before
+                        foreach (var c in candidates)
+                            if (best is null || c.Dist < best.Value.Dist) best = c;
+                    pos = best!.Value.Pos;
                     moved = true;
                     break;
                 }

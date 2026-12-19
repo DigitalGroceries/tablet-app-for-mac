@@ -67,7 +67,7 @@ public class V33AddTabletShots
         Assert.True(mark.Bounds.Width >= 100);
         Assert.True(mark.TranslatePoint(new Point(0, 0), view)!.Value.X > view.Bounds.Width / 2, "the mark is on the right");
         Assert.NotNull(mark.OpacityMask);
-        Assert.Equal(0.5, mark.Opacity, 3);                                   // "Try 50" (after 20% was too faint)
+        Assert.Equal(0.35, mark.Opacity, 3);   // "Try 50" (after 20% was too faint); V35 19 Dec 2026: "10% more transparent", then "another 5% extra transparency"
         var box = view.GetVisualDescendants().OfType<Border>().Single(b => b.Name == "HomeTabletsBox");
         double Bottom(Visual v) => v.TranslatePoint(new Point(0, v.Bounds.Height), view)!.Value.Y;
         Assert.True(System.Math.Abs(Bottom(mark) - Bottom(box)) < 1.5, $"mark bottom {Bottom(mark)}, tablets frame bottom {Bottom(box)}");

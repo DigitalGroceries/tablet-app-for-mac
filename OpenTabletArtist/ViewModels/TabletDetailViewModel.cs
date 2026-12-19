@@ -3798,7 +3798,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         var output = DisplayMappingApplier.MappedOutputSize(_profile, Displays);   // one monitor, or All displays (19 Dec 2026)
         if (dig is not { } d || output is not { } display) { _sizeEditPending = false; return; }
 
-        var max = AreaMappingCalculator.FitForRotation(d.Width, d.Height, display.Width, display.Height, TabletRotation);
+        var max = SizeSliderMax(d, display);
         float frac = (float)Math.Clamp(ActiveAreaSizePercent / 100.0, 0.1, 1.0);
         var cur = _profile.AbsoluteModeSettings?.Tablet;
         float cx = cur?.X ?? d.Width / 2f, cy = cur?.Y ?? d.Height / 2f;
@@ -3810,6 +3810,17 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         await CommitActiveArea(clamped.Width, clamped.Height, clamped.X, clamped.Y);
     }
 
+    /// <summary>The area the Size slider's 100 % stands for. Version 35 (Digital Groceries' 3a7 test, 19 Dec 2026: "The proportion sqare
+    /// does not refresh until force proportions is clicked and then unclicked"): with All displays and Force proportions off it is the
+    /// whole tablet, as Force proportions off maps it; the slider used to put the screens' shape back every time.</summary>
+    private (float Width, float Height) SizeSliderMax((float Width, float Height) d, (float Width, float Height) display)
+    {
+        if (IsAllDisplaysMapped && !ForceProportions)
+            return DisplayMappingApplier.WholeTabletArea(d.Width, d.Height, TabletRotation);
+        var fit = AreaMappingCalculator.FitForRotation(d.Width, d.Height, display.Width, display.Height, TabletRotation);
+        return (fit.Width, fit.Height);
+    }
+
     // Reflect the stored area's size into the slider without re-triggering an apply.
     private void UpdateActiveAreaSizePercent()
     {
@@ -3818,7 +3829,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         var dig = _deviceData?.GetTabletDigitizer(_profile.Tablet ?? "") ?? _tabletDigitizer;
         var output = DisplayMappingApplier.MappedOutputSize(_profile, Displays);
         if (t == null || dig is not { } d || output is not { } display) return;
-        var max = AreaMappingCalculator.FitForRotation(d.Width, d.Height, display.Width, display.Height, TabletRotation);
+        var max = SizeSliderMax(d, display);
         if (max.Width <= 0) return;
         _syncingSize = true;
         ActiveAreaSizePercent = Math.Round(Math.Clamp(t.Width / max.Width * 100.0, 10, 100));

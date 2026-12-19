@@ -41,4 +41,37 @@ public class ChooseAppPickerTests
         }
         finally { Directory.Delete(root, true); }
     }
+
+    /// <summary>V35 3a7 test A9 (Digital Groceries, 19 Dec 2026: "When I choose app the tablet app still shows «No app chosen yet»"): Avalonia's
+    /// picker dropped the chosen app (a folder), so macOS's own panel answers now, and what it picks is taken.</summary>
+    [AvaloniaFact]
+    public async System.Threading.Tasks.Task The_app_picked_in_the_macOS_panel_is_taken()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "choose-app-" + Path.GetRandomFileName());
+        var real = Path.Combine(root, "Real.app");
+        Directory.CreateDirectory(Path.Combine(real, "Contents"));
+        File.WriteAllText(Path.Combine(real, "Contents", "Info.plist"), "<plist/>");
+        var owner = new Avalonia.Controls.Window();
+        try
+        {
+            OpenTabletArtist.Services.MacAppPicker.Override = _ => new OpenTabletArtist.Services.MacAppPicker.Result(true, real + "/");
+            Assert.Equal(real, await RadialMenuEditorDialog.PickAppAsync(owner));
+            OpenTabletArtist.Services.MacAppPicker.Override = _ => new OpenTabletArtist.Services.MacAppPicker.Result(true, null);   // closed
+            Assert.Null(await RadialMenuEditorDialog.PickAppAsync(owner));
+            OpenTabletArtist.Services.MacAppPicker.Override = _ => new OpenTabletArtist.Services.MacAppPicker.Result(true, root);   // not an app
+            Assert.Null(await RadialMenuEditorDialog.PickAppAsync(owner));
+        }
+        finally
+        {
+            OpenTabletArtist.Services.MacAppPicker.Override = null;
+            Directory.Delete(root, true);
+        }
+    }
+
+    [AvaloniaFact]
+    public void A_test_run_never_opens_the_real_macOS_panel()
+    {
+        OpenTabletArtist.Services.MacAppPicker.Override = null;
+        Assert.Null(OpenTabletArtist.Services.MacAppPicker.Pick("Choose app…"));
+    }
 }
