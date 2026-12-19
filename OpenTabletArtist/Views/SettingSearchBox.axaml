@@ -24,8 +24,9 @@
     <!-- Version 29: "Setting search" under Home's tab row. The list of matches opens in the window's own
          overlay layer, under the box (inside the app window, no separate window). -->
     <StackPanel Spacing="4">
-        <!-- fullWidth: the box runs the width of the tab row (the app's fit-to-text rule would shrink it). -->
-        <TextBox x:Name="SearchBox" Classes="fullWidth" Text="{Binding Query, Mode=TwoWay}" PlaceholderText="{Binding Label}"
+        <!-- fullWidth: the box runs the width of the tab row (the app's fit-to-text rule would shrink it). lcd (Digital Groceries 19 Dec 2026:
+             "Make the search box on the home app page a sunken lcd display style"): the dark sunken screen with green text, like the Pen page screens. -->
+        <TextBox x:Name="SearchBox" Classes="fullWidth lcd" Text="{Binding Query, Mode=TwoWay}" PlaceholderText="{Binding Label}"
                  AutomationProperties.Name="{Binding Label}" MinWidth="0" HorizontalAlignment="Stretch" />
         <TextBlock x:Name="SearchHint" Text="{Binding Hint}" FontSize="14"
                    Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" />
