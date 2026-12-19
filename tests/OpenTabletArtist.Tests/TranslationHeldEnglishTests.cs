@@ -29,6 +29,8 @@ public class TranslationHeldEnglishTests
         // 18 Dec 2026: the 8 that were English in 11 languages (only Spanish had them)
         "radial.use_all", "tablet.ring.centre_menu", "tablet.ring.centre_name_keys", "home.not_found_hint_click",
         "backup.import.similar_title", "backup.import.similar_text", "backup.import.similar_no", "backup.import.similar_yes",
+        // 19 Dec 2026, Grok Bot's check: the switch for several dials was English, so the help quoted a name nobody saw
+        "tablet.dial.enable_all",
     };
 
     private static string I18n()
@@ -42,7 +44,7 @@ public class TranslationHeldEnglishTests
     [Fact]
     public void Every_language_has_its_own_text()
     {
-        Assert.Equal(58, Keys.Length);
+        Assert.Equal(59, Keys.Length);
         var en = JObject.Parse(File.ReadAllText(Path.Combine(I18n(), "en.json")));
         var files = Directory.GetFiles(I18n(), "*.json").Where(f => Path.GetFileName(f) != "en.json").ToList();
         Assert.True(files.Count >= 12);
