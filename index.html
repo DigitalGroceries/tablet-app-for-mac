@@ -33,11 +33,14 @@
 <div class="card"><h3><a href="source/">Source code</a></h3><p class="muted">Repository, origins and build steps.</p></div>
 <div class="card"><h3><a href="credits/">Credits and licences</a></h3><p class="muted">OpenTabletDriver and every package used.</p></div></div>
 </main>
-<footer><div>Tablet App for Mac is free software under the GNU GPL v3.0, a modified version of OpenTabletArtist, using OpenTabletDriver. Not affiliated with Wacom. No tracking. <a href="/tablet-app-for-mac/#feedback">Report a problem</a> · <a href="/tablet-app-for-mac/support/">You can buy me a coffee</a>.</div></footer><script src="/tablet-app-for-mac/assets/downloads.js" defer></script><script src="/tablet-app-for-mac/assets/lang.js" defer></script><script data-goatcounter="https://digitalgroceries.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="//gc.zgo.at/count.js"></script>
+<footer><div>Tablet App for Mac is free software under the GNU GPL v3.0, a modified version of OpenTabletArtist, using OpenTabletDriver. Not affiliated with Wacom. No tracking. <a href="/tablet-app-for-mac/#feedback">Report a problem</a> · <a href="/tablet-app-for-mac/support/">You can buy me a coffee</a>.</div></footer><script src="/tablet-app-for-mac/assets/downloads.js" defer></script><script src="/tablet-app-for-mac/assets/lang.js" defer></script>
 <script>
 function countClick(path, title) {
-  if (window.goatcounter && typeof window.goatcounter.count === 'function') {
-    window.goatcounter.count({ path: path, title: title, event: true });
+  var u = 'https://tam-clicks.organicmachine.workers.dev/c?p=' + encodeURIComponent(path) + '&t=' + encodeURIComponent(title || path);
+  if (navigator.sendBeacon) {
+    navigator.sendBeacon(u);
+  } else {
+    fetch(u, { mode: 'no-cors', keepalive: true }).catch(function () {});
   }
 }
 document.addEventListener('click', function (e) {

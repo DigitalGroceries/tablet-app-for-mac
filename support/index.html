@@ -13,11 +13,14 @@
 <div class="addr" id="a-monero">85DKtqHG1QnCyfqdZsNs2z4M1mn8cajwuBV9g889CdoMAbaX5v4crBvVspUynci2dSZ4u7Hsk7Nom9u143rfsSx2ErxMnUK</div><button class="copy" type="button" data-copy="a-monero" data-gc-event="click-support-monero-copy" data-gc-title="Support: Copy Monero address">Copy address</button></div></div>
 <details><summary data-gc-open="click-support-banner-open" data-gc-title="Support: Open 4-code banner">Banner with all four codes</summary><img src="/tablet-app-for-mac/assets/support/banner-qr.png" alt="Banner: You can buy me a coffee, with PayPal, Ko-fi, Bitcoin and Monero QR codes" width="3280" height="640" loading="eager" style="width:100%;height:auto"></details>
 <script>document.querySelectorAll('button.copy').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.copy).textContent;navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1500)})}))</script></main>
-<footer><div>Tablet App for Mac is free software under the GNU GPL v3.0, a modified version of OpenTabletArtist, using OpenTabletDriver. Not affiliated with Wacom. No tracking. <a href="/tablet-app-for-mac/#feedback">Report a problem</a> · <a href="/tablet-app-for-mac/support/">You can buy me a coffee</a>.</div></footer><script src="/tablet-app-for-mac/assets/lang.js" defer></script><script data-goatcounter="https://digitalgroceries.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="//gc.zgo.at/count.js"></script>
+<footer><div>Tablet App for Mac is free software under the GNU GPL v3.0, a modified version of OpenTabletArtist, using OpenTabletDriver. Not affiliated with Wacom. No tracking. <a href="/tablet-app-for-mac/#feedback">Report a problem</a> · <a href="/tablet-app-for-mac/support/">You can buy me a coffee</a>.</div></footer><script src="/tablet-app-for-mac/assets/lang.js" defer></script>
 <script>
 function countClick(path, title) {
-  if (window.goatcounter && typeof window.goatcounter.count === 'function') {
-    window.goatcounter.count({ path: path, title: title, event: true });
+  var u = 'https://tam-clicks.organicmachine.workers.dev/c?p=' + encodeURIComponent(path) + '&t=' + encodeURIComponent(title || path);
+  if (navigator.sendBeacon) {
+    navigator.sendBeacon(u);
+  } else {
+    fetch(u, { mode: 'no-cors', keepalive: true }).catch(function () {});
   }
 }
 document.addEventListener('click', function (e) {
