@@ -690,6 +690,7 @@ public partial class AppSession : ObservableObject, IConnectionState, ISettingsC
             if ((_workspace is not null && HasUnsavedChanges) || DiscardedChangeNotice == DisconnectedWithUnsavedChangesMessage)
                 DiscardedChangeNotice = ReconnectedReplacedUnsavedChangesMessage;
             _workspace = session.Settings is { } settings ? new SettingsWorkspace(settings, IsAppOwnedDaemon) : null;
+            ScreenMasks.Edited = before => { _workspace?.RecordMaskEdit(before); RefreshHistoryButtons(); };   // 19 Dec 2026
             if (_workspace is null) Profiles = [];
             SettingsRefreshedNotice = "";   // about a workspace that no longer exists
             SettingsReplaced?.Invoke();
@@ -1408,6 +1409,7 @@ public partial class AppSession : ObservableObject, IConnectionState, ISettingsC
         if (!ReferenceEquals(workspace, _workspace) || Abandoned) return SettingsRestoreOutcome.Disconnected;
         if (outcome.IsRestored)
         {
+            ScreenMasks.SetRaw("");   // 19 Dec 2026: factory settings have no screen boxes (Undo brings them back)
             SettingsReplaced?.Invoke();
             PublishSettings();
             SaveState = SettingsSaveState.None;

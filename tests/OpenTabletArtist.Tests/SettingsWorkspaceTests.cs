@@ -298,6 +298,8 @@ public class SettingsWorkspaceTests
         Assert.True(workspace.IsPaused, "a poll cleared a pause the artist had not answered");
     }
 
+    internal static Task<(OtdSession Session, FakeDaemonTransport Daemon, MemorySettingsFileStore Store)> ConnectedForOthers() => Connected();
+
     private static async Task<(OtdSession Session, FakeDaemonTransport Daemon, MemorySettingsFileStore Store)>
         Connected()
     {

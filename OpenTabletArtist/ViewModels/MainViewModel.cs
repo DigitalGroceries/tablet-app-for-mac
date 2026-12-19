@@ -961,6 +961,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
                     AppLog.Warn($"User default did not reach the daemon ({outcome.Status}).");
                     return;
                 }
+                Services.ScreenMasks.SetRaw("");   // 19 Dec 2026: the default has no screen boxes (Undo brings them back)
                 if (_session.CurrentSettings is { } live)
                     FactorySettingsMerge.SyncAllStashes(live);
                 await _session.SaveSettingsAsync();

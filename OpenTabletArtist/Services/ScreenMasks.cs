@@ -15,6 +15,8 @@ public static class ScreenMasks
 {
     public const string Key = "ScreenMasks";
     public const double MinSize = 8;
+    /// <summary>The size test build 3a5 gave every new box (64 screen pixels): too small to see or grab on the map.</summary>
+    public const double OldDotSize = 64;
 
     public static string FilePath { get; } =
         Path.Combine(Path.GetTempPath(), "OpenTabletArtist", "screen-masks");
@@ -37,9 +39,42 @@ public static class ScreenMasks
             if (!double.TryParse(p[2], NumberStyles.Float, CultureInfo.InvariantCulture, out var w)) continue;
             if (!double.TryParse(p[3], NumberStyles.Float, CultureInfo.InvariantCulture, out var h)) continue;
             if (w < MinSize || h < MinSize) continue;
+            // 19 Dec 2026: test build 3a5 made every right-click a 64 x 64 box, a dot nobody could grab; those are dropped.
+            if (w <= OldDotSize && h <= OldDotSize) continue;
             list.Add(new Mask(x, y, w, h));
         }
         return list;
+    }
+
+    /// <summary>Digital Groceries 19 Dec 2026 (test build 3a5: "Restore factory settings or Revert to default or Command+Z or Undo does
+    /// not change the masking orange squares"): the boxes as one text, so Undo can keep them with each settings step.</summary>
+    internal static bool IsTestRun() =>
+        !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("OTA_APPDATA"))
+        || Environment.GetEnvironmentVariable("OTA_UNDER_TEST") == "1"
+        || PermissionReset.IsTestProcess();
+
+    public static string Raw() => AppSettings.Get(Key) ?? "";
+
+    /// <summary>Put the boxes back from <see cref="Raw"/> text (Undo / Redo), or clear them with "" (Revert to default, factory).</summary>
+    public static void SetRaw(string raw)
+    {
+        if (raw == Raw()) return;
+        if (raw.Length == 0) AppSettings.Remove(Key); else AppSettings.Set(Key, raw);
+        Publish(Load());
+        Changed?.Invoke();
+    }
+
+    /// <summary>The boxes changed (drawn again by the screens drawing).</summary>
+    public static event Action? Changed;
+
+    /// <summary>Set by the session: a box was added, moved, resized or removed by hand; <c>before</c> is the text before it.</summary>
+    public static Action<string>? Edited { get; set; }
+
+    /// <summary>A hand edit: save, and give Undo the state before it.</summary>
+    public static void SaveEdit(IReadOnlyList<Mask> masks, string before)
+    {
+        Save(masks);
+        if (Raw() != before) Edited?.Invoke(before);
     }
 
     public static void Save(IReadOnlyList<Mask> masks)
@@ -52,6 +87,7 @@ public static class ScreenMasks
               .Append(m.Height.ToString("G9", CultureInfo.InvariantCulture)).Append('\n');
         AppSettings.Set(Key, sb.ToString());
         Publish(masks);
+        Changed?.Invoke();
     }
 
     /// <summary>Copy the saved boxes to the file the pen reader watches.</summary>
@@ -59,6 +95,9 @@ public static class ScreenMasks
 
     private static void Publish(IReadOnlyList<Mask> masks)
     {
+        // 19 Dec 2026: the file sits in the user's temp folder, which a test run shares with the real app's driver: a test must
+        // never change the boxes the artist's pen is kept out of.
+        if (IsTestRun()) return;
         try
         {
             var dir = Path.GetDirectoryName(FilePath);

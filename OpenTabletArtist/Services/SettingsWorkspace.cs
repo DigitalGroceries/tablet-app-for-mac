@@ -61,7 +61,18 @@ public sealed class SettingsWorkspace
     private int _replaced;
 
     // Digital Groceries 18 Dec 2026: Undo and Redo step through settings changes. A restore does not record itself.
-    private readonly UndoHistory<Settings> _history = new(30, long.MaxValue, _ => 1);
+    private readonly UndoHistory<HistoryStep> _history = new(30, long.MaxValue, _ => 1);
+
+    /// <summary>One Undo step: the settings, and the screen boxes with them (19 Dec 2026; the boxes live in the app's own settings).</summary>
+    private sealed record HistoryStep(Settings Settings, string Masks);
+
+    private static HistoryStep Step(Settings s) => new(SettingsCodec.Clone(s), ScreenMasks.Raw());
+
+    /// <summary>A screen box was edited by hand: one Undo step, the settings unchanged and the boxes as they were.</summary>
+    public void RecordMaskEdit(string masksBefore)
+    {
+        if (_recordHistory && _draft is { } d) _history.Record(new HistoryStep(SettingsCodec.Clone(d), masksBefore));
+    }
     private bool _recordHistory = true;
 
     public bool CanUndo => _history.CanUndo;
@@ -117,7 +128,7 @@ public sealed class SettingsWorkspace
         var copy = SettingsCodec.Clone(requested);
         OtaSettingsPolicy.Prepare(copy, _owned);
         if (record && _recordHistory && _draft is { } before && !SettingsCodec.Same(before, copy))
-            _history.Record(SettingsCodec.Clone(before));
+            _history.Record(Step(before));
         _draft = copy;
         var edit = ++_edit;
         Generation++;
@@ -132,19 +143,21 @@ public sealed class SettingsWorkspace
     public Task<SettingsApplyOutcome?> UndoAsync()
     {
         if (_draft is null || !_history.CanUndo) return Task.FromResult<SettingsApplyOutcome?>(null);
-        var previous = _history.Undo(SettingsCodec.Clone(_draft));
+        var previous = _history.Undo(Step(_draft));
         return previous is null ? Task.FromResult<SettingsApplyOutcome?>(null) : RestoreHistoryAsync(previous);
     }
 
     public Task<SettingsApplyOutcome?> RedoAsync()
     {
         if (_draft is null || !_history.CanRedo) return Task.FromResult<SettingsApplyOutcome?>(null);
-        var next = _history.Redo(SettingsCodec.Clone(_draft));
+        var next = _history.Redo(Step(_draft));
         return next is null ? Task.FromResult<SettingsApplyOutcome?>(null) : RestoreHistoryAsync(next);
     }
 
-    private async Task<SettingsApplyOutcome?> RestoreHistoryAsync(Settings settings)
+    private async Task<SettingsApplyOutcome?> RestoreHistoryAsync(HistoryStep step)
     {
+        ScreenMasks.SetRaw(step.Masks);
+        var settings = step.Settings;
         var was = _recordHistory;
         _recordHistory = false;
         try { return await ApplyAsync(settings, record: false); }
@@ -289,7 +302,7 @@ public sealed class SettingsWorkspace
     private void RememberReplacedDraft(Settings? next)
     {
         if (_recordHistory && _draft is { } before && next is not null && !SettingsCodec.Same(before, next))
-            _history.Record(SettingsCodec.Clone(before));
+            _history.Record(Step(before));
         _draft = next;
     }
 

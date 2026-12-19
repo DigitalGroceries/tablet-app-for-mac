@@ -404,6 +404,22 @@ public sealed class ScreenMappingDiagram : Control
     private bool _dragging;
     private int _dragIndex = -1;
     private int _dragCorner = -1;
+    private string _dragBefore = "";
+
+    // 19 Dec 2026: Undo, Redo, Revert to default and factory settings change the boxes too; draw them again.
+    private void OnMasksChanged() => Avalonia.Threading.Dispatcher.UIThread.Post(InvalidateVisual);
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        ScreenMasks.Changed += OnMasksChanged;
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        ScreenMasks.Changed -= OnMasksChanged;
+        base.OnDetachedFromVisualTree(e);
+    }
     private Point _grab;
     private ScreenMasks.Mask _dragOrigin;
     private double _minX, _minY, _baseX, _baseY, _scale;
@@ -492,10 +508,11 @@ public sealed class ScreenMappingDiagram : Control
         int hit = HitMask(p, out var corner);
         if (e.GetCurrentPoint(this).Properties.IsRightButtonPressed)
         {
+            var before = ScreenMasks.Raw();
             if (hit >= 0) _masks.RemoveAt(hit);
             else if (DisplayAt(p) is { } d) _masks.Add(NewMask(d, p));
             else return;
-            ScreenMasks.Save(_masks);
+            ScreenMasks.SaveEdit(_masks, before);
             InvalidateVisual();
             e.Handled = true;
             return;
@@ -507,6 +524,7 @@ public sealed class ScreenMappingDiagram : Control
             _dragCorner = corner;
             _grab = p;
             _dragOrigin = _masks[hit];
+            _dragBefore = ScreenMasks.Raw();
             e.Pointer.Capture(this);
             e.Handled = true;
             return;
@@ -533,7 +551,7 @@ public sealed class ScreenMappingDiagram : Control
         _dragging = false;
         _dragIndex = -1;
         e.Pointer.Capture(null);
-        ScreenMasks.Save(_masks);
+        ScreenMasks.SaveEdit(_masks, _dragBefore);
     }
 
     private static ScreenMasks.Mask Moved(ScreenMasks.Mask o, int corner, double dx, double dy)
@@ -559,16 +577,18 @@ public sealed class ScreenMappingDiagram : Control
         return null;
     }
 
-    private ScreenMasks.Mask NewMask(DisplayInfo d, Point p)
+    /// <summary>Digital Groceries 19 Dec 2026 (test build 3a5: "right click puts an orange dot of probably 4 pixels"): a new box is a
+    /// quarter of the screen's shorter side, centred on the click and kept inside that screen (pure, unit-tested).</summary>
+    public static ScreenMasks.Mask NewMaskFor(DisplayInfo d, double clickX, double clickY)
     {
-        double x = _minX + (p.X - _baseX) / _scale - 32;
-        double y = _minY + (p.Y - _baseY) / _scale - 32;
-        x = Math.Clamp(x, d.X, Math.Max(d.X, d.X + d.Width - ScreenMasks.MinSize));
-        y = Math.Clamp(y, d.Y, Math.Max(d.Y, d.Y + d.Height - ScreenMasks.MinSize));
-        double w = Math.Min(64, d.X + d.Width - x);
-        double h = Math.Min(64, d.Y + d.Height - y);
-        return new ScreenMasks.Mask(x, y, Math.Max(ScreenMasks.MinSize, w), Math.Max(ScreenMasks.MinSize, h));
+        double size = Math.Max(ScreenMasks.MinSize, Math.Min(d.Width, d.Height) / 4.0);
+        double x = Math.Clamp(clickX - size / 2, d.X, d.X + d.Width - size);
+        double y = Math.Clamp(clickY - size / 2, d.Y, d.Y + d.Height - size);
+        return new ScreenMasks.Mask(x, y, size, size);
     }
+
+    private ScreenMasks.Mask NewMask(DisplayInfo d, Point p) =>
+        NewMaskFor(d, _minX + (p.X - _baseX) / _scale, _minY + (p.Y - _baseY) / _scale);
 
     // Arrow keys move the selection through the connected displays (radio-group semantics — moving the
     // selection applies it, the same as clicking a monitor). Home/End jump to the first/last (#603).
