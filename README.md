@@ -34,7 +34,8 @@ People using the app have told us it works with these tablets:
 | Intuos5 touch Small | PTH-450 | Version 25 |
 | Intuos5 touch Medium | PTH-650 | Version 29 |
 | Intuos5 touch Large | PTH-850 | Version 28 |
-| Intuos Pro Medium (2013) | PTH-651 | Version 21, including the Wireless Kit |
+| Intuos Pro Small (2017) | PTH-460 | Version 34, by cable |
+| Intuos Pro Medium (2013) | PTH-651 | Version 34 on macOS 27.3; Version 21 with the Wireless Kit |
 | Intuos Pro Medium (2017) | PTH-660 | Version 34, scrolling with a held pen button |
 | Intuos Pro Large | PTH-860 | Version 30, every button |
 | Intuos S Bluetooth | CTL-4100WL | Version 28, over USB and Bluetooth |
