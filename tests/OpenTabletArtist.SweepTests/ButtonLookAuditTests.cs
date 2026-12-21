@@ -69,6 +69,15 @@ public class ButtonLookAuditTests
         c is CheckBox or ToggleSwitch
         || c.GetVisualAncestors().Any(a => a is ComboBox or ScrollBar or Slider or NumericUpDown or TextBox or CalendarDatePicker);
 
+    /// <summary>V36 item 34: the pen badges on the pen drawing are Borders, not buttons; seen here so a flat one is listed.</summary>
+    internal static IEnumerable<Look> Badges(Visual root, string page)
+    {
+        foreach (var b in Visible<Border>(root).Where(b => b.Classes.Contains("penBadge")))
+            yield return new Look(page, "Badge", "penBadge", string.Join(" ", b.Classes.Where(x => !x.StartsWith(':'))),
+                (b.Child as TextBlock)?.Text ?? "", b.Classes.Contains("chosen"), Describe(b.Background), b.BoxShadow.Count > 0,
+                $"{Describe(b.BorderBrush)}/{b.BorderThickness.Top:0.#}", false, b.IsEffectivelyEnabled);
+    }
+
     internal static IEnumerable<Look> Looks(Visual root, string page)
     {
         var raised = Application.Current!.TryFindResource("ButtonRaisedFillBrush", out var r) ? Describe(r as IBrush) : "?";
@@ -107,6 +116,8 @@ public class ButtonLookAuditTests
             (ThemeService.DarkSakura, LightnessService.DefaultStepFor(ThemeService.DarkSakura), "burgundy"),
             (ThemeService.Anime, LightnessService.DefaultStepFor(ThemeService.Anime), "rose"),
             (ThemeService.Custom, LightnessService.DefaultStepFor(ThemeService.Custom), "custom"),
+            (ThemeService.MetalDark, LightnessService.DefaultStepFor(ThemeService.MetalDark), "metal-dark"),
+            (ThemeService.MetalLight, LightnessService.DefaultStepFor(ThemeService.MetalLight), "metal-light"),
         };
         var only = (Environment.GetEnvironmentVariable("OTA_AUDIT_LOOKS") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         return only.Length == 0 ? all : all.Where(l => only.Contains(l.Item3));
@@ -128,6 +139,7 @@ public class ButtonLookAuditTests
         void See(Window win, string slug)
         {
             all.AddRange(Looks(win, slug));
+            all.AddRange(Badges(win, slug));
             words.AddRange(ReadabilityAudit.Measure(win, $"{look} {slug}"));
             foreach (var sl in Visible<Slider>(win))
             {
@@ -263,6 +275,36 @@ public class ButtonLookAuditTests
         // Home's Donation button (Digital Groceries, 30 Nov 2026: its word in the green of CONNECTED): the raised shape,
         // edge and shadow, with a face of its own on which that green can be read (LightnessService.DonationFill)
         || (l.Page == "home" && l.Shadow && l.Classes.Split(' ').Any(c => c == "ownFill"));
+
+    /// <summary>V36 item 34 (Digital Groceries 21 Dec 2026: "if anything in the GUI can get highlight/shade then most likely it should as
+    /// the GUI logic / design is to look like real 3D deck panel"): every button, tab, key cap and badge drawn in ONE flat colour, in
+    /// every look. Pressed, disabled, link and icon buttons are flat on purpose and left out. A report for now (flat-fills.md); it
+    /// becomes a failing check once the owner has approved the shaded looks.</summary>
+    static bool FlatOnPurpose(Look l) =>
+        !l.Enabled || l.Fill is "clear" or "none" || l.Theme is "LinkButton" or "IconButton"
+        || l.Classes.Split(' ').Any(c => c is "flat" or "pathLink" or "ringCentre");
+
+    [AvaloniaFact]
+    public async Task Flat_fill_inventory()
+    {
+        var lines = new List<string> { "# Parts drawn in one flat colour (V36 item 34), by look", "" };
+        try
+        {
+            foreach (var (theme, step, look) in AuditLooks())
+            {
+                var seen = await Walk(theme, step, look);
+                var flat = seen.Looks.Where(l => l.Fill.StartsWith('#') && !FlatOnPurpose(l)).ToList();
+                lines.Add($"## {look} - {flat.Count} flat of {seen.Looks.Count}");
+                foreach (var g in flat.GroupBy(l => (l.Kind, l.Theme, State: l.Checked == true ? "on" : "off", l.Fill)).OrderByDescending(g => g.Count()))
+                    lines.Add($"- {g.Key.Kind} theme {g.Key.Theme} {g.Key.State} fill {g.Key.Fill} x{g.Count()}: "
+                        + string.Join(" | ", g.Select(l => $"{l.Page} '{l.Label}'").Distinct().Take(8)));
+                lines.Add("");
+            }
+        }
+        finally { V31ThemeShots.Choose(ThemeService.Wacom).PetalsEnabled = true; LightnessService.Set(0); }
+        Directory.CreateDirectory(Dir);
+        File.WriteAllLines(Path.Combine(Dir, "flat-fills.md"), lines);
+    }
 
     [AvaloniaFact]
     public async Task Button_look_inventory()
