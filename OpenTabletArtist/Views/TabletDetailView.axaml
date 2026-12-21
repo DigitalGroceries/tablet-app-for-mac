@@ -79,9 +79,18 @@
             <Setter Property="Opacity" Value="0" /><Setter Property="IsHitTestVisible" Value="False" /><Setter Property="IsEnabled" Value="False" />
         </Style>
         <!-- 19 Dec 2026: the screens' number buttons are lit (light, dark number) while the pen uses that screen, like a tab that is on. -->
+        <!-- V36 item 33: shaded like a raised button (Colors.axaml LitGreen*), never one flat green; its own hover and pressed. -->
         <Style Selector="Button.displayNumber.lit /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Background" Value="#1FA83A" />
+            <Setter Property="Background" Value="{DynamicResource LitGreenFillBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LitGreenEdgeBrush}" />
             <Setter Property="Foreground" Value="#E4E4E4" />
+        </Style>
+        <Style Selector="Button.displayNumber.lit:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource LitGreenFillHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LitGreenEdgeBrush}" />
+        </Style>
+        <Style Selector="Button.displayNumber.lit:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource LitGreenFillPressedBrush}" />
         </Style>
         <Style Selector="TextBlock.screenAreaChoice">
             <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />

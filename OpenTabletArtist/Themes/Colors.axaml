@@ -67,6 +67,22 @@
     <SolidColorBrush x:Key="LcdPanelTextBrush" Color="#E4E4E4" />
     <SolidColorBrush x:Key="LcdGreenTextBrush" Color="#50E88A" />
     <SolidColorBrush x:Key="LcdHintTextBrush" Color="#3FA866" />
+    <!-- V36 item 33 (Digital Groceries 21 Dec 2026: the lit screen buttons' "green fill does not follow the light rule", then "much better"
+         on the shaded picture): a lit button is shaded like every raised button, lighter at the top, darker at the bottom, with a light
+         top edge. Hover a little lighter, pressed darker and flat at the top, as the grey buttons do. -->
+    <LinearGradientBrush x:Key="LitGreenFillBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+        <GradientStop Offset="0" Color="#3CC858" /><GradientStop Offset="0.5" Color="#22A83E" /><GradientStop Offset="1" Color="#14782A" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="LitGreenFillHoverBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+        <GradientStop Offset="0" Color="#4AD666" /><GradientStop Offset="0.5" Color="#2CB648" /><GradientStop Offset="1" Color="#188632" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="LitGreenFillPressedBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+        <GradientStop Offset="0" Color="#14782A" /><GradientStop Offset="1" Color="#1C9636" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="LitGreenEdgeBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+        <GradientStop Offset="0" Color="#8CE89C" /><GradientStop Offset="0.05" Color="#8CE89C" />
+        <GradientStop Offset="0.3" Color="#0C4016" /><GradientStop Offset="1" Color="#0C4016" />
+    </LinearGradientBrush>
     <LinearGradientBrush x:Key="PenEmbossEdgeBrush" StartPoint="0%,50%" EndPoint="100%,50%">
         <GradientStop Offset="0" Color="#979797" /><GradientStop Offset="0.3" Color="#979797" />
         <GradientStop Offset="0.7" Color="#666666" /><GradientStop Offset="1" Color="#666666" />
