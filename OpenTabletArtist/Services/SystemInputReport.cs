@@ -33,11 +33,33 @@ public static class SystemInputReport
         "  Accessibility / Device Control (clicks, keys, scroll): " + (accessibility ? "allowed" : "NOT allowed") + "\n" +
         "  (The driver runs under the app, so macOS gives it the app's permissions.)";
 
+    /// <summary>#143, V36 item 26: the pointer-control line. <paramref name="fresh"/> = read by a fresh copy of the app,
+    /// so a grant made while the app runs counts.</summary>
+    internal static string FormatPointerGrant(PointerGrant grant, int macMajor, int macMinor, bool fresh)
+    {
+        var pane = MacAccessibility.PointerPaneName(macMajor, macMinor);
+        var state = grant switch
+        {
+            PointerGrant.Full => "allowed for all apps",
+            PointerGrant.ChosenAppsOnly => "ONLY CHOSEN APPS: the pen moves the pointer only in those apps "
+                + "(fix: remove the app there, add it again and choose Override System Protections)",
+            _ => "NOT allowed",
+        };
+        return $"  Pointer control ({pane}, macOS {macMajor}.{macMinor}): {state}"
+            + (fresh ? "" : " (this copy's answer from its start; a newer grant shows after a restart)");
+    }
+
     /// <summary>Permissions section for summary.txt. Never throws.</summary>
     public static string CollectPermissions()
     {
         if (!OperatingSystem.IsMacOS()) return "  (macOS only)";
-        try { return FormatPermissions(MacAccessibility.IsTrusted(), IOHIDCheckAccess(ListenEvent)); }
+        try
+        {
+            var (grant, fresh) = MacAccessibility.FreshPointerGrant();
+            var v = Environment.OSVersion.Version;
+            return FormatPermissions(MacAccessibility.IsTrusted(), IOHIDCheckAccess(ListenEvent)) + "\n"
+                + FormatPointerGrant(grant, v.Major, v.Minor, fresh);
+        }
         catch (Exception ex)
         {
             AppLog.Warn("Diagnostics: couldn't read the permission state.", ex);

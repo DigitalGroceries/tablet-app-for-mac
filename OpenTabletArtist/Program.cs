@@ -37,6 +37,14 @@ class Program
             return;
         }
 
+        // #143, V36 item 26: a fresh copy reports the permissions in its exit code and quits (macOS keeps each
+        // process's launch-time answer). Before the single-instance guard and any settings or UI work.
+        if (args.Contains(MacAccessibility.CheckPermissionsArgument, StringComparer.OrdinalIgnoreCase))
+        {
+            Environment.Exit(MacAccessibility.PermissionBits());
+            return;
+        }
+
         // Build R: renamed app — copy the old OpenTabletArtist settings over once, before anything reads them.
         if (OperatingSystem.IsMacOS() && Environment.GetEnvironmentVariable(AppPaths.OverrideVariable) is null or "")
             SettingsMigration.Migrate(AppPaths.PreviousLocalAppData, AppPaths.LegacyLocalAppData, AppPaths.LocalAppData);
