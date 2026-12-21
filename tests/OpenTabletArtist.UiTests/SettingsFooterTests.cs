@@ -427,4 +427,22 @@ public class SettingsFooterTests
         Assert.Equal(Named(buttons, "Save as default").Padding, factory.Padding);
         window.Close();
     }
+
+    /// <summary>Digital Groceries 21 Dec 2026 (macOS 27.3 VM screenshot: Save … Restore factory settings stretched as tall as a
+    /// 15-line wrapped note): "Check all app buttons and make sure non of them can ve resized no matter the OS version." Every
+    /// footer button keeps the standard height whatever the window width and however long the notes are.</summary>
+    [AvaloniaFact]
+    public void Buttons_keep_their_height_when_the_notes_wrap_in_a_narrow_window()
+    {
+        var longNote = string.Concat(Enumerable.Repeat("Restored unsaved changes from when the app last closed. ", 6));
+        foreach (var width in new[] { 1040.0, 1300.0 })
+        {
+            var (window, _, buttons) = Footer(canEdit: true, unsaved: true, width: width,
+                status: "Unsaved changes. Your changes work now. Click Save to keep them after a restart.", notice: longNote, refreshed: longNote);
+            foreach (var b in buttons)
+                Assert.True(Math.Abs(b.Bounds.Height - OpenTabletArtist.Services.ButtonHeights.Standard) < 0.5,
+                    $"{b.Name} is {b.Bounds.Height:F1} high at window width {width}, not {OpenTabletArtist.Services.ButtonHeights.Standard}");
+            window.Close();
+        }
+    }
 }

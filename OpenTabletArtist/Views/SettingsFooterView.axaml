@@ -89,7 +89,9 @@
             <!-- Save / Save as default / Revert to saved / Revert to default / Restore factory
                  settings. Affirmative actions first (#502). Factory is a real GhostButton (same hover
                  as the others) and always asks for confirmation (#22). -->
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8"
+            <!-- Digital Groceries 21 Dec 2026 ("Yes, it is a bug"): beside a wrapping note the row grew and the buttons stretched
+                 with it (587 px in a test). Centred, the row keeps the buttons at their own height. -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center"
                         IsVisible="{Binding !SettingsSession.SettingsPaused}"
                         IsEnabled="{Binding !SettingsSession.SettingsBusy}">
                 <Button x:Name="SaveButton" Content="Save" Command="{Binding SaveSettingsCommand}"
