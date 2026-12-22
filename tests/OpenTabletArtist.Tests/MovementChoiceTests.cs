@@ -10,6 +10,8 @@ using OpenTabletDriver.Desktop.Reflection;
 using OtdInterop;
 using Xunit;
 
+using static OpenTabletArtist.Tests.CultureText;
+
 namespace OpenTabletArtist.Tests;
 
 /// <summary>TASKS #55: the Pen page's Movement choice is always visible (Digital Groceries / Claude, 12 Nov 18:54), a saved Relative
@@ -121,10 +123,10 @@ public class MovementChoiceTests
         var vm = new TabletDetailViewModel(settings.Profiles.First(), settings);
         vm.PositionSmoothing = 0.25;                                // an old saved maximum
         Assert.Equal(10, vm.PositionSmoothingScale, 6);
-        Assert.Equal("10.0", vm.PositionSmoothingText);
+        Assert.Equal(L("10.0"), vm.PositionSmoothingText);
         vm.PositionSmoothingScale = 4;
         Assert.Equal(0.1, vm.PositionSmoothing, 9);
-        Assert.Equal("4.0", vm.PositionSmoothingText);
+        Assert.Equal(L("4.0"), vm.PositionSmoothingText);
         vm.PositionSmoothingScale = 4.04;                           // an echo that rounds to the same: kept as it is
         Assert.Equal(0.1, vm.PositionSmoothing, 9);
         vm.PositionSmoothingScale = 0;

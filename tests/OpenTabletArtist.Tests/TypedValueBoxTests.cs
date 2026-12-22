@@ -5,6 +5,8 @@ using System.Text.RegularExpressions;
 using OpenTabletArtist.Domain;
 using Xunit;
 
+using static OpenTabletArtist.Tests.CultureText;
+
 namespace OpenTabletArtist.Tests;
 
 /// <summary>V29 #140 (Digital Groceries 19 Nov 18:37: every slider gets a box to type its value), #130 (Tip / Eraser Feel 1 to 100) and #132
@@ -34,7 +36,7 @@ public class TypedValueBoxTests
     {
         Assert.True(TypedValue.TryParse("2.35", 0, 10, 1, out var v));
         Assert.Equal(2.4, v, 6);
-        Assert.Equal("2.4", TypedValue.Format(v, 1));
+        Assert.Equal(L("2.4"), TypedValue.Format(v, 1));
     }
 
     [Fact]

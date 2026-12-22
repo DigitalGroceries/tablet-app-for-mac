@@ -6,6 +6,8 @@ using OpenTabletArtist.ViewModels;
 using OpenTabletDriver.Desktop.Profiles;
 using Xunit;
 
+using static OpenTabletArtist.Tests.CultureText;
+
 namespace OpenTabletArtist.Tests;
 
 /// <summary>Build I: the step box commits once (not per keystroke), forgiving parsing, 180° range, and the
@@ -91,7 +93,7 @@ public class BuildITests
             s.Settings.First(x => x.Property == p).Value?.ToString();
         Assert.Equal("10", Get(w.ClockwiseRotation!));
         Assert.Equal("-10", Get(w.CounterClockwiseRotation!));
-        Assert.Equal(RingMode.DegreesOfSpeed(20).ToString(System.Globalization.CultureInfo.InvariantCulture),
+        Assert.Equal(RingMode.DegreesOfSpeed(20).ToString(System.Globalization.CultureInfo.CurrentCulture),   // V36 44b: read back as shown here
             Get(w.ClockwiseRotation!, "Mode1Step"));
         Assert.Equal(20, RingModeBinding.Read(w)[0].ScrollAmount);
     }

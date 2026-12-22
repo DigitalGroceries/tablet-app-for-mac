@@ -13,6 +13,8 @@ using OpenTabletArtist.ViewModels;
 using Xunit;
 using OtdInterop;
 
+using static OpenTabletArtist.Tests.CultureText;
+
 namespace OpenTabletArtist.Tests;
 
 public class TestViewModelTests
@@ -228,10 +230,10 @@ public class TestViewModelTests
         Assert.Equal("—", vm.PressureText); // stashed, not yet on screen
 
         vm.PublishReadouts();
-        Assert.Equal("0.500", vm.PressureText);
+        Assert.Equal(L("0.500"), vm.PressureText);
         Assert.Equal("4200, 3100", vm.RawText);
         Assert.Equal("12", vm.HoverText);
-        Assert.Equal("116.6°, 67.6°", vm.AzAltText); // tilt (20, -10): azimuth, altitude in one cell
+        Assert.Equal(L("116.6°, 67.6°"), vm.AzAltText); // tilt (20, -10): azimuth, altitude in one cell
     }
 
     [Fact]
@@ -274,7 +276,7 @@ public class TestViewModelTests
 
         vm.ClearIfOutOfRange(t + System.Diagnostics.Stopwatch.Frequency / 20); // 50 ms — still in range
 
-        Assert.Equal("0.500", vm.PressureText);
+        Assert.Equal(L("0.500"), vm.PressureText);
     }
 
     [Fact]
@@ -290,7 +292,7 @@ public class TestViewModelTests
         vm.UpdateReadout(Sample(t + 2 * System.Diagnostics.Stopwatch.Frequency, hover: null));
         vm.PublishReadouts();
 
-        Assert.Equal("0.500", vm.PressureText);
+        Assert.Equal(L("0.500"), vm.PressureText);
         Assert.Equal("—", vm.HoverText);
     }
 
@@ -341,7 +343,7 @@ public class TestViewModelTests
         Assert.Contains("drawn 3", vm.CountersText);
         Assert.Contains("hover 2", vm.CountersText);
         Assert.Contains("off-canvas 1", vm.CountersText);
-        Assert.Contains("lag avg/max 2.0 / 2.0 ms", vm.CountersText);
+        Assert.Contains(L("lag avg/max 2.0 / 2.0 ms"), vm.CountersText);
     }
 
     [Fact]

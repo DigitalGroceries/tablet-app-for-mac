@@ -3,6 +3,8 @@ using OpenTabletArtist.Services;
 using OtdInterop;
 using Xunit;
 
+using static OpenTabletArtist.Tests.CultureText;
+
 namespace OpenTabletArtist.Tests;
 
 public class ProblemRecorderTests
@@ -84,13 +86,13 @@ public class ProblemRecorderTests
         clock.Now = clock.Now.AddSeconds(2);
         var trace = await r.StopAsync();
 
-        Assert.Contains("+   1.250 s  IntuosV2TabletReport  [Wacom PTK-440]", trace);
+        Assert.Contains(L("+   1.250 s  IntuosV2TabletReport  [Wacom PTK-440]"), trace);
         Assert.Contains("\"RawHex\":\"010203\"", trace);
         Assert.DoesNotContain("\"Raw\":", trace);
         Assert.Contains("\"Pressure\":512", trace);
         Assert.Contains("Tablet reports kept: 3", trace);
         Assert.Contains("By type: IntuosV2AuxReport 2, IntuosV2TabletReport 1", trace);
-        Assert.Contains("(3.8 s)", trace);
+        Assert.Contains(L("(3.8 s)"), trace);
         Assert.DoesNotContain("PROBLEM", trace);
     }
 

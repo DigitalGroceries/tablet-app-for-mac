@@ -2,6 +2,8 @@ using Newtonsoft.Json.Linq;
 using OpenTabletArtist.Domain;
 using Xunit;
 
+using static OpenTabletArtist.Tests.CultureText;
+
 namespace OpenTabletArtist.Tests;
 
 public class TabletAboutInfoTests
@@ -64,7 +66,7 @@ public class TabletAboutInfoTests
     [InlineData(100, 100, "16:16  (1.000)")]   // square
     [InlineData(160, 120, "16:12  (1.333)")]   // 4:3
     public void FormatAspectRatio_CleanRatios_ShownExactly(double w, double h, string expected)
-        => Assert.Equal(expected, TabletAboutInfo.FormatAspectRatio(w, h));
+        => Assert.Equal(L(expected), TabletAboutInfo.FormatAspectRatio(w, h));
 
     [Fact]
     public void FormatAspectRatio_NearButNotExact_IsPrefixedCloseTo()

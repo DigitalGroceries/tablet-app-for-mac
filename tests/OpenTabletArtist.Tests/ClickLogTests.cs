@@ -6,6 +6,8 @@ using OpenTabletArtist.Services;
 using OtdInterop;
 using Xunit;
 
+using static OpenTabletArtist.Tests.CultureText;
+
 namespace OpenTabletArtist.Tests;
 
 /// <summary>TASKS #85 (Digital Groceries 17 Nov 2026): Record the problem also records the mouse and the pen's clicks, so a
@@ -29,7 +31,7 @@ public class ClickLogTests
         var text = log.Format();
         var moves = text.Split('\n').Count(l => l.Contains("MouseMoved"));
         Assert.Equal(3, moves); // the first, the one 50 ms later and the last one before the click
-        Assert.Contains("at (95.0, 200.0)", text); // the last move before the down
+        Assert.Contains(L("at (95.0, 200.0)"), text); // the last move before the down
         Assert.Contains("LeftMouseDown", text);
         Assert.Contains("LeftMouseUp", text);
         Assert.Contains("released after 79 ms", text);
