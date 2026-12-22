@@ -70,6 +70,12 @@ public partial class TabletDetailView : UserControl, ITabbedContent
     public TabletDetailView()
     {
         InitializeComponent();
+        // Digital Groceries 22 Dec 2026 ("I can enter the value but cant move the slider"): while the Size handle is held, the area read back
+        // from the tablet must not move it (TabletDetailViewModel.ActiveAreaSizeDragging).
+        MapSizeSlider.AddHandler(Avalonia.Controls.Primitives.Thumb.DragStartedEvent, (_, _) =>
+        { if (DataContext is ViewModels.TabletDetailViewModel vm) vm.ActiveAreaSizeDragging = true; });
+        MapSizeSlider.AddHandler(Avalonia.Controls.Primitives.Thumb.DragCompletedEvent, (_, _) =>
+        { if (DataContext is ViewModels.TabletDetailViewModel vm) vm.ActiveAreaSizeDragging = false; });
         // Build L: arrow keys scroll the visible tab (Page Up/Down, Home/End are handled by ScrollViewer itself).
         // Not while a control that uses the arrows has focus (text box, slider, dropdown, list).
         AddHandler(KeyDownEvent, OnTabKeyDown, RoutingStrategies.Bubble, handledEventsToo: false);

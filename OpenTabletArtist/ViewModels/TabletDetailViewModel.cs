@@ -3822,9 +3822,19 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     }
 
     // Reflect the stored area's size into the slider without re-triggering an apply.
+    /// <summary>Digital Groceries 22 Dec 2026 ("I can enter the value but cant move the slider"): true while the Size slider's handle is
+    /// held. The area is re-read from the tablet every few hundred ms; between two debounced applies that wrote the stored size back
+    /// into the slider under the pointer, so the handle kept jumping back. Set by the view (Thumb drag started / completed).</summary>
+    public bool ActiveAreaSizeDragging
+    {
+        get => _sizeDragging;
+        set => _sizeDragging = value;   // released: the pending debounced apply commits the size; no read-back here
+    }
+    private bool _sizeDragging;
+
     private void UpdateActiveAreaSizePercent()
     {
-        if (_sizeEditPending) return;   // don't overwrite an in-flight user edit with the pre-commit value
+        if (_sizeEditPending || _sizeDragging) return;   // don't overwrite an in-flight user edit or the handle under the pointer
         var t = _profile.AbsoluteModeSettings?.Tablet;
         var dig = _deviceData?.GetTabletDigitizer(_profile.Tablet ?? "") ?? _tabletDigitizer;
         var output = DisplayMappingApplier.MappedOutputSize(_profile, Displays);
