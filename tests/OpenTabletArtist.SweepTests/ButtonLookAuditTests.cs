@@ -383,7 +383,7 @@ public class ButtonLookAuditTests
                 var raised = seen.Looks.Where(l => l.Enabled && l.Shadow && !FlatOnPurpose(l) && l.Theme is not ("KeyCapButton" or "ModifierToggle")).ToList();
                 counts.Add($"{look}: {raised.Count}");
                 Assert.True(raised.Count > 100, $"{look}: only {raised.Count} raised buttons and tabs were seen - were the pages drawn?");
-                faults.AddRange(raised.Where(l => l.EdgeLight != "top-left" && !l.Classes.Split(' ').Contains("dangerText"))
+                faults.AddRange(raised.Where(l => l.EdgeLight != "top-left")
                     .Select(l => $"{look} {l.Page}: {l.Kind} '{l.Label}' theme {l.Theme} [{l.Classes}] edge {l.Edge} -> {l.EdgeLight}"));
             }
         }

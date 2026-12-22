@@ -437,7 +437,8 @@ public static class LightnessService
             ("DangerFillBrush", Shade(Danger(step).Top, Danger(step).Bottom)),
             ("DangerFillHoverBrush", Shade(Danger(step).HoverTop, Danger(step).HoverBottom)),
             ("DangerPressedBrush", new SolidColorBrush(Danger(step).Bottom)),
-            ("DangerBorderBrush", new SolidColorBrush(Danger(step).Outline)),
+            // V36 item 35: the red button's edge is lit from the top left too (light red top/left, its dark red outline bottom/right).
+            ("DangerBorderBrush", TopLeftEdge.Template(Lift(Danger(step).Top, 0x38), Danger(step).Outline)),
             ("TextControlPlaceholderOpacity", 1.0),
             ("DonationFillBrush", Shade(DonationFill(step).Top, DonationFill(step).Bottom)),
             ("RecommendFillBrush", Shade(RecommendFill(step).Top, RecommendFill(step).Bottom)),

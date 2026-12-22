@@ -22,6 +22,7 @@ public partial class App : Application
         AvaloniaXamlLoader.Load(this);
         Services.ButtonHeights.Install();   // Digital Groceries 19 Dec 2026: two button heights only
         Services.TopLeftEdge.Hook();        // item 35, 22 Dec 2026: every raised edge lit from the top left
+        Resources["LitGreenEdgeBrush"] = Services.TopLeftEdge.Template(Avalonia.Media.Color.Parse("#8CE89C"), Avalonia.Media.Color.Parse("#0C4016"));
         // macOS app menu, set before Avalonia builds its default one: our own About Tablet App for Mac
         // (shows Home, no popup) replaces "About Avalonia"; Export / Import settings follow.
         if (System.OperatingSystem.IsMacOS())

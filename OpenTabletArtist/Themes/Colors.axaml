@@ -79,9 +79,11 @@
     <LinearGradientBrush x:Key="LitGreenFillPressedBrush" StartPoint="50%,0%" EndPoint="50%,100%">
         <GradientStop Offset="0" Color="#14782A" /><GradientStop Offset="1" Color="#1C9636" />
     </LinearGradientBrush>
-    <LinearGradientBrush x:Key="LitGreenEdgeBrush" StartPoint="50%,0%" EndPoint="50%,100%">
-        <GradientStop Offset="0" Color="#8CE89C" /><GradientStop Offset="0.05" Color="#8CE89C" />
-        <GradientStop Offset="0.3" Color="#0C4016" /><GradientStop Offset="1" Color="#0C4016" />
+    <!-- V36 item 35: the lit green button's edge, lit from the top left; App.Initialize replaces this with a TopLeftEdge template
+         (light #8CE89C top/left, dark #0C4016 bottom/right) sized to each button. This copy is only the fallback. -->
+    <LinearGradientBrush x:Key="LitGreenEdgeBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#8CE89C" /><GradientStop Offset="0.5" Color="#8CE89C" />
+        <GradientStop Offset="0.5" Color="#0C4016" /><GradientStop Offset="1" Color="#0C4016" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="PenEmbossEdgeBrush" StartPoint="0%,50%" EndPoint="100%,50%">
         <GradientStop Offset="0" Color="#979797" /><GradientStop Offset="0.3" Color="#979797" />
