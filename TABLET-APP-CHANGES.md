@@ -144,3 +144,4 @@ One row per change, newest at the bottom, times in UTC:
 > **END - TWO COPIES - UPDATE BOTH.** Add new rows ABOVE this note, then put the same row in the other copy:
 > 1. In the app's code: `TABLET-APP-CHANGES.md` at the top of the GitHub repo DigitalGroceries/tablet-app-for-mac (the working branch).
 > 2. In the team folder: `/Volumes/4TB T7/AI/Team/MDs/TABLET-APP-CHANGES.md`.
+| 2026-12-22 12:02 | OpenClaude | claude/v36 | Tell a friend: a test now checks the text the Tell a friend button gives (home.recommend.text, all 13 languages) names the family of our own tablet and of every tablet in the manual's tested list (SiteTestedTabletsTests.Tell_a_friend_names_the_family_of_every_tested_tablet_in_every_language). Why: nothing checked it, so a tablet added to the list would have been left out (owner, 22 Dec: 'Add a check if this button text needs update'). Text unchanged; passes today, fails with a tablet added only to the list. |

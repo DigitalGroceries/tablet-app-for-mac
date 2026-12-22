@@ -180,6 +180,29 @@ public class SiteTestedTabletsTests
         Assert.DoesNotContain("Tested only on that system and tablet", Home);   // the line that was true before users told us more
     }
 
+    /// <summary>Digital Groceries, 22 Dec 2026: "Add a check if this button text needs update". The text the Tell a friend
+    /// button on Home gives the user to send ("home.recommend.text") says which tablets users have tested the app with, by
+    /// family ("Wacom Intuos3, Intuos4, ... and Bamboo Fun"). Nothing checked it, so a tablet added to the list would have
+    /// been left out of it. It must name the family of our own tablet and of every tablet in the list, in every language
+    /// (the family names are not translated).</summary>
+    [Fact]
+    public void Tell_a_friend_names_the_family_of_every_tested_tablet_in_every_language()
+    {
+        var dir = Path.Combine(Root(), "OpenTabletArtist", "Assets", "i18n");
+        var files = Directory.GetFiles(dir, "*.json").OrderBy(f => f).ToList();
+        Assert.True(files.Count >= 13, $"Expected the 13 language files in {dir}, found {files.Count}.");
+        var families = new[] { Family(Ours.Tablet) }.Concat(ByUsers.Select(t => Family(t.Tablet))).Distinct().ToList();
+        foreach (var f in files)
+        {
+            using var j = System.Text.Json.JsonDocument.Parse(File.ReadAllText(f));
+            Assert.True(j.RootElement.TryGetProperty("home.recommend.text", out var p), $"{Path.GetFileName(f)} has no home.recommend.text (the Tell a friend text).");
+            var text = p.GetString()!;
+            foreach (var fam in families)
+                Assert.True(Names(text, fam),
+                    $"The Tell a friend text in {Path.GetFileName(f)} (home.recommend.text) does not name the {fam}, a tested tablet.{Where}\n  It says: {text}");
+        }
+    }
+
     [Fact]
     public void The_websites_llms_txt_names_every_tested_model()
         => NamesEveryModel(Read("site", "src", "llms.txt"), "site/src/llms.txt");
