@@ -899,9 +899,10 @@
                     <!-- RIGHT: active area. -->
                     <Border x:Name="MappingDisplayBox" Classes="wacomBox" Padding="20" Grid.Row="2" VerticalAlignment="Top">
                     <!-- Digital Groceries 22 Dec 2026 ("Rmember to anker all menus together so no window resizing can move them and separate them"; rule
-                         item 21: anchored left): the box's content keeps the width it has in the smallest window (986), so a wider window only adds
+                         item 21: anchored left): the box's content keeps the width it has in the smallest app window (922; V36 item 19: 986 was measured in a bare test window and
+                         was cut off on the right in the real one), so a wider window only adds
                          empty space on the right; nothing inside moves apart. Guarded by MappingAnchoredLeftTests. -->
-                    <StackPanel x:Name="MappingContent" Width="986" HorizontalAlignment="Left">
+                    <StackPanel x:Name="MappingContent" Width="922" HorizontalAlignment="Left">
                         <!-- Diagram + stats when we have digitizer specs. -->
                         <StackPanel IsVisible="{Binding TabletArea, Converter={x:Static conv:ObjectConverters.IsNotNull}}">
                             <!-- V36 item 38 (Digital Groceries' Mapping mockup, 22 Dec 2026): the instructions on the left, Rotation at the top right. -->
@@ -2362,7 +2363,11 @@
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Focusable="True" Background="Transparent" Classes="tabScroll"
                       IsVisible="{Binding #KeyboardTab.IsChecked}">
             <Border Classes="wacomPane" HorizontalAlignment="Stretch">
-            <StackPanel Spacing="10">
+            <!-- V36 item 19 (Digital Groceries 21 Dec 2026: "The zone / space in red should never change size when window is resized." "NO app slider
+                 should change position or size with a window resizing !"; item 21: anchored left): the tab keeps the width it has in the smallest
+                 app window (954), so a wider window only adds empty space on the right: the keyboard picture, the two choices and both sliders stay
+                 where they are and keep their length. Guarded by KeyboardTabAnchoredLeftTests. -->
+            <StackPanel x:Name="KeyboardTabContent" Spacing="10" Width="954" HorizontalAlignment="Left">
                 <!-- V29 #163 (Digital Groceries 20 Nov ~09:10, screenshot "Put the keyboard settings menu and how it is triggered here"): the floating
                      keyboard's own section under Movement / Pen input: what opens it on the left, how it looks on the right (the
                      transparency row moved here from the radial menu's sliders; #162 adds its size). -->
