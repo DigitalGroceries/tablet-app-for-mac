@@ -200,8 +200,10 @@ public partial class TabletDetailView : UserControl, ITabbedContent
             double colLeft = PenPageOuter.ColumnDefinitions[0].ActualWidth + PenPageOuter.ColumnDefinitions[1].ActualWidth;
             double w = PenRightColumn.Bounds.Width;
             if (w <= 0) return;
-            double margin = (fieldLeft + fieldRight) / 2 - w / 2 - colLeft;
-            margin = Math.Round(Math.Max(margin, fieldLeft + PenRightColumnMinGap - colLeft), 1);
+            // V36 item 1 (Digital Groceries 19 Dec 2026: "Can you anker the radial menu and the colour palette to the pen menu so it doesnt
+            // float away when the window is resized?"): the column keeps the small gap it has in the smallest window, right beside the
+            // button cards, at every width (it was centred in the space to the right, so it drifted off in a wide window).
+            double margin = Math.Round(fieldLeft + PenRightColumnMinGap - colLeft, 1);
             if (Math.Abs(PenRightColumn.Margin.Left - margin) > 0.25)
                 PenRightColumn.Margin = new Thickness(margin, 0, Math.Min(0, -(pane?.Padding.Right ?? 0)), 0);
         }

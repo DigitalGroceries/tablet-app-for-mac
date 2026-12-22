@@ -229,24 +229,21 @@ public class V29List1Tests
         finally { w.Close(); }
     }
 
+    /// <summary>V36 item 1 (Digital Groceries 19 Dec 2026: "Can you anker the radial menu and the colour palette to the pen menu so it doesnt float
+    /// away when the window is resized?"): the radial menu and palette column sits the same small gap from the button cards at every width
+    /// (it was centred in the space to the right; this test asserted that before).</summary>
     [AvaloniaTheory]
     [InlineData(1046, 1365)]
     [InlineData(1280, 900)]
-    [InlineData(1500, 900)]
-    public void Item9_TheRadialMenuAndThePaletteAreCentredBetweenTheButtonsAndThePageEdge(double width, double height)
+    [InlineData(1800, 900)]
+    public void Item1_TheRadialMenuAndThePaletteStayBesideTheButtonCards(double width, double height)
     {
         var (_, view, w) = Open(width, height);
         try
         {
-            var outer = Find<Grid>(view, "PenPageOuter");
-            var pane = outer.FindAncestorOfType<Border>()!;
             double fieldLeft = In(Find<StackPanel>(view, "PenCardsColumn"), view).Right;
-            double fieldRight = In(pane, view).Right - pane.BorderThickness.Right;
-            double middle = (fieldLeft + fieldRight) / 2;
-            Assert.Equal(middle, In(Find<Control>(view, "RadialSpotPie"), view).Center.X, 1);
-            Assert.Equal(middle, In(Find<Control>(view, "PaletteSpotWheel"), view).Center.X, 1);
-            // and it still stays clear of the button cards
-            Assert.True(In(Find<StackPanel>(view, "PenRightColumn"), view).Left >= fieldLeft + V29List1Constants.MinGap - 0.5);
+            double colLeft = In(Find<StackPanel>(view, "PenRightColumn"), view).Left;
+            Assert.InRange(colLeft - fieldLeft, V29List1Constants.MinGap - 0.5, V29List1Constants.MinGap + 1.5);
         }
         finally { w.Close(); }
     }
