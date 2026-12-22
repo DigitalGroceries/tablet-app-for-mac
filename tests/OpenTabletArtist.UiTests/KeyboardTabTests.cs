@@ -18,6 +18,7 @@ namespace OpenTabletArtist.UiTests;
 /// <summary>V29 #177 (Digital Groceries 20 Nov 18:52: "Should we move the Floating keyboard menu to its own tab / button in between the
 /// Eraser and Mapping buttons so all 4 tabs have menu of somewhat the same size?" ... "Do it"): the floating keyboard's
 /// settings live on their own Keyboard tab, and the Pen tab keeps a link to it under pen button 1.</summary>
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class KeyboardTabTests
 {
     private static (TabletDetailViewModel, TabletDetailView, Window) Open(string tab)

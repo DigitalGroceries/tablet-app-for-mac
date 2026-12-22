@@ -15,6 +15,7 @@ namespace OpenTabletArtist.UiTests;
 /// <summary>Version 31 (Digital Groceries' test screenshot, 27 Nov 2026): on the keyboard of the Change… window the
 /// names PrtSc, ScrLk, Pause, Home, PgUp and PgDn were cut off ("PrtS", "Hom", "Paus"). No key name may be wider
 /// than its key.</summary>
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class KeyNamesFitTests
 {
     [AvaloniaFact]

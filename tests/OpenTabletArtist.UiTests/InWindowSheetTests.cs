@@ -12,6 +12,7 @@ namespace OpenTabletArtist.UiTests;
 
 /// <summary>Version 19 (Digital Groceries: no popup windows): dialogs open inside the main window, keep their result and
 /// close the same way.</summary>
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class InWindowSheetTests
 {
     [AvaloniaFact]

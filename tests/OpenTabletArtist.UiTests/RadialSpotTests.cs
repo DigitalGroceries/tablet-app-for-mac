@@ -54,12 +54,12 @@ public class RadialSpotTests
         for (int i = 0; i < 3; i++) Dispatcher.UIThread.RunJobs();
     }
 
-    private static async Task PumpUntil(Func<bool> condition)
+    private static async Task PumpUntil(Func<bool> condition, [System.Runtime.CompilerServices.CallerArgumentExpression(nameof(condition))] string? what = null)
     {
         var deadline = DateTime.UtcNow.AddSeconds(5);
         while (!condition())
         {
-            Assert.True(DateTime.UtcNow < deadline, "UI did not settle.");
+            Assert.True(DateTime.UtcNow < deadline, $"UI did not settle: still false after the wait: {what}"   /* V36 item 44d: say which condition */);
             Dispatcher.UIThread.RunJobs();
             await Task.Delay(5, TestContext.Current.CancellationToken);
         }

@@ -20,6 +20,7 @@ namespace OpenTabletArtist.UiTests;
 /// <summary>V36 item 31 (Digital Groceries 21 Dec 2026: "The user should be able to use their keyboard to setup a keyboard commands";
 /// Record button chosen, "Use this design", 1 px lit red edge "Much better"): Record keys on the Keyboard tab of the Change… window
 /// takes the combination pressed on the real keyboard, shown on the on-screen keys, then stops.</summary>
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class RecordKeysTests
 {
     private static void Settle(Window w) { for (int i = 0; i < 8; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); } }

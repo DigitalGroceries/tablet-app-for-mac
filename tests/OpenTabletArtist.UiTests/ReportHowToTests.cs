@@ -13,6 +13,7 @@ using Xunit;
 namespace OpenTabletArtist.UiTests;
 
 /// <summary>"How to report" (Digital Groceries, 17 Nov 2026): a short guide at the top of the report window.</summary>
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class ReportHowToTests
 {
     static (List<string>, IReadOnlyList<string>, string?) Inputs() => (new List<string>(), Array.Empty<string>(), null);

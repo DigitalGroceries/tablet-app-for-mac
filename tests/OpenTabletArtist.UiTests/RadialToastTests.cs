@@ -15,6 +15,7 @@ namespace OpenTabletArtist.UiTests;
 
 /// <summary>TASKS #64 (the pencil's hint sits on the radial menu, not over the app that was in front) and #65 (a short text when a slice has run,
 /// or when it failed), 8 languages.</summary>
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class RadialToastTests
 {
     private static RadialMenuOverlay.MenuState Open(double x, double y, bool editing = false, RadialMenuOverlay.UsedSlice? used = null, long seq = 1) =>

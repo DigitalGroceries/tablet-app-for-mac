@@ -14,6 +14,7 @@ namespace OpenTabletArtist.UiTests;
 /// <summary>Version 31 test build 3 (the owner's screenshot of 1 Dec 2026, "all smashed together"): with "Move pen to
 /// scroll" chosen, Speed lay under Clear / Save / Cancel and the Reverse switch was cut off below them. Everything on
 /// the Scroll tab must lie above the buttons, and without having to scroll.</summary>
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class ScrollTabFitsTests
 {
     [AvaloniaFact]

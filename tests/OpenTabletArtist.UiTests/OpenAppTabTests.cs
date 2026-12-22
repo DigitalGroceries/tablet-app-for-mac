@@ -10,6 +10,7 @@ using Xunit;
 namespace OpenTabletArtist.UiTests;
 
 /// <summary>V35 #343 (jhalmos, Reddit): the binding editor's App tab chooses an app for a key or pen button.</summary>
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class OpenAppTabTests
 {
     private const string Safari = "/Applications/Safari.app";

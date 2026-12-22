@@ -7,6 +7,7 @@ using Xunit;
 
 namespace OpenTabletArtist.UiTests;
 
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class DonorThanksSheetTests
 {
     [AvaloniaFact]
@@ -60,6 +61,7 @@ public class DonorThanksWiredTests
     }
 }
 
+[Collection("InWindowSheet")]
 public class ThankAfterUpdateSheetTests
 {
     [AvaloniaFact]
@@ -86,6 +88,7 @@ public class ThankAfterUpdateSheetTests
 
 /// <summary>Digital Groceries (2 Nov mock-ups): the download sheet has no title (only the close button), the thanks large,
 /// bold and centred on top, then the bar, then "Downloading the update…" small and right-aligned.</summary>
+[Collection("InWindowSheet")]
 public class DownloadSheetLayoutTests
 {
     [AvaloniaFact]

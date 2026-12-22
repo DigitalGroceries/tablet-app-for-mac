@@ -19,6 +19,7 @@ using Xunit;
 namespace OpenTabletArtist.UiTests;
 
 /// <summary>TASKS #81 (a): "Record the problem" in the report sheet.</summary>
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class ReportRecordTests
 {
     static (List<string>, IReadOnlyList<string>, string?) Inputs() => (new List<string>(), Array.Empty<string>(), null);

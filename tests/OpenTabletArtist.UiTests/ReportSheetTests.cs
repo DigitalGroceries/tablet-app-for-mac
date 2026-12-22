@@ -16,6 +16,7 @@ namespace OpenTabletArtist.UiTests;
 
 /// <summary>Version 22 BETA 3 (owner's request, 2 Nov 2026): the report sheet that the app window, the pen menu and the app
 /// menu all open.</summary>
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class ReportSheetTests
 {
     static (List<string>, IReadOnlyList<string>, string?) Inputs() => (new List<string>(), Array.Empty<string>(), null);
@@ -67,7 +68,7 @@ public class ReportSheetTests
 
             vm.CancelCommand.Execute(null);
             Dispatcher.UIThread.RunJobs();
-            Assert.False(InWindowSheet.IsOpen);
+            Assert.False(InWindowSheet.IsOpen, "still open: " + InWindowSheet.Describe());
             Assert.False(ReportWindow.IsOpen);
         }
         finally { InWindowSheet.MainOverride = null; mw.Close(); }
@@ -125,7 +126,8 @@ public class ReportSheetTests
             Assert.Contains("Click Open upload page. A web page opens in your browser, and Finder shows your report file.", words);
             // V30 #200 A6 (Digital Groceries 23 Nov 17:42): the email address shows only after "The page doesn't open?"
             var wontOpen = saved.GetVisualDescendants().OfType<Button>().First(b => b.Name == "ReportPageWontOpen");
-            Assert.True(wontOpen.IsEffectivelyVisible);
+            Assert.True(wontOpen.IsEffectivelyVisible, "hidden by: " + string.Join(" < ", new[] { (Avalonia.Visual)wontOpen }.Concat(wontOpen.GetVisualAncestors())
+                .OfType<Control>().Where(c => !c.IsVisible).Select(c => c.GetType().Name + "#" + c.Name)) + " | open sheets: " + InWindowSheet.Describe());
             Assert.False(saved.GetVisualDescendants().OfType<StackPanel>().First(p => p.Name == "ReportEmailFallback").IsVisible);
             Assert.DoesNotContain(saved.GetVisualDescendants().OfType<TextBlock>(), t => t.Text == DiagnosticBundle.FeedbackEmail && t.IsEffectivelyVisible);
             wontOpen.Command!.Execute(null);

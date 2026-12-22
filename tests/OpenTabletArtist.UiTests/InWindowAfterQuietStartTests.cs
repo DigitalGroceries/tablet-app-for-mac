@@ -8,6 +8,7 @@ namespace OpenTabletArtist.UiTests;
 
 /// <summary>Item 28: with desktop.MainWindow still unset (quiet login start), sheets such as setup and the manual
 /// still open inside the app's window, not as their own windows.</summary>
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class InWindowAfterQuietStartTests
 {
     [AvaloniaFact]

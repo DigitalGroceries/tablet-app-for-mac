@@ -50,7 +50,10 @@ public partial class DashboardViewModel : ObservableObject, IDisposable
         About.ManualRequested += () => Avalonia.Threading.Dispatcher.UIThread.Post(Views.ManualWindow.ShowManual);
         About.ReportRequested += () => Avalonia.Threading.Dispatcher.UIThread.Post(() => _ = Views.ReportWindow.OpenAsync("Home"));
         // Version 26: update check at every launch (was weekly from Version 7; auto: download then OK to install).
-        if (System.OperatingSystem.IsMacOS()) Avalonia.Threading.Dispatcher.UIThread.Post(async () => await About.LaunchCheckAsync());
+        // V36 item 44d (22 Dec 2026): never in a test run. Every test that built a main window ran a real update check; when another
+        // test had just marked a newer release as known, it put "Update available" into that window, and the next sheet tests failed.
+        if (System.OperatingSystem.IsMacOS() && !Services.ScreenMasks.IsTestRun())
+            Avalonia.Threading.Dispatcher.UIThread.Post(async () => await About.LaunchCheckAsync());
 
         _session.PropertyChanged += OnSessionPropertyChanged;
 

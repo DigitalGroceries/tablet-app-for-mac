@@ -18,6 +18,7 @@ namespace OpenTabletArtist.UiTests;
 /// (the lowest slice half hidden behind the Menu size / transparency row). The editor is a sheet inside the main window, so its
 /// height is the window height minus a margin: the pie now scales down to the free space (with a minimum, below which the
 /// area scrolls), and the size / transparency row never overlaps it.</summary>
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class RadialEditorFitTests
 {
     private static RadialMenuEditorDialog? _dialog;

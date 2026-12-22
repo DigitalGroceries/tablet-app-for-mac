@@ -16,6 +16,7 @@ namespace OpenTabletArtist.UiTests;
 /// use a slider in order to see the whole page needs fixing so I shouldnt have to use a slider in order to see the whole menu if the app
 /// window size allows it. Currently no matter how big the app window size is it always stays half hidden."): the Change… / Long press…
 /// window grows to show its whole Keyboard tab when the app window has room, and follows the app window when it is resized.</summary>
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class ChangeWindowGrowsTests
 {
     private static void Settle(Window w) { for (int i = 0; i < 8; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); } }

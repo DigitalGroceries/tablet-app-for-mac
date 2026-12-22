@@ -11,6 +11,7 @@ namespace OpenTabletArtist.UiTests;
 
 /// <summary>V35 #342b (Digital Groceries 17 Dec 2026 10:22 UTC, "Yes, as shown" to Claude's mockup): the Keyboard tab of Change… and
 /// Long press… offers "Show the floating keyboard" and "Keyboard settings…" under the keys.</summary>
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class OnScreenKeyboardChoiceTests
 {
     [AvaloniaFact]

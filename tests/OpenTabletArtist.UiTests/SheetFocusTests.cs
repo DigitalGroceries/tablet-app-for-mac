@@ -10,6 +10,7 @@ using Xunit;
 namespace OpenTabletArtist.UiTests;
 
 /// <summary>Items 9 and 10 (#17): in-window dialogs take keyboard focus, give it back, and ⌘S doesn't save behind them.</summary>
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class SheetFocusTests
 {
     [AvaloniaFact]

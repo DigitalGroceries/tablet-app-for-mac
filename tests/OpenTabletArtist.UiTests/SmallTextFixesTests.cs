@@ -13,6 +13,7 @@ namespace OpenTabletArtist.UiTests;
 
 /// <summary>V32 (Digital Groceries, 1 Dec 2026: "That text font is so small I couldnt see it to find it" ... "Do them all"): three
 /// small text fixes he agreed to.</summary>
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class SmallTextFixesTests
 {
     [AvaloniaFact]

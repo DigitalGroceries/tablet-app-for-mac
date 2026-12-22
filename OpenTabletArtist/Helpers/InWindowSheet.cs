@@ -49,7 +49,11 @@ public static class InWindowSheet
     }
 
     /// <summary>True when a sheet is open in the main window.</summary>
-    public static bool IsOpen => _stack.Count > 0;
+    public static bool IsOpen { get { Prune(); return _stack.Count > 0; } }
+
+    /// <summary>For test messages (V36 item 44d): which sheets are open, in which window (the dialog type and the window's title and size).</summary>
+    internal static string Describe() => string.Join("; ", _sheets.Select(kv =>
+        $"{kv.Key.GetType().Name} '{kv.Key.Title}' in {(TopLevel.GetTopLevel(kv.Value.Host) is Window w ? $"window {w.GetHashCode():x} '{w.Title}' {w.Bounds.Width:0}x{w.Bounds.Height:0} visible {w.IsVisible}" : "no window")}"));
 
     // ── V29 #167 (Digital Groceries 20 Nov ~09:46: "I cant record report file because when recording is happening the radial menu settings are
     // not available because the app is held in recording mode"): while Record the problem runs, the report sheet steps aside so
@@ -65,7 +69,7 @@ public static class InWindowSheet
     {
         if (!_sheets.TryGetValue(dialog, out var s)) return false;
         if (aside) _aside.Add(s.Sheet); else _aside.Remove(s.Sheet);
-        bool onTop = _stack.TryPeek(out var top) && ReferenceEquals(top, s.Sheet);
+        bool onTop = TopIn(s.Host) is { } top && ReferenceEquals(top, s.Sheet);
         if (onTop) s.Sheet.IsVisible = !aside;
         s.Host.IsVisible = AnyShownIn(s.Host);
         return true;
@@ -145,6 +149,7 @@ public static class InWindowSheet
     {
         var done = new TaskCompletionSource();
         // Item 9 (#17): remember what had keyboard focus on the page, to give it back when the last sheet closes.
+        Prune();
         var focusBefore = _stack.Count == 0 ? mw.FocusManager?.GetFocusedElement() as Control : null;
         // Item 28: BringToFront (not a bare Show) so a hidden window after a quiet login gets its Dock icon and
         // becomes desktop.MainWindow too.
@@ -252,7 +257,7 @@ public static class InWindowSheet
             });
         };
 
-        if (_stack.TryPeek(out var below)) below.IsVisible = false;
+        if (TopIn(host) is { } below) below.IsVisible = false;
         _stack.Push(sheet);
         host.IsVisible = true;   // V29 #167: a new sheet shows even while the report is aside
         _sheets[dialog] = (host, sheet);
@@ -286,6 +291,7 @@ public static class InWindowSheet
     /// <summary>When a sheet closes: focus the sheet below it, or (last sheet) what had focus on the page.</summary>
     static void RestoreFocus(Control? before)
     {
+        Prune();
         if (_stack.TryPeek(out var top)) { FocusInitial(top); return; }
         if (before is { IsEffectivelyVisible: true, IsEffectivelyEnabled: true } && TopLevel.GetTopLevel(before) != null) before.Focus();
     }
@@ -293,6 +299,22 @@ public static class InWindowSheet
     /// <summary>V36 item 41b (found 22 Dec 2026 by OpenClaude): whether this window's sheet layer still has a sheet showing. Only sheets
     /// in this host count: a sheet left in the list by another (closed) window kept the layer up, so the page behind stayed covered
     /// while the report stepped aside to record (ReportRecordTests failed about 1 run in 8, then every sheet test after it).</summary>
+    /// <summary>V36 item 44d: the top sheet of THIS window's layer (the stack holds every window's sheets; a sheet of another window must
+    /// never be hidden or shown from here).</summary>
+    static Control? TopIn(Panel host) => _stack.FirstOrDefault(x => ReferenceEquals(x.Parent, host));
+
+    /// <summary>V36 item 44d: forget sheets whose window is gone (closed without its sheet closing first), so they can't count as open
+    /// or as "on top" for a later sheet. Seen in the UI tests: a leftover sheet made the next tests' sheets hide (about 1 full run in 3).</summary>
+    static void Prune()
+    {
+        var dead = _stack.Where(x => x.Parent is not Panel p || TopLevel.GetTopLevel(p) is not Window { IsVisible: true }).ToList();
+        if (dead.Count == 0) return;
+        var rest = _stack.Where(x => !dead.Contains(x)).Reverse().ToList();
+        _stack.Clear();
+        foreach (var x in rest) _stack.Push(x);
+        foreach (var x in dead) _aside.Remove(x);
+    }
+
     static bool AnyShownIn(Panel host) => _stack.Any(x => !_aside.Contains(x) && ReferenceEquals(x.Parent, host));
 
     static void Detach(Panel host, Control sheet)
@@ -303,7 +325,7 @@ public static class InWindowSheet
         foreach (var s in rest) _stack.Push(s);
         _aside.Remove(sheet);
         // V29 #167: a sheet that stepped aside (the report while recording) stays hidden when one opened over it closes.
-        if (_stack.TryPeek(out var top)) top.IsVisible = !_aside.Contains(top);
+        if (TopIn(host) is { } top) top.IsVisible = !_aside.Contains(top);
         host.IsVisible = AnyShownIn(host);
     }
 

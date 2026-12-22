@@ -7,6 +7,7 @@ namespace OpenTabletArtist.UiTests;
 
 /// <summary>Digital Groceries 17 Dec 2026 ("Check the whole app for any windows OS style Stop and replace it with macOS Play/Pause"; "No
 /// duplicates"): the Media tab has no Stop; an older Stop binding opens and reads as Play / Pause (the driver sends Play/Pause for it).</summary>
+[Collection("InWindowSheet")]   // V36 44d: sheet tests share InWindowSheet's state and the one UI thread; run them one at a time
 public class NoStopOnTheMacTests
 {
     [AvaloniaFact]
