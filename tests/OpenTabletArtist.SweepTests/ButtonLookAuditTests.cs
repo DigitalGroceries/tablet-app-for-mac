@@ -339,8 +339,8 @@ public class ButtonLookAuditTests
 
     /// <summary>V36 item 34 (Digital Groceries 21 Dec 2026: "if anything in the GUI can get highlight/shade then most likely it should as
     /// the GUI logic / design is to look like real 3D deck panel"): every button, tab, key cap and badge drawn in ONE flat colour, in
-    /// every look. Pressed, disabled, link and icon buttons are flat on purpose and left out. A report for now (flat-fills.md); it
-    /// becomes a failing check once the owner has approved the shaded looks.</summary>
+    /// every look. Pressed, disabled, link and icon buttons are flat on purpose and left out. Writes flat-fills.md and fails on any
+    /// flat part (since item 34, 22 Dec 2026).</summary>
     static bool FlatOnPurpose(Look l) =>
         !l.Enabled || l.Fill is "clear" or "none" || l.Theme is "LinkButton" or "IconButton"
         || l.Classes.Split(' ').Any(c => c is "flat" or "pathLink" or "ringCentre");
@@ -365,6 +365,9 @@ public class ButtonLookAuditTests
         finally { V31ThemeShots.Choose(ThemeService.Wacom).PetalsEnabled = true; LightnessService.Set(0); }
         Directory.CreateDirectory(Dir);
         File.WriteAllLines(Path.Combine(Dir, "flat-fills.md"), lines);
+        // V36 item 34 done (22 Dec 2026): from now on a flat fill fails the build's tests, not just the report.
+        var flatRows = lines.Where(l => l.StartsWith("- ")).ToList();
+        Assert.True(flatRows.Count == 0, "Parts drawn in one flat colour (owner: 'if anything in the GUI can get highlight/shade then most likely it should'):\n" + string.Join("\n", flatRows.Take(40)));
     }
 
     /// <summary>V36 item 35 (Digital Groceries 22 Dec 2026, before-and-after: "The new buttons look better"; light look and the tab you

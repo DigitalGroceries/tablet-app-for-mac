@@ -10,7 +10,7 @@
         <Style Selector="Border.penBadge">
             <Setter Property="Width" Value="24" /><Setter Property="Height" Value="26" />
             <Setter Property="CornerRadius" Value="6" />
-            <Setter Property="Background" Value="{DynamicResource SelectionFillBrush}" />
+            <Setter Property="Background" Value="{DynamicResource SelectionShadeBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
         </Style>

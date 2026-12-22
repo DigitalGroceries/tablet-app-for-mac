@@ -441,6 +441,9 @@ public static class LightnessService
             ("ButtonPadding", CentredPadding(r.Edge)),
             ("TabOnFillBrush", TabOnShade(step)), ("TabOnTextBrush", new SolidColorBrush(TabOnText(step))),
             ("TabOnBorderBrush", TabOnEdge(step)),
+            // V36 item 34 (Digital Groceries 21 Dec 2026: "if anything in the GUI can get highlight/shade then most likely it should"):
+            // the selection colour as a raised, top-lit fill, for parts that sit up (the chosen Wacom tile, the pen badges).
+            ("SelectionShadeBrush", Shade(Lift(T(SelectionFill(step)), 0x14), Lift(T(SelectionFill(step)), -0x1C))),
             ("TabOffTextBrush", new SolidColorBrush(For(step).Text)),
             ("DangerFillBrush", Shade(Danger(step).Top, Danger(step).Bottom)),
             ("DangerFillHoverBrush", Shade(Danger(step).HoverTop, Danger(step).HoverBottom)),

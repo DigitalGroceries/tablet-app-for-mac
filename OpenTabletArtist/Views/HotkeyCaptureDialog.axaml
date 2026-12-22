@@ -15,7 +15,7 @@
 
         <!-- Modifier toggle: same keycap look, accent-tinted fill while held. -->
         <ControlTheme x:Key="ModifierToggle" TargetType="ToggleButton">
-            <Setter Property="Background" Value="#40E4E4E4" />
+            <Setter Property="Background" Value="{DynamicResource KeyCapFillBrush}" />
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderBrush}" />
             <Setter Property="BorderThickness" Value="1.5" />
@@ -37,7 +37,7 @@
                 </ControlTemplate>
             </Setter>
             <Style Selector="^:pointerover /template/ Border#Bd">
-                <Setter Property="Background" Value="#70E4E4E4" />
+                <Setter Property="Background" Value="{DynamicResource KeyCapHoverFillBrush}" />
             </Style>
             <Style Selector="^:checked /template/ Border#Bd">
                 <Setter Property="Background" Value="{DynamicResource AccentMutedBrush}" />

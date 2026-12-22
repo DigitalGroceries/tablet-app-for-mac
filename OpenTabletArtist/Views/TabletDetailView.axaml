@@ -447,7 +447,7 @@
             </Style>
             <Style Selector="^:checked /template/ Border#Bd">
                 <Setter Property="BorderBrush" Value="{DynamicResource SelectionBorderBrush}" />
-                <Setter Property="Background" Value="{DynamicResource SelectionFillBrush}" />
+                <Setter Property="Background" Value="{DynamicResource SelectionShadeBrush}" />
             </Style>
             <Style Selector="^:focus-visible /template/ Border#Bd">
                 <Setter Property="BorderBrush" Value="{DynamicResource TextPrimaryBrush}" />

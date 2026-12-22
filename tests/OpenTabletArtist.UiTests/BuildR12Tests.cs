@@ -71,6 +71,16 @@ public class BuildR12Tests
         theme.SelectedTheme = theme.ThemeOptions.First(o => o.Id == ThemeService.Wacom);
     }
 
+    /// <summary>V36 item 34: fills are shaded now (never one flat colour); the middle of a gradient stands for its colour.</summary>
+    static Color Mid(IBrush b) => b switch
+    {
+        ISolidColorBrush s => s.Color,
+        IGradientBrush g => Color.FromArgb(
+            (byte)g.GradientStops.Average(x => x.Color.A), (byte)g.GradientStops.Average(x => x.Color.R),
+            (byte)g.GradientStops.Average(x => x.Color.G), (byte)g.GradientStops.Average(x => x.Color.B)),
+        _ => throw new Xunit.Sdk.XunitException("unexpected brush " + b.GetType().Name),
+    };
+
     [AvaloniaFact]
     public void SelectedTile_IsLightFillWithDarkText()
     {
@@ -81,7 +91,9 @@ public class BuildR12Tests
         var tile = view.FindControl<RadioButton>("ToolPenButton")!;
         Assert.True(tile.IsChecked);
         var bd = tile.GetVisualDescendants().OfType<Border>().First(b => b.Name == "Bd");
-        Assert.Equal(Color.FromRgb(0xD8, 0xD8, 0xD8), ((ISolidColorBrush)bd.Background!).Color);
+        // V36 item 34: shaded now, light around #D8D8D8 (was one flat #D8D8D8)
+        var mid = Mid(bd.Background!);
+        Assert.InRange(mid.R, 0xC0, 0xE4);
         Assert.Equal(Color.FromRgb(0x14, 0x14, 0x14), ((ISolidColorBrush)tile.Foreground!).Color);
         w.Close();
     }

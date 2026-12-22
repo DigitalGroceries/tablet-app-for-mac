@@ -45,6 +45,16 @@ public class BuildR5PenLayoutTests
         w.Close();
     }
 
+    /// <summary>V36 item 34: fills are shaded now (never one flat colour); the middle of a gradient stands for its colour.</summary>
+    static Color Mid(IBrush b) => b switch
+    {
+        ISolidColorBrush s => s.Color,
+        IGradientBrush g => Color.FromArgb(
+            (byte)g.GradientStops.Average(x => x.Color.A), (byte)g.GradientStops.Average(x => x.Color.R),
+            (byte)g.GradientStops.Average(x => x.Color.G), (byte)g.GradientStops.Average(x => x.Color.B)),
+        _ => throw new Xunit.Sdk.XunitException("unexpected brush " + b.GetType().Name),
+    };
+
     [AvaloniaFact]
     public void DiagramNumbers_AreBlack_OnLightBadges()
     {
@@ -54,7 +64,7 @@ public class BuildR5PenLayoutTests
         Assert.Equal(3, badges.Count);
         foreach (var b in badges)
         {
-            var fill = ((ISolidColorBrush)b.Background!).Color;
+            var fill = Mid(b.Background!);
             var text = ((ISolidColorBrush)((TextBlock)b.Child!).Foreground!).Color;
             Assert.True(fill.R >= 0xC0 && fill.R <= 0xE4, $"badge fill {fill}");
             Assert.True(text.R <= 0x20, $"number colour {text}");
