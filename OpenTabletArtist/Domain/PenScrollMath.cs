@@ -9,6 +9,8 @@ public enum PenScrollAxes
     Both,
     Vertical,
     Horizontal,
+    /// <summary>V36 item 45: not a scroll; a sideways pen swipe goes back or forward (see <see cref="PenScrollMath.Swipe"/>).</summary>
+    Swipe,
 }
 
 /// <summary>
@@ -34,6 +36,20 @@ public static class PenScrollMath
     /// <summary>V34 (#329): true while the pen tip touches the tablet, the only time a held scroll button
     /// moves the page (as Wacom's Pan/Scroll). In the air the pen can move back to grab a new point.</summary>
     public static bool Grabs(uint pressure) => pressure > 0;
+
+    // V36 item 45 (Reddit user Brilliant-Tie-1856 via Digital Groceries, 22 Dec 2026: "long press button 1 and then have an option to swipe left
+    // and right to go forwards and backwards"; design agreed by OpenClaude and Grok Bot as Digital Groceries asked: "Ask Grok and decide together").
+    /// <summary>How far the pen must move sideways for one Back / Forward (mm).</summary>
+    public const float SwipeMm = 15f;
+    /// <summary>Keys sent: Back = Cmd+[ and Forward = Cmd+] (Safari, Chrome, Firefox and Finder all follow them; mouse buttons 4/5 do not in
+    /// Safari and Finder).</summary>
+    public const string SwipeBackKeys = "Application+LeftBracket", SwipeForwardKeys = "Application+RightBracket";
+
+    /// <summary>-1 = back (pen moved left), +1 = forward (right), 0 = not a swipe yet: at least <see cref="SwipeMm"/> sideways and mostly
+    /// sideways (|dx| at least 1.5 × |dy|). <paramref name="travelMm"/> is the pen's travel since the button was pressed, already turned to the
+    /// screen's direction.</summary>
+    public static int Swipe(Vector2 travelMm) =>
+        Math.Abs(travelMm.X) >= SwipeMm && Math.Abs(travelMm.X) >= 1.5f * Math.Abs(travelMm.Y) ? Math.Sign(travelMm.X) : 0;
 
     public static float PixelsPerMm(int speed) => Math.Clamp(speed, MinSpeed, MaxSpeed) * PixelsPerMmPerSpeed;
 

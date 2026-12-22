@@ -166,6 +166,16 @@ public class PenScrollTests
         Assert.Contains(p.Filters, f => f?.Path == PenScrollBinding.FilterTypeName);
     }
 
+    /// <summary>V36 item 45 (Grok Bot's review, 22 Dec 2026): a pen gesture saved only on a pen button's Long press gets its filter too.</summary>
+    [Fact]
+    public void Filter_FollowsALongPressToo()
+    {
+        var p = ProfileWithPenButtons();
+        p.BindingSettings.PenButtonLongPress = new PluginSettingStoreCollection { PenScrollBinding.Make(), null };
+        Assert.True(PenScrollBinding.SyncFilter(p));
+        Assert.Contains(p.Filters, f => f?.Path == PenScrollBinding.FilterTypeName);
+    }
+
     [Fact]
     public void Policy_AddsTheFilter_AndKeepsItOn()
     {

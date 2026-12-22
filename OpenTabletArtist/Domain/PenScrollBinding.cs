@@ -19,6 +19,11 @@ public static class PenScrollBinding
 
     /// <summary>The value the Scroll tab uses for "move the pen to scroll".</summary>
     public const string ScrollValue = "Pen";
+    /// <summary>V36 item 45: the Scroll tab's "Move pen to go back / forward".</summary>
+    public const string SwipeValue = "Swipe";
+
+    public static bool IsSwipe(PluginSettingStore? store) => Is(store)
+        && store!.Settings?.FirstOrDefault(x => x.Property == "Direction")?.GetValue<string>() == nameof(PenScrollAxes.Swipe);
 
     public static bool Is(PluginSettingStore? store) => store?.Path == BindingTypeName;
 
@@ -58,6 +63,8 @@ public static class PenScrollBinding
         yield return b.MouseScrollUp;
         yield return b.MouseScrollDown;
         foreach (var s in b.PenButtons ?? None) yield return s;
+        // V36 item 45 (Grok Bot's review, 22 Dec 2026): a pen gesture saved only on a long press needs its movement filter too.
+        foreach (var s in b.PenButtonLongPress ?? None) yield return s;
         foreach (var s in b.AuxButtons ?? None) yield return s;
         foreach (var s in b.MouseButtons ?? None) yield return s;
         foreach (var w in b.WheelBindings ?? Enumerable.Empty<WheelBindingSettings>())

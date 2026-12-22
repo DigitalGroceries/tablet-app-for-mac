@@ -7,6 +7,7 @@ using OpenTabletDriver.Plugin;
 using OpenTabletDriver.Plugin.Attributes;
 using OpenTabletDriver.Plugin.DependencyInjection;
 using OpenTabletDriver.Plugin.Output;
+using OpenTabletDriver.Plugin.Platform.Keyboard;
 using OpenTabletDriver.Plugin.Platform.Pointer;
 using OpenTabletDriver.Plugin.Tablet;
 
@@ -26,13 +27,17 @@ namespace OpenTabletArtist.Dynamics;
 public class PenScrollBinding : IStateBinding
 {
     [Resolved] public IMouseScrollHandler? Pointer { set; get; }
+    /// <summary>V36 item 45: the keyboard Back / Forward are pressed on (Swipe).</summary>
+    [Resolved] public IVirtualKeyboard? Keyboard { set; get; }
+
+    internal bool IsSwipe => PenScrollMath.ParseAxes(Direction) == PenScrollAxes.Swipe;
 
     [Property("Speed"), DefaultPropertyValue(PenScrollMath.DefaultSpeed),
      ToolTip("1–100, higher = faster. 50 scrolls about 20 pixels per millimetre of pen movement.")]
     public int Speed { set; get; } = PenScrollMath.DefaultSpeed;
 
     [Property("Direction"), DefaultPropertyValue("Both"), PropertyValidated(nameof(ValidDirections)),
-     ToolTip("Both, Vertical only or Horizontal only.")]
+     ToolTip("Both, Vertical only, Horizontal only, or Swipe (back / forward).")]
     public string Direction { set; get; } = "Both";
 
     [BooleanProperty("Invert", "Off: the page follows the pen, as if you grabbed it. On: the classic mouse-wheel direction.")]
@@ -44,7 +49,8 @@ public class PenScrollBinding : IStateBinding
 
     public void Press(TabletReference tablet, IDeviceReport report)
     {
-        if (Pointer == null)
+        FloatingKeyboardKeys.Remember(Keyboard);
+        if (Pointer == null && !IsSwipe)
         {
             if (!_warned)
                 Log.Write("Pen scroll", "No scroll output for this output mode, so pen scroll can't work.", LogLevel.Warning);
@@ -125,7 +131,8 @@ public class PenScrollFilter : IPositionedPipelineElement<IDeviceReport>
     private bool _moving;                // past the start dead zone
     private Vector2? _touchStart;        // where the tip touched down for this grab (null = in the air)
     private Vector2 _relativeOffset;     // relative mode: hides the travel made while scrolling
-    private bool _tipHeldUp;             // #341: the button was let go with the tip down; no click until the tip lifts
+    private bool _tipHeldUp;
+    private bool _swipeFired;             // V36 item 45: this press has already gone back / forward             // #341: the button was let go with the tip down; no click until the tip lifts
 
     public void Consume(IDeviceReport value)
     {
@@ -182,6 +189,25 @@ public class PenScrollFilter : IPositionedPipelineElement<IDeviceReport>
             _remainder = Vector2.Zero;
             _moving = false;
             _touchStart = null;
+            _swipeFired = false;
+        }
+
+        // V36 item 45: Swipe back / forward. Hover or touching both count; one page per press (re-armed only by letting go of the button).
+        if (active.IsSwipe)
+        {
+            if (!_swipeFired && MmPerUnit() is { } smm)
+            {
+                var dir = PenScrollMath.Swipe(PenScrollMath.FollowRotation((pos - _anchor) * smm, Rotation));
+                if (dir != 0)
+                {
+                    _swipeFired = true;
+                    FloatingKeyboardKeys.PressNow(dir < 0 ? PenScrollMath.SwipeBackKeys : PenScrollMath.SwipeForwardKeys);
+                }
+            }
+            _lastSeen = pos;
+            pen.Position = _anchor - _relativeOffset;
+            pen.Pressure = 0;
+            return;
         }
 
         // V34 (#329): like Wacom's Pan/Scroll and a hand tool, the page moves only while the pen tip touches.

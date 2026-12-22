@@ -241,7 +241,12 @@
                     <RadioButton Content="{Binding PenPanZoomLabel}" GroupName="sc"
                                  ToolTip.Tip="{Binding PenPanZoomTip}"
                                  IsChecked="{Binding SelectedScroll, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=PanZoom}" />
+                    <RadioButton x:Name="PenSwipeChoice" Content="{Binding PenSwipeLabel}" GroupName="sc"
+                                 ToolTip.Tip="{Binding PenSwipeTip}"
+                                 IsChecked="{Binding SelectedScroll, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=Swipe}" />
                 </StackPanel></Grid>
+                <TextBlock x:Name="PenSwipeHintText" Text="{Binding PenSwipeHint}" TextWrapping="Wrap" MaxWidth="600" HorizontalAlignment="Left"
+                           Margin="0,8,0,0" IsVisible="{Binding ShowPenSwipeHint}" Foreground="{DynamicResource TextSecondaryBrush}" />
                 <StackPanel Spacing="6" Margin="0,8,0,0" IsVisible="{Binding ShowGestureSpeed}">
                     <TextBlock Text="{Binding SpeedLabel}" Classes="caption" />
                     <Grid ColumnDefinitions="Auto,*,Auto,52" ColumnSpacing="8">

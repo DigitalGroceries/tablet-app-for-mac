@@ -223,6 +223,7 @@ public static class AuxKeyBinding
     /// not a scroll binding.</summary>
     public static string ReadScroll(PluginSettingStore? store)
     {
+        if (PenScrollBinding.IsSwipe(store)) return PenScrollBinding.SwipeValue;   // V36 item 45
         if (PenScrollBinding.Is(store)) return PenScrollBinding.ScrollValue;
         if (PenZoomBinding.Is(store))
             return PenZoomBinding.ReadMode(store) == PenZoomBinding.ModePanZoom
@@ -240,6 +241,7 @@ public static class AuxKeyBinding
     {
         if (string.IsNullOrEmpty(scroll) || scroll == None) return null;
         var speed = gestureSpeed ?? PenScrollMath.DefaultSpeed;
+        if (scroll == PenScrollBinding.SwipeValue) return PenScrollBinding.Make(axes: PenScrollAxes.Swipe);   // V36 item 45
         if (scroll == PenScrollBinding.ScrollValue) return PenScrollBinding.Make(speed, invert: gestureInvert);
         if (scroll == PenZoomBinding.ZoomValue) return PenZoomBinding.MakeZoom(speed);
         if (scroll == PenZoomBinding.PanZoomValue) return PenZoomBinding.MakePanZoom(speed);
@@ -322,6 +324,8 @@ public static class AuxKeyBinding
 
     private static string DescribeScroll(string scroll) => scroll switch
     {
+        _ when scroll == PenScrollBinding.SwipeValue =>
+            Localizer.Te("binding.scroll.pen_swipe", "Move pen to go back / forward"),
         _ when scroll == PenScrollBinding.ScrollValue =>
             Localizer.Te("binding.scroll.pen", "Move pen to scroll"),
         _ when scroll == PenZoomBinding.ZoomValue =>

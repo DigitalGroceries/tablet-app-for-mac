@@ -43,6 +43,12 @@ public partial class BindingEditorViewModel : ObservableObject
     public string PenScrollTip => Localizer.Te("binding.scroll.pen_tip",
         "Hold the button and move the pen to scroll, like a mouse wheel. The cursor stays still.");
     public string PenZoomLabel => Localizer.Te("binding.scroll.pen_zoom", "Move pen to zoom");
+    // V36 item 45 (design agreed by OpenClaude and Grok Bot, Digital Groceries 22 Dec 2026: "Ask Grok and decide together").
+    public string PenSwipeLabel => Localizer.Te("binding.scroll.pen_swipe", "Move pen to go back / forward");
+    public string PenSwipeTip => Localizer.Te("binding.scroll.pen_swipe_tip", "Hold the button and move the pen left to go back, right to go forward (Cmd-[ and Cmd-]).");
+    public string PenSwipeHint => Localizer.Te("binding.scroll.pen_swipe_hint",
+        "Hold the button and move the pen about 1.5 cm left to go back, or right to go forward, in Safari, Chrome, Firefox and Finder. One page per press; let go of the button to swipe again.");
+    public bool ShowPenSwipeHint => SelectedScroll == Domain.PenScrollBinding.SwipeValue;
     public string PenZoomTip => Localizer.Te("binding.scroll.pen_zoom_tip",
         "Hold the button and move the pen up or down to zoom. Uses Option+scroll, like the Touch Ring Zoom mode.");
     public string PenPanZoomLabel => Localizer.Te("binding.scroll.pen_pan_zoom", "Move pen to pan and zoom");
@@ -341,6 +347,7 @@ public partial class BindingEditorViewModel : ObservableObject
     partial void OnSelectedMouseButtonChanged(string? value) => SaveCommand.NotifyCanExecuteChanged();
     partial void OnSelectedScrollChanged(string? value)
     {
+        OnPropertyChanged(nameof(ShowPenSwipeHint));
         SaveCommand.NotifyCanExecuteChanged();
         OnPropertyChanged(nameof(ShowGestureSpeed));
         OnPropertyChanged(nameof(ShowGestureInvert));
