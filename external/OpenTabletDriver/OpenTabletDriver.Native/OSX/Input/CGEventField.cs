@@ -27,6 +27,7 @@ namespace OpenTabletDriver.Native.OSX.Input
         tabletEventPointPressure = 19, // double
         tabletEventTiltX = 20, // double
         tabletEventTiltY = 21, // double
+        tabletEventRotation = 22, // double, degrees (V36 item 24: Art Pen barrel rotation)
         tabletEventDeviceID = 24, // int
         tabletProximityEventDeviceID = 31, // int
         tabletProximityEventVendorPointerType = 33, // int

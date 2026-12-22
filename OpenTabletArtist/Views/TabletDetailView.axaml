@@ -2376,13 +2376,13 @@
 
         <!-- ===== V36 item 24: TILT & ROTATION tab (Digital Groceries 21 Dec 2026, built from the owner's own edited picture: the app's real switch
              and LCD boxes, a live 3D pen whose direction ring is a blue gauge from 0 to the pen's direction, an orange tilt arc, a pink rotation ring
-             around the barrel, and the raw pressure level). Step 1: what the pen reports today; Barrel rotation output and the tilt sliders come in
-             step 2. Anchored left at the smallest window's width. ===== -->
+             around the barrel, and the raw pressure level). Step 2 added the Barrel rotation switch (rotation now reaches Mac apps) and the Tilt sensitivity,
+             Tilt offset and Rotation offset sliders from the same picture. Anchored left at the smallest window's width. ===== -->
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Focusable="True" Background="Transparent" Classes="tabScroll"
                       IsVisible="{Binding #TiltTab.IsChecked}">
             <Border Classes="wacomPane" HorizontalAlignment="Stretch">
             <Grid x:Name="TiltTabContent" ColumnDefinitions="230,16,*,16,250" Width="954" HorizontalAlignment="Left">
-                <StackPanel x:Name="TiltSettingsColumn" Spacing="8">
+                <StackPanel x:Name="TiltSettingsColumn" Spacing="0">
                     <TextBlock Text="{Binding TiltTabTiltLabel}" FontWeight="SemiBold" />
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <TextBlock Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
@@ -2390,7 +2390,46 @@
                                       IsChecked="{Binding TiltOn, Mode=TwoWay}" AutomationProperties.Name="{Binding TiltTabTiltLabel}" />
                         <TextBlock Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                     </StackPanel>
-                    <TextBlock Text="{Binding TiltTabTiltHint}" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" />
+                    <TextBlock Text="{Binding TiltTabTiltHint}" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+
+                    <TextBlock Text="{Binding TiltTabBarrelLabel}" FontWeight="SemiBold" Margin="0,3,0,0" />
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <ToggleSwitch x:Name="TiltBarrelSwitch" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center"
+                                      IsChecked="{Binding BarrelRotationOn, Mode=TwoWay}" AutomationProperties.Name="{Binding TiltTabBarrelLabel}" />
+                        <TextBlock Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding TiltTabBarrelHint}" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+                    <TextBlock Text="{Binding TiltTabSensitivityLabel}" FontWeight="SemiBold" Margin="0,3,0,0" />
+                    <Grid x:Name="TiltSensitivityRow" ColumnDefinitions="*,8,62">
+                        <Slider x:Name="TiltSensitivitySlider" Classes="stops" TickFrequency="10" TickPlacement="BottomRight" Minimum="50" Maximum="200" Value="{Binding TiltSensitivityPercent, Mode=TwoWay}" VerticalAlignment="Center"
+                                AutomationProperties.Name="{Binding TiltTabSensitivityLabel}" />
+                        <TextBox x:Name="TiltSensitivityBox" Grid.Column="2" Classes="lcd" IsReadOnly="True" Focusable="False" MinWidth="0" Width="62"
+                                 HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding TiltSensitivityText}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,-2,70,0">
+                        <TextBlock Text="{Binding TiltTabLessText}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+                        <TextBlock Grid.Column="2" Text="{Binding TiltTabMoreText}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,3,0,0">
+                        <TextBlock Text="{Binding TiltTabOffsetLabel}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <Button x:Name="TiltUseHoldButton" Grid.Column="2" Content="{Binding TiltTabUseHoldText}" Command="{Binding UseMyHoldCommand}"
+                                IsEnabled="{Binding CanUseMyHold}" FontSize="11" Padding="6,1" MinWidth="0" VerticalAlignment="Center"
+                                ToolTip.Tip="{Binding TiltTabUseHoldTip}" AutomationProperties.Name="{Binding TiltTabUseHoldText}" />
+                    </Grid>
+                    <Grid x:Name="TiltOffsetRow" ColumnDefinitions="*,8,62">
+                        <Slider x:Name="TiltOffsetSlider" Classes="stops" TickFrequency="5" TickPlacement="BottomRight" Minimum="0" Maximum="60" Value="{Binding TiltOffsetDegrees, Mode=TwoWay}" VerticalAlignment="Center"
+                                AutomationProperties.Name="{Binding TiltTabOffsetLabel}" />
+                        <TextBox x:Name="TiltOffsetBox" Grid.Column="2" Classes="lcd" IsReadOnly="True" Focusable="False" MinWidth="0" Width="62"
+                                 HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding TiltOffsetText}" />
+                    </Grid>
+                    <TextBlock Text="{Binding TiltTabRotationOffsetLabel}" FontWeight="SemiBold" Margin="0,3,0,0" />
+                    <Grid x:Name="RotationOffsetRow" ColumnDefinitions="*,8,62">
+                        <Slider x:Name="RotationOffsetSlider" Classes="stops" TickFrequency="15" TickPlacement="BottomRight" Minimum="-180" Maximum="180" Value="{Binding RotationOffsetDegrees, Mode=TwoWay}" VerticalAlignment="Center"
+                                AutomationProperties.Name="{Binding TiltTabRotationOffsetLabel}" />
+                        <TextBox x:Name="RotationOffsetBox" Grid.Column="2" Classes="lcd" IsReadOnly="True" Focusable="False" MinWidth="0" Width="62"
+                                 HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding RotationOffsetText}" />
+                    </Grid>
                 </StackPanel>
                 <StackPanel Grid.Column="2" Spacing="8">
                     <TextBlock x:Name="TiltTabHeadingText" Text="{Binding TiltTabHeading}" FontSize="16" FontWeight="Bold" TextAlignment="Center"

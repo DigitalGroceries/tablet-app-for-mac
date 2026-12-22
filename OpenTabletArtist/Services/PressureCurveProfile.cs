@@ -144,6 +144,44 @@ public static class PressureCurveProfile
             list.Add(new("EraserMaximum", (float)ec.Maximum));
             list.Add(new("EraserCutBelowMinimum", ec.MinApproach == PressureMinApproach.Cut));
         }
+        // V36 item 24 step 2: the Tilt & rotation sliders live in this filter too: keep them.
+        var t = ReadTiltShape(store);
+        AddTiltShape(list, t);
+        store.Settings = list;
+    }
+
+    /// <summary>V36 item 24 step 2: the Tilt &amp; rotation tab's sliders, kept in the Pen Dynamics filter.</summary>
+    public static TiltShape ReadTiltShape(Profile? profile) => ReadTiltShape(FindStore(profile?.Filters));
+    public static TiltShape ReadTiltShape(Settings? settings, string tabletName) => ReadTiltShape(FindStore(settings, tabletName));
+
+    private static TiltShape ReadTiltShape(PluginSettingStore? store)
+    {
+        if (store?.Settings == null) return TiltShape.Default;
+        float F(string n, float fallback) => store.Settings.FirstOrDefault(s => s.Property == n && s.HasValue)?.GetValue<float>() ?? fallback;
+        var sens = F("TiltSensitivity", 1f);
+        return new TiltShape(sens <= 0 ? 1 : sens, F("TiltOffsetX", 0), F("TiltOffsetY", 0), F("RotationOffset", 0));
+    }
+
+    private static void AddTiltShape(ObservableCollection<PluginSetting> list, TiltShape t)
+    {
+        foreach (var n in new[] { "TiltSensitivity", "TiltOffsetX", "TiltOffsetY", "RotationOffset" })
+            if (list.FirstOrDefault(s => s.Property == n) is { } old) list.Remove(old);
+        list.Add(new("TiltSensitivity", (float)System.Math.Clamp(t.Sensitivity, TiltShape.MinSensitivity, TiltShape.MaxSensitivity)));
+        list.Add(new("TiltOffsetX", (float)t.OffsetX));
+        list.Add(new("TiltOffsetY", (float)t.OffsetY));
+        list.Add(new("RotationOffset", (float)System.Math.Clamp(t.RotationOffset, -180, 180)));
+    }
+
+    /// <summary>Writes only the Tilt &amp; rotation sliders (the filter is added when missing, like <see cref="WriteProfile"/>).</summary>
+    public static void WriteTiltShape(Settings? settings, string tabletName, TiltShape shape)
+    {
+        var profile = settings?.Profiles?.FirstOrDefault(p => p.Tablet == tabletName);
+        if (profile == null) return;
+        var store = profile.Filters?.FirstOrDefault(f => f.Path == FilterTypeName);
+        if (store == null) { WriteProfile(profile, PenDynamicsSettings.Default, enable: true); store = profile.Filters?.FirstOrDefault(f => f.Path == FilterTypeName); }
+        if (store == null) return;
+        var list = new ObservableCollection<PluginSetting>(store.Settings ?? new ObservableCollection<PluginSetting>());
+        AddTiltShape(list, shape);
         store.Settings = list;
     }
 

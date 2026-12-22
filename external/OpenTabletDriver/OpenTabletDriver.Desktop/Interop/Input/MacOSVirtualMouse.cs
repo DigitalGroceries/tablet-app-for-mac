@@ -11,7 +11,7 @@ namespace OpenTabletDriver.Desktop.Interop.Input
 {
     using static OSX;
 
-    public abstract class MacOSVirtualMouse : IMouseButtonHandler, IMouseScrollHandler, ISynchronousPointer, ITiltHandler, IEraserHandler, IPressureHandler, IMouseDoubleClickHandler, IHeldButtonReleaser
+    public abstract class MacOSVirtualMouse : IMouseButtonHandler, IMouseScrollHandler, ISynchronousPointer, ITiltHandler, IRotationHandler, IEraserHandler, IPressureHandler, IMouseDoubleClickHandler, IHeldButtonReleaser
     {
         private const int ProximityExpiresDurationInMs = 200;
 
@@ -23,6 +23,7 @@ namespace OpenTabletDriver.Desktop.Interop.Input
                                                                   WacomCapabilityMask.pressureBitMask |
                                                                   WacomCapabilityMask.tiltXBitMask |
                                                                   WacomCapabilityMask.tiltYBitMask |
+                                                                  WacomCapabilityMask.rotationBitMask |
                                                                   WacomCapabilityMask.deviceIdBitMask;
 
         // https://www.wacomeng.com/mac/Developers%20Guide.htm#vendorPointerType
@@ -40,6 +41,7 @@ namespace OpenTabletDriver.Desktop.Interop.Input
         private int? _scrollDeltaY;
         private float? _pressure;
         private Vector2? _tilt;
+        private float? _rotationDegrees;   // V36 item 24: Art Pen barrel rotation, 0-360
         private bool? _isEraser;
         private CGMouseButton _lastButton;
         private readonly DoubleClickState _doubleClick = new();
@@ -226,6 +228,13 @@ namespace OpenTabletDriver.Desktop.Interop.Input
         public void SetTilt(Vector2 tilt)
         {
             _tilt = tilt;
+        }
+
+        /// <summary>V36 item 24 (Digital Groceries 21 Dec 2026: "Can we do something similar but better"): barrel rotation reaches Mac apps
+        /// (before, only Linux sent it). <paramref name="percentage"/> 0-1 of a full turn.</summary>
+        public void SetRotation(float percentage)
+        {
+            _rotationDegrees = ((percentage % 1f) + 1f) % 1f * 360f;
         }
 
         private static CGPoint CursorLocation()
@@ -492,6 +501,9 @@ namespace OpenTabletDriver.Desktop.Interop.Input
                 // see https://github.com/chromium/chromium/blob/62f1a92b04c1172431a64d581be9e64742c81576/content/browser/renderer_host/input/web_input_event_builders_mac.mm#L431
                 CGEventSetDoubleValueField(_mouseEvent, CGEventField.tabletEventTiltY, -_tilt.Value.Y / 90.0);
             }
+
+            if (_rotationDegrees != null)
+                CGEventSetDoubleValueField(_mouseEvent, CGEventField.tabletEventRotation, _rotationDegrees.Value);
 
             // This uses an undocumented flag that tells the system to automatically include the event flags in the event.
             // It's a better approach than fetching the active event flags ourselves, as doing so can introduce a race condition

@@ -75,3 +75,69 @@ public class TiltTabTests
         finally { w.Close(); vm.Dispose(); }
     }
 }
+
+/// <summary>V36 item 24 step 2: the left column from the owner's picture: Barrel rotation switch, Tilt sensitivity, Tilt offset with "Use how I hold
+/// the pen", Rotation offset. Each is saved to the profile, and the pen picture shows what apps receive.</summary>
+public class TiltTabStep2Tests
+{
+    [AvaloniaFact]
+    public async Task The_switch_and_sliders_reach_the_profile_and_the_live_pen()
+    {
+        var profile = new Profile { Tablet = "Wacom PTK-440", OutputMode = new PluginSettingStore(typeof(OpenTabletDriver.Desktop.Output.AbsoluteMode)),
+            Filters = new PluginSettingStoreCollection() };
+        var settings = new Settings { Profiles = new ProfileCollection { profile } };
+        var vm = new TabletDetailViewModel(profile, settings, applyAction: s => Task.FromResult(SettingsApplyOutcome.Live),
+            refreshAction: () => Task.FromResult<(Settings?, Profile?)>((settings, profile)));
+        var view = new TabletDetailView { DataContext = vm };
+        var w = new Window { Content = view, Width = 1100, Height = 1000 }; w.Show();
+        try
+        {
+            view.FindControl<RadioButton>("TiltTab")!.IsChecked = true;
+            for (int i = 0; i < 4; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+
+            var barrel = view.FindControl<ToggleSwitch>("TiltBarrelSwitch")!;
+            Assert.True(barrel.IsVisible); Assert.True(barrel.IsChecked);
+            barrel.IsChecked = false;
+            for (int i = 0; i < 20 && !profile.BindingSettings.DisableRotation; i++) { await Task.Delay(20); Dispatcher.UIThread.RunJobs(); }
+            Assert.True(profile.BindingSettings.DisableRotation);
+
+            Assert.Equal("100%", view.FindControl<TextBox>("TiltSensitivityBox")!.Text);
+            Assert.Equal("0°", view.FindControl<TextBox>("TiltOffsetBox")!.Text);
+            Assert.Equal("0°", view.FindControl<TextBox>("RotationOffsetBox")!.Text);
+            var hold = view.FindControl<Button>("TiltUseHoldButton")!;
+            Assert.False(hold.IsEnabled);   // the pen has not reported a tilt yet
+
+            var (tx, ty) = TiltTabTests.TiltFor(173, 53);
+            TiltTabTests.Feed(vm, new PenSample(100, 100, 1000, 1000, 0.5, tx, ty, 302, true, RawPressure: 3020, HasTilt: true));
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(hold.IsEnabled);
+            hold.Command!.Execute(null);
+            view.FindControl<Slider>("RotationOffsetSlider")!.Value = 30;
+            view.FindControl<Slider>("TiltSensitivitySlider")!.Value = 150;
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal("150%", view.FindControl<TextBox>("TiltSensitivityBox")!.Text);
+            Assert.Equal("30°", view.FindControl<TextBox>("RotationOffsetBox")!.Text);
+            Assert.NotEqual("0°", view.FindControl<TextBox>("TiltOffsetBox")!.Text);
+
+            // the same hold now reads as upright, and the barrel reads 302 + 30
+            TiltTabTests.Feed(vm, new PenSample(100, 100, 1000, 1000, 0.5, tx, ty, 302, true, RawPressure: 3020, HasTilt: true));
+            Dispatcher.UIThread.RunJobs();
+            Assert.InRange(int.Parse(vm.LiveAltitudeText.TrimEnd('°')), 88, 90);
+            Assert.Equal("332°", view.FindControl<TextBox>("TiltRotationBox")!.Text);
+
+            // saved after the short pause
+            TiltShape saved = default;
+            for (int i = 0; i < 50; i++)
+            {
+                await Task.Delay(30); Dispatcher.UIThread.RunJobs();
+                saved = OpenTabletArtist.Services.PressureCurveProfile.ReadTiltShape(profile);
+                if (Math.Abs(saved.Sensitivity - 1.5) < 1e-6 && saved.RotationOffset == 30) break;
+            }
+            Assert.Equal(1.5, saved.Sensitivity, 3);
+            Assert.Equal(30, saved.RotationOffset);
+            Assert.Equal(Math.Round(tx, 1), saved.OffsetX, 1);
+            Assert.Equal(Math.Round(ty, 1), saved.OffsetY, 1);
+        }
+        finally { w.Close(); vm.Dispose(); }
+    }
+}

@@ -1498,6 +1498,93 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         _ = ApplySettingsChange(p => p.BindingSettings.DisableTilt = value);
     }
 
+    // ── V36 item 24 step 2 (Digital Groceries 21 Dec 2026, the owner's edited Tilt & rotation picture): Barrel rotation switch and the
+    // Tilt sensitivity / Tilt offset ("Use how I hold the pen") / Rotation offset sliders. ──
+    [ObservableProperty] private bool _disableRotation;
+
+    /// <summary>The Barrel rotation switch: on while Mac apps receive the Art Pen's barrel rotation (the profile stores DisableRotation).</summary>
+    public bool BarrelRotationOn
+    {
+        get => !DisableRotation;
+        set => DisableRotation = !value;
+    }
+
+    partial void OnDisableRotationChanged(bool value)
+    {
+        OnPropertyChanged(nameof(BarrelRotationOn));
+        if (_skipPenInputPersist) return;
+        _ = ApplySettingsChange(p => p.BindingSettings.DisableRotation = value);
+    }
+
+    private TiltShape _tiltShape = TiltShape.Default;
+    private bool _skipTiltShapePersist;
+    private readonly TrailingDebounce _tiltShapeDebounce = new(300, "tilt shape");
+    private System.Numerics.Vector2? _lastRawTilt;
+
+    /// <summary>Tilt sensitivity slider, 50-200 % (100 % = as the pen reports it).</summary>
+    public double TiltSensitivityPercent
+    {
+        get => Math.Round(_tiltShape.Sensitivity * 100);
+        set => SetTiltShape(_tiltShape with { Sensitivity = Math.Clamp(value, 50, 200) / 100.0 });
+    }
+    public string TiltSensitivityText => $"{TiltSensitivityPercent:0}%";
+
+    /// <summary>Tilt offset slider, 0-60°: how much of the resting hold is taken away (its direction comes from "Use how I hold the pen").</summary>
+    public double TiltOffsetDegrees
+    {
+        get => Math.Round(_tiltShape.OffsetAmount);
+        set => SetTiltShape(_tiltShape.WithOffsetAmount(value));
+    }
+    public string TiltOffsetText => $"{TiltOffsetDegrees:0}°";
+
+    /// <summary>Rotation offset slider, -180 to 180°.</summary>
+    public double RotationOffsetDegrees
+    {
+        get => Math.Round(_tiltShape.RotationOffset);
+        set => SetTiltShape(_tiltShape with { RotationOffset = Math.Clamp(Math.Round(value), -180, 180) });
+    }
+    public string RotationOffsetText => $"{RotationOffsetDegrees:0}°";
+
+    /// <summary>"Use how I hold the pen" works once the pen has reported a tilt on this page.</summary>
+    public bool CanUseMyHold => _lastRawTilt != null;
+
+    [RelayCommand]
+    private void UseMyHold()
+    {
+        if (_lastRawTilt is not { } t) return;
+        SetTiltShape(_tiltShape.WithHold(t));
+        AppLog.Info($"Tilt offset: the present hold ({t.X:0}°, {t.Y:0}°) now counts as upright for {_profile.Tablet}.");
+    }
+
+    internal TiltShape CurrentTiltShape => _tiltShape;
+
+    private void SetTiltShape(TiltShape shape, bool persist = true)
+    {
+        _tiltShape = shape;
+        foreach (var n in new[] { nameof(TiltSensitivityPercent), nameof(TiltSensitivityText), nameof(TiltOffsetDegrees), nameof(TiltOffsetText),
+                     nameof(RotationOffsetDegrees), nameof(RotationOffsetText) })
+            OnPropertyChanged(n);
+        if (!persist || _skipTiltShapePersist || _skipPenInputPersist || _applyAction == null || _settings == null) return;
+        _tiltShapeDebounce.Schedule(PersistTiltShapeAsync);
+    }
+
+    private async Task PersistTiltShapeAsync()
+    {
+        var shape = _tiltShape;
+        await ApplySettingsChange(p => PressureCurveProfile.WriteTiltShape(_settings, p.Tablet ?? "", shape));
+        AppLog.Info($"Tilt & rotation: sensitivity {shape.Sensitivity:0.00}, offset ({shape.OffsetX:0.#}°, {shape.OffsetY:0.#}°), rotation offset {shape.RotationOffset:0}° for {_profile.Tablet}.");
+    }
+
+    public string TiltTabBarrelLabel => Localizer.Te("tilt.barrel", "Barrel rotation");
+    public string TiltTabBarrelHint => Localizer.Te("tilt.barrel_hint", "Art Pen only. Turning the pen turns the brush in Mac apps.");
+    public string TiltTabSensitivityLabel => Localizer.Te("tilt.sensitivity", "Tilt sensitivity");
+    public string TiltTabLessText => Localizer.Te("tilt.less", "Less");
+    public string TiltTabMoreText => Localizer.Te("tilt.more", "More");
+    public string TiltTabOffsetLabel => Localizer.Te("tilt.offset", "Tilt offset");
+    public string TiltTabUseHoldText => Localizer.Te("tilt.use_hold", "Use how I hold the pen");
+    public string TiltTabUseHoldTip => Localizer.Te("tilt.use_hold_tip", "Hold the pen over the tablet the way you usually do, then press: that hold then counts as upright.");
+    public string TiltTabRotationOffsetLabel => Localizer.Te("tilt.rotation_offset", "Rotation offset");
+
     partial void OnTipDoubleClickDistanceChanged(double value)
     {
         if (_skipPenInputPersist) return;
@@ -1650,6 +1737,10 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         _legacyFlatPending = !manual.On && pcRead is { } r1 && IsFixedPressureCurve(r1.Dynamics.Curve);
         DisableEraser = PenSwitchBinding.IsOff(bindings.EraserButton);
         DisableTilt = bindings.DisableTilt;
+        DisableRotation = bindings.DisableRotation;
+        _skipTiltShapePersist = true;
+        SetTiltShape(PressureCurveProfile.ReadTiltShape(_profile), persist: false);
+        _skipTiltShapePersist = false;
         // TASKS #15: each profile shows its own Double Click Fix; one without its own value shows All's.
         LoadDoubleClickFixFromSelection();
         DragBindingsEnabled = bindings.EnableDragBindings;
@@ -3493,14 +3584,19 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         LiveHasTilt = s.HasTilt;
         if (s.HasTilt)
         {
-            LiveAzimuth = Domain.DiagnosticsMath.TiltAzimuthDegrees(s.TiltX, s.TiltY);
-            LiveAltitude = Domain.DiagnosticsMath.TiltAltitudeDegrees(s.TiltX, s.TiltY);
+            // V36 item 24 step 2: the pen picture and numbers show what apps receive (sliders applied); the raw hold feeds "Use how I hold the pen".
+            var hadTilt = _lastRawTilt != null;
+            _lastRawTilt = new System.Numerics.Vector2((float)s.TiltX, (float)s.TiltY);
+            if (!hadTilt) OnPropertyChanged(nameof(CanUseMyHold));
+            var shaped = _tiltShape.Apply(_lastRawTilt.Value);
+            LiveAzimuth = Domain.DiagnosticsMath.TiltAzimuthDegrees(shaped.X, shaped.Y);
+            LiveAltitude = Domain.DiagnosticsMath.TiltAltitudeDegrees(shaped.X, shaped.Y);
             LiveAzimuthText = $"{Math.Round(LiveAzimuth) % 360:0}°";
             LiveAltitudeText = $"{Math.Round(LiveAltitude):0}°";
         }
         else { LiveAzimuthText = "—"; LiveAltitudeText = "—"; }
         // Rotation (Twist): only pens that have it (Art Pen) report a non-zero value.
-        if (s.Twist != 0) { LiveRotation = ((s.Twist % 360) + 360) % 360; LiveRotationText = $"{Math.Round(LiveRotation.Value):0}°"; }
+        if (s.Twist != 0) { LiveRotation = _tiltShape.ApplyRotationDegrees(((s.Twist % 360) + 360) % 360); LiveRotationText = $"{Math.Round(LiveRotation.Value):0}°"; }
         else { LiveRotation = null; LiveRotationText = "—"; }
         LiveRawPressureText = s.IsDown ? $"{Math.Round(s.RawPressure):0}" : "0";
         LiveRawPressureFraction = s.IsDown ? Clamp01(s.Pressure) : 0;

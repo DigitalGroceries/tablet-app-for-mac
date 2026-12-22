@@ -15,4 +15,5 @@ public enum WacomCapabilityMask : long
     tiltXBitMask = 0x080,
     tiltYBitMask = 0x100,
     pressureBitMask = 0x400,
+    rotationBitMask = 0x2000, // V36 item 24: barrel rotation (Wacom Mac developer guide)
 }

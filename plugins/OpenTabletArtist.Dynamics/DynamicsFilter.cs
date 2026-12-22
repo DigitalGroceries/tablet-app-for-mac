@@ -93,6 +93,19 @@ public class DynamicsFilter : IPositionedPipelineElement<IDeviceReport>
      ToolTip("On: apply the curve, then smooth (default). Off: smooth the raw pressure, then apply the curve.")]
     public bool SmoothAfterCurve { get; set; } = true;
 
+    // V36 item 24 step 2: the Tilt & rotation tab's sliders (written by the app; see Domain/TiltShaping.cs).
+    [Property("Tilt sensitivity"), DefaultPropertyValue(1f), ToolTip("Tilt sensitivity: 0.5 (less) to 2 (more). 1 = as the pen reports it.")]
+    public float TiltSensitivity { get; set; } = 1f;
+
+    [Property("Tilt offset X"), DefaultPropertyValue(0f), ToolTip("The resting hold's tilt across (degrees), taken away so it counts as upright.")]
+    public float TiltOffsetX { get; set; }
+
+    [Property("Tilt offset Y"), DefaultPropertyValue(0f), ToolTip("The resting hold's tilt up/down (degrees), taken away so it counts as upright.")]
+    public float TiltOffsetY { get; set; }
+
+    [Property("Rotation offset"), DefaultPropertyValue(0f), ToolTip("Degrees added to the Art Pen's barrel rotation (-180 to 180).")]
+    public float RotationOffset { get; set; }
+
     [TabletReference]
     public TabletReference? Tablet { get; set; }
 
@@ -155,7 +168,19 @@ public class DynamicsFilter : IPositionedPipelineElement<IDeviceReport>
             }
         }
 
+        ShapeTiltAndRotation(value);
         Emit?.Invoke(value);
+    }
+
+    /// <summary>V36 item 24 step 2: sensitivity and resting hold for tilt, offset for barrel rotation.</summary>
+    private void ShapeTiltAndRotation(IDeviceReport value)
+    {
+        var shape = new TiltShape(TiltSensitivity == 0 ? 1 : TiltSensitivity, TiltOffsetX, TiltOffsetY, RotationOffset);
+        if (shape.IsDefault) return;
+        if (value is ITiltReport tilt) tilt.Tilt = shape.Apply(tilt.Tilt);
+        var pen = Tablet?.Properties?.Specifications?.Pen;
+        if (value is IRotationReport rot && pen?.MinRotation is { } min && pen.MaxRotation is { } max)
+            rot.Rotation = shape.ApplyRotation(rot.Rotation, (int)min, (int)max);
     }
 
     /// <summary>V29 #180: the tip's curve, or the eraser's own curve.</summary>
