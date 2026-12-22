@@ -21,6 +21,7 @@ public partial class App : Application
         Name = "Tablet App for Mac";
         AvaloniaXamlLoader.Load(this);
         Services.ButtonHeights.Install();   // Digital Groceries 19 Dec 2026: two button heights only
+        Services.SwitchGap.Install();      // item 32, 22 Dec 2026: every switch's Off and On the same distance from the slot
         Services.TopLeftEdge.Hook();        // item 35, 22 Dec 2026: every raised edge lit from the top left
         // V36 item 34: key caps (picked = raised and lit; held modifier = pushed in) and their edges.
         // V36 item 34: an unpicked key cap (and Ctrl/Alt/Shift/Cmd not held) is a raised key too: lighter at the top, never one flat fill.

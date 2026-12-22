@@ -1985,7 +1985,7 @@
                               HorizontalAlignment="Left" Margin="2,0,0,0"
                               ToolTip.Tip="OTD has no tilt-sensitivity curve; tilt can only be on or off.">
                             <TextBlock x:Name="PenTiltLabel" Grid.Column="1" Text="Tilt" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Top"
-                                       Margin="0,5,12,0" />
+                                       Margin="0,5,0,0" />
                             <TextBlock x:Name="PenTiltOffText" Grid.Row="1" Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center"
                                        Foreground="{DynamicResource TextSecondaryBrush}" />
                             <ToggleSwitch x:Name="PenTiltSwitch" Grid.Row="1" Grid.Column="1" IsChecked="{Binding TiltOn, Mode=TwoWay}"
