@@ -965,5 +965,10 @@
   "tablet.mapping.chosen_patch": "Избрана зона\n(пиксели на екрана)",
   "tablet.mapping.remove_patch": "Премахни зоната",
   "tablet.mapping.patch_width": "Ширина",
-  "tablet.mapping.patch_height": "Височина"
+  "tablet.mapping.patch_height": "Височина",
+  "tablet.ring.popup_size": "Размер",
+  "tablet.ring.popup_transparency": "Прозрачност",
+  "tablet.ring.popup_small": "Малък",
+  "tablet.ring.popup_medium": "Среден",
+  "tablet.ring.popup_large": "Голям"
 }

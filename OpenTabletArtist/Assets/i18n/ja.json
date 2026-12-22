@@ -965,5 +965,10 @@
   "tablet.mapping.chosen_patch": "選択したパッチ\n（画面ピクセル）",
   "tablet.mapping.remove_patch": "パッチを削除",
   "tablet.mapping.patch_width": "幅",
-  "tablet.mapping.patch_height": "高さ"
+  "tablet.mapping.patch_height": "高さ",
+  "tablet.ring.popup_size": "サイズ",
+  "tablet.ring.popup_transparency": "透明度",
+  "tablet.ring.popup_small": "小",
+  "tablet.ring.popup_medium": "中",
+  "tablet.ring.popup_large": "大"
 }

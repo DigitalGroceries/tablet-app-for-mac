@@ -105,6 +105,8 @@ public sealed class RingModeHud : IDisposable
     // "Make all see through 5% more opaque"): every popup is drawn at 45%, and a confirmation stays 4.5 s. The touch ring
     // popup keeps 2.5 s (it answers a turn of the ring the user is looking at).
     internal const double ContentOpacity = 0.45;
+    /// <summary>V36 item 36: the opacity the user chose (RingPopupLook; default = ContentOpacity), read each time the pop-up shows.</summary>
+    internal static double CurrentOpacity => RingPopupLook.Opacity;
     internal static readonly TimeSpan ShowFor = TimeSpan.FromMilliseconds(2500);
     internal static readonly TimeSpan ConfirmationShowFor = TimeSpan.FromMilliseconds(4500);
     private const int FadeSteps = 10;
@@ -173,12 +175,15 @@ public sealed class RingModeHud : IDisposable
             // times its size): three times the area it had - it was a third of the target's width (at least 360 pt), now
             // that times the square root of 3 - and never wider than nine tenths of what it lies over.
             var (w, h) = PopupSize(target.Width);
+            // V36 item 36: the size the user chose (Small / Medium / Large; Large is today's).
+            double f = RingPopupLook.Factor(RingPopupLook.Size);
+            (w, h) = (w * f, h * f);
             _window!.Width = w;
             _window.Height = h;
             _window.Position = new PixelPoint((int)(target.X + (target.Width - w) / 2), (int)(target.Y + (target.Height - h) / 2));
 
             _fadeTimer!.Stop();
-            _panel!.Opacity = ContentOpacity;
+            _panel!.Opacity = CurrentOpacity;
             if (!_window.IsVisible) _window.Show();
             SetUpNativeWindow();
             _hideTimer!.Stop();
@@ -277,7 +282,7 @@ public sealed class RingModeHud : IDisposable
         {
             CornerRadius = new CornerRadius(18),
             Background = new SolidColorBrush(Color.FromRgb(0x1E, 0x1E, 0x1E)),
-            Opacity = ContentOpacity,
+            Opacity = CurrentOpacity,
             IsHitTestVisible = false,
             // Viewbox scales the text with the panel, which is sized to a third of the target.
             Child = new Viewbox
@@ -323,11 +328,11 @@ public sealed class RingModeHud : IDisposable
         _fadeTimer.Tick += (_, _) =>
         {
             _fadeLeft--;
-            _panel!.Opacity = ContentOpacity * Math.Max(0, _fadeLeft) / FadeSteps;
+            _panel!.Opacity = CurrentOpacity * Math.Max(0, _fadeLeft) / FadeSteps;
             if (_fadeLeft > 0) return;
             _fadeTimer.Stop();
             _window?.Hide();
-            _panel.Opacity = ContentOpacity;
+            _panel.Opacity = CurrentOpacity;
         };
     }
 

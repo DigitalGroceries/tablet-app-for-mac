@@ -965,5 +965,10 @@
   "tablet.mapping.chosen_patch": "Chosen patch\n(screen pixels)",
   "tablet.mapping.remove_patch": "Remove patch",
   "tablet.mapping.patch_width": "Width",
-  "tablet.mapping.patch_height": "Height"
+  "tablet.mapping.patch_height": "Height",
+  "tablet.ring.popup_size": "Size",
+  "tablet.ring.popup_transparency": "Transparency",
+  "tablet.ring.popup_small": "Small",
+  "tablet.ring.popup_medium": "Medium",
+  "tablet.ring.popup_large": "Large"
 }

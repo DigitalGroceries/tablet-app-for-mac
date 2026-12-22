@@ -3767,6 +3767,33 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private void RemoveChosenPatch() { if (ScreenMasks.Remove(ScreenMasks.Chosen)) RaiseChosenPatch(); }
 
+    // ── V36 item 36: the on-screen pop-up's size and transparency (app-wide, RingPopupLook), shown under the Touch Ring tick box ──
+    public string[] RingPopupSizes => new[]
+    {
+        Localizer.Te("tablet.ring.popup_small", "Small"), Localizer.Te("tablet.ring.popup_medium", "Medium"), Localizer.Te("tablet.ring.popup_large", "Large"),
+    };
+    public string RingPopupSizeLabel => Localizer.Te("tablet.ring.popup_size", "Size");
+    public string RingPopupTransparencyLabel => Localizer.Te("tablet.ring.popup_transparency", "Transparency");
+    public int RingPopupSizeIndex
+    {
+        get => RingPopupLook.Size;
+        set { if (value < 0) return; RingPopupLook.Size = value; OnPropertyChanged(); }
+    }
+    public double RingPopupTransparency
+    {
+        get => RingPopupLook.Transparency;
+        set { RingPopupLook.Transparency = (int)Math.Round(value); OnPropertyChanged(); OnPropertyChanged(nameof(RingPopupTransparencyInput)); }
+    }
+    public string RingPopupTransparencyInput
+    {
+        get => TypedValue.Format(RingPopupLook.Transparency, 0);
+        set
+        {
+            if (TypedValue.TryParse(value, RingPopupLook.MinTransparency, RingPopupLook.MaxTransparency, 0, out var v)) RingPopupTransparency = v;
+            OnPropertyChanged();
+        }
+    }
+
     private void RefreshTabletArea()
     {
         var t = _profile.AbsoluteModeSettings?.Tablet;

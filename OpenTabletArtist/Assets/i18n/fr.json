@@ -965,5 +965,10 @@
   "tablet.mapping.chosen_patch": "Zone choisie\n(pixels de l'écran)",
   "tablet.mapping.remove_patch": "Retirer la zone",
   "tablet.mapping.patch_width": "Largeur",
-  "tablet.mapping.patch_height": "Hauteur"
+  "tablet.mapping.patch_height": "Hauteur",
+  "tablet.ring.popup_size": "Taille",
+  "tablet.ring.popup_transparency": "Transparence",
+  "tablet.ring.popup_small": "Petit",
+  "tablet.ring.popup_medium": "Moyen",
+  "tablet.ring.popup_large": "Grand"
 }

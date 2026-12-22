@@ -965,5 +965,10 @@
   "tablet.mapping.chosen_patch": "चुना गया पैच\n(स्क्रीन पिक्सेल)",
   "tablet.mapping.remove_patch": "पैच हटाएँ",
   "tablet.mapping.patch_width": "चौड़ाई",
-  "tablet.mapping.patch_height": "ऊँचाई"
+  "tablet.mapping.patch_height": "ऊँचाई",
+  "tablet.ring.popup_size": "आकार",
+  "tablet.ring.popup_transparency": "पारदर्शिता",
+  "tablet.ring.popup_small": "छोटा",
+  "tablet.ring.popup_medium": "मध्यम",
+  "tablet.ring.popup_large": "बड़ा"
 }

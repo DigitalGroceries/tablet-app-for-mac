@@ -965,5 +965,10 @@
   "tablet.mapping.chosen_patch": "Vald yta\n(skärmpixlar)",
   "tablet.mapping.remove_patch": "Ta bort yta",
   "tablet.mapping.patch_width": "Bredd",
-  "tablet.mapping.patch_height": "Höjd"
+  "tablet.mapping.patch_height": "Höjd",
+  "tablet.ring.popup_size": "Storlek",
+  "tablet.ring.popup_transparency": "Genomskinlighet",
+  "tablet.ring.popup_small": "Liten",
+  "tablet.ring.popup_medium": "Mellan",
+  "tablet.ring.popup_large": "Stor"
 }

@@ -268,6 +268,7 @@ A pen button or an ExpressKey can open a radial menu, like the one in Wacom's dr
 - Each mode's **name** (Rotate, Zoom, …) is in a small dark screen at the top of its box, in green (Version 32); click it to rename the mode. Its number circle on the left is as tall as that screen and level with it, with the number in the middle (Version 33). Under it, the **Function** menu, and on the right the **Speed** slider with its number box.
 - **Mode lights** (Version 35): on an Intuos Pro (2013) connected by USB (PTH-451, PTH-651, PTH-851), the four lights next to the Touch Ring show which mode is in use and move on when you switch mode, as with Wacom's driver.
 - **Show touch ring setting (on-screen mode display)**: shows the mode name when you switch (**Show Dial setting** or **Show Touch Strip setting** on those tablets).
+  - **Size** and **Transparency** (Version 36), just under it: **Large** is the size it has always had, **Medium** half its area, **Small** half its width and height (about Wacom's). Transparency goes from 0 % (solid) to 80 %; 55 % is the old look. They also apply to the confirmation messages, which use the same pop-up.
 - The dial follows the ring live: the dot sits under your finger. The angle and turn direction show under the ring, for example "0° · Clockwise". 12 o'clock is 0° and 3 o'clock is 90°.
 - The active mode is highlighted; its number is lit, centred, and also shows on the centre button.
 

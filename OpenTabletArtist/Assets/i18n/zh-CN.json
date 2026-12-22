@@ -965,5 +965,10 @@
   "tablet.mapping.chosen_patch": "所选区域\n（屏幕像素）",
   "tablet.mapping.remove_patch": "移除区域",
   "tablet.mapping.patch_width": "宽度",
-  "tablet.mapping.patch_height": "高度"
+  "tablet.mapping.patch_height": "高度",
+  "tablet.ring.popup_size": "大小",
+  "tablet.ring.popup_transparency": "透明度",
+  "tablet.ring.popup_small": "小",
+  "tablet.ring.popup_medium": "中",
+  "tablet.ring.popup_large": "大"
 }
