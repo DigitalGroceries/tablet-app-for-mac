@@ -960,5 +960,10 @@
   "tablet.pen.long_press_title": "pulsación larga",
   "binding.keyboard.onscreen_choice": "Mostrar el teclado flotante",
   "binding.keyboard.onscreen": "Teclado flotante",
-  "backup.copy_all": "Copiar todo"
+  "backup.copy_all": "Copiar todo",
+  "tablet.mapping.tablet_area": "Área de la tableta",
+  "tablet.mapping.chosen_patch": "Zona elegida\n(píxeles de pantalla)",
+  "tablet.mapping.remove_patch": "Quitar zona",
+  "tablet.mapping.patch_width": "Ancho",
+  "tablet.mapping.patch_height": "Alto"
 }

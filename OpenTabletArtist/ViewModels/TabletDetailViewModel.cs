@@ -3692,6 +3692,81 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         }
     }
 
+    // ── V36 item 38 (user Briel, 22 Dec 2026: "Maybe the ability of entering numeric values for size and position of the patches could
+    //    work?"; layout from Digital Groceries' mockup 22 Dec 16:14): the chosen patch's position and size, in screen pixels from the
+    //    top left of the mapped screen, typed in four boxes. A typed value is used on Enter or leaving the box (one Undo step).
+    private bool _patchHooked;
+    partial void OnPatchFrameChanged(Avalonia.Rect? value)
+    {
+        if (!_patchHooked)
+        {
+            _patchHooked = true;
+            var weak = new WeakReference<TabletDetailViewModel>(this);
+            void Raise() { if (weak.TryGetTarget(out var vm)) Avalonia.Threading.Dispatcher.UIThread.Post(vm.RaiseChosenPatch); }
+            ScreenMasks.ChosenChanged += Raise;
+            ScreenMasks.Changed += Raise;
+        }
+        RaiseChosenPatch();
+    }
+
+    private void RaiseChosenPatch()
+    {
+        OnPropertyChanged(nameof(HasChosenPatch));
+        OnPropertyChanged(nameof(ChosenPatchX)); OnPropertyChanged(nameof(ChosenPatchY));
+        OnPropertyChanged(nameof(ChosenPatchWidth)); OnPropertyChanged(nameof(ChosenPatchHeight));
+    }
+
+    private ScreenMasks.Mask? ChosenMask()
+    {
+        var list = ScreenMasks.Load();
+        int i = ScreenMasks.Chosen;
+        return i >= 0 && i < list.Count ? list[i] : null;
+    }
+
+    /// <summary>A patch is chosen on the drawing (the boxes and Remove patch are usable).</summary>
+    public bool HasChosenPatch => ChosenMask() is not null && PatchFrame is not null;
+
+    private string PatchValue(Func<ScreenMasks.Mask, Avalonia.Rect, double> get) =>
+        ChosenMask() is { } m && PatchFrame is { } f ? TypedValue.Format(Math.Round(get(m, f)), 0) : "";
+
+    /// <summary>Set one value of the chosen patch, kept inside the mapped screen and at least ScreenMasks.MinSize big.</summary>
+    private void SetPatchValue(string? text, Func<ScreenMasks.Mask, Avalonia.Rect, double, ScreenMasks.Mask> with)
+    {
+        if (ChosenMask() is not { } m || PatchFrame is not { } f) return;
+        if (!TypedValue.TryParse(text, 0, Math.Max(f.Width, f.Height), 0, out var v)) { RaiseChosenPatch(); return; }
+        var n = with(m, f, v);
+        double w = Math.Clamp(n.Width, ScreenMasks.MinSize, f.Width), h = Math.Clamp(n.Height, ScreenMasks.MinSize, f.Height);
+        double x = Math.Clamp(n.X, f.X, f.Right - w), y = Math.Clamp(n.Y, f.Y, f.Bottom - h);
+        var fixedUp = new ScreenMasks.Mask(x, y, w, h);
+        if (fixedUp != m) ScreenMasks.Replace(ScreenMasks.Chosen, fixedUp);
+        RaiseChosenPatch();
+    }
+
+    public string ChosenPatchX
+    {
+        get => PatchValue((m, f) => m.X - f.X);
+        set => SetPatchValue(value, (m, f, v) => m with { X = f.X + v });
+    }
+    public string ChosenPatchY
+    {
+        get => PatchValue((m, f) => m.Y - f.Y);
+        set => SetPatchValue(value, (m, f, v) => m with { Y = f.Y + v });
+    }
+    public string ChosenPatchWidth
+    {
+        get => PatchValue((m, f) => m.Width);
+        set => SetPatchValue(value, (m, f, v) => m with { Width = v });
+    }
+    public string ChosenPatchHeight
+    {
+        get => PatchValue((m, f) => m.Height);
+        set => SetPatchValue(value, (m, f, v) => m with { Height = v });
+    }
+
+    /// <summary>Remove patch: the same as right-clicking the chosen patch.</summary>
+    [RelayCommand]
+    private void RemoveChosenPatch() { if (ScreenMasks.Remove(ScreenMasks.Chosen)) RaiseChosenPatch(); }
+
     private void RefreshTabletArea()
     {
         var t = _profile.AbsoluteModeSettings?.Tablet;

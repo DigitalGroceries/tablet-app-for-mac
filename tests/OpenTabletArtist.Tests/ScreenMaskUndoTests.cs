@@ -32,6 +32,34 @@ public class ScreenMaskUndoTests
         ScreenMasks.SetRaw("");
     }
 
+    /// <summary>V36 item 38: a typed change to the chosen patch replaces just that patch (one Undo step); Remove takes it out and chooses nothing.</summary>
+    [Fact]
+    public void ChosenPatch_CanBeReplaced_AndRemoved()
+    {
+        ScreenMasks.SetRaw("");
+        ScreenMasks.Save(new[] { new ScreenMasks.Mask(0, 0, 100, 100), new ScreenMasks.Mask(400, 300, 200, 150) });
+        ScreenMasks.Chosen = 1;
+        Assert.True(ScreenMasks.Replace(1, new ScreenMasks.Mask(10, 20, 30, 40)));
+        Assert.Equal(new ScreenMasks.Mask(10, 20, 30, 40), ScreenMasks.Load()[1]);
+        Assert.Equal(new ScreenMasks.Mask(0, 0, 100, 100), ScreenMasks.Load()[0]);
+        Assert.False(ScreenMasks.Replace(5, new ScreenMasks.Mask(1, 1, 10, 10)));
+        Assert.True(ScreenMasks.Remove(1));
+        Assert.Single(ScreenMasks.Load());
+        Assert.Equal(-1, ScreenMasks.Chosen);
+        ScreenMasks.SetRaw("");
+    }
+
+    /// <summary>V36 item 38 (Grok Bot's review): a strip a few screen pixels thin is still drawn on the Mapping drawing, at least 3 px.</summary>
+    [Fact]
+    public void ThinStrip_IsStillDrawn()
+    {
+        var frame = new Avalonia.Rect(0, 0, 1728, 1117);
+        var eff = new Avalonia.Rect(0, 0, 900, 580);   // about half size: an 8 px strip is about 4 px, a 2 px one about 1 px
+        var r = OpenTabletArtist.Controls.ActiveAreaDiagram.PatchToScreen(new ScreenMasks.Mask(0, 0, 1728, 2), frame, eff);
+        Assert.NotNull(r);
+        Assert.True(r!.Value.Height >= 3, $"drawn height {r.Value.Height}");
+    }
+
     /// <summary>Briel (PTH-460) 22 Dec 2026: "I found it hard to make them smaller". Every patch up to 64 x 64 was
     /// thrown away on loading, so a small patch vanished on the next redraw and was gone for the pen after a restart.</summary>
     [Fact]

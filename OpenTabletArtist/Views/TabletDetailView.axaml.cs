@@ -72,6 +72,8 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         InitializeComponent();
         // Digital Groceries 22 Dec 2026 ("I can enter the value but cant move the slider"): while the Size handle is held, the area read back
         // from the tablet must not move it (TabletDetailViewModel.ActiveAreaSizeDragging).
+        // V36 item 38 (Digital Groceries' Mapping mockup): Rotation and the patch column end where the tablet drawing ends, not at the box edge.
+        ActiveAreaDiagramControl.LayoutUpdated += (_, _) => AlignToDrawing();
         MapSizeSlider.AddHandler(Avalonia.Controls.Primitives.Thumb.DragStartedEvent, (_, _) =>
         { if (DataContext is ViewModels.TabletDetailViewModel vm) vm.ActiveAreaSizeDragging = true; });
         MapSizeSlider.AddHandler(Avalonia.Controls.Primitives.Thumb.DragCompletedEvent, (_, _) =>
@@ -285,7 +287,12 @@ public partial class TabletDetailView : UserControl, ITabbedContent
 
         if (LblMapSize != null) LblMapSize.Text = Localizer.T("tablet.mapping.size");
         if (LblMapRotation != null) LblMapRotation.Text = Localizer.T("tablet.mapping.rotation");
-        if (LblMapTablet != null) LblMapTablet.Text = Localizer.T("tablet.mapping.tablet");
+        // V36 item 38 (Digital Groceries' Mapping mockup, 22 Dec 2026): "Tablet area", the patch column's words.
+        if (LblMapTablet != null) LblMapTablet.Text = Localizer.Te("tablet.mapping.tablet_area", "Tablet area");
+        if (LblChosenPatch != null) LblChosenPatch.Text = Localizer.Te("tablet.mapping.chosen_patch", "Chosen patch\n(screen pixels)");
+        if (RemovePatchButton != null) RemovePatchButton.Content = Localizer.Te("tablet.mapping.remove_patch", "Remove patch");
+        if (LblPatchWidth != null) LblPatchWidth.Text = Localizer.Te("tablet.mapping.patch_width", "Width");
+        if (LblPatchHeight != null) LblPatchHeight.Text = Localizer.Te("tablet.mapping.patch_height", "Height");
         if (LblMapActiveArea != null) LblMapActiveArea.Text = Localizer.T("tablet.mapping.active_area");
         if (LblMapArea != null) LblMapArea.Text = Localizer.T("tablet.mapping.area");
         if (LblMapDimensions != null) LblMapDimensions.Text = Localizer.T("tablet.mapping.dimensions");
@@ -1029,5 +1036,14 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         double size = Math.Floor(100 * target / probe.DesiredSize.Width * 10) / 10;   // a tenth down, so it never grows the column
         size = Math.Clamp(size, 11, 40);
         if (Math.Abs(LblScreenArea.FontSize - size) > 0.05) LblScreenArea.FontSize = size;
+    }
+
+    private void AlignToDrawing()
+    {
+        if (ActiveAreaDiagramControl.TabletOutlineRect() is not { } r) return;
+        double inset = Math.Max(0, ActiveAreaDiagramControl.Bounds.Width - r.Right);
+        var m = new Thickness(0, 0, inset, 0);
+        if (Math.Abs(MapRotationPanel.Margin.Right - inset) > 0.5) MapRotationPanel.Margin = m;
+        if (Math.Abs(PatchColumn.Margin.Right - inset) > 0.5) PatchColumn.Margin = m;
     }
 }

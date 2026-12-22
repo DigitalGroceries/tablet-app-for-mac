@@ -960,5 +960,10 @@
   "tablet.pen.long_press_title": "長押し",
   "binding.keyboard.onscreen_choice": "フローティングキーボードを表示",
   "binding.keyboard.onscreen": "フローティングキーボード",
-  "backup.copy_all": "すべてをコピー"
+  "backup.copy_all": "すべてをコピー",
+  "tablet.mapping.tablet_area": "タブレット領域",
+  "tablet.mapping.chosen_patch": "選択したパッチ\n（画面ピクセル）",
+  "tablet.mapping.remove_patch": "パッチを削除",
+  "tablet.mapping.patch_width": "幅",
+  "tablet.mapping.patch_height": "高さ"
 }

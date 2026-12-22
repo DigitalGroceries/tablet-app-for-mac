@@ -31,8 +31,7 @@ public class MappingSizeSliderDragTests
         ed.SelectedDisplayNumber = 1;
         for (int i = 0; i < 8; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
         var log = new System.Text.StringBuilder();
-        var box = view.FindControl<TextBox>("MapSizeBox")!;
-        var slider = ((Grid)box.Parent!.Parent!).Children.OfType<Slider>().First();
+        var slider = view.FindControl<Slider>("MapSizeSlider")!;
         var thumb = slider.GetVisualDescendants().OfType<Thumb>().First();
         var c = thumb.TranslatePoint(new Point(thumb.Bounds.Width / 2, thumb.Bounds.Height / 2), w)!.Value;
         log.AppendLine($"slider value {slider.Value} enabled {slider.IsEffectivelyEnabled} hitTestVisible {slider.IsHitTestVisible} thumb at {c}");

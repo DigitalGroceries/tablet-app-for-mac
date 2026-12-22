@@ -960,5 +960,10 @@
   "tablet.pen.long_press_title": "долгое нажатие",
   "binding.keyboard.onscreen_choice": "Показать плавающую клавиатуру",
   "binding.keyboard.onscreen": "Плавающая клавиатура",
-  "backup.copy_all": "Копировать всё"
+  "backup.copy_all": "Копировать всё",
+  "tablet.mapping.tablet_area": "Площадь планшета",
+  "tablet.mapping.chosen_patch": "Выбранная зона\n(пиксели экрана)",
+  "tablet.mapping.remove_patch": "Удалить зону",
+  "tablet.mapping.patch_width": "Ширина",
+  "tablet.mapping.patch_height": "Высота"
 }

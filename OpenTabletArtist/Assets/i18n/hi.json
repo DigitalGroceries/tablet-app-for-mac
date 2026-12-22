@@ -960,5 +960,10 @@
   "tablet.pen.long_press_title": "देर तक दबाना",
   "binding.keyboard.onscreen_choice": "फ़्लोटिंग कीबोर्ड दिखाएँ",
   "binding.keyboard.onscreen": "फ़्लोटिंग कीबोर्ड",
-  "backup.copy_all": "सब कॉपी करें"
+  "backup.copy_all": "सब कॉपी करें",
+  "tablet.mapping.tablet_area": "टैबलेट क्षेत्र",
+  "tablet.mapping.chosen_patch": "चुना गया पैच\n(स्क्रीन पिक्सेल)",
+  "tablet.mapping.remove_patch": "पैच हटाएँ",
+  "tablet.mapping.patch_width": "चौड़ाई",
+  "tablet.mapping.patch_height": "ऊँचाई"
 }

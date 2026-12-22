@@ -74,6 +74,39 @@ public static class ScreenMasks
 
     private static int Count(string raw) => raw.Split('\n', StringSplitOptions.RemoveEmptyEntries).Length;
 
+    /// <summary>V36 item 38 (user Briel, 22 Dec 2026: "Maybe the ability of entering numeric values for size and position of the patches
+    /// could work?"): the patch chosen on the Mapping drawing (index into Load()), or -1. Its numbers show in the Chosen patch boxes.</summary>
+    public static int Chosen
+    {
+        get => _chosen;
+        set { if (_chosen == value) return; _chosen = value; ChosenChanged?.Invoke(); }
+    }
+    private static int _chosen = -1;
+    public static event Action? ChosenChanged;
+
+    /// <summary>Replace patch <paramref name="index"/> with <paramref name="m"/> as one hand edit (one Undo step); false when out of range.</summary>
+    public static bool Replace(int index, Mask m)
+    {
+        var list = new List<Mask>(Load());
+        if (index < 0 || index >= list.Count) return false;
+        var before = Raw();
+        list[index] = m;
+        SaveEdit(list, before);
+        return true;
+    }
+
+    /// <summary>Remove patch <paramref name="index"/> as one hand edit; nothing is chosen afterwards.</summary>
+    public static bool Remove(int index)
+    {
+        var list = new List<Mask>(Load());
+        if (index < 0 || index >= list.Count) return false;
+        var before = Raw();
+        list.RemoveAt(index);
+        SaveEdit(list, before);
+        Chosen = -1;
+        return true;
+    }
+
     /// <summary>The boxes changed (drawn again by the screens drawing).</summary>
     public static event Action? Changed;
 

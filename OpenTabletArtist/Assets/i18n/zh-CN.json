@@ -960,5 +960,10 @@
   "tablet.pen.long_press_title": "长按",
   "binding.keyboard.onscreen_choice": "显示浮动键盘",
   "binding.keyboard.onscreen": "浮动键盘",
-  "backup.copy_all": "全部复制"
+  "backup.copy_all": "全部复制",
+  "tablet.mapping.tablet_area": "数位板区域",
+  "tablet.mapping.chosen_patch": "所选区域\n（屏幕像素）",
+  "tablet.mapping.remove_patch": "移除区域",
+  "tablet.mapping.patch_width": "宽度",
+  "tablet.mapping.patch_height": "高度"
 }

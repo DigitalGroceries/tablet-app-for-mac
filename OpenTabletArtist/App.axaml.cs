@@ -30,7 +30,7 @@ public partial class App : Application
             GradientStops = { new Avalonia.Media.GradientStop(Avalonia.Media.Color.Parse("#8CE4E4E4"), 0), new Avalonia.Media.GradientStop(Avalonia.Media.Color.Parse("#52E4E4E4"), 1) } };
         Resources["KeyCapPickedFillBrush"] = new Avalonia.Media.LinearGradientBrush { StartPoint = new Avalonia.RelativePoint(0.5, 0, Avalonia.RelativeUnit.Relative), EndPoint = new Avalonia.RelativePoint(0.5, 1, Avalonia.RelativeUnit.Relative),
             GradientStops = { new Avalonia.Media.GradientStop(Avalonia.Media.Color.Parse("#D8D8D8"), 0), new Avalonia.Media.GradientStop(Avalonia.Media.Color.Parse("#A8A8A8"), 1) } };
-        Resources["KeyCapPickedEdgeBrush"] = Services.TopLeftEdge.Template(Avalonia.Media.Color.Parse("#F4F4F4"), Avalonia.Media.Color.Parse("#5A5A5A"));
+        Resources["KeyCapPickedEdgeBrush"] = Services.TopLeftEdge.Template(Avalonia.Media.Color.Parse("#E4E4E4"), Avalonia.Media.Color.Parse("#5A5A5A"));
         Resources["KeyCapHeldFillBrush"] = new Avalonia.Media.LinearGradientBrush { StartPoint = new Avalonia.RelativePoint(0.5, 0, Avalonia.RelativeUnit.Relative), EndPoint = new Avalonia.RelativePoint(0.5, 1, Avalonia.RelativeUnit.Relative),
             GradientStops = { new Avalonia.Media.GradientStop(Avalonia.Media.Color.Parse("#1C1C1C"), 0), new Avalonia.Media.GradientStop(Avalonia.Media.Color.Parse("#383838"), 1) } };
         Resources["KeyCapHeldEdgeBrush"] = Services.TopLeftEdge.Template(Avalonia.Media.Color.Parse("#0A0A0A"), Avalonia.Media.Color.Parse("#7A7A7A"));

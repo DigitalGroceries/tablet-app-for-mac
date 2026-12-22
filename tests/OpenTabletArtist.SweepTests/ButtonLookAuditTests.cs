@@ -331,6 +331,8 @@ public class ButtonLookAuditTests
     static bool OwnLookOnPurpose(Look l) =>
         l.Fill is "clear" or "none"
         || l.Theme is "LinkButton" or "IconButton" or "KeyCapButton" or "ModifierToggle" or "DeleteButton" or "WacomTile"
+        // V36 item 34: the pen drawing's number badges are shaded (never flat) but are badges, not raised word buttons
+        || l.Theme == "penBadge"
         || (l.Theme == "other" && l.Kind == "RadioButton")
         || l.Classes.Split(' ').Any(c => c is "ringCentre" or "flat" or "pathLink" or "dangerText")
         // Home's Donation button (Digital Groceries, 30 Nov 2026: its word in the green of CONNECTED): the raised shape,

@@ -897,51 +897,22 @@
                 <Grid RowDefinitions="Auto,10,Auto">
 
                     <!-- RIGHT: active area. -->
-                    <Border x:Name="MappingDisplayBox" Classes="wacomBox" Padding="20" Grid.Row="2" VerticalAlignment="Top"><StackPanel>
+                    <Border x:Name="MappingDisplayBox" Classes="wacomBox" Padding="20" Grid.Row="2" VerticalAlignment="Top">
+                    <!-- Digital Groceries 22 Dec 2026 ("Rmember to anker all menus together so no window resizing can move them and separate them"; rule
+                         item 21: anchored left): the box's content keeps the width it has in the smallest window (986), so a wider window only adds
+                         empty space on the right; nothing inside moves apart. Guarded by MappingAnchoredLeftTests. -->
+                    <StackPanel x:Name="MappingContent" Width="986" HorizontalAlignment="Left">
                         <!-- Diagram + stats when we have digitizer specs. -->
                         <StackPanel IsVisible="{Binding TabletArea, Converter={x:Static conv:ObjectConverters.IsNotNull}}">
-                            <!-- Digital Groceries 19 Dec 2026 (Mapping mockup): how to block a patch, in bold white, above the tablet drawing. -->
-                            <TextBlock x:Name="LblScreenMasks" FontWeight="Bold" FontSize="14" Margin="0,0,0,12" TextWrapping="Wrap"
+                            <!-- V36 item 38 (Digital Groceries' Mapping mockup, 22 Dec 2026): the instructions on the left, Rotation at the top right. -->
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock x:Name="LblScreenMasks" FontWeight="Bold" FontSize="14" Grid.Column="0" Margin="0,0,0,12" TextWrapping="Wrap"
                                        Foreground="{DynamicResource TextPrimaryBrush}" LineHeight="20"
                                        Text="Right-click the mapped screen to block a patch." />
-                            <ctrl:ActiveAreaDiagram x:Name="ActiveAreaDiagramControl"
-                                                    Area="{Binding TabletArea}"
-                                                    AccentBrush="{DynamicResource AccentBrush}"
-                                                    InkBrush="{DynamicResource TextPrimaryBrush}"
-                                                    PatchFrame="{Binding PatchFrame}"
-                                                    PatchBrush="{DynamicResource LcdGreenTextBrush}"
-                                                    Editable="True" />
-
-                            <!-- Size and rotation on one row, under the diagram they both act on (#199).
-                                 Drag the area / a corner up there; this slider is the same size control,
-                                 for precision.
-
-                                 Rotation was four radio buttons on a row of their own. Four mutually
-                                 exclusive values, set once when the tablet is turned and then left alone,
-                                 are what a dropdown is for — and collapsing them frees the row this now
-                                 shares with Size.
-
-                                 Maximize was a third control on the size row and is gone with them. It
-                                 was the only caller of the command behind it, and what goes with it is the
-                                 one-click centred fit: the slider at 100% grows the area to the same
-                                 maximum but about its current centre, so it is not the same operation.
-                                 Dragging on the diagram is how the area is centred now. -->
-                            <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto" ColumnSpacing="12" Margin="0,14,0,0">
-                                <TextBlock x:Name="LblMapSize" Grid.Column="0" Text="Size" VerticalAlignment="Center"
+                                <StackPanel x:Name="MapRotationPanel" Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Top">
+                                    <TextBlock x:Name="LblMapRotation" Text="Rotation" VerticalAlignment="Center"
                                            Foreground="{DynamicResource TextMutedBrush}" />
-                                <!-- Digital Groceries 19 Dec 2026 (3a6): "The Size slider is way too long. Cut it in half." -->
-                                <Slider x:Name="MapSizeSlider" Grid.Column="1" Minimum="10" Maximum="100" Width="230" TickFrequency="10" TickPlacement="BottomRight"
-                                        Value="{Binding ActiveAreaSizePercent}" VerticalAlignment="Center" />
-                                <!-- V29 #140 (Digital Groceries): type the size, 10 to 100 %. -->
-                                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
-                                    <TextBox x:Name="MapSizeBox" Classes="lcd" Width="70" MinWidth="0" HorizontalContentAlignment="Right" VerticalAlignment="Center"
-                                             FontWeight="SemiBold" MaxLength="7" Text="{Binding ActiveAreaSizeInput, UpdateSourceTrigger=LostFocus}"
-                                             AutomationProperties.Name="Size value" />
-                                    <TextBlock Text="%" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
-                                </StackPanel>
-                                <TextBlock x:Name="LblMapRotation" Grid.Column="3" Text="Rotation" VerticalAlignment="Center"
-                                           Foreground="{DynamicResource TextMutedBrush}" />
-                                <ComboBox Grid.Column="4" MinWidth="104" VerticalAlignment="Center"
+                                    <ComboBox MinWidth="104" VerticalAlignment="Center"
                                           ItemsSource="{Binding RotationOptions}"
                                           SelectedItem="{Binding SelectedRotation, Mode=TwoWay}"
                                           IsEnabled="{Binding !RotationApplyRunning}"
@@ -952,55 +923,82 @@
                                         </DataTemplate>
                                     </ComboBox.ItemTemplate>
                                 </ComboBox>
+                                </StackPanel>
                             </Grid>
-                            <!-- Full-tablet vs. active-area comparison table (#area-table): a row per metric,
-                                 a TABLET column (the whole digitizer) and an ACTIVE AREA column (the effective
-                                 mapped region). Every measurement carries both units, as the About tab's do
-                                 (#mapping-units) — there was a metric/imperial toggle to the right of this
-                                 table, and it made the artist set a switch in order to read a number. -->
-                            <Grid ColumnDefinitions="Auto,*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto"
-                                  Margin="0,14,0,0" ColumnSpacing="16" RowSpacing="7">
-                                <TextBlock x:Name="LblMapTablet" Grid.Row="0" Grid.Column="1" Text="Tablet" Classes="SectionLabel" />
-                                <TextBlock x:Name="LblMapActiveArea" Grid.Row="0" Grid.Column="2" Text="Active area" Classes="SectionLabel" />
-
-                                <TextBlock x:Name="LblMapArea" Grid.Row="1" Grid.Column="0" Text="Area"
-                                           Foreground="{DynamicResource TextMutedBrush}" />
-                                <TextBlock Grid.Row="1" Grid.Column="1" Text="100%" FontWeight="SemiBold"
-                                           Foreground="{DynamicResource TextPrimaryBrush}" />
-                                <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding ActiveAreaUsagePercentText}"
-                                           FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
-
-                                <TextBlock x:Name="LblMapDimensions" Grid.Row="2" Grid.Column="0" Text="Dimensions"
-                                           Foreground="{DynamicResource TextMutedBrush}" />
-                                <!-- These four carry both units, so they are the widest cells in the table
-                                     and the ones that stop fitting first: at MainWindow.MinWidth (800)
-                                     the column is ~127px against ~182px of text for the dimensions, which
-                                     were clipped. They wrap normally — no break point is reserved, and in
-                                     practice the space before the bracket is the one that gets used, so a
-                                     wrapped cell reads as millimetres over inches. The diagonals are
-                                     shorter and still fit on one line at 800. -->
-                                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding ActiveAreaFullText}"
+                            <ctrl:ActiveAreaDiagram x:Name="ActiveAreaDiagramControl"
+                                                    Area="{Binding TabletArea}"
+                                                    AccentBrush="{DynamicResource AccentBrush}"
+                                                    InkBrush="{DynamicResource TextPrimaryBrush}"
+                                                    PatchFrame="{Binding PatchFrame}"
+                                                    PatchBrush="{DynamicResource LcdGreenTextBrush}"
+                                                    Editable="True" />
+                            <!-- V36 item 38 (Digital Groceries' Mapping mockup 22 Dec 2026, Grok Bot's two comparisons): one grid so the rows line up:
+                                 the Size row, "Chosen patch" and Remove patch share a top line; the Height box ends where the table ends.
+                                 The patch column ends at the drawing's right edge (margin set from the drawing in the code-behind, AlignToDrawing). -->
+                            <Grid x:Name="MapBottomGrid" ColumnDefinitions="Auto,*,Auto" Margin="0,14,0,0">
+                                <StackPanel Grid.Column="0" Spacing="10" VerticalAlignment="Top">
+                                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Top" Height="36">
+                                        <TextBlock x:Name="LblMapSize" Text="Size" VerticalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" />
+                                        <!-- Digital Groceries 19 Dec 2026 (3a6): "The Size slider is way too long. Cut it in half." -->
+                                <Slider x:Name="MapSizeSlider" Minimum="10" Maximum="100" Width="230" TickFrequency="10" TickPlacement="BottomRight"
+                                        Value="{Binding ActiveAreaSizePercent}" VerticalAlignment="Center" />
+                                <!-- V29 #140 (Digital Groceries): type the size, 10 to 100 %. -->
+                                <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                    <TextBox x:Name="MapSizeBox" Classes="lcd" Width="70" MinWidth="0" HorizontalContentAlignment="Right" VerticalAlignment="Center"
+                                             FontWeight="SemiBold" MaxLength="7" Text="{Binding ActiveAreaSizeInput, UpdateSourceTrigger=LostFocus}"
+                                             AutomationProperties.Name="Size value" />
+                                    <TextBlock Text="%" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <Grid x:Name="MapFiguresTable" ColumnDefinitions="Auto,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" HorizontalAlignment="Left">
+                                        <TextBlock x:Name="LblMapTablet" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Text="Tablet area" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4" />
+                                        <TextBlock x:Name="LblMapActiveArea" Grid.Row="0" Grid.Column="2" Text="Active area" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="6,0,0,4" />
+                                        <Border Grid.Row="1" Grid.Column="0" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="2,2,1,1"><TextBlock Margin="6,3" x:Name="LblMapArea" Text="Area"
+                                           Foreground="{DynamicResource TextMutedBrush}" /></Border>
+                                        <Border Grid.Row="1" Grid.Column="1" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="0,2,1,1"><TextBlock Margin="6,3" Text="100%" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" /></Border>
+                                        <Border Grid.Row="1" Grid.Column="2" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="2,2,2,1"><TextBlock Margin="6,3" Text="{Binding ActiveAreaUsagePercentText}"
+                                           FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" /></Border>
+                                        <Border Grid.Row="2" Grid.Column="0" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="2,0,1,1"><TextBlock Margin="6,3" x:Name="LblMapDimensions" Text="Dimensions"
+                                           Foreground="{DynamicResource TextMutedBrush}" /></Border>
+                                        <Border Grid.Row="2" Grid.Column="1" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="0,0,1,1"><TextBlock Margin="6,3" Text="{Binding ActiveAreaFullText}"
                                            FontWeight="SemiBold" TextWrapping="Wrap"
-                                           Foreground="{DynamicResource TextPrimaryBrush}" />
-                                <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding ActiveAreaUsedText}"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" /></Border>
+                                        <Border Grid.Row="2" Grid.Column="2" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="2,0,2,1"><TextBlock Margin="6,3" Text="{Binding ActiveAreaUsedText}"
                                            FontWeight="SemiBold" TextWrapping="Wrap"
-                                           Foreground="{DynamicResource TextPrimaryBrush}" />
-
-                                <TextBlock x:Name="LblMapDiagonal" Grid.Row="3" Grid.Column="0" Text="Diagonal"
-                                           Foreground="{DynamicResource TextMutedBrush}" />
-                                <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding FullDiagonalText}"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" /></Border>
+                                        <Border Grid.Row="3" Grid.Column="0" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="2,0,1,1"><TextBlock Margin="6,3" x:Name="LblMapDiagonal" Text="Diagonal"
+                                           Foreground="{DynamicResource TextMutedBrush}" /></Border>
+                                        <Border Grid.Row="3" Grid.Column="1" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="0,0,1,1"><TextBlock Margin="6,3" Text="{Binding FullDiagonalText}"
                                            FontWeight="SemiBold" TextWrapping="Wrap"
-                                           Foreground="{DynamicResource TextPrimaryBrush}" />
-                                <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding UsedDiagonalText}"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" /></Border>
+                                        <Border Grid.Row="3" Grid.Column="2" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="2,0,2,1"><TextBlock Margin="6,3" Text="{Binding UsedDiagonalText}"
                                            FontWeight="SemiBold" TextWrapping="Wrap"
-                                           Foreground="{DynamicResource TextPrimaryBrush}" />
-
-                                <TextBlock x:Name="LblMapAspect" Grid.Row="4" Grid.Column="0" Text="Aspect ratio"
-                                           Foreground="{DynamicResource TextMutedBrush}" />
-                                <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding FullAspectText}"
-                                           FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                <TextBlock Grid.Row="4" Grid.Column="2" Text="{Binding UsedAspectText}"
-                                           FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                           Foreground="{DynamicResource TextPrimaryBrush}" /></Border>
+                                        <Border Grid.Row="4" Grid.Column="0" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="2,0,1,2"><TextBlock Margin="6,3" x:Name="LblMapAspect" Text="Aspect ratio"
+                                           Foreground="{DynamicResource TextMutedBrush}" /></Border>
+                                        <Border Grid.Row="4" Grid.Column="1" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="0,0,1,2"><TextBlock Margin="6,3" Text="{Binding FullAspectText}"
+                                           FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" /></Border>
+                                        <Border Grid.Row="4" Grid.Column="2" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="2,0,2,2"><TextBlock Margin="6,3" Text="{Binding UsedAspectText}"
+                                           FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" /></Border>
+                                    </Grid>
+                                </StackPanel>
+                                <!-- V36 item 38: the chosen patch's position and size (screen pixels from the mapped screen's top left), typed. -->
+                                <Grid x:Name="PatchColumn" Grid.Column="2" ColumnDefinitions="Auto,Auto,Auto" RowDefinitions="Auto,*,*,*,*" ColumnSpacing="8"
+                                      VerticalAlignment="Stretch" IsEnabled="{Binding HasChosenPatch}">
+                                    <TextBlock x:Name="LblChosenPatch" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Text="Chosen patch&#10;(screen pixels)" FontWeight="Bold"
+                                               TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <Button x:Name="RemovePatchButton" Grid.Row="0" Grid.Column="2" Content="Remove patch" Command="{Binding RemoveChosenPatchCommand}"
+                                            VerticalAlignment="Top" Margin="24,0,0,0" />
+                                    <TextBlock x:Name="LblPatchX" Grid.Row="1" Grid.Column="0" Text="X" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,6" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <TextBox x:Name="PatchXBox" Grid.Row="1" Grid.Column="1" Classes="lcd" Width="70" MinWidth="0" VerticalAlignment="Bottom" HorizontalContentAlignment="Right" Text="{Binding ChosenPatchX, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="Patch X" />
+                                    <TextBlock x:Name="LblPatchY" Grid.Row="2" Grid.Column="0" Text="Y" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,6" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <TextBox x:Name="PatchYBox" Grid.Row="2" Grid.Column="1" Classes="lcd" Width="70" MinWidth="0" VerticalAlignment="Bottom" HorizontalContentAlignment="Right" Text="{Binding ChosenPatchY, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="Patch Y" />
+                                    <TextBlock x:Name="LblPatchWidth" Grid.Row="3" Grid.Column="0" Text="Width" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,6" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <TextBox x:Name="PatchWidthBox" Grid.Row="3" Grid.Column="1" Classes="lcd" Width="70" MinWidth="0" VerticalAlignment="Bottom" HorizontalContentAlignment="Right" Text="{Binding ChosenPatchWidth, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="Patch width" />
+                                    <TextBlock x:Name="LblPatchHeight" Grid.Row="4" Grid.Column="0" Text="Height" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,6" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <TextBox x:Name="PatchHeightBox" Grid.Row="4" Grid.Column="1" Classes="lcd" Width="70" MinWidth="0" VerticalAlignment="Bottom" HorizontalContentAlignment="Right" Text="{Binding ChosenPatchHeight, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="Patch height" />
+                                </Grid>
                             </Grid>
                         </StackPanel>
 

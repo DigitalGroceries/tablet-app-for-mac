@@ -960,5 +960,10 @@
   "tablet.pen.long_press_title": "kubonyeza kwa muda mrefu",
   "binding.keyboard.onscreen_choice": "Onyesha kibodi inayoelea",
   "binding.keyboard.onscreen": "Kibodi inayoelea",
-  "backup.copy_all": "Nakili yote"
+  "backup.copy_all": "Nakili yote",
+  "tablet.mapping.tablet_area": "Eneo la kibao",
+  "tablet.mapping.chosen_patch": "Kiraka kilichochaguliwa\n(pikseli za skrini)",
+  "tablet.mapping.remove_patch": "Ondoa kiraka",
+  "tablet.mapping.patch_width": "Upana",
+  "tablet.mapping.patch_height": "Urefu"
 }

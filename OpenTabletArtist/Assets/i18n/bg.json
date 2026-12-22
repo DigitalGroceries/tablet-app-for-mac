@@ -960,5 +960,10 @@
   "tablet.pen.long_press_title": "задържане",
   "binding.keyboard.onscreen_choice": "Покажете плаващата клавиатура",
   "binding.keyboard.onscreen": "Плаваща клавиатура",
-  "backup.copy_all": "Копирай всичко"
+  "backup.copy_all": "Копирай всичко",
+  "tablet.mapping.tablet_area": "Площ на таблета",
+  "tablet.mapping.chosen_patch": "Избрана зона\n(пиксели на екрана)",
+  "tablet.mapping.remove_patch": "Премахни зоната",
+  "tablet.mapping.patch_width": "Ширина",
+  "tablet.mapping.patch_height": "Височина"
 }

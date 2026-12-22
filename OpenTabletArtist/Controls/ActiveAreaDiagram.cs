@@ -71,11 +71,13 @@ public sealed class ActiveAreaDiagram : Control
     {
         base.OnAttachedToVisualTree(e);
         ScreenMasks.Changed += OnMasksChanged;
+        ScreenMasks.ChosenChanged += OnMasksChanged;
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         ScreenMasks.Changed -= OnMasksChanged;
+        ScreenMasks.ChosenChanged -= OnMasksChanged;
         base.OnDetachedFromVisualTree(e);
     }
 
@@ -85,7 +87,13 @@ public sealed class ActiveAreaDiagram : Control
         if (frame.Width <= 0 || frame.Height <= 0) return null;
         double sx = eff.Width / frame.Width, sy = eff.Height / frame.Height;
         var r = new Rect(eff.X + (m.X - frame.X) * sx, eff.Y + (m.Y - frame.Y) * sy, m.Width * sx, m.Height * sy).Intersect(eff);
-        return r.Width > 0.5 && r.Height > 0.5 ? r : null;
+        if (r.Width <= 0 || r.Height <= 0) return null;
+        // V36 item 38 (Grok Bot's review 22 Dec 2026): a strip a few screen pixels thin is under one drawn pixel but still keeps the pen
+        // out, so it is drawn at least MinDrawn wide and high (centred on where it really is), never invisible.
+        const double MinDrawn = 3;
+        if (r.Width < MinDrawn) r = new Rect(r.Center.X - MinDrawn / 2, r.Y, MinDrawn, r.Height);
+        if (r.Height < MinDrawn) r = new Rect(r.X, r.Center.Y - MinDrawn / 2, r.Width, MinDrawn);
+        return r;
     }
 
     /// <summary>A new patch: a quarter of the mapped area's shorter side, centred on the click, kept inside the area (pure, unit-tested).</summary>
@@ -131,7 +139,7 @@ public sealed class ActiveAreaDiagram : Control
         if (e.GetCurrentPoint(this).Properties.IsRightButtonPressed)
         {
             var before = ScreenMasks.Raw();
-            if (hit >= 0) _patches.RemoveAt(hit);
+            if (hit >= 0) { _patches.RemoveAt(hit); ScreenMasks.Chosen = -1; }
             else if (eff.Contains(p)) _patches.Add(NewPatch(p, frame, eff));
             else return false;
             ScreenMasks.SaveEdit(_patches, before);
@@ -139,7 +147,8 @@ public sealed class ActiveAreaDiagram : Control
             e.Handled = true;
             return true;
         }
-        if (hit < 0) return false;
+        if (hit < 0) { ScreenMasks.Chosen = -1; InvalidateVisual(); return false; }
+        ScreenMasks.Chosen = hit;   // V36 item 38: a left press chooses the patch (its numbers show under the drawing)
         _patchIndex = hit; _patchCorner = corner; _patchGrab = p; _patchOrigin = _patches[hit];
         _patchBefore = ScreenMasks.Raw();
         e.Pointer.Capture(this);
@@ -206,6 +215,16 @@ public sealed class ActiveAreaDiagram : Control
     // ── Layout: maps between tablet mm and screen px for the current Area + Bounds ──────────────────
     private readonly record struct Layout(
         bool Valid, double Scale, Point Center, double FullW, double FullH, double RotRad, bool Perp);
+
+    /// <summary>V36 item 38 (Digital Groceries' Mapping mockup, 22 Dec 2026): where the tablet outline is drawn inside this control, so the
+    /// page can line Rotation, Remove patch and the patch boxes up with its right edge. Null before layout or without an area.</summary>
+    public Rect? TabletOutlineRect()
+    {
+        var l = Compute();
+        if (!l.Valid) return null;
+        double w = (l.Perp ? l.FullH : l.FullW) * l.Scale, h = (l.Perp ? l.FullW : l.FullH) * l.Scale;
+        return new Rect(l.Center.X - w / 2, l.Center.Y - h / 2, w, h);
+    }
 
     private Layout Compute()
     {
@@ -460,10 +479,13 @@ public sealed class ActiveAreaDiagram : Control
             var pfill = new SolidColorBrush(green, 0.12);
             var ppen = new Pen(new SolidColorBrush(green), 3);
             var hpen = new Pen(new SolidColorBrush(green), 1.5);
-            foreach (var m in _patches)
+            var chosenFill = new SolidColorBrush(green, 0.30);
+            for (int i = 0; i < _patches.Count; i++)
             {
+                var m = _patches[i];
                 if (PatchToScreen(m, frame, effRect) is not { } r) continue;
-                ctx.DrawRectangle(pfill, ppen, r);
+                // V36 item 38: the chosen patch is filled more strongly, so it is clear which one the number boxes show.
+                ctx.DrawRectangle(i == ScreenMasks.Chosen ? chosenFill : pfill, ppen, r);
                 foreach (var c in Corners(r))
                     ctx.DrawRectangle(OpenTabletArtist.Services.UiColors.SoftWhiteBrush, hpen, new Rect(c.X - 4, c.Y - 4, 8, 8));
             }

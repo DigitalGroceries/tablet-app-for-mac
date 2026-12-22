@@ -960,5 +960,10 @@
   "tablet.pen.long_press_title": "håll in",
   "binding.keyboard.onscreen_choice": "Visa det flytande tangentbordet",
   "binding.keyboard.onscreen": "Flytande tangentbord",
-  "backup.copy_all": "Kopiera allt"
+  "backup.copy_all": "Kopiera allt",
+  "tablet.mapping.tablet_area": "Ritplattans yta",
+  "tablet.mapping.chosen_patch": "Vald yta\n(skärmpixlar)",
+  "tablet.mapping.remove_patch": "Ta bort yta",
+  "tablet.mapping.patch_width": "Bredd",
+  "tablet.mapping.patch_height": "Höjd"
 }
