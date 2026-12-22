@@ -74,10 +74,15 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         // from the tablet must not move it (TabletDetailViewModel.ActiveAreaSizeDragging).
         // V36 item 38 (Digital Groceries' Mapping mockup): Rotation and the patch column end where the tablet drawing ends, not at the box edge.
         ActiveAreaDiagramControl.LayoutUpdated += (_, _) => AlignToDrawing();
-        MapSizeSlider.AddHandler(Avalonia.Controls.Primitives.Thumb.DragStartedEvent, (_, _) =>
-        { if (DataContext is ViewModels.TabletDetailViewModel vm) vm.ActiveAreaSizeDragging = true; });
-        MapSizeSlider.AddHandler(Avalonia.Controls.Primitives.Thumb.DragCompletedEvent, (_, _) =>
-        { if (DataContext is ViewModels.TabletDetailViewModel vm) vm.ActiveAreaSizeDragging = false; });
+        // V36 item 44a (Grok Bot's review, 22 Dec 2026): a click or drag on the slider's TRACK raises no Thumb drag events, so the size still
+        // snapped back there. Held = the left button is down anywhere on the slider (seen before the slider handles it: tunnel, handled too).
+        void Held(bool held) { if (DataContext is ViewModels.TabletDetailViewModel vm) vm.ActiveAreaSizeDragging = held; }
+        MapSizeSlider.AddHandler(PointerPressedEvent, (_, e) => { if (e.GetCurrentPoint(MapSizeSlider).Properties.IsLeftButtonPressed) Held(true); },
+            Avalonia.Interactivity.RoutingStrategies.Tunnel, handledEventsToo: true);
+        MapSizeSlider.AddHandler(PointerReleasedEvent, (_, _) => Held(false), Avalonia.Interactivity.RoutingStrategies.Tunnel, handledEventsToo: true);
+        MapSizeSlider.AddHandler(PointerCaptureLostEvent, (_, _) => Held(false), handledEventsToo: true);
+        MapSizeSlider.AddHandler(Avalonia.Controls.Primitives.Thumb.DragStartedEvent, (_, _) => Held(true));
+        MapSizeSlider.AddHandler(Avalonia.Controls.Primitives.Thumb.DragCompletedEvent, (_, _) => Held(false));
         // Build L: arrow keys scroll the visible tab (Page Up/Down, Home/End are handled by ScrollViewer itself).
         // Not while a control that uses the arrows has focus (text box, slider, dropdown, list).
         AddHandler(KeyDownEvent, OnTabKeyDown, RoutingStrategies.Bubble, handledEventsToo: false);
