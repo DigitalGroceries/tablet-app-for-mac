@@ -431,9 +431,6 @@ public class ButtonLookAuditTests
         || l.Theme == "WacomTile"
         // option buttons with a round dot before their words (Change… dialog, Report window): not push buttons
         || (l.Kind == "RadioButton" && l.Theme == "-" && !l.Classes.Split(' ').Contains("penEndChip"))
-        // WAITING for Digital Groceries (V36 item 39): the side sub-tabs have their words on the left on
-        // purpose today; whether to centre them is his call, shown on a picture first. Remove this line when he has answered.
-        || l.Theme == "SubtabRadioButton"
         || l.Classes.Split(' ').Any(c => c is "flat" or "pathLink" or "ringCentre");
 
     [AvaloniaFact]

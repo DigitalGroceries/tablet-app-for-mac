@@ -1012,11 +1012,12 @@
                     <Border x:Name="Bd" Classes="raisedTab" Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"
                             CornerRadius="{DynamicResource ButtonCornerRadius}" Padding="{DynamicResource NavButtonPadding}">
+                        <!-- Digital Groceries 22 Dec 2026: "check all application buttons texts if they are centered vertically and horizontaly": the side tabs too. -->
                         <TextBlock x:Name="Word"
                                    Text="{TemplateBinding Content, Converter={x:Static conv:TitleCaseConverter.Instance}}"
                                    FontSize="{DynamicResource NavButtonFontSize}" FontWeight="SemiBold"
                                    Foreground="{TemplateBinding Foreground}"
-                                   HorizontalAlignment="Left" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     </Border>
                 </ControlTemplate>
             </Setter>
