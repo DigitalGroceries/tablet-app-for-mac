@@ -107,10 +107,11 @@ public class PenBasicsLayoutTests
         Assert.True(sliderY > captionY + caption.Bounds.Height - 1, "the slider is under its caption");
         Assert.True(noteY >= sliderY + slider.Bounds.Height - 1, "the explanation is under the slider");
         Assert.True(slider.Bounds.Width >= note.Bounds.Width - 0.5, $"slider {slider.Bounds.Width} vs note {note.Bounds.Width}");
-        Assert.Equal("0.0", Number(view).Text);
+        // V36 item 40: the app writes numbers in the Mac's own format (a comma on many Macs), so the test does too.
+        Assert.Equal(0.0.ToString("0.0"), Number(view).Text);
         ((OpenTabletArtist.ViewModels.TabletDetailViewModel)view.DataContext!).PositionSmoothing = 0.25;
         Dispatcher.UIThread.RunJobs();
-        Assert.Equal("10.0", Number(view).Text);
+        Assert.Equal(10.0.ToString("0.0"), Number(view).Text);
         Assert.Equal(10, slider.Value, 3);
         window.Close();
     }

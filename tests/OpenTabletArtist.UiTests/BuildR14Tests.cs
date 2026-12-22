@@ -67,7 +67,7 @@ public class BuildR14Tests
         Assert.Equal("0%", VisiblePercent(view).Text);
         feed.Raw(new JObject { ["Tool"] = 0 }); feed.Pen(620); Dispatcher.UIThread.RunJobs();
         Assert.Equal(tab == "PenTab" ? "62%" : "0%", VisiblePercent(view).Text);   // R15: tip reports move only the tip bar
-        Assert.Equal(tab == "PenTab" ? "raw 0.6200" : "—", ToolTip.GetTip(VisiblePercent(view)));
+        Assert.Equal(tab == "PenTab" ? "raw " + 0.62.ToString("0.0000") : "—", ToolTip.GetTip(VisiblePercent(view)));
         feed.Raw(new JObject { ["Tool"] = 1 }); feed.Pen(250); Dispatcher.UIThread.RunJobs();
         Assert.Equal(tab == "EraserTab" ? "25%" : "0%", VisiblePercent(view).Text);
         Assert.Equal("Eraser", vm.LiveEndText);

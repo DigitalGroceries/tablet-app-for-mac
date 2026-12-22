@@ -111,7 +111,8 @@ public class BuildR13Tests
         Dispatcher.UIThread.RunJobs();
         Assert.Equal(tab == "EraserTab" ? 0.5 : 0, VisibleBar(view).Value, 3);   // R15: each bar its own end
         Assert.Equal("Eraser", vm.LiveEndText);
-        Assert.Equal("0.5000", vm.LiveInputText);
+        // V36 item 40: the app writes numbers in the Mac's own format (a comma on many Macs), so the test does too.
+        Assert.Equal(0.5.ToString("0.0000"), vm.LiveInputText);
         Assert.NotNull(vm.LiveProcessed);
         Assert.Equal(1, padSamples);
         Assert.Equal(0.5, padRaw, 3);
