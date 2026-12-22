@@ -1006,8 +1006,6 @@
   "tilt.barrel": "Rotazione del corpo",
   "tilt.barrel_hint": "Solo Art Pen. Ruotando la penna ruota il pennello nelle app per Mac.",
   "tilt.sensitivity": "Sensibilità inclinazione",
-  "tilt.less": "Meno",
-  "tilt.more": "Più",
   "tilt.offset": "Scostamento inclinazione",
   "tilt.use_hold": "Usa come tengo la penna",
   "tilt.use_hold_tip": "Tieni la penna sopra la tavoletta come fai di solito, poi premi: quella posizione conterà come verticale.",

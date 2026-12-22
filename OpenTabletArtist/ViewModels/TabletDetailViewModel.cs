@@ -1578,8 +1578,6 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     public string TiltTabBarrelLabel => Localizer.Te("tilt.barrel", "Barrel rotation");
     public string TiltTabBarrelHint => Localizer.Te("tilt.barrel_hint", "Art Pen only. Turning the pen turns the brush in Mac apps.");
     public string TiltTabSensitivityLabel => Localizer.Te("tilt.sensitivity", "Tilt sensitivity");
-    public string TiltTabLessText => Localizer.Te("tilt.less", "Less");
-    public string TiltTabMoreText => Localizer.Te("tilt.more", "More");
     public string TiltTabOffsetLabel => Localizer.Te("tilt.offset", "Tilt offset");
     public string TiltTabUseHoldText => Localizer.Te("tilt.use_hold", "Use how I hold the pen");
     public string TiltTabUseHoldTip => Localizer.Te("tilt.use_hold_tip", "Hold the pen over the tablet the way you usually do, then press: that hold then counts as upright.");

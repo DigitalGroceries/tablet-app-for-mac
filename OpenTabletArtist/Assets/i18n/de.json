@@ -1006,8 +1006,6 @@
   "tilt.barrel": "Schaftdrehung",
   "tilt.barrel_hint": "Nur Art Pen. Drehst du den Stift, dreht sich der Pinsel in Mac-Apps.",
   "tilt.sensitivity": "Neigungsempfindlichkeit",
-  "tilt.less": "Weniger",
-  "tilt.more": "Mehr",
   "tilt.offset": "Neigungsversatz",
   "tilt.use_hold": "Meine Stifthaltung übernehmen",
   "tilt.use_hold_tip": "Halte den Stift wie gewohnt über das Tablett und drücke dann: Diese Haltung gilt dann als aufrecht.",

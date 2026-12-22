@@ -2407,10 +2407,6 @@
                         <TextBox x:Name="TiltSensitivityBox" Grid.Column="2" Classes="lcd" IsReadOnly="True" Focusable="False" MinWidth="0" Width="62"
                                  HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding TiltSensitivityText}" />
                     </Grid>
-                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,-2,70,0">
-                        <TextBlock Text="{Binding TiltTabLessText}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
-                        <TextBlock Grid.Column="2" Text="{Binding TiltTabMoreText}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
-                    </Grid>
                     <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,3,0,0">
                         <TextBlock Text="{Binding TiltTabOffsetLabel}" FontWeight="SemiBold" VerticalAlignment="Center" />
                         <Button x:Name="TiltUseHoldButton" Grid.Column="2" Content="{Binding TiltTabUseHoldText}" Command="{Binding UseMyHoldCommand}"

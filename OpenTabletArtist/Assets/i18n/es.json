@@ -1006,8 +1006,6 @@
   "tilt.barrel": "Giro del cuerpo",
   "tilt.barrel_hint": "Solo Art Pen. Al girar el lápiz, el pincel gira en las apps de Mac.",
   "tilt.sensitivity": "Sensibilidad de inclinación",
-  "tilt.less": "Menos",
-  "tilt.more": "Más",
   "tilt.offset": "Desfase de inclinación",
   "tilt.use_hold": "Usar cómo sujeto el lápiz",
   "tilt.use_hold_tip": "Sujeta el lápiz sobre la tableta como siempre y pulsa: esa postura contará como vertical.",

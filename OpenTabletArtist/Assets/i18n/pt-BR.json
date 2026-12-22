@@ -1006,8 +1006,6 @@
   "tilt.barrel": "Rotação do corpo",
   "tilt.barrel_hint": "Somente Art Pen. Girar a caneta gira o pincel nos apps do Mac.",
   "tilt.sensitivity": "Sensibilidade da inclinação",
-  "tilt.less": "Menos",
-  "tilt.more": "Mais",
   "tilt.offset": "Deslocamento da inclinação",
   "tilt.use_hold": "Usar como seguro a caneta",
   "tilt.use_hold_tip": "Segure a caneta sobre a mesa como de costume e pressione: essa posição passa a contar como vertical.",

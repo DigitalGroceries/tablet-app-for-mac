@@ -1006,8 +1006,6 @@
   "tilt.barrel": "笔杆旋转",
   "tilt.barrel_hint": "仅限 Art Pen。转动笔时，Mac 应用中的画笔也会转动。",
   "tilt.sensitivity": "倾斜灵敏度",
-  "tilt.less": "低",
-  "tilt.more": "高",
   "tilt.offset": "倾斜偏移",
   "tilt.use_hold": "使用我的握笔姿势",
   "tilt.use_hold_tip": "像平时一样将笔悬在数位板上方，然后按下：该握姿将被视为垂直。",

@@ -1006,8 +1006,6 @@
   "tilt.barrel": "Pennskaftets rotation",
   "tilt.barrel_hint": "Endast Art Pen. När du vrider pennan vrids penseln i Mac-appar.",
   "tilt.sensitivity": "Lutningskänslighet",
-  "tilt.less": "Mindre",
-  "tilt.more": "Mer",
   "tilt.offset": "Lutningsförskjutning",
   "tilt.use_hold": "Använd hur jag håller pennan",
   "tilt.use_hold_tip": "Håll pennan över ritplattan som du brukar och tryck: då räknas det greppet som upprätt.",

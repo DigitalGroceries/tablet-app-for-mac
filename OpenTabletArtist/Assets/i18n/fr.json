@@ -1006,8 +1006,6 @@
   "tilt.barrel": "Rotation du corps",
   "tilt.barrel_hint": "Art Pen uniquement. Tourner le stylet fait tourner le pinceau dans les apps Mac.",
   "tilt.sensitivity": "Sensibilité de l'inclinaison",
-  "tilt.less": "Moins",
-  "tilt.more": "Plus",
   "tilt.offset": "Décalage d'inclinaison",
   "tilt.use_hold": "Utiliser ma tenue du stylet",
   "tilt.use_hold_tip": "Tenez le stylet au-dessus de la tablette comme d'habitude, puis appuyez : cette tenue compte alors comme verticale.",
