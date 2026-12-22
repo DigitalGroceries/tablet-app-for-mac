@@ -345,18 +345,31 @@ public static class LightnessService
 
     /// <summary>The button's outline. Dark steps (Digital Groceries 24 Nov on Version 3: "In the dark GUI perhaps add a highlight line on the top
     /// line of the buttons"): the top edge is a light line that fades into the dark outline down the sides, so the button's top
-    /// stands out from a dark window. An inset BoxShadow was tried first and is not drawn by the renderer (pixels unchanged).</summary>
+    /// stands out from a dark window. An inset BoxShadow was tried first and is not drawn by the renderer (pixels unchanged).
+    /// Item 35 (Digital Groceries 22 Dec 2026: "The new buttons look better", "The right picture looks so much better"): lit from the
+    /// top left on every look, the light ones too (they had one flat outline): top and left light, bottom and right the outline.
+    /// The brush is a template that <see cref="TopLeftEdge"/> sizes to each button.</summary>
     static IBrush Edge(int step, (Color Top, Color Bottom, Color Outline, Thickness Edge, string Shadow, string PressedShadow) r)
     {
-        if (!For(step).Dark) return new SolidColorBrush(T(r.Outline));
-        var hi = T(Shift(r.Top, 0x4C));
-        r.Outline = T(r.Outline);
-        return new LinearGradientBrush
-        {
-            StartPoint = new RelativePoint(0.5, 0, RelativeUnit.Relative),
-            EndPoint = new RelativePoint(0.5, 1, RelativeUnit.Relative),
-            GradientStops = { new GradientStop(hi, 0), new GradientStop(hi, 0.03), new GradientStop(r.Outline, 0.22), new GradientStop(r.Outline, 1) },
-        };
+        var hi = For(step).Dark ? T(Shift(r.Top, 0x4C)) : T(Lift(r.Top, 0x30));
+        return TopLeftEdge.Template(hi, T(r.Outline));
+    }
+
+    /// <summary>Item 35 (Grok Bot's review 22 Dec 2026; Digital Groceries on the picture: "The right picture looks so much better"): the tab
+    /// you are on has a fill unlike every other tab (light on the dark looks, dark on the light ones), so the shared edge would read wrong
+    /// on it: it gets its own two colours made from its fill, still lit from the top left.</summary>
+    static IBrush TabOnEdge(int step)
+    {
+        var on = T(TabOnFill(step));
+        bool dark = For(step).Dark;
+        return TopLeftEdge.Template(Lift(on, dark ? 0x26 : 0x40), Lift(on, dark ? -0x60 : -0x20));
+    }
+
+    /// <summary>Lighter by <paramref name="by"/>, up to white (Shift stops at the palette's lightest grey).</summary>
+    static Color Lift(Color c, int by)
+    {
+        byte f(byte v) => (byte)Math.Clamp(v + by, 0, 0xFF);   // a negative step darkens
+        return Color.FromArgb(c.A, f(c.R), f(c.G), f(c.B));
     }
 
     /// <summary>Home's Donation button (Digital Groceries, 30 Nov 2026: its word in the green of CONNECTED). That green is
@@ -407,6 +420,7 @@ public static class LightnessService
             ("ButtonRaisedBorderBrush", Edge(step, r)),
             ("ButtonRaisedBorderThickness", r.Edge),
             ("TabOnFillBrush", new SolidColorBrush(T(TabOnFill(step)))), ("TabOnTextBrush", new SolidColorBrush(TabOnText(step))),
+            ("TabOnBorderBrush", TabOnEdge(step)),
             ("TabOffTextBrush", new SolidColorBrush(For(step).Text)),
             ("DangerFillBrush", Shade(Danger(step).Top, Danger(step).Bottom)),
             ("DangerFillHoverBrush", Shade(Danger(step).HoverTop, Danger(step).HoverBottom)),

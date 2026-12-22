@@ -1475,6 +1475,11 @@
     <Style Selector="RadioButton:not(:disabled):checked /template/ Border#Bd.raisedTab">
         <Setter Property="Background" Value="{DynamicResource TabOnFillBrush}" />
     </Style>
+    <!-- V36 item 35 (Digital Groceries 22 Dec 2026: "The right picture looks so much better"): the tab you are on gets its own edge,
+         made from its own fill and lit from the top left (LightnessService.TabOnEdge); a keyboard focus ring still wins. -->
+    <Style Selector="RadioButton:not(:disabled):checked:not(:focus-visible) /template/ Border#Bd.raisedTab">
+        <Setter Property="BorderBrush" Value="{DynamicResource TabOnBorderBrush}" />
+    </Style>
     <Style Selector="RadioButton:not(:disabled):pressed /template/ Border#Bd.raisedTab">
         <Setter Property="Background" Value="{DynamicResource ButtonRaisedPressedBrush}" />
         <Setter Property="BoxShadow" Value="{DynamicResource ButtonPressedShadow}" />

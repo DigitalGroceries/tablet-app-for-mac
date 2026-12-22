@@ -30,7 +30,7 @@ public class ButtonLookAuditTests
         "ModifierToggle", "KeyCapButton", "WordmarkNav", "SearchResultButton", "DeleteButton", "CallToActionButton" };
 
     internal sealed record Look(string Page, string Kind, string Theme, string Classes, string Label, bool? Checked,
-        string Fill, bool Shadow, string Edge, bool Raised, bool Enabled);
+        string Fill, bool Shadow, string Edge, bool Raised, bool Enabled, string EdgeLight = "-");
 
     static string Dir => Environment.GetEnvironmentVariable("OTA_SHOTS_DIR") ?? "/tmp/ota-v30-shots";
 
@@ -53,16 +53,34 @@ public class ButtonLookAuditTests
     };
 
     /// <summary>The part of the control's template that draws its fill: the first Border or ContentPresenter with a background.</summary>
-    static (string Fill, bool Shadow, string Edge) Skin(Control c)
+    static (string Fill, bool Shadow, string Edge, string EdgeLight) Skin(Control c)
     {
         foreach (var v in c.GetVisualDescendants())
         {
             if (v is Border bd && bd.Background != null)
-                return (Describe(bd.Background), bd.BoxShadow.Count > 0, $"{Describe(bd.BorderBrush)}/{bd.BorderThickness.Top:0.#}");
+                return (Describe(bd.Background), bd.BoxShadow.Count > 0, $"{Describe(bd.BorderBrush)}/{bd.BorderThickness.Top:0.#}", EdgeLight(bd.BorderBrush, bd.Bounds.Size));
             if (v is ContentPresenter cp && cp.Background != null)
-                return (Describe(cp.Background), cp.BoxShadow.Count > 0, $"{Describe(cp.BorderBrush)}/{cp.BorderThickness.Top:0.#}");
+                return (Describe(cp.Background), cp.BoxShadow.Count > 0, $"{Describe(cp.BorderBrush)}/{cp.BorderThickness.Top:0.#}", EdgeLight(cp.BorderBrush, cp.Bounds.Size));
         }
-        return ("none", false, "none");
+        return ("none", false, "none", "-");
+    }
+
+    /// <summary>V36 item 35 (Digital Groceries 22 Dec 2026: "The new buttons look better"): how the edge is lit. "top-left" = a brush
+    /// made by TopLeftEdge for this control's own size, its lit colour lighter than its shaded one; "unsized" = the theme's
+    /// template was never sized (the light would run into the bottom edge of a wide button); anything else names the brush.</summary>
+    internal static string EdgeLight(IBrush? b, Size size)
+    {
+        var m = TopLeftEdge.ColoursOf(b);
+        if (m == null) return "other";
+        if (TopLeftEdge.IsTemplate(b) && b is LinearGradientBrush g && g.StartPoint.Unit == RelativeUnit.Relative) return "unsized";
+        if (b is LinearGradientBrush lg && size.Width >= 1)
+        {
+            // the change must cross the top-right to bottom-left line, through the middle of THIS control
+            var mid = new Point((lg.StartPoint.Point.X + lg.EndPoint.Point.X) / 2, (lg.StartPoint.Point.Y + lg.EndPoint.Point.Y) / 2);
+            if (Math.Abs(mid.X - size.Width / 2) > 1 || Math.Abs(mid.Y - size.Height / 2) > 1) return "wrong size";
+        }
+        double L(Color c) => 0.2126 * c.R + 0.7152 * c.G + 0.0722 * c.B;
+        return L(m.Light) > L(m.Dark) ? "top-left" : "pushed-in";
     }
 
     static bool Skip(Control c) =>
@@ -83,9 +101,9 @@ public class ButtonLookAuditTests
         var raised = Application.Current!.TryFindResource("ButtonRaisedFillBrush", out var r) ? Describe(r as IBrush) : "?";
         foreach (var c in Visible<Control>(root).Where(c => c is Button or ToggleButton).Where(c => !Skip(c)))
         {
-            var (fill, shadow, edge) = Skin(c);
+            var (fill, shadow, edge, light) = Skin(c);
             yield return new Look(page, c.GetType().Name, ThemeName(c), string.Join(" ", c.Classes.Where(x => !x.StartsWith(':'))),
-                Label(c), (c as ToggleButton)?.IsChecked, fill, shadow, edge, fill == raised && shadow, c.IsEffectivelyEnabled);
+                Label(c), (c as ToggleButton)?.IsChecked, fill, shadow, edge, fill == raised && shadow, c.IsEffectivelyEnabled, light);
         }
     }
 
@@ -304,6 +322,30 @@ public class ButtonLookAuditTests
         finally { V31ThemeShots.Choose(ThemeService.Wacom).PetalsEnabled = true; LightnessService.Set(0); }
         Directory.CreateDirectory(Dir);
         File.WriteAllLines(Path.Combine(Dir, "flat-fills.md"), lines);
+    }
+
+    /// <summary>V36 item 35 (Digital Groceries 22 Dec 2026, before-and-after: "The new buttons look better"; light look and the tab you
+    /// are on: "The right picture looks so much better"): every enabled raised button and tab, in every look, has its edge lit from
+    /// the top left and sized to itself. Counted, so a walk that saw nothing can't pass.</summary>
+    [AvaloniaFact]
+    public async Task Every_raised_edge_is_lit_from_the_top_left()
+    {
+        var faults = new List<string>();
+        var counts = new List<string>();
+        try
+        {
+            foreach (var (theme, step, look) in AuditLooks())
+            {
+                var seen = await Walk(theme, step, look);
+                var raised = seen.Looks.Where(l => l.Enabled && l.Shadow && !FlatOnPurpose(l) && l.Theme is not ("KeyCapButton" or "ModifierToggle")).ToList();
+                counts.Add($"{look}: {raised.Count}");
+                Assert.True(raised.Count > 100, $"{look}: only {raised.Count} raised buttons and tabs were seen - were the pages drawn?");
+                faults.AddRange(raised.Where(l => l.EdgeLight != "top-left" && !l.Classes.Split(' ').Contains("dangerText"))
+                    .Select(l => $"{look} {l.Page}: {l.Kind} '{l.Label}' theme {l.Theme} [{l.Classes}] edge {l.Edge} -> {l.EdgeLight}"));
+            }
+        }
+        finally { V31ThemeShots.Choose(ThemeService.Wacom).PetalsEnabled = true; LightnessService.Set(0); }
+        Assert.True(faults.Count == 0, $"Edges not lit from the top left ({string.Join(", ", counts)}):\n" + string.Join("\n", faults.Distinct().Take(60)));
     }
 
     [AvaloniaFact]
