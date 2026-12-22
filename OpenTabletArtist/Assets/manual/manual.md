@@ -4,7 +4,7 @@ App version 35. British English. Screens are real screenshots from a Mac; a few 
 
 ## Before you start
 
-Made and tested on an Apple silicon Mac with macOS 27.0.1 and a Wacom Intuos4 Small (PTK-440). People using the app have told us it also works with the Intuos3 6x11 (PTZ-631W), Intuos4 Medium (PTK-640), Intuos5 touch Small, Medium and Large (PTH-450, PTH-650, PTH-850), Intuos Pro Small 2017 (PTH-460), Intuos Pro Medium 2013 (PTH-651), Intuos Pro Medium 2017 (PTH-660), Intuos Pro Large (PTH-860), Intuos S Bluetooth (CTL-4100WL) and Bamboo Fun Small Pen & Touch (CTH-461) (see Tested system and tablet). Other tablets are untested. Use at your own risk.
+Made and tested on an Apple silicon Mac with macOS 27.0.1 and a Wacom Intuos4 Small (PTK-440). People using the app have told us it also works with the Intuos3 6x11 (PTZ-631W), Intuos4 Medium (PTK-640), Intuos5 touch Small, Medium and Large (PTH-450, PTH-650, PTH-850), Intuos Pro Small 2017 (PTH-460), Intuos Pro Medium 2013 (PTH-651), Intuos Pro Medium 2017 (PTH-660), Intuos Pro Large (PTH-860), Intuos S Bluetooth (CTL-4100WL), Bamboo Fun Small Pen & Touch (CTH-461), Cintiq 22HD (DTK-2200) and Cintiq 27QHD (DTH-2700) (see Tested system and tablet). Other tablets are untested. Use at your own risk.
 
 ## Quick start
 
@@ -451,12 +451,14 @@ People using the app have told us it works with these tablets:
 | Intuos5 touch Small | PTH-450 | Version 25 |
 | Intuos5 touch Medium | PTH-650 | Version 29 |
 | Intuos5 touch Large | PTH-850 | Version 28 |
-| Intuos Pro Small (2017) | PTH-460 | Version 34, by cable |
+| Intuos Pro Small (2017) | PTH-460 | Version 34 by cable; Version 35 over Bluetooth |
 | Intuos Pro Medium (2013) | PTH-651 | Version 34 on macOS 27.3; Version 21 with the Wireless Kit |
 | Intuos Pro Medium (2017) | PTH-660 | Version 34, scrolling with a held pen button |
 | Intuos Pro Large | PTH-860 | Version 30, every button |
 | Intuos S Bluetooth | CTL-4100WL | Version 28, over USB and Bluetooth |
 | Bamboo Fun Small (Pen & Touch) | CTH-461 | Version 28, including finger touch |
+| Cintiq 22HD | DTK-2200 | Versions 31 and 32 |
+| Cintiq 27QHD | DTH-2700 | Version 30 |
 
 Is your tablet working, or not yet? Tell us on the Tablets page of the app's GitHub discussions: https://github.com/DigitalGroceries/tablet-app-for-mac/discussions/categories/tablets
 

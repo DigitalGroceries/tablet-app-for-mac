@@ -42,12 +42,14 @@ People using the app have told us it works with these tablets:
 | Intuos5 touch Small | PTH-450 | Version 25 |
 | Intuos5 touch Medium | PTH-650 | Version 29 |
 | Intuos5 touch Large | PTH-850 | Version 28 |
-| Intuos Pro Small (2017) | PTH-460 | Version 34, by cable |
+| Intuos Pro Small (2017) | PTH-460 | Version 34 by cable; Version 35 over Bluetooth |
 | Intuos Pro Medium (2013) | PTH-651 | Version 34 on macOS 27.3; Version 21 with the Wireless Kit |
 | Intuos Pro Medium (2017) | PTH-660 | Version 34, scrolling with a held pen button |
 | Intuos Pro Large | PTH-860 | Version 30, every button |
 | Intuos S Bluetooth | CTL-4100WL | Version 28, over USB and Bluetooth |
 | Bamboo Fun Small (Pen & Touch) | CTH-461 | Version 28, including finger touch |
+| Cintiq 22HD | DTK-2200 | Versions 31 and 32 |
+| Cintiq 27QHD | DTH-2700 | Version 30 |
 
 Is your tablet working, or not yet? Tell us on [the Tablets page](https://github.com/DigitalGroceries/tablet-app-for-mac/discussions/categories/tablets), so other artists know too. The full list of tablets the app knows is on [the website](https://digitalgroceries.github.io/tablet-app-for-mac/tablets/).
 
