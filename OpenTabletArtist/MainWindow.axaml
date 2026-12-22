@@ -62,7 +62,12 @@
              (#207). Hit-test invisible; sits above the backdrop, behind the chrome and content. -->
         <controls:SakuraPetals />
 
-    <Grid RowDefinitions="Auto,*,Auto">
+    <!-- V36 item 21 (Digital Groceries 21 Dec 2026 09:04: "Everything in the app should stay ankered on the left side of the app windows. The app
+         windows resize on the right with the extra space not movong content in the app pages. Expanding an app window can show more of the
+         app pages content but never rearrange the content." 09:08: "Everything should stay at the position where it is when the app window
+         is at its minimum size"): the whole window content keeps its smallest-window (1040) layout, anchored left; a wider window only
+         adds empty backdrop on the right. A taller window still shows more. Guarded by WindowAnchoredLeftTests. -->
+    <Grid x:Name="WindowContent" RowDefinitions="Auto,*,Auto" Width="1040" HorizontalAlignment="Left">
         <!-- TOP WORDMARK BAR (Zune Phase 1). Replaces the left sidebar: the whole top-level nav as one
              horizontal row of lowercase wordmarks (data-driven NavSections), the active one marked by
              accent color + weight. The row sits below the caption/drag band (top ~40px, kept by the
