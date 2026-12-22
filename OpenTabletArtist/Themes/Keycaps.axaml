@@ -37,18 +37,25 @@
             <Setter Property="Background" Value="#70E4E4E4" />
         </Style>
         <!-- Picked main key: light fill + accent outline. -->
+        <!-- V36 item 34 (Digital Groceries 22 Dec 2026: "The second picture with the darker W is better"): a picked key is shaded from
+             the top, its edge lit from the top left, and its letters dark so they can be read on the light fill. -->
         <Style Selector="^.selected /template/ Border#Bd">
-            <Setter Property="Background" Value="#78E4E4E4" />
-            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="Background" Value="{DynamicResource KeyCapPickedFillBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KeyCapPickedEdgeBrush}" />
         </Style>
         <Style Selector="^.selected">
-            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="Foreground" Value="#141414" />
             <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
         <!-- Active modifier: accent-tinted fill (a slightly different colour than a picked key). -->
+        <!-- V36 item 34: a held modifier (Ctrl, Alt, Shift, Cmd) looks pushed in: darker at the top, its edge dark top-left and light
+             bottom-right, and light letters on the dark fill. -->
         <Style Selector="^.modifier.selected /template/ Border#Bd">
-            <Setter Property="Background" Value="{DynamicResource AccentMutedBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="Background" Value="{DynamicResource KeyCapHeldFillBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource KeyCapHeldEdgeBrush}" />
+        </Style>
+        <Style Selector="^.modifier.selected">
+            <Setter Property="Foreground" Value="#E4E4E4" />
         </Style>
     </ControlTheme>
 

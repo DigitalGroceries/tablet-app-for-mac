@@ -22,6 +22,13 @@ public partial class App : Application
         AvaloniaXamlLoader.Load(this);
         Services.ButtonHeights.Install();   // Digital Groceries 19 Dec 2026: two button heights only
         Services.TopLeftEdge.Hook();        // item 35, 22 Dec 2026: every raised edge lit from the top left
+        // V36 item 34: key caps (picked = raised and lit; held modifier = pushed in) and their edges.
+        Resources["KeyCapPickedFillBrush"] = new Avalonia.Media.LinearGradientBrush { StartPoint = new Avalonia.RelativePoint(0.5, 0, Avalonia.RelativeUnit.Relative), EndPoint = new Avalonia.RelativePoint(0.5, 1, Avalonia.RelativeUnit.Relative),
+            GradientStops = { new Avalonia.Media.GradientStop(Avalonia.Media.Color.Parse("#D8D8D8"), 0), new Avalonia.Media.GradientStop(Avalonia.Media.Color.Parse("#A8A8A8"), 1) } };
+        Resources["KeyCapPickedEdgeBrush"] = Services.TopLeftEdge.Template(Avalonia.Media.Color.Parse("#F4F4F4"), Avalonia.Media.Color.Parse("#5A5A5A"));
+        Resources["KeyCapHeldFillBrush"] = new Avalonia.Media.LinearGradientBrush { StartPoint = new Avalonia.RelativePoint(0.5, 0, Avalonia.RelativeUnit.Relative), EndPoint = new Avalonia.RelativePoint(0.5, 1, Avalonia.RelativeUnit.Relative),
+            GradientStops = { new Avalonia.Media.GradientStop(Avalonia.Media.Color.Parse("#1C1C1C"), 0), new Avalonia.Media.GradientStop(Avalonia.Media.Color.Parse("#383838"), 1) } };
+        Resources["KeyCapHeldEdgeBrush"] = Services.TopLeftEdge.Template(Avalonia.Media.Color.Parse("#0A0A0A"), Avalonia.Media.Color.Parse("#7A7A7A"));
         Resources["LitGreenEdgeBrush"] = Services.TopLeftEdge.Template(Avalonia.Media.Color.Parse("#8CE89C"), Avalonia.Media.Color.Parse("#0C4016"));
         // macOS app menu, set before Avalonia builds its default one: our own About Tablet App for Mac
         // (shows Home, no popup) replaces "About Avalonia"; Export / Import settings follow.

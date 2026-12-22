@@ -73,6 +73,10 @@
     <LinearGradientBrush x:Key="LitGreenFillBrush" StartPoint="50%,0%" EndPoint="50%,100%">
         <GradientStop Offset="0" Color="#3CC858" /><GradientStop Offset="0.5" Color="#22A83E" /><GradientStop Offset="1" Color="#14782A" />
     </LinearGradientBrush>
+    <!-- V36 item 34: the chosen pen button's badge, the LCD green shaded from the top. -->
+    <LinearGradientBrush x:Key="PenBadgeChosenFillBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+        <GradientStop Offset="0" Color="#7AF0A4" /><GradientStop Offset="0.5" Color="#50E88A" /><GradientStop Offset="1" Color="#2CB862" />
+    </LinearGradientBrush>
     <LinearGradientBrush x:Key="LitGreenFillHoverBrush" StartPoint="50%,0%" EndPoint="50%,100%">
         <GradientStop Offset="0" Color="#4AD666" /><GradientStop Offset="0.5" Color="#2CB648" /><GradientStop Offset="1" Color="#188632" />
     </LinearGradientBrush>

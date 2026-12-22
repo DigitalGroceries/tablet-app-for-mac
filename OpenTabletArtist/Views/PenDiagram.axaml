@@ -24,9 +24,10 @@
         <Style Selector="Border.penBadge.selectable">
             <Setter Property="Cursor" Value="Hand" />
         </Style>
+        <!-- V36 item 34: shaded like the lit screen buttons (item 33), edge lit from the top left; never one flat green. -->
         <Style Selector="Border.penBadge.chosen">
-            <Setter Property="Background" Value="{DynamicResource LcdGreenTextBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource LcdGreenTextBrush}" />
+            <Setter Property="Background" Value="{DynamicResource PenBadgeChosenFillBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LitGreenEdgeBrush}" />
         </Style>
         <Style Selector="Border.penBadge.chosen > TextBlock">
             <Setter Property="Foreground" Value="#000000" />

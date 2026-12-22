@@ -369,6 +369,14 @@ public static class LightnessService
     /// <summary>Item 35 (Grok Bot's review 22 Dec 2026; Digital Groceries on the picture: "The right picture looks so much better"): the tab
     /// you are on has a fill unlike every other tab (light on the dark looks, dark on the light ones), so the shared edge would read wrong
     /// on it: it gets its own two colours made from its fill, still lit from the top left.</summary>
+    /// <summary>V36 item 34 (Digital Groceries 21 Dec 2026: "if anything in the GUI can get highlight/shade then most likely it should"):
+    /// the tab you are on is shaded top to bottom like every raised part, not one flat colour.</summary>
+    static IBrush TabOnShade(int step)
+    {
+        var on = T(TabOnFill(step));
+        return Shade(Lift(on, 0x14), Lift(on, -0x1C));
+    }
+
     static IBrush TabOnEdge(int step)
     {
         var on = T(TabOnFill(step));
@@ -431,7 +439,7 @@ public static class LightnessService
             ("ButtonRaisedBorderBrush", Edge(step, r)),
             ("ButtonRaisedBorderThickness", r.Edge),
             ("ButtonPadding", CentredPadding(r.Edge)),
-            ("TabOnFillBrush", new SolidColorBrush(T(TabOnFill(step)))), ("TabOnTextBrush", new SolidColorBrush(TabOnText(step))),
+            ("TabOnFillBrush", TabOnShade(step)), ("TabOnTextBrush", new SolidColorBrush(TabOnText(step))),
             ("TabOnBorderBrush", TabOnEdge(step)),
             ("TabOffTextBrush", new SolidColorBrush(For(step).Text)),
             ("DangerFillBrush", Shade(Danger(step).Top, Danger(step).Bottom)),
