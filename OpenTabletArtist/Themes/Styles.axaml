@@ -779,6 +779,12 @@
              251 plain buttons never had the shadow the raised look gives them. This puts a Border round the presenter, only
              to carry the shadow; everything else (fill, edge, words, hover, pressed) stays on the presenter as before. -->
         <ControlTheme x:Key="{x:Type Button}" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <!-- Digital Groceries 22 Dec 2026 ("Fix these buttons text alignment", Home's Donation / Earlier versions / Check for updates):
+                 the words were drawn at the top of a text box stretched to the button's full height, so they sat high on every button
+                 taller than its words (all of them since the 36 px standard height, ButtonHeights), and at the left of a button wider than its
+                 words (Customise…, MinWidth 110). They sit in the middle both ways now. -->
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
             <Setter Property="Template">
                 <ControlTemplate>
                     <Border x:Name="PlainRaisedBd" CornerRadius="{TemplateBinding CornerRadius}">

@@ -355,6 +355,17 @@ public static class LightnessService
         return TopLeftEdge.Template(hi, T(r.Outline));
     }
 
+    /// <summary>Digital Groceries 22 Dec 2026 (screenshot of Home's Donation / Earlier versions / Check for updates: "Fix these buttons text
+    /// alignment"): the words sat about 4 px above the middle of the button, because the raised edge is thicker at the bottom (the lip,
+    /// 3 px) than at the top (1 px) and the theme's padding (8,5,8,6) did not make up for it. The same total space, split so the edge
+    /// and padding above the words equal those below them.</summary>
+    internal static Thickness CentredPadding(Thickness edge)
+    {
+        const double side = 8, top = 5, bottom = 6;
+        double half = (top + bottom + edge.Top + edge.Bottom) / 2;
+        return new Thickness(side, half - edge.Top, side, half - edge.Bottom);
+    }
+
     /// <summary>Item 35 (Grok Bot's review 22 Dec 2026; Digital Groceries on the picture: "The right picture looks so much better"): the tab
     /// you are on has a fill unlike every other tab (light on the dark looks, dark on the light ones), so the shared edge would read wrong
     /// on it: it gets its own two colours made from its fill, still lit from the top left.</summary>
@@ -419,6 +430,7 @@ public static class LightnessService
             ("ButtonRaisedPressedBrush", new SolidColorBrush(T(r.Bottom))),
             ("ButtonRaisedBorderBrush", Edge(step, r)),
             ("ButtonRaisedBorderThickness", r.Edge),
+            ("ButtonPadding", CentredPadding(r.Edge)),
             ("TabOnFillBrush", new SolidColorBrush(T(TabOnFill(step)))), ("TabOnTextBrush", new SolidColorBrush(TabOnText(step))),
             ("TabOnBorderBrush", TabOnEdge(step)),
             ("TabOffTextBrush", new SolidColorBrush(For(step).Text)),

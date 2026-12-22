@@ -30,7 +30,7 @@ public class ButtonLookAuditTests
         "ModifierToggle", "KeyCapButton", "WordmarkNav", "SearchResultButton", "DeleteButton", "CallToActionButton" };
 
     internal sealed record Look(string Page, string Kind, string Theme, string Classes, string Label, bool? Checked,
-        string Fill, bool Shadow, string Edge, bool Raised, bool Enabled, string EdgeLight = "-");
+        string Fill, bool Shadow, string Edge, bool Raised, bool Enabled, string EdgeLight = "-", string TextOff = "-");
 
     static string Dir => Environment.GetEnvironmentVariable("OTA_SHOTS_DIR") ?? "/tmp/ota-v30-shots";
 
@@ -63,6 +63,49 @@ public class ButtonLookAuditTests
                 return (Describe(cp.Background), cp.BoxShadow.Count > 0, $"{Describe(cp.BorderBrush)}/{cp.BorderThickness.Top:0.#}", EdgeLight(cp.BorderBrush, cp.Bounds.Size));
         }
         return ("none", false, "none", "-");
+    }
+
+    /// <summary>Digital Groceries 22 Dec 2026 (Home's Donation / Earlier versions / Check for updates: "check all application buttons texts if
+    /// they are centered vertically and horizontaly in their buttons outlines"): how far the middle of the words is from the middle of the
+    /// button's outline (the part that draws its fill and edge), as "dx,dy" in points. "-" = no single line of words to measure.</summary>
+    internal static string TextOffset(Control c)
+    {
+        var tbs = c.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible && !string.IsNullOrWhiteSpace(t.Text)).ToList();
+        if (tbs.Count != 1) return "-";
+        var tb = tbs[0];
+        var lay = tb.TextLayout;
+        if (lay == null || lay.TextLines.Count != 1) return "-";
+        Visual? outline = null;
+        foreach (var v in c.GetVisualDescendants())
+            if ((v is Border bd && bd.Background != null) || (v is ContentPresenter cp && cp.Background != null)) { outline = v; break; }
+        if (outline == null) return "-";
+        var o = outline.TranslatePoint(new Point(0, 0), c);
+        if (o == null) return "-";
+        double w = lay.WidthIncludingTrailingWhitespace, h = lay.Height;
+        double x = tb.TextAlignment switch
+        {
+            TextAlignment.Center => (tb.Bounds.Width - tb.Padding.Left - tb.Padding.Right - w) / 2,
+            TextAlignment.Right or TextAlignment.End => tb.Bounds.Width - tb.Padding.Left - tb.Padding.Right - w,
+            _ => 0,
+        } + tb.Padding.Left;
+        // the words' box in the button's own coordinates; through both corners, so a Viewbox that shrinks the words is counted
+        var a0 = tb.TranslatePoint(new Point(x, tb.Padding.Top), c);
+        var a1 = tb.TranslatePoint(new Point(x + w, tb.Padding.Top + h), c);
+        if (a0 == null || a1 == null) return "-";
+        var box = new Rect(a0.Value, a1.Value);
+        // a picture beside the words (a colour square, an icon) belongs to the content: the two are centred together
+        foreach (var v in c.GetVisualDescendants().OfType<Control>())
+        {
+            if (!v.IsEffectivelyVisible || v == tb || v.GetVisualAncestors().Contains(tb)) continue;
+            if (ReferenceEquals(v, outline) || v.GetVisualDescendants().Contains(tb)) continue;
+            bool picture = v is Avalonia.Controls.Shapes.Shape or Image or PathIcon || (v is Border pb && pb.Background != null && pb.Child == null);
+            if (!picture || v.Bounds.Width < 1) continue;
+            var p0 = v.TranslatePoint(new Point(0, 0), c); var p1 = v.TranslatePoint(new Point(v.Bounds.Width, v.Bounds.Height), c);
+            if (p0 != null && p1 != null) box = box.Union(new Rect(p0.Value, p1.Value));
+        }
+        double cx = box.Center.X, cy = box.Center.Y;
+        double ox = o.Value.X + outline.Bounds.Width / 2, oy = o.Value.Y + outline.Bounds.Height / 2;
+        return FormattableString.Invariant($"{cx - ox:0.0},{cy - oy:0.0}");
     }
 
     /// <summary>V36 item 35 (Digital Groceries 22 Dec 2026: "The new buttons look better"): how the edge is lit. "top-left" = a brush
@@ -103,7 +146,7 @@ public class ButtonLookAuditTests
         {
             var (fill, shadow, edge, light) = Skin(c);
             yield return new Look(page, c.GetType().Name, ThemeName(c), string.Join(" ", c.Classes.Where(x => !x.StartsWith(':'))),
-                Label(c), (c as ToggleButton)?.IsChecked, fill, shadow, edge, fill == raised && shadow, c.IsEffectivelyEnabled, light);
+                Label(c), (c as ToggleButton)?.IsChecked, fill, shadow, edge, fill == raised && shadow, c.IsEffectivelyEnabled, light, TextOffset(c));
         }
     }
 
@@ -347,6 +390,51 @@ public class ButtonLookAuditTests
         finally { V31ThemeShots.Choose(ThemeService.Wacom).PetalsEnabled = true; LightnessService.Set(0); }
         Assert.True(faults.Count == 0, $"Edges not lit from the top left ({string.Join(", ", counts)}):\n" + string.Join("\n", faults.Distinct().Take(60)));
     }
+
+    /// <summary>Development routine (Digital Groceries 22 Dec 2026: "check all application buttons texts if they are centered vertically and
+    /// horizontaly in their buttons outlines as they should be"): every enabled push button and tab with one line of words, on every page and
+    /// window, in every look, has its words in the middle of its outline (within 1.5 pt each way). Writes text-centring.md.</summary>
+    [AvaloniaFact]
+    public async Task Every_button_text_is_centred_in_its_outline()
+    {
+        var faults = new List<string>();
+        var report = new List<string> { "# Words off the middle of their button (dx,dy in points; + = right / down)", "" };
+        try
+        {
+            foreach (var (theme, step, look) in AuditLooks())
+            {
+                var seen = await Walk(theme, step, look);
+                var measured = seen.Looks.Where(l => l.Enabled && l.TextOff != "-" && !OffCentreOnPurpose(l)).ToList();
+                Assert.True(measured.Count > 100, $"{look}: only {measured.Count} buttons with words were measured - were the pages drawn?");
+                var off = measured.Where(l =>
+                {
+                    var p = l.TextOff.Split(',').Select(v => double.Parse(v, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                    return Math.Abs(p[0]) > 1.5 || Math.Abs(p[1]) > 1.5;
+                }).ToList();
+                report.Add($"## {look}: {off.Count} of {measured.Count} off the middle");
+                foreach (var l in off.DistinctBy(l => (l.Page, l.Label, l.TextOff)))
+                    report.Add($"- {l.Page}: {l.Kind} '{l.Label}' theme {l.Theme} [{l.Classes}] off {l.TextOff}");
+                report.Add("");
+                faults.AddRange(off.Select(l => $"{look} {l.Page}: {l.Kind} '{l.Label}' theme {l.Theme} [{l.Classes}] off {l.TextOff}"));
+            }
+        }
+        finally { V31ThemeShots.Choose(ThemeService.Wacom).PetalsEnabled = true; LightnessService.Set(0); }
+        Directory.CreateDirectory(Dir);
+        File.WriteAllLines(Path.Combine(Dir, "text-centring.md"), report);
+        Assert.True(faults.Count == 0, $"{faults.Distinct().Count()} buttons with words off the middle (see {Dir}/text-centring.md):\n" + string.Join("\n", faults.Distinct().Take(60)));
+    }
+
+    /// <summary>Words placed off the middle on purpose: text links, search results, picture tiles and option buttons with a dot.</summary>
+    static bool OffCentreOnPurpose(Look l) =>
+        l.Theme is "LinkButton" or "IconButton" or "SearchResultButton"
+        // the Wacom-style picture tiles: the name sits under the picture
+        || l.Theme == "WacomTile"
+        // option buttons with a round dot before their words (Change… dialog, Report window): not push buttons
+        || (l.Kind == "RadioButton" && l.Theme == "-" && !l.Classes.Split(' ').Contains("penEndChip"))
+        // WAITING for Digital Groceries (V36 item 39): the side sub-tabs have their words on the left on
+        // purpose today; whether to centre them is his call, shown on a picture first. Remove this line when he has answered.
+        || l.Theme == "SubtabRadioButton"
+        || l.Classes.Split(' ').Any(c => c is "flat" or "pathLink" or "ringCentre");
 
     [AvaloniaFact]
     public async Task Button_look_inventory()
