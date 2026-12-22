@@ -78,8 +78,26 @@ internal static class ReadabilityAudit
 
     /// <summary>Every visible text of the window that takes input (a greyed control's word is quiet on purpose), measured.
     /// A word under something else (a page behind an open sheet) is left out.</summary>
+    /// <summary>V36 item 44c: wait (up to 1 s) until no word's see-through level is still changing: a page fades in or out over about
+    /// 0.18 s after a tab switch. Steady see-through levels (a dimmed word on purpose) don't hold it up.</summary>
+    internal static void WaitForFades(Window w)
+    {
+        double[] Levels() => w.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsVisible)
+            .Select(t => { double a = t.Opacity; foreach (var v in t.GetVisualAncestors()) a *= v.Opacity; return Math.Round(a, 3); }).ToArray();
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        var before = Levels();
+        while (sw.ElapsedMilliseconds < 1000)
+        {
+            System.Threading.Thread.Sleep(60); Sweep.Pump(4);
+            var now = Levels();
+            if (now.SequenceEqual(before)) break;
+            before = now;
+        }
+    }
+
     public static List<Word> Measure(Window w, string page)
     {
+        WaitForFades(w);
         var shown = Capture(w);
         var texts = w.GetVisualDescendants().OfType<TextBlock>()
             .Where(t => t.IsEffectivelyVisible && t.Bounds.Width > 0 && t.Bounds.Height > 0).ToList();
@@ -133,12 +151,8 @@ internal static class ReadabilityAudit
                 // a text that is not drawn at all (a see-through copy that only holds the room for the longest wording):
                 // the ink found here is the visible word over it, which is measured as its own text
                 if (alpha < 0.05) continue;
-                // V36 item 43 (22 Dec 2026): a page still fading in or out (the subpage switched just before the picture) is drawn part
-                // see-through for a moment; its words were measured as unreadable (26-36 words, a different count each run). Only
-                // words on a page that is fully shown count: everything the word sits in at full opacity.
-                double pageAlpha = 1;
-                foreach (var a in t.GetVisualAncestors()) pageAlpha *= a.Opacity;
-                if (pageAlpha < 0.99) continue;
+                // V36 item 43/44c (22 Dec 2026): a page still fading in or out was measured part see-through. Skipping such words also
+                // dropped pages still fading IN (Grok Bot's review), so now Measure first waits for every fade to finish (WaitForFades).
             }
             Color Over((byte R, byte G, byte B) under)
             {

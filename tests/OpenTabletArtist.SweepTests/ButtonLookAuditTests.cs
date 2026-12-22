@@ -164,7 +164,7 @@ public class ButtonLookAuditTests
 
     /// <summary>What one walk through the app saw: every button and tab with its look, every word with its measured contrast
     /// (<see cref="ReadabilityAudit"/>), and the fill of the tab you are on in that look.</summary>
-    internal sealed record Seen(List<Look> Looks, List<ReadabilityAudit.Word> Words, string TabOn, List<string> SliderFaults, int Sliders);
+    internal sealed record Seen(List<Look> Looks, List<ReadabilityAudit.Word> Words, string TabOn, List<string> SliderFaults, int Sliders, List<string> Pages);
 
     /// <summary>The looks the audits walk through: the grey look dark and light, and (V31, task list L7.3 / L7.12, Digital Groceries 25 Nov 2026:
     /// in Burgundy, Custom and Rose "enabled tabs and buttons lose their raised button look") each skin at the step it starts on.
@@ -196,9 +196,10 @@ public class ButtonLookAuditTests
         var words = new List<ReadabilityAudit.Word>();
         // V31 (task list L7.23): the mockup's slider on every page, window and menu - a sunken recess with a groove, a handle
         // with a bright line, and notches
-        var sliderFaults = new List<string>(); int sliders = 0;
+        var sliderFaults = new List<string>(); int sliders = 0; var pages = new List<string>();
         void See(Window win, string slug)
         {
+            pages.Add($"{look} {slug}");
             all.AddRange(Looks(win, slug));
             all.AddRange(Badges(win, slug));
             words.AddRange(ReadabilityAudit.Measure(win, $"{look} {slug}"));
@@ -226,7 +227,7 @@ public class ButtonLookAuditTests
             Shot(w, look, slug);
         }
         vm.Settings.SelectedTab = SettingsTab.Theme; vm.NavigateCommand.Execute(vm.Settings); await Settle(80);
-        foreach (var sub in new[] { "ThemeSubtab", "BackdropSubtab", "ColorsSubtab" })
+        foreach (var sub in new[] { "ThemeSubtab", "BackdropSubtab", "ColoursSubtab" }   /* V36 44c: the tab is "ColoursSubtab"; Colours was never seen */)
             if (w.GetVisualDescendants().OfType<RadioButton>().FirstOrDefault(x => x.Name == sub) is { } rb)
             { rb.IsChecked = true; await Settle(60); See(w, $"settings-theme-{sub}"); }
         // The Tablet pages inside the app window, as Digital Groceries sees them (Digital Groceries 24 Nov ~15:50: "Dont create mockup pictures that are different
@@ -242,7 +243,11 @@ public class ButtonLookAuditTests
         await Settle(150);
         // This test window has no driver, so the app greys the page and the Save row (MainViewModel.PageInputEnabled,
         // CanEditSettings). Digital Groceries' app has one: for pictures that match it, they take input here as they do on his Mac.
-        foreach (var host in w.GetVisualDescendants().OfType<TransitioningContentControl>()) host.IsEnabled = true;
+        // V36 item 44c (22 Dec 2026): a plain IsEnabled = true did not last: the page holder's binding (PageInputEnabled) greyed the page again
+        // whenever the session changed, and the word check skips greyed words, so the tablet pages' own words were never measured (9 shared
+        // nav words each). Held at a higher priority than the binding for the whole walk.
+        foreach (var host in w.GetVisualDescendants().OfType<TransitioningContentControl>())
+            host.SetValue(Avalonia.Input.InputElement.IsEnabledProperty, true, Avalonia.Data.BindingPriority.Animation);
         foreach (var name in new[] { "SaveButton", "SaveAsDefaultButton", "RevertToDefaultButton", "FactoryButton", "RestoreFactoryButton" })
             foreach (var b in w.GetVisualDescendants().OfType<Button>().Where(x => x.Name == name)) b.IsEnabled = true;
         foreach (var p in w.GetVisualDescendants().OfType<StackPanel>().Where(x => x.Children.OfType<Button>().Any(b => b.Name == "SaveButton"))) p.IsEnabled = true;
@@ -258,11 +263,11 @@ public class ButtonLookAuditTests
                 tab.IsChecked = true; await Settle(80);
                 See(w, $"tablet-{Label(t)}-{Label(tab)}");
                 Shot(w, look, $"tablet-{Label(t)}-{Label(tab)}");
-                if (Label(tab) == "Pen")
+                if (string.Equals(Label(tab), "Pen", StringComparison.OrdinalIgnoreCase))   // V36 44c: the tab reads "pen"; the eraser page was never seen
                 {
                     PenPageTabs.Select(view, "EraserTab"); await Settle(60);
                     See(w, $"tablet-{Label(t)}-{Label(tab)}-eraser");
-                    PenPageTabs.Select(view, "TipTab"); await Settle(40);
+                    PenPageTabs.Select(view, "PenTab"); await Settle(40);   // V36 44c: "TipTab" no longer exists (Tip Feel chip on the Pen tab)
                 }
             }
         }
@@ -321,7 +326,7 @@ public class ButtonLookAuditTests
         await Dialog(new SupportedTabletsDialog { Width = 900, Height = 700 }, "dialog-supported-tablets");
         await Dialog(new HotkeyCaptureDialog(new HotkeyCaptureViewModel()) { Width = 900, Height = 600 }, "dialog-hotkey");
         await Dialog(new ReportWindow(new ReportViewModel(() => (new List<string>(), Array.Empty<string>(), null), null, "shot")) { Width = 900, Height = 800 }, "dialog-report");
-        return new Seen(all, words, tabOn, sliderFaults, sliders);
+        return new Seen(all, words, tabOn, sliderFaults, sliders, pages);
     }
 
     static string Key(Look l) => $"{l.Fill} | shadow {(l.Shadow ? "yes" : "no")} | edge {l.Edge}";
@@ -475,6 +480,14 @@ public class ButtonLookAuditTests
                 Assert.True(seen.SliderFaults.Count == 0, "V31 (L7.23): a slider without the mockup's look:\n" + string.Join("\n", seen.SliderFaults.Distinct()));
                 // V31 (L7.12): and every word on every page and window can be read (a word on a button or tab 4.5:1, any other 3:1)
                 Assert.True(seen.Words.Count > 500, $"{look}: only {seen.Words.Count} words were measured - were the pages drawn?");
+                // V36 item 44c (Grok Bot's review): a total count passed while most tablet pages showed only the 9 shared nav words. 
+                // Every Tablet page shows at least 20 words (the fewest today: about 35; when the page was greyed and skipped, 9 nav words), and
+                // the pages that went missing unnoticed are there: the eraser settings and the Colours tab.
+                var thin = seen.Pages.Distinct().Where(pg => pg.Contains(" tablet-") && seen.Words.Count(x => x.Page == pg) < 20)
+                    .Select(pg => $"{pg} ({seen.Words.Count(x => x.Page == pg)})").ToList();
+                Assert.True(thin.Count == 0, $"{look}: tablet pages with too few words measured (greyed or not drawn?): " + string.Join(", ", thin));
+                foreach (var must in new[] { "tablet-Pen-pen-eraser", "settings-theme-ColoursSubtab" })
+                    Assert.True(seen.Words.Any(x => x.Page == $"{look} {must}"), $"{look}: no words measured on {must}");
                 low.AddRange(seen.Words.Where(x => !x.Ok).Select(x => x.ToString()));
                 wordLines.Add($"## {look} - {seen.Words.Count} words on {seen.Words.Select(x => x.Page).Distinct().Count()} pages and windows, {seen.Words.Count(x => !x.Ok)} under their line");
                 foreach (var g in seen.Words.GroupBy(x => x.Page))
