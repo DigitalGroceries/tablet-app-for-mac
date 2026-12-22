@@ -72,6 +72,9 @@ public sealed class DaemonPenInputSource
     /// <summary>TASKS #212 part 4: fingers down in a touch report (touch reports only).</summary>
     public event Action<int>? Touches;
 
+    /// <summary>V36 item 22: where the fingers are (fractions 0-1 of the touch sensor), for the Touch tab's live view.</summary>
+    public event Action<System.Collections.Generic.List<(double X, double Y)>>? TouchPoints;
+
     public async Task StartAsync()
     {
         _wantRunning = true;
@@ -152,5 +155,7 @@ public sealed class DaemonPenInputSource
             Dispatcher.UIThread.Post(() => WheelDeltas?.Invoke(wheelDeltas));
         if (Touches != null && DeviceReportSample.TryParseTouches(data, out var fingers))
             Dispatcher.UIThread.Post(() => Touches?.Invoke(fingers));
+        if (TouchPoints != null && DeviceReportSample.TryParseTouchPoints(data, out var points))
+            Dispatcher.UIThread.Post(() => TouchPoints?.Invoke(points));
     }
 }

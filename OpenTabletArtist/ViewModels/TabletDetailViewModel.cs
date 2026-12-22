@@ -936,6 +936,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
             _penInput.WheelPositions += OnWheelPositions;
             _penInput.WheelDeltas += OnWheelDeltas;
             _penInput.Touches += OnTouches;
+            _penInput.TouchPoints += OnTouchPoints;   // V36 item 22: the Touch tab's live finger dots
         }
 
         // Live-refresh the detection banner + tablet-dependent actions as tablets connect/disconnect
@@ -3475,6 +3476,48 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     /// bar, readouts and drawing pads, and share one pressure curve.</summary>
     [ObservableProperty] private string _liveEndText = "";
 
+    // ── Tilt & Rotation tab (V36 item 24, Digital Groceries 21 Dec 2026: "Can we do something similar but better"; built from the owner's own
+    // edited picture: live 3D pen, direction gauge, tilt arc, rotation ring, LCD readouts, raw pressure) ──
+    [ObservableProperty] private bool _liveHasTilt;
+    [ObservableProperty] private double _liveAzimuth;
+    [ObservableProperty] private double _liveAltitude = 90;
+    [ObservableProperty] private double? _liveRotation;
+    [ObservableProperty] private string _liveAzimuthText = "—";
+    [ObservableProperty] private string _liveAltitudeText = "—";
+    [ObservableProperty] private string _liveRotationText = "—";
+    [ObservableProperty] private string _liveRawPressureText = "0";
+    [ObservableProperty] private double _liveRawPressureFraction;
+
+    private void UpdateLiveTilt(PenSample s)
+    {
+        LiveHasTilt = s.HasTilt;
+        if (s.HasTilt)
+        {
+            LiveAzimuth = Domain.DiagnosticsMath.TiltAzimuthDegrees(s.TiltX, s.TiltY);
+            LiveAltitude = Domain.DiagnosticsMath.TiltAltitudeDegrees(s.TiltX, s.TiltY);
+            LiveAzimuthText = $"{Math.Round(LiveAzimuth) % 360:0}°";
+            LiveAltitudeText = $"{Math.Round(LiveAltitude):0}°";
+        }
+        else { LiveAzimuthText = "—"; LiveAltitudeText = "—"; }
+        // Rotation (Twist): only pens that have it (Art Pen) report a non-zero value.
+        if (s.Twist != 0) { LiveRotation = ((s.Twist % 360) + 360) % 360; LiveRotationText = $"{Math.Round(LiveRotation.Value):0}°"; }
+        else { LiveRotation = null; LiveRotationText = "—"; }
+        LiveRawPressureText = s.IsDown ? $"{Math.Round(s.RawPressure):0}" : "0";
+        LiveRawPressureFraction = s.IsDown ? Clamp01(s.Pressure) : 0;
+    }
+
+    public string TiltTabHeading => Localizer.Te("tilt.heading", "MOVE YOUR PEN OVER THE TABLET TO TEST TILT AND ROTATION");
+    public string TiltTabTiltLabel => Localizer.Te("tilt.tilt", "Tilt");
+    public string TiltTabTiltHint => Localizer.Te("tilt.tilt_hint", "Photoshop, Krita and Clip Studio shape the brush by how you hold the pen.");
+    public string TiltTabDirection => Localizer.Te("tilt.direction", "Direction");
+    public string TiltTabDirectionSub => Localizer.Te("tilt.direction_sub", "(azimuth)");
+    public string TiltTabAltitude => Localizer.Te("tilt.altitude", "Tilt");
+    public string TiltTabAltitudeSub => Localizer.Te("tilt.altitude_sub", "(altitude: 90° = upright)");
+    public string TiltTabRotation => Localizer.Te("tilt.rotation", "Rotation");
+    public string TiltTabRotationSub => Localizer.Te("tilt.rotation_sub", "(Art Pen)");
+    public string TiltTabPressure => Localizer.Te("tilt.pressure", "Pressure");
+    public string TiltTabRotationNote => Localizer.Te("tilt.rotation_note", "Rotation needs a pen that has it (Art Pen). Other pens show Rotation: —");
+
     private void OnPenSample(PenSample s)
     {
         LiveEndText = s.IsDown ? (s.IsEraser ? "Eraser" : "Pen tip") : "";
@@ -3488,6 +3531,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         UpdatePressedEnds(s);   // V29 #180: the round Tip / Eraser labels light while that end touches the tablet
         LivePenX = s.X;
         LivePenY = s.Y;
+        UpdateLiveTilt(s);   // V36 item 24
         if (s.IsDown)
         {
             double raw = Clamp01(s.Pressure);
@@ -4107,6 +4151,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     // Version 29 (#90, Daniel): how fast one finger moves the pointer, and the scroll glide.
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TouchSpeedText))]
+    [NotifyPropertyChangedFor(nameof(TouchSpeedMultiplierText))]
     private double _touchSpeed = Domain.TouchTrackpad.DefaultTouchSpeed;
     [ObservableProperty] private bool _scrollMomentum;
 
@@ -4158,10 +4203,17 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         TouchReverseScroll = o.ReverseScroll;
         TouchPalmRejectionMs = o.PalmRejectionMs;
         TouchArea = new Avalonia.Rect(o.AreaLeft, o.AreaTop, Math.Max(0, o.AreaRight - o.AreaLeft), Math.Max(0, o.AreaBottom - o.AreaTop));
+        TouchThreeFingerDrag = o.ThreeFingerDrag;
+        TouchPinchToZoom = o.PinchToZoom;
+        TouchRotate = o.Rotate;
+        TouchSwipeLeftKeys = o.SwipeLeftKeys;
+        TouchSwipeRightKeys = o.SwipeRightKeys;
+        TouchFourTapKeys = o.FourTapKeys;
     }
 
     private Domain.TouchTrackpad.TouchOptions CurrentTouchOptions() => new(TouchTapToClick, TouchTwoFingerRightClick, TouchTwoFingerScroll,
-        TouchReverseScroll, (int)Math.Round(TouchPalmRejectionMs), (float)TouchArea.X, (float)TouchArea.Y, (float)TouchArea.Right, (float)TouchArea.Bottom);
+        TouchReverseScroll, (int)Math.Round(TouchPalmRejectionMs), (float)TouchArea.X, (float)TouchArea.Y, (float)TouchArea.Right, (float)TouchArea.Bottom,
+        TouchThreeFingerDrag, TouchPinchToZoom, TouchRotate, TouchSwipeLeftKeys, TouchSwipeRightKeys, TouchFourTapKeys);
 
     partial void OnTouchTapToClickChanged(bool value) => SchedulePersistTouchFeel();
     partial void OnTouchTwoFingerRightClickChanged(bool value) => SchedulePersistTouchFeel();
@@ -4176,13 +4228,99 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     public string TouchTapToClickLabel => Localizer.Te("touch.tap_to_click", "Tap to click");
     public string TouchTwoFingerRightClickLabel => Localizer.Te("touch.two_finger_right_click", "2-finger right-click");
     public string TouchGesturesLabel => Localizer.Te("touch.gestures", "Gestures");
-    public string TouchTwoFingerScrollLabel => Localizer.Te("touch.two_finger_scroll", "2-finger scroll");
+    public string TouchTwoFingerScrollLabel => Localizer.Te("touch.two_finger_scroll", "Two-finger scroll");
     public string TouchReverseLabel => Localizer.Te("touch.reverse", "Reverse direction");
     public string TouchAreaLabel => Localizer.Te("touch.area", "Touch area");
     public string TouchAreaHint => Localizer.Te("touch.area_hint", "Drag the green corners to limit touch to part of the surface.");
     public string TouchWholeSurfaceLabel => Localizer.Te("touch.whole_surface", "Whole surface");
     public string TouchPalmLabel => Localizer.Te("touch.palm", "Palm rejection");
     public string TouchPalmHint => Localizer.Te("touch.palm_hint", "Touch stays off this long after the pen leaves the tablet.");
+
+    /// <summary>The owner's picture: Touch speed as a multiplier ("1.00×"); 50 = 1.00×, each 25 up doubles, each 25 down halves (the filter's rule).</summary>
+    public string TouchSpeedMultiplierText => $"{Math.Pow(2, (TouchSpeed - 50) / 25.0):0.00}×";
+
+    [ObservableProperty] private bool _touchThreeFingerDrag;
+    [ObservableProperty] private bool _touchPinchToZoom;
+    [ObservableProperty] private bool _touchRotate;
+    partial void OnTouchThreeFingerDragChanged(bool value) => SchedulePersistTouchFeel();
+    partial void OnTouchPinchToZoomChanged(bool value) => SchedulePersistTouchFeel();
+    partial void OnTouchRotateChanged(bool value) => SchedulePersistTouchFeel();
+
+    /// <summary>Bamboo Pen &amp; Touch tablets report 2 fingers only.</summary>
+    public bool TouchHasThreeFingers => !(_profile.Tablet ?? "").StartsWith("Wacom CTH-", StringComparison.Ordinal);
+
+    // Your own gestures: keys (the OTD multi-key text, e.g. "Application+Z"), chosen with the ExpressKeys' Change… menu (keys only).
+    [ObservableProperty] [NotifyPropertyChangedFor(nameof(TouchSwipeLeftText))] private string _touchSwipeLeftKeys = Domain.TouchTrackpad.DefaultSwipeLeftKeys;
+    [ObservableProperty] [NotifyPropertyChangedFor(nameof(TouchSwipeRightText))] private string _touchSwipeRightKeys = Domain.TouchTrackpad.DefaultSwipeRightKeys;
+    [ObservableProperty] [NotifyPropertyChangedFor(nameof(TouchFourTapText))] private string _touchFourTapKeys = Domain.TouchTrackpad.DefaultFourTapKeys;
+    partial void OnTouchSwipeLeftKeysChanged(string value) => SchedulePersistTouchFeel();
+    partial void OnTouchSwipeRightKeysChanged(string value) => SchedulePersistTouchFeel();
+    partial void OnTouchFourTapKeysChanged(string value) => SchedulePersistTouchFeel();
+    public string TouchSwipeLeftText => TouchKeysName(TouchSwipeLeftKeys);
+    public string TouchSwipeRightText => TouchKeysName(TouchSwipeRightKeys);
+    public string TouchFourTapText => TouchKeysName(TouchFourTapKeys);
+
+    static string TouchKeysName(string keys)
+    {
+        if (string.IsNullOrEmpty(keys)) return Localizer.Te("touch.gesture_off", "Not set");
+        if (keys == "F11") return Localizer.Te("touch.show_desktop", "Show desktop");
+        return Domain.AuxKeyBinding.ParseKeys(keys) is { } combo
+            ? Domain.AuxKeyBinding.Describe(new Domain.AuxBinding(Domain.AuxKind.Keyboard, combo, Domain.AuxKeyBinding.None, Domain.AuxKeyBinding.None))
+            : keys;
+    }
+
+    [RelayCommand]
+    private async Task ChangeTouchGesture(string? which)
+    {
+        if (_editBinding == null) return;
+        var (keys, label) = which switch
+        {
+            "TouchSwipeLeft" => (TouchSwipeLeftKeys, TouchSwipeLeftLabel),
+            "TouchSwipeRight" => (TouchSwipeRightKeys, TouchSwipeRightLabel),
+            _ => (TouchFourTapKeys, TouchFourTapLabel),
+        };
+        var current = Domain.AuxKeyBinding.ParseKeys(keys) is { } c
+            ? new Domain.AuxBinding(Domain.AuxKind.Keyboard, c, Domain.AuxKeyBinding.None, Domain.AuxKeyBinding.None)
+            : Domain.AuxBinding.Unbound;
+        Domain.AuxBinding? chosen;
+        using (BindingEditorContext.KeysOnlyScope()) chosen = await _editBinding(current, $"{TouchOwnGesturesLabel} · {label}");
+        if (chosen == null) return;   // Cancel
+        var newKeys = chosen.Kind == Domain.AuxKind.Keyboard ? Domain.AuxKeyBinding.FormatKeys(chosen.Combo) : "";
+        switch (which)
+        {
+            case "TouchSwipeLeft": TouchSwipeLeftKeys = newKeys; break;
+            case "TouchSwipeRight": TouchSwipeRightKeys = newKeys; break;
+            default: TouchFourTapKeys = newKeys; break;
+        }
+    }
+
+    // Live view: where the fingers are and what they are doing.
+    [ObservableProperty] private IReadOnlyList<Avalonia.Point>? _liveTouches;
+    [ObservableProperty] private string? _liveTouchStatus;
+
+    private void OnTouchPoints(List<(double X, double Y)> points)
+    {
+        LiveTouches = points.Select(p => new Avalonia.Point(p.X, p.Y)).ToList();
+        LiveTouchStatus = points.Count switch
+        {
+            0 => null,
+            1 => Localizer.Te("touch.status_1", "1 finger: moving the pointer"),
+            2 => Localizer.Te("touch.status_2", "2 fingers: scrolling"),
+            3 => TouchThreeFingerDrag ? Localizer.Te("touch.status_3_drag", "3 fingers: dragging") : Localizer.Te("touch.status_3", "3 fingers"),
+            _ => Localizer.Te("touch.status_4", "4 fingers"),
+        };
+    }
+
+    public string TouchTestHeading => Localizer.Te("touch.test_heading", "TOUCH THE TABLET TO TEST IT");
+    public string TouchThreeFingerDragLabel => Localizer.Te("touch.three_finger_drag", "3-finger drag");
+    public string TouchBambooNote => Localizer.Te("touch.bamboo_note", "Not on Bamboo tablets (2 fingers only).");
+    public string TouchPinchLabel => Localizer.Te("touch.pinch", "Pinch to zoom");
+    public string TouchRotateLabel => Localizer.Te("touch.rotate", "Rotate");
+    public string TouchOwnGesturesLabel => Localizer.Te("touch.own_gestures", "Your own gestures");
+    public string TouchSwipeLeftLabel => Localizer.Te("touch.swipe_left", "3 fingers swipe ←");
+    public string TouchSwipeRightLabel => Localizer.Te("touch.swipe_right", "3 fingers swipe →");
+    public string TouchFourTapLabel => Localizer.Te("touch.four_tap", "4 fingers tap");
+    public string TouchChangeLabel => Localizer.Te("touch.change", "Change…");
 
     [RelayCommand]
     private void TouchWholeSurfaceArea() => TouchArea = new Avalonia.Rect(0, 0, 1, 1);

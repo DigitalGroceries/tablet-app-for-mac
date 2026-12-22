@@ -83,6 +83,9 @@
                 <!-- Version 29: on Home, the Setting search box sits under the tabs, from Home's left edge to
                      Advanced's right edge (its width is set in code from where the tabs are). -->
                 <StackPanel x:Name="NavColumn" Grid.Column="0" VerticalAlignment="Top" HorizontalAlignment="Left">
+                <!-- V36 (Digital Groceries 22 Dec 2026: "Move the button \"Options\" up next to the button \"Advanced\" and make it shorter so it fits"):
+                     Options… sits right after the page tabs, only while the Tablet page shows. -->
+                <StackPanel x:Name="NavRow" Orientation="Horizontal" VerticalAlignment="Top">
                 <ItemsControl x:Name="NavTabs" ItemsSource="{Binding NavSections}" VerticalAlignment="Top">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -101,6 +104,11 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+                <Button x:Name="NavOptionsButton" Content="Options…" Click="OnNavOptions" IsVisible="{Binding ShowNavOptions}"
+                        VerticalAlignment="Top" Margin="0,3,0,3" Height="{DynamicResource NavTabHeight}" MinWidth="0"
+                        FontSize="{DynamicResource NavButtonFontSize}" FontWeight="SemiBold"
+                        ToolTip.Tip="More tablet options (calibration, filters, JSON)." />
+                </StackPanel>
                 <!-- V33 build 11 (Digital Groceries 3 Dec 2026: the recording bar covered the footer's buttons; "Put the recording button on the
                      top where the rest of the big buttons are?"): while a problem is being recorded, its bar sits here, under the tabs. -->
                 <Panel x:Name="RecordingBarHost" HorizontalAlignment="Left" Margin="0,4,0,2" />

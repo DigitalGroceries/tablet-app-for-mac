@@ -76,6 +76,15 @@ public class TouchTrackpadFilter : IPositionedPipelineElement<IDeviceReport>, ID
     [Property("Touch area right"), DefaultPropertyValue(1f)] public float AreaRight { get; set; } = 1f;
     [Property("Touch area bottom"), DefaultPropertyValue(1f)] public float AreaBottom { get; set; } = 1f;
 
+    // V36 item 22: 3-finger drag, pinch, rotate (all off by default, as before) and your own gestures' keys.
+    [Property("3-finger drag"), DefaultPropertyValue(false)] public bool ThreeFingerDrag { get; set; }
+    [Property("Pinch to zoom"), DefaultPropertyValue(false)] public bool PinchToZoom { get; set; }
+    [Property("Rotate"), DefaultPropertyValue(false)] public bool Rotate { get; set; }
+    [Property("3 fingers swipe left (keys)"), DefaultPropertyValue("Application+Z")] public string SwipeLeftKeys { get; set; } = "Application+Z";
+    [Property("3 fingers swipe right (keys)"), DefaultPropertyValue("Application+Shift+Z")] public string SwipeRightKeys { get; set; } = "Application+Shift+Z";
+    [Property("4 fingers tap (keys)"), DefaultPropertyValue("F11")] public string FourTapKeys { get; set; } = "F11";
+    private readonly TouchMultiGestures _multi = new();
+
     public PipelinePosition Position => PipelinePosition.PreTransform;
     public event Action<IDeviceReport>? Emit;
 
@@ -101,7 +110,7 @@ public class TouchTrackpadFilter : IPositionedPipelineElement<IDeviceReport>, ID
             {
                 if (!_disposed)
                 {
-                    if (value is ITabletReport) { _penSeen = DateTime.UtcNow; Do(_taps.Cancel()); StopMomentum(); }
+                    if (value is ITabletReport) { _penSeen = DateTime.UtcNow; Do(_taps.Cancel()); Apply(_multi.Cancel()); StopMomentum(); }
                     else if (value is ITouchReport touch) Handle(touch);
                 }
             }
@@ -134,6 +143,7 @@ public class TouchTrackpadFilter : IPositionedPipelineElement<IDeviceReport>, ID
         if (!TouchSwitch.IsOn(name, TouchOn))
         {
             Do(_taps.Cancel());   // switched off mid-drag: let go of the held click
+            Apply(_multi.Cancel());
             StopMomentum();
             _last = null; _lastCount = 0;
             return;
@@ -143,6 +153,7 @@ public class TouchTrackpadFilter : IPositionedPipelineElement<IDeviceReport>, ID
         var now = DateTime.UtcNow;
         if (now - _penSeen < TimeSpan.FromMilliseconds(Math.Clamp(PalmRejectionMs, 0, 3000)))
         {
+            Apply(_multi.Cancel());
             Do(_taps.Cancel());
             StopMomentum();
             _last = null; _lastCount = 0;
@@ -151,6 +162,10 @@ public class TouchTrackpadFilter : IPositionedPipelineElement<IDeviceReport>, ID
         // Two fingers rarely lift in the same report: keep the scroll speed from when the first one lifted.
         if (_lastCount == 2 && points.Length != 2) _glide = (_scrollVelocity.PixelsPerSecond(now), now);
         if (points.Length != 2) _scrollVelocity.Reset();
+        _multi.PinchToZoom = PinchToZoom; _multi.Rotate = Rotate; _multi.ThreeFingerDrag = ThreeFingerDrag;
+        _multi.SwipeLeftKeys = SwipeLeftKeys ?? ""; _multi.SwipeRightKeys = SwipeRightKeys ?? ""; _multi.FourTapKeys = FourTapKeys ?? "";
+        var mmScale = MmPerUnit();
+        Apply(_multi.Touch(Array.ConvertAll(points, q => q * mmScale), now));
         if (points.Length == 0)
         {
             Do(_taps.Release(now));
@@ -173,8 +188,9 @@ public class TouchTrackpadFilter : IPositionedPipelineElement<IDeviceReport>, ID
             }
             else if (points.Length == 2)
             {
-                // Content follows the fingers, like macOS natural scrolling (Reverse: the other way). Off: two fingers do nothing.
-                if (!TwoFingerScroll) { _last = centre; _lastCount = points.Length; return; }
+                // Content follows the fingers, like macOS natural scrolling (Reverse: the other way). Off, or while pinching or
+                // rotating: two fingers don't scroll.
+                if (!TwoFingerScroll || !_multi.TwoFingersScroll) { _last = centre; _lastCount = points.Length; return; }
                 var wanted = mm * TouchTrackpadMath.ScrollPixelsPerMm * (ReverseScroll ? -1f : 1f);
                 _scrollVelocity.Add(wanted, now);
                 var px = TouchTrackpadMath.Step(wanted, ref _scrollRemainder);
@@ -217,6 +233,26 @@ public class TouchTrackpadFilter : IPositionedPipelineElement<IDeviceReport>, ID
             }
         }
         catch (Exception) { /* a timer must never throw */ }
+    }
+
+    /// <summary>V36 item 22: posts what the multi-finger gestures ask for.</summary>
+    private void Apply(List<TouchGestureOutput> outputs)
+    {
+        foreach (var g in outputs)
+        {
+            switch (g)
+            {
+                case TouchGestureOutput.Magnify m: MacPointer.Gesture(MacPointer.GestureZoom, m.Phase, m.Amount); break;
+                case TouchGestureOutput.Rotate r: MacPointer.Gesture(MacPointer.GestureRotation, r.Phase, r.Degrees); break;
+                case TouchGestureOutput.DragDown: MacPointer.Button(MacPointer.LeftDown, 1); break;
+                case TouchGestureOutput.DragMove d:
+                    var px = TouchTrackpadMath.Step(d.Mm * TouchTrackpadMath.PixelsPerMm * TouchTrackpadMath.SpeedFactor(TouchSpeed), ref _moveRemainder);
+                    if (px != Vector2.Zero) MacPointer.MoveBy(px.X, px.Y, dragging: true);
+                    break;
+                case TouchGestureOutput.DragUp: MacPointer.Button(MacPointer.LeftUp, 1); break;
+                case TouchGestureOutput.Keys k: FloatingKeyboardKeys.PressNow(k.Combo); break;
+            }
+        }
     }
 
     /// <summary>Posts the button events and keeps the timer running while a touch or a waiting click needs it.</summary>
@@ -488,6 +524,31 @@ internal static class MacPointer
             CGEventSetIntegerValueField(e, MouseEventDeltaY, (long)MathF.Round(dy));
             CGEventSetDoubleValueField(e, MouseEventDeltaX, dx);
             CGEventSetDoubleValueField(e, MouseEventDeltaY, dy);
+            CGEventPost(HidEventTap, e);
+        }
+        finally { CFRelease(e); }
+    }
+
+    // V36 item 22: a trackpad pinch or rotate. macOS reads a CGEvent whose type is 29 (NSEventTypeGesture) with these fields as a real
+    // trackpad gesture; the numbers are the publicly known ones (used by Mac Mouse Fix and others). Our own implementation.
+    [DllImport(CoreGraphics)] private static extern void CGEventSetType(IntPtr e, uint type);
+    public const int GestureRotation = 5, GestureZoom = 8;
+    /// <summary>Tests read the gestures here instead of posting them.</summary>
+    public static Action<int, int, double>? GestureSink { get; set; }
+
+    public static void Gesture(int kind, int phase, double value)
+    {
+        if (GestureSink != null) { GestureSink(kind, phase, value); return; }
+        if (!OperatingSystem.IsMacOS()) return;
+        var e = CGEventCreate(IntPtr.Zero);
+        if (e == IntPtr.Zero) return;
+        try
+        {
+            CGEventSetType(e, 29);
+            CGEventSetIntegerValueField(e, 110, kind);    // the gesture's kind (IOHID event subtype)
+            CGEventSetIntegerValueField(e, 132, phase);   // 1 began, 2 changed, 4 ended
+            if (kind == GestureZoom) CGEventSetDoubleValueField(e, 113, value);           // magnification
+            else if (kind == GestureRotation) CGEventSetDoubleValueField(e, 114, value);  // rotation, degrees
             CGEventPost(HidEventTap, e);
         }
         finally { CFRelease(e); }

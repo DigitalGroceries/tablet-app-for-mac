@@ -87,7 +87,7 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         // Not while a control that uses the arrows has focus (text box, slider, dropdown, list).
         AddHandler(KeyDownEvent, OnTabKeyDown, RoutingStrategies.Bubble, handledEventsToo: false);
         // Build O: the Tool tile follows the open tab (and picks the tab group), from load on.
-        foreach (var t in new[] { ButtonsTab, WheelsTab, PenTab, KeyboardTab, TouchTab, MappingTab, AboutTab, CalibrationTab, FiltersTab, JsonTab, HoverTab })
+        foreach (var t in new[] { ButtonsTab, WheelsTab, PenTab, KeyboardTab, TiltTab, TouchTab, MappingTab, AboutTab, CalibrationTab, FiltersTab, JsonTab, HoverTab })
             t.IsCheckedChanged += (_, _) => SyncToolChips();
         PenTab.IsCheckedChanged += OnLiveTabChanged;
         SyncToolChips();
@@ -264,6 +264,7 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         if (MappingTab != null) MappingTab.Content = Localizer.T("tablet.tab.mapping");
         if (KeyboardTab != null) KeyboardTab.Content = Localizer.Te("tablet.tab.keyboard", "keyboard");
         if (TouchTab != null) TouchTab.Content = Localizer.Te("tablet.tab.touch", "touch");   // V36 item 22
+        if (TiltTab != null) TiltTab.Content = Localizer.Te("tablet.tab.tilt", "tilt & rotation");   // V36 item 24
         if (AboutTab != null) AboutTab.Content = Localizer.T("tablet.tab.about");
         if (CalibrationTab != null) CalibrationTab.Content = Localizer.T("tablet.tab.calibration");
         if (HoverTab != null) HoverTab.Content = Localizer.T("tablet.tab.hover");
@@ -374,7 +375,7 @@ public partial class TabletDetailView : UserControl, ITabbedContent
     internal void SyncToolChips()
     {
         if (ButtonsTab.IsChecked == true || WheelsTab.IsChecked == true) SelectTool(ToolFunctionsButton);
-        else if (PenTab.IsChecked == true || KeyboardTab.IsChecked == true || TouchTab.IsChecked == true || MappingTab.IsChecked == true)
+        else if (PenTab.IsChecked == true || KeyboardTab.IsChecked == true || TiltTab.IsChecked == true || TouchTab.IsChecked == true || MappingTab.IsChecked == true)
         {
             // Version 14: an extra pen tile stays selected while you move between Pen, Keyboard and Mapping.
             if (string.IsNullOrEmpty(Vm?.SelectedPenKey)) SelectTool(ToolPenButton);
@@ -403,7 +404,7 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         if (s is not Control { Tag: string key } || Vm is null) return;
         foreach (var t in new[] { ToolFunctionsButton, ToolPenButton, ToolMoreButton }) t.IsChecked = false;
         Vm.PenToolActive = true;
-        if (PenTab.IsChecked != true && KeyboardTab.IsChecked != true && TouchTab.IsChecked != true && MappingTab.IsChecked != true) PenTab.IsChecked = true;
+        if (PenTab.IsChecked != true && KeyboardTab.IsChecked != true && TiltTab.IsChecked != true && TouchTab.IsChecked != true && MappingTab.IsChecked != true) PenTab.IsChecked = true;
         Vm.SelectPenProfileCommand.Execute(key);
     }
 
@@ -665,6 +666,9 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         await Vm.RemoveSelectedAppCommand.ExecuteAsync(null);
         ApplyLanguage();
     }
+
+    /// <summary>V36: Options… now lives in the window's top row (MainWindow.OnNavOptions).</summary>
+    public void OpenOptions() => OnBottomOptions(null, new RoutedEventArgs());
 
     private void OnBottomOptions(object? s, RoutedEventArgs e)
     {

@@ -1344,6 +1344,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
             section.IsSelected = ReferenceEquals(CurrentPage, section.Page);
         OnPropertyChanged(nameof(ContentScrollBarVisibility));
         OnPropertyChanged(nameof(ShowTabletSwitcher));
+        OnPropertyChanged(nameof(ShowNavOptions));
         OnPropertyChanged(nameof(ShowHomeLinks));
         OnPropertyChanged(nameof(PageInputEnabled));
     }
@@ -1359,6 +1360,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
     /// follows ActiveTabletName like the others.
     /// </para></summary>
     public bool ShowTabletSwitcher => CurrentPage is TabletPageViewModel or TestViewModel;
+    /// <summary>V36: Options… in the top row, only on the Tablet page.</summary>
+    public bool ShowNavOptions => CurrentPage is TabletPageViewModel;
     /// <summary>Build R6: Home's six links sit in the nav row's right cluster, top-aligned with the tabs.
     /// Version 29: the Setting search box under the tabs shows on Home too.</summary>
     public bool ShowHomeLinks => CurrentPage is DashboardViewModel;

@@ -83,12 +83,18 @@ public static class TouchTrackpad
     public const string ReverseScrollProperty = "ReverseScroll";
     public const string PalmRejectionMsProperty = "PalmRejectionMs";
     public const int DefaultPalmRejectionMs = 500;
+    public const string ThreeFingerDragProperty = "ThreeFingerDrag", PinchToZoomProperty = "PinchToZoom", RotateProperty = "Rotate";
+    public const string SwipeLeftKeysProperty = "SwipeLeftKeys", SwipeRightKeysProperty = "SwipeRightKeys", FourTapKeysProperty = "FourTapKeys";
+    /// <summary>Your own gestures' first actions (OpenClaude's proposal in the task list): Undo, Redo, Show desktop (macOS's F11).</summary>
+    public const string DefaultSwipeLeftKeys = "Application+Z", DefaultSwipeRightKeys = "Application+Shift+Z", DefaultFourTapKeys = "F11";
     public static readonly string[] AreaProperties = { "AreaLeft", "AreaTop", "AreaRight", "AreaBottom" };
 
     /// <summary>The Touch tab's settings for one tablet.</summary>
     public sealed record TouchOptions(bool TapToClick = true, bool TwoFingerRightClick = true, bool TwoFingerScroll = true,
         bool ReverseScroll = false, int PalmRejectionMs = DefaultPalmRejectionMs,
-        float AreaLeft = 0, float AreaTop = 0, float AreaRight = 1, float AreaBottom = 1)
+        float AreaLeft = 0, float AreaTop = 0, float AreaRight = 1, float AreaBottom = 1,
+        bool ThreeFingerDrag = false, bool PinchToZoom = false, bool Rotate = false,
+        string SwipeLeftKeys = DefaultSwipeLeftKeys, string SwipeRightKeys = DefaultSwipeRightKeys, string FourTapKeys = DefaultFourTapKeys)
     {
         public bool WholeSurface => AreaLeft <= 0 && AreaTop <= 0 && AreaRight >= 1 && AreaBottom >= 1;
     }
@@ -97,7 +103,10 @@ public static class TouchTrackpad
         Read(profile, TapToClickProperty, true), Read(profile, TwoFingerRightClickProperty, true), Read(profile, TwoFingerScrollProperty, true),
         Read(profile, ReverseScrollProperty, false), Math.Clamp(Read(profile, PalmRejectionMsProperty, DefaultPalmRejectionMs), 0, 3000),
         Math.Clamp(Read(profile, AreaProperties[0], 0f), 0f, 1f), Math.Clamp(Read(profile, AreaProperties[1], 0f), 0f, 1f),
-        Math.Clamp(Read(profile, AreaProperties[2], 1f), 0f, 1f), Math.Clamp(Read(profile, AreaProperties[3], 1f), 0f, 1f));
+        Math.Clamp(Read(profile, AreaProperties[2], 1f), 0f, 1f), Math.Clamp(Read(profile, AreaProperties[3], 1f), 0f, 1f),
+        Read(profile, ThreeFingerDragProperty, false), Read(profile, PinchToZoomProperty, false), Read(profile, RotateProperty, false),
+        Read(profile, SwipeLeftKeysProperty, DefaultSwipeLeftKeys) ?? "", Read(profile, SwipeRightKeysProperty, DefaultSwipeRightKeys) ?? "",
+        Read(profile, FourTapKeysProperty, DefaultFourTapKeys) ?? "");
 
     /// <summary>Writes the Touch tab's settings (same rules as <see cref="WriteFeel"/>).</summary>
     public static void WriteOptions(Settings? settings, string tabletName, TouchOptions o)
@@ -116,6 +125,12 @@ public static class TouchTrackpad
             Set(f, AreaProperties[1], Math.Clamp(o.AreaTop, 0f, 1f));
             Set(f, AreaProperties[2], Math.Clamp(o.AreaRight, 0f, 1f));
             Set(f, AreaProperties[3], Math.Clamp(o.AreaBottom, 0f, 1f));
+            Set(f, ThreeFingerDragProperty, o.ThreeFingerDrag);
+            Set(f, PinchToZoomProperty, o.PinchToZoom);
+            Set(f, RotateProperty, o.Rotate);
+            Set(f, SwipeLeftKeysProperty, o.SwipeLeftKeys ?? "");
+            Set(f, SwipeRightKeysProperty, o.SwipeRightKeys ?? "");
+            Set(f, FourTapKeysProperty, o.FourTapKeys ?? "");
         }
     }
 

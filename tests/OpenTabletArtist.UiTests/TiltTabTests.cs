@@ -1,0 +1,77 @@
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+using Avalonia.Controls;
+using Avalonia.Headless.XUnit;
+using Avalonia.Threading;
+using OpenTabletArtist.Domain;
+using OpenTabletArtist.ViewModels;
+using OpenTabletArtist.Views;
+using OpenTabletDriver.Desktop;
+using OpenTabletDriver.Desktop.Profiles;
+using OpenTabletDriver.Desktop.Reflection;
+using OtdInterop;
+using Xunit;
+
+namespace OpenTabletArtist.UiTests;
+
+/// <summary>V36 item 24 (Digital Groceries 21 Dec 2026: "Can we do something similar but better"; built from the owner's own edited picture): the
+/// Tilt &amp; Rotation tab follows the real pen: direction, tilt, rotation (Art Pen only) and the raw pressure level in the LCD boxes, and the 3D pen gets
+/// the same values.</summary>
+public class TiltTabTests
+{
+    internal static void Feed(TabletDetailViewModel vm, PenSample s) =>
+        typeof(TabletDetailViewModel).GetMethod("OnPenSample", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.Invoke(vm, new object[] { s });
+
+    /// <summary>Tilt X/Y for a pen leaning toward <paramref name="azDeg"/> at <paramref name="altDeg"/> above the tablet (the inverse of TiltMath).</summary>
+    internal static (double X, double Y) TiltFor(double azDeg, double altDeg)
+    {
+        // pick the X/Y tilt whose azimuth/altitude match, by search (keeps the test independent of the formula's sign conventions)
+        (double, double) best = (0, 0); double err = double.MaxValue;
+        for (double x = -60; x <= 60; x += 0.5)
+            for (double y = -60; y <= 60; y += 0.5)
+            {
+                double a = DiagnosticsMath.TiltAzimuthDegrees(x, y), b = DiagnosticsMath.TiltAltitudeDegrees(x, y);
+                double da = Math.Abs(((a - azDeg) % 360 + 540) % 360 - 180), e = da + Math.Abs(b - altDeg);
+                if (e < err) { err = e; best = (x, y); }
+            }
+        return best;
+    }
+
+    [AvaloniaFact]
+    public void The_tab_shows_direction_tilt_rotation_and_raw_pressure_from_the_pen()
+    {
+        var profile = new Profile { Tablet = "Wacom PTK-440", OutputMode = new PluginSettingStore(typeof(OpenTabletDriver.Desktop.Output.AbsoluteMode)) };
+        var settings = new Settings { Profiles = new ProfileCollection { profile } };
+        var vm = new TabletDetailViewModel(profile, settings, applyAction: s => Task.FromResult(SettingsApplyOutcome.Live),
+            refreshAction: () => Task.FromResult<(Settings?, Profile?)>((settings, profile)));
+        var view = new TabletDetailView { DataContext = vm };
+        var w = new Window { Content = view, Width = 1100, Height = 1000 }; w.Show();
+        try
+        {
+            var tab = view.FindControl<RadioButton>("TiltTab")!;
+            Assert.True(tab.IsVisible);
+            Assert.Equal("tilt & rotation", tab.Content);
+            tab.IsChecked = true;
+            for (int i = 0; i < 4; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+            Assert.Equal("—", view.FindControl<TextBox>("TiltRotationBox")!.Text);
+
+            var (tx, ty) = TiltFor(173, 53);
+            Feed(vm, new PenSample(100, 100, 1000, 1000, 0.5, tx, ty, 302, true, RawPressure: 3020, HasTilt: true));
+            Dispatcher.UIThread.RunJobs();
+            var dir = int.Parse(vm.LiveAzimuthText.TrimEnd('°')); var alt = int.Parse(vm.LiveAltitudeText.TrimEnd('°'));
+            Assert.InRange(dir, 171, 175); Assert.InRange(alt, 51, 55);
+            Assert.Equal("302°", view.FindControl<TextBox>("TiltRotationBox")!.Text);
+            Assert.Equal("3020", view.FindControl<TextBox>("TiltPressureBox")!.Text);
+            var pen = view.FindControl<OpenTabletArtist.Controls.PenTilt3D>("PenTilt3DControl")!;
+            Assert.True(pen.HasTilt); Assert.InRange(pen.Azimuth, 171, 175); Assert.Equal(302, pen.Rotation);
+
+            // a pen without barrel rotation (Twist 0) shows Rotation: —
+            Feed(vm, new PenSample(100, 100, 1000, 1000, 0.5, tx, ty, 0, true, RawPressure: 1000, HasTilt: true));
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal("—", vm.LiveRotationText);
+            Assert.Null(pen.Rotation);
+        }
+        finally { w.Close(); vm.Dispose(); }
+    }
+}

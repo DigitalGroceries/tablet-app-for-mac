@@ -155,5 +155,23 @@ public static class DeviceReportSample
         return true;
     }
 
+    /// <summary>V36 item 22: where each finger is, as fractions 0-1 of the touch sensor (for the Touch tab's live view). The sensor's size comes
+    /// from the report's tablet specifications; without it, no points.</summary>
+    public static bool TryParseTouchPoints(JObject data, out System.Collections.Generic.List<(double X, double Y)> points)
+    {
+        points = new();
+        if (data["Data"]?["Touches"] is not JArray arr) return false;
+        var touch = data["Tablet"]?["Properties"]?["Specifications"]?["Touch"];
+        double maxX = touch?["MaxX"]?.Value<double>() ?? 0, maxY = touch?["MaxY"]?.Value<double>() ?? 0;
+        if (maxX <= 0 || maxY <= 0) return true;
+        foreach (var t in arr.OfType<JObject>())
+        {
+            var pos = t["Position"];
+            if (pos == null) continue;
+            points.Add((Clamp01((pos["X"]?.Value<double>() ?? 0) / maxX), Clamp01((pos["Y"]?.Value<double>() ?? 0) / maxY)));
+        }
+        return true;
+    }
+
     private static double Clamp01(double v) => v < 0 ? 0 : v > 1 ? 1 : v;
 }

@@ -724,20 +724,23 @@
                          and Mapping buttons so all 4 tabs have menu of somewhat the same size?" ... "Do it"). -->
                     <RadioButton Content="keyboard" x:Name="KeyboardTab" IsVisible="{Binding PenToolActive}"
                                  Theme="{StaticResource PivotTab}" Margin="0,3,8,3" />
-                    <!-- V36 item 22 (Digital Groceries 21 Dec 2026: "We need a new app tab for Touch settings"; only for tablets with touch: "Yes"). -->
-                    <RadioButton Content="touch" x:Name="TouchTab" Theme="{StaticResource PivotTab}" Margin="0,3,8,3">
-                        <RadioButton.IsVisible>
-                            <MultiBinding Converter="{x:Static BoolConverters.And}">
-                                <Binding Path="ShowTouchTab" />
-                                <Binding Path="PenToolActive" />
-                            </MultiBinding>
-                        </RadioButton.IsVisible>
-                    </RadioButton>
                     <RadioButton Content="mapping" x:Name="MappingTab"
                                  Theme="{StaticResource PivotTab}" Margin="0,3,8,3">
                         <RadioButton.IsVisible>
                             <MultiBinding Converter="{x:Static BoolConverters.And}">
                                 <Binding Path="HasAreaMapping" />
+                                <Binding Path="PenToolActive" />
+                            </MultiBinding>
+                        </RadioButton.IsVisible>
+                    </RadioButton>
+                    <!-- V36 item 24 (Digital Groceries 21 Dec 2026: "Can we do something similar but better"; the owner's own edited picture). -->
+                    <RadioButton Content="tilt &amp; rotation" x:Name="TiltTab" IsVisible="{Binding PenToolActive}"
+                                 Theme="{StaticResource PivotTab}" Margin="0,3,8,3" />
+                    <!-- V36 item 22 (Digital Groceries 21 Dec 2026: "We need a new app tab for Touch settings"; only for tablets with touch: "Yes"). -->
+                    <RadioButton Content="touch" x:Name="TouchTab" Theme="{StaticResource PivotTab}" Margin="0,3,8,3">
+                        <RadioButton.IsVisible>
+                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                <Binding Path="ShowTouchTab" />
                                 <Binding Path="PenToolActive" />
                             </MultiBinding>
                         </RadioButton.IsVisible>
@@ -783,9 +786,12 @@
                 </WrapPanel>
                 <!-- Build O: like Wacom's (Options… · Help); Version 5: no About button; Version 22 BETA 3: the report is here too. -->
                 <StackPanel x:Name="WacomBottomBar" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="10">
-                    <Button x:Name="BtnOptions" Classes="bottomBar" Content="Options…" Click="OnBottomOptions" ToolTip.Tip="More tablet options (calibration, filters, JSON)." />
-                    <Button Classes="bottomBar" Content="?" MinWidth="34" Click="OnBottomHelp" ToolTip.Tip="Open the user manual." />
-                    <Button x:Name="BtnReport" Classes="bottomBar" Click="OnBottomReport" />
+                    <!-- V36 (Digital Groceries 22 Dec 2026: "Remove \"Report a problem or send a recomendation...\" and \"?\" buttons as they are a
+                         duplicate buttons of the home page \"Feedback\" and \"User manual\""; Options… moved up next to Advanced). Kept hidden
+                         (not deleted) because code and tests still reach them by name. -->
+                    <Button x:Name="BtnOptions" Classes="bottomBar" Content="Options…" Click="OnBottomOptions" IsVisible="False" />
+                    <Button Classes="bottomBar" Content="?" MinWidth="34" Click="OnBottomHelp" IsVisible="False" />
+                    <Button x:Name="BtnReport" Classes="bottomBar" Click="OnBottomReport" IsVisible="False" />
                 </StackPanel>
             </Grid>
         </Border>
@@ -2368,98 +2374,225 @@
             </Border>
         </ScrollViewer>
 
+        <!-- ===== V36 item 24: TILT & ROTATION tab (Digital Groceries 21 Dec 2026, built from the owner's own edited picture: the app's real switch
+             and LCD boxes, a live 3D pen whose direction ring is a blue gauge from 0 to the pen's direction, an orange tilt arc, a pink rotation ring
+             around the barrel, and the raw pressure level). Step 1: what the pen reports today; Barrel rotation output and the tilt sliders come in
+             step 2. Anchored left at the smallest window's width. ===== -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Focusable="True" Background="Transparent" Classes="tabScroll"
+                      IsVisible="{Binding #TiltTab.IsChecked}">
+            <Border Classes="wacomPane" HorizontalAlignment="Stretch">
+            <Grid x:Name="TiltTabContent" ColumnDefinitions="230,16,*,16,250" Width="954" HorizontalAlignment="Left">
+                <StackPanel x:Name="TiltSettingsColumn" Spacing="8">
+                    <TextBlock Text="{Binding TiltTabTiltLabel}" FontWeight="SemiBold" />
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <ToggleSwitch x:Name="TiltTabSwitch" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center"
+                                      IsChecked="{Binding TiltOn, Mode=TwoWay}" AutomationProperties.Name="{Binding TiltTabTiltLabel}" />
+                        <TextBlock Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding TiltTabTiltHint}" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Spacing="8">
+                    <TextBlock x:Name="TiltTabHeadingText" Text="{Binding TiltTabHeading}" FontSize="16" FontWeight="Bold" TextAlignment="Center"
+                               TextWrapping="Wrap" HorizontalAlignment="Center" MaxWidth="420" />
+                    <ctrl:PenTilt3D x:Name="PenTilt3DControl" Height="330" HasTilt="{Binding LiveHasTilt}" Azimuth="{Binding LiveAzimuth}"
+                                    Altitude="{Binding LiveAltitude}" Rotation="{Binding LiveRotation}" />
+                </StackPanel>
+                <StackPanel x:Name="TiltReadouts" Grid.Column="4" Spacing="12">
+                        <StackPanel Spacing="4">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Ellipse Width="10" Height="10" Fill="#4A8CFF" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding TiltTabDirection}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding TiltTabDirectionSub}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBox x:Name="TiltDirectionBox" Classes="lcd" IsReadOnly="True" Focusable="False" Width="110" HorizontalAlignment="Left"
+                                     HorizontalContentAlignment="Right" FontSize="20" Text="{Binding LiveAzimuthText}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Ellipse Width="10" Height="10" Fill="#F09A30" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding TiltTabAltitude}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding TiltTabAltitudeSub}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBox x:Name="TiltAltitudeBox" Classes="lcd" IsReadOnly="True" Focusable="False" Width="110" HorizontalAlignment="Left"
+                                     HorizontalContentAlignment="Right" FontSize="20" Text="{Binding LiveAltitudeText}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Ellipse Width="10" Height="10" Fill="#F05AC8" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding TiltTabRotation}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding TiltTabRotationSub}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBox x:Name="TiltRotationBox" Classes="lcd" IsReadOnly="True" Focusable="False" Width="110" HorizontalAlignment="Left"
+                                     HorizontalContentAlignment="Right" FontSize="20" Text="{Binding LiveRotationText}" />
+                        </StackPanel>
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{Binding TiltTabPressure}" FontWeight="SemiBold" />
+                        <Grid ColumnDefinitions="*,8,Auto">
+                            <ProgressBar x:Name="TiltPressureBar" Minimum="0" Maximum="1" Value="{Binding LiveRawPressureFraction}" Height="8" VerticalAlignment="Center">
+                                <ProgressBar.Foreground>
+                                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                                        <GradientStop Color="#7CF0A0" Offset="0" />
+                                        <GradientStop Color="#3CD86A" Offset="0.5" />
+                                        <GradientStop Color="#1C8A3E" Offset="1" />
+                                    </LinearGradientBrush>
+                                </ProgressBar.Foreground>
+                            </ProgressBar>
+                            <TextBox x:Name="TiltPressureBox" Grid.Column="2" Classes="lcd" IsReadOnly="True" Focusable="False" Width="90"
+                                     HorizontalContentAlignment="Right" FontSize="20" Text="{Binding LiveRawPressureText}" />
+                        </Grid>
+                        <TextBlock Text="{Binding TiltTabRotationNote}" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+            </Border>
+        </ScrollViewer>
+
         <!-- ===== V36 item 22: TOUCH tab (Digital Groceries 21 Dec 2026, built from the owner's own edited picture: one settings
              column on the left - Touch, Pointer, Gestures - with every Off/On switch in one line; on the right the touch surface with the Touch
              area's green corners, and Touch area and Palm rejection side by side under it. Anchored left at the smallest window's width.) ===== -->
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Focusable="True" Background="Transparent" Classes="tabScroll"
                       IsVisible="{Binding #TouchTab.IsChecked}">
             <Border Classes="wacomPane" HorizontalAlignment="Stretch">
-            <Grid x:Name="TouchTabContent" ColumnDefinitions="360,24,*" Width="954" HorizontalAlignment="Left">
-                <StackPanel x:Name="TouchSettingsColumn" Spacing="10">
-                                <Grid x:Name="TouchOnRow" ColumnDefinitions="164,Auto,Auto,Auto" ColumnSpacing="6">   <!-- 150 + the boxes' 14 padding: all switches in one line -->
-                                    <TextBlock Text="{Binding TouchOnLabel}" VerticalAlignment="Center" TextWrapping="Wrap" />
-                                    <TextBlock Grid.Column="1" Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
-                                    <ToggleSwitch x:Name="TouchOnSwitch" Grid.Column="2" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center"
-                                                  IsChecked="{Binding TouchTrackpadEnabled, Mode=TwoWay}" AutomationProperties.Name="{Binding TouchOnLabel}" />
-                                    <TextBlock Grid.Column="3" Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
-                                </Grid>
-                    <TextBlock x:Name="TouchOnHintText" Text="{Binding TouchOnHint}" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource TextMutedBrush}" />
-                    <TextBlock Text="{Binding TouchPointerLabel}" FontSize="16" FontWeight="SemiBold" Margin="0,6,0,0" />
-                    <Border Classes="penBasicsInset" Padding="14">
-                        <StackPanel Spacing="10" IsEnabled="{Binding TouchTrackpadEnabled}">
-                            <ctrl:LabeledSlider x:Name="TouchTabSpeedSlider" Label="{Binding TouchSpeedLabel}" LabelWidth="110"
+            <Grid x:Name="TouchTabContent" ColumnDefinitions="320,18,*" Width="954" HorizontalAlignment="Left">
+                <StackPanel x:Name="TouchSettingsColumn" Spacing="8">
+                    <StackPanel x:Name="TouchOnRow" Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="{Binding TouchOnLabel}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <TextBlock Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <ToggleSwitch x:Name="TouchOnSwitch" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center"
+                                      IsChecked="{Binding TouchTrackpadEnabled, Mode=TwoWay}" AutomationProperties.Name="{Binding TouchOnLabel}" />
+                        <TextBlock Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </StackPanel>
+                    <TextBlock x:Name="TouchOnHintText" Text="{Binding TouchOnHint}" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" />
+                    <TextBlock Text="{Binding TouchPointerLabel}" FontSize="15" FontWeight="SemiBold" Margin="0,4,0,0" />
+                    <Border Classes="penBasicsInset" Padding="12">
+                        <StackPanel Spacing="8" IsEnabled="{Binding TouchTrackpadEnabled}">
+                            <TextBlock Text="{Binding TouchSpeedLabel}" FontWeight="SemiBold" />
+                            <ctrl:LabeledSlider x:Name="TouchTabSpeedSlider" Label="" LabelWidth="0"
                                                 Minimum="1" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
                                                 TickPlacement="BottomRight" NotchEvery="11"
-                                                Value="{Binding TouchSpeed}" ValueTextOverride="{Binding TouchSpeedText}"
-                                                Monospace="True" ValueWidth="40" />
-                                <Grid x:Name="TouchTapToClickRow" ColumnDefinitions="150,Auto,Auto,Auto" ColumnSpacing="6">
+                                                Value="{Binding TouchSpeed}" ValueTextOverride="{Binding TouchSpeedMultiplierText}"
+                                                Monospace="True" ValueWidth="56" />
+                                <Grid x:Name="TouchTapToClickRow" ColumnDefinitions="140,Auto,Auto,Auto" ColumnSpacing="6">
                                     <TextBlock Text="{Binding TouchTapToClickLabel}" VerticalAlignment="Center" TextWrapping="Wrap" />
                                     <TextBlock Grid.Column="1" Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                                     <ToggleSwitch x:Name="TouchTapToClickSwitch" Grid.Column="2" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center"
                                                   IsChecked="{Binding TouchTapToClick, Mode=TwoWay}" AutomationProperties.Name="{Binding TouchTapToClickLabel}" />
                                     <TextBlock Grid.Column="3" Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                                 </Grid>
-                                <Grid x:Name="TouchRightClickRow" ColumnDefinitions="150,Auto,Auto,Auto" ColumnSpacing="6">
+                                <Grid x:Name="TouchRightClickRow" ColumnDefinitions="140,Auto,Auto,Auto" ColumnSpacing="6">
                                     <TextBlock Text="{Binding TouchTwoFingerRightClickLabel}" VerticalAlignment="Center" TextWrapping="Wrap" />
                                     <TextBlock Grid.Column="1" Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                                     <ToggleSwitch x:Name="TouchRightClickSwitch" Grid.Column="2" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center"
                                                   IsChecked="{Binding TouchTwoFingerRightClick, Mode=TwoWay}" AutomationProperties.Name="{Binding TouchTwoFingerRightClickLabel}" />
                                     <TextBlock Grid.Column="3" Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                                 </Grid>
+                                <Grid x:Name="TouchThreeFingerDragRow" ColumnDefinitions="140,Auto,Auto,Auto" ColumnSpacing="6" IsEnabled="{Binding TouchHasThreeFingers}">
+                                    <TextBlock Text="{Binding TouchThreeFingerDragLabel}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                    <TextBlock Grid.Column="1" Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    <ToggleSwitch x:Name="TouchThreeFingerDragSwitch" Grid.Column="2" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center"
+                                                  IsChecked="{Binding TouchThreeFingerDrag, Mode=TwoWay}" AutomationProperties.Name="{Binding TouchThreeFingerDragLabel}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                </Grid>
+                            <TextBlock x:Name="TouchBambooNote" Text="{Binding TouchBambooNote}" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
                         </StackPanel>
                     </Border>
-                    <TextBlock Text="{Binding TouchGesturesLabel}" FontSize="16" FontWeight="SemiBold" Margin="0,6,0,0" />
-                    <Border Classes="penBasicsInset" Padding="14">
-                        <StackPanel Spacing="10" IsEnabled="{Binding TouchTrackpadEnabled}">
-                                <Grid x:Name="TouchScrollRow" ColumnDefinitions="150,Auto,Auto,Auto" ColumnSpacing="6">
+                    <TextBlock Text="{Binding TouchGesturesLabel}" FontSize="15" FontWeight="SemiBold" Margin="0,4,0,0" />
+                    <Border Classes="penBasicsInset" Padding="12">
+                        <StackPanel Spacing="8" IsEnabled="{Binding TouchTrackpadEnabled}">
+                                <Grid x:Name="TouchScrollRow" ColumnDefinitions="140,Auto,Auto,Auto" ColumnSpacing="6">
                                     <TextBlock Text="{Binding TouchTwoFingerScrollLabel}" VerticalAlignment="Center" TextWrapping="Wrap" />
                                     <TextBlock Grid.Column="1" Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                                     <ToggleSwitch x:Name="TouchScrollSwitch" Grid.Column="2" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center"
                                                   IsChecked="{Binding TouchTwoFingerScroll, Mode=TwoWay}" AutomationProperties.Name="{Binding TouchTwoFingerScrollLabel}" />
                                     <TextBlock Grid.Column="3" Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                                 </Grid>
-                                <Grid x:Name="TouchMomentumRow" ColumnDefinitions="150,Auto,Auto,Auto" ColumnSpacing="6" IsEnabled="{Binding TouchTwoFingerScroll}">
+                                <Grid x:Name="TouchMomentumRow" ColumnDefinitions="140,Auto,Auto,Auto" ColumnSpacing="6" IsEnabled="{Binding TouchTwoFingerScroll}">
                                     <TextBlock Text="{Binding ScrollMomentumLabel}" VerticalAlignment="Center" TextWrapping="Wrap" />
                                     <TextBlock Grid.Column="1" Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                                     <ToggleSwitch x:Name="TouchMomentumSwitch" Grid.Column="2" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center"
                                                   IsChecked="{Binding ScrollMomentum, Mode=TwoWay}" AutomationProperties.Name="{Binding ScrollMomentumLabel}" />
                                     <TextBlock Grid.Column="3" Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                                 </Grid>
-                                <Grid x:Name="TouchReverseRow" ColumnDefinitions="150,Auto,Auto,Auto" ColumnSpacing="6" IsEnabled="{Binding TouchTwoFingerScroll}">
+                                <Grid x:Name="TouchReverseRow" ColumnDefinitions="140,Auto,Auto,Auto" ColumnSpacing="6" IsEnabled="{Binding TouchTwoFingerScroll}">
                                     <TextBlock Text="{Binding TouchReverseLabel}" VerticalAlignment="Center" TextWrapping="Wrap" />
                                     <TextBlock Grid.Column="1" Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                                     <ToggleSwitch x:Name="TouchReverseSwitch" Grid.Column="2" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center"
                                                   IsChecked="{Binding TouchReverseScroll, Mode=TwoWay}" AutomationProperties.Name="{Binding TouchReverseLabel}" />
                                     <TextBlock Grid.Column="3" Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                                 </Grid>
+                                <Grid x:Name="TouchPinchRow" ColumnDefinitions="140,Auto,Auto,Auto" ColumnSpacing="6">
+                                    <TextBlock Text="{Binding TouchPinchLabel}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                    <TextBlock Grid.Column="1" Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    <ToggleSwitch x:Name="TouchPinchSwitch" Grid.Column="2" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center"
+                                                  IsChecked="{Binding TouchPinchToZoom, Mode=TwoWay}" AutomationProperties.Name="{Binding TouchPinchLabel}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                </Grid>
+                                <Grid x:Name="TouchRotateRow" ColumnDefinitions="140,Auto,Auto,Auto" ColumnSpacing="6">
+                                    <TextBlock Text="{Binding TouchRotateLabel}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                    <TextBlock Grid.Column="1" Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    <ToggleSwitch x:Name="TouchRotateSwitch" Grid.Column="2" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center"
+                                                  IsChecked="{Binding TouchRotate, Mode=TwoWay}" AutomationProperties.Name="{Binding TouchRotateLabel}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                </Grid>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="{Binding TouchOwnGesturesLabel}" FontSize="15" FontWeight="SemiBold" Margin="0,4,0,0" />
+                    <Border Classes="penBasicsInset" Padding="12">
+                        <StackPanel Spacing="8" IsEnabled="{Binding TouchTrackpadEnabled}">
+                                <Grid x:Name="TouchSwipeLeftRow" ColumnDefinitions="110,Auto,*" ColumnSpacing="6">
+                                    <TextBlock Text="{Binding TouchSwipeLeftLabel}" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="13" />
+                                    <Button x:Name="TouchSwipeLeftChange" Grid.Column="1" Content="{Binding TouchChangeLabel}" Command="{Binding ChangeTouchGestureCommand}"
+                                            CommandParameter="TouchSwipeLeft" Padding="8,3" />
+                                    <TextBox x:Name="TouchSwipeLeftAction" Grid.Column="2" Classes="lcd" IsReadOnly="True" Focusable="False" FontSize="13"
+                                             Text="{Binding TouchSwipeLeftText}" ToolTip.Tip="{Binding TouchSwipeLeftText}" />
+                                </Grid>
+                                <Grid x:Name="TouchSwipeRightRow" ColumnDefinitions="110,Auto,*" ColumnSpacing="6">
+                                    <TextBlock Text="{Binding TouchSwipeRightLabel}" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="13" />
+                                    <Button x:Name="TouchSwipeRightChange" Grid.Column="1" Content="{Binding TouchChangeLabel}" Command="{Binding ChangeTouchGestureCommand}"
+                                            CommandParameter="TouchSwipeRight" Padding="8,3" />
+                                    <TextBox x:Name="TouchSwipeRightAction" Grid.Column="2" Classes="lcd" IsReadOnly="True" Focusable="False" FontSize="13"
+                                             Text="{Binding TouchSwipeRightText}" ToolTip.Tip="{Binding TouchSwipeRightText}" />
+                                </Grid>
+                                <Grid x:Name="TouchFourTapRow" ColumnDefinitions="110,Auto,*" ColumnSpacing="6">
+                                    <TextBlock Text="{Binding TouchFourTapLabel}" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="13" />
+                                    <Button x:Name="TouchFourTapChange" Grid.Column="1" Content="{Binding TouchChangeLabel}" Command="{Binding ChangeTouchGestureCommand}"
+                                            CommandParameter="TouchFourTap" Padding="8,3" />
+                                    <TextBox x:Name="TouchFourTapAction" Grid.Column="2" Classes="lcd" IsReadOnly="True" Focusable="False" FontSize="13"
+                                             Text="{Binding TouchFourTapText}" ToolTip.Tip="{Binding TouchFourTapText}" />
+                                </Grid>
                         </StackPanel>
                     </Border>
                 </StackPanel>
-                <StackPanel x:Name="TouchSurfaceColumn" Grid.Column="2" Spacing="12" IsEnabled="{Binding TouchTrackpadEnabled}">
-                    <ctrl:TouchAreaEditor x:Name="TouchAreaEditorControl" Height="330" Area="{Binding TouchArea, Mode=TwoWay}"
+                <StackPanel x:Name="TouchSurfaceColumn" Grid.Column="2" Spacing="10" IsEnabled="{Binding TouchTrackpadEnabled}">
+                    <TextBlock x:Name="TouchTestHeading" Text="{Binding TouchTestHeading}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" />
+                    <ctrl:TouchAreaEditor x:Name="TouchAreaEditorControl" Height="380" Area="{Binding TouchArea, Mode=TwoWay}"
+                                          Touches="{Binding LiveTouches}" Status="{Binding LiveTouchStatus}"
                                           AutomationProperties.Name="{Binding TouchAreaLabel}" />
                     <Grid ColumnDefinitions="*,12,*">
-                        <Border x:Name="TouchAreaBox" Classes="penBasicsInset" Padding="12">
-                            <StackPanel Spacing="8">
-                                <TextBlock Text="{Binding TouchAreaLabel}" FontWeight="SemiBold" />
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="{Binding TouchAreaLabel}" FontSize="15" FontWeight="SemiBold" />
+                            <Border x:Name="TouchAreaBox" Classes="penBasicsInset" Padding="12">
                                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
                                     <TextBlock Text="{Binding TouchAreaHint}" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" />
                                     <Button x:Name="TouchWholeSurfaceButton" Grid.Column="1" Content="{Binding TouchWholeSurfaceLabel}" VerticalAlignment="Top"
                                             Command="{Binding TouchWholeSurfaceAreaCommand}" />
                                 </Grid>
-                            </StackPanel>
-                        </Border>
-                        <Border x:Name="TouchPalmBox" Grid.Column="2" Classes="penBasicsInset" Padding="12">
-                            <StackPanel Spacing="8">
-                                <TextBlock Text="{Binding TouchPalmLabel}" FontWeight="SemiBold" />
-                                <ctrl:LabeledSlider x:Name="TouchPalmSlider" Label="" LabelWidth="0"
-                                                    Minimum="0" Maximum="2000" TickFrequency="100" IsSnapToTickEnabled="True"
-                                                    TickPlacement="BottomRight" NotchEvery="2"
-                                                    Value="{Binding TouchPalmRejectionMs}" ValueTextOverride="{Binding TouchPalmRejectionText}"
-                                                    Monospace="True" ValueWidth="52" />
-                                <TextBlock Text="{Binding TouchPalmHint}" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" />
-                            </StackPanel>
-                        </Border>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="6">
+                            <TextBlock Text="{Binding TouchPalmLabel}" FontSize="15" FontWeight="SemiBold" />
+                            <Border x:Name="TouchPalmBox" Classes="penBasicsInset" Padding="12">
+                                <StackPanel Spacing="8">
+                                    <ctrl:LabeledSlider x:Name="TouchPalmSlider" Label="" LabelWidth="0"
+                                                        Minimum="0" Maximum="2000" TickFrequency="100" IsSnapToTickEnabled="True"
+                                                        TickPlacement="BottomRight" NotchEvery="2"
+                                                        Value="{Binding TouchPalmRejectionMs}" ValueTextOverride="{Binding TouchPalmRejectionText}"
+                                                        Monospace="True" ValueWidth="52" />
+                                    <TextBlock Text="{Binding TouchPalmHint}" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
                     </Grid>
                 </StackPanel>
             </Grid>

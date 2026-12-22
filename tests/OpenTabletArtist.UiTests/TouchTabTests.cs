@@ -115,7 +115,8 @@ public class TouchTabTests
         finally { w.Close(); vm.Dispose(); }
     }
 
-    /// <summary>The owner's picture, point 6: all Off/On switches line up in one column.</summary>
+    /// <summary>The owner's picture, point 6: the Off/On switches in the boxes line up in one column (the Touch switch sits right after the word
+    /// Touch, point 4).</summary>
     [AvaloniaFact]
     public void All_touch_switches_line_up()
     {
@@ -124,9 +125,62 @@ public class TouchTabTests
         {
             view.FindControl<RadioButton>("TouchTab")!.IsChecked = true;
             for (int i = 0; i < 6; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
-            var xs = new[] { "TouchOnSwitch", "TouchTapToClickSwitch", "TouchRightClickSwitch", "TouchScrollSwitch", "TouchMomentumSwitch", "TouchReverseSwitch" }
+            var xs = new[] { "TouchTapToClickSwitch", "TouchRightClickSwitch", "TouchThreeFingerDragSwitch", "TouchScrollSwitch", "TouchMomentumSwitch", "TouchReverseSwitch", "TouchPinchSwitch", "TouchRotateSwitch" }
                 .Select(n => view.FindControl<ToggleSwitch>(n)!.TranslatePoint(new Point(0, 0), w)!.Value.X).ToList();
             Assert.True(xs.Max() - xs.Min() < 1, "switches at x " + string.Join(", ", xs.Select(x => x.ToString("0.0"))));
+        }
+        finally { w.Close(); vm.Dispose(); }
+    }
+
+    [AvaloniaFact]
+    public async Task New_switches_and_your_own_gestures_reach_the_driver()
+    {
+        var profile = new Profile { Tablet = "Wacom PTH-651", OutputMode = new PluginSettingStore(typeof(OpenTabletDriver.Desktop.Output.AbsoluteMode)) };
+        var settings = new Settings { Profiles = new ProfileCollection { profile } };
+        var applied = new List<Settings>();
+        AuxBinding? offered = null;
+        var vm = new TabletDetailViewModel(profile, settings,
+            applyAction: s => { applied.Add(s); return Task.FromResult(SettingsApplyOutcome.Live); },
+            refreshAction: () => Task.FromResult<(Settings?, Profile?)>((settings, profile)),
+            editBinding: (current, title) => { offered = current; return Task.FromResult<AuxBinding?>(new AuxBinding(AuxKind.Keyboard, new AuxCombo(false, false, false, "B", Cmd: true), AuxKeyBinding.None, AuxKeyBinding.None)); });
+        try
+        {
+            Assert.Contains("Z", vm.TouchSwipeLeftText);          // Cmd+Z (Undo) to start with
+            Assert.Equal("Show desktop", vm.TouchFourTapText);
+            vm.TouchThreeFingerDrag = true; vm.TouchPinchToZoom = true; vm.TouchRotate = true;
+            await vm.ChangeTouchGestureCommand.ExecuteAsync("TouchSwipeLeft");
+            Assert.Equal("Z", offered!.Combo.Key);   // the editor opened on the current keys (Cmd+Z)
+            Assert.Equal("Application+B", vm.TouchSwipeLeftKeys);
+            await vm.FlushPendingEditsAsync();
+            Dispatcher.UIThread.RunJobs();
+            var o = TouchTrackpad.ReadOptions(applied.Last().Profiles.First(p => p.Tablet == "Wacom PTH-651"));
+            Assert.True(o.ThreeFingerDrag); Assert.True(o.PinchToZoom); Assert.True(o.Rotate);
+            Assert.Equal("Application+B", o.SwipeLeftKeys); Assert.Equal("Application+Shift+Z", o.SwipeRightKeys); Assert.Equal("F11", o.FourTapKeys);
+            Assert.Equal("1.00×", vm.TouchSpeedMultiplierText.Replace(',', '.'));
+            vm.TouchSpeed = 75;
+            Assert.Equal("2.00×", vm.TouchSpeedMultiplierText.Replace(',', '.'));
+        }
+        finally { vm.Dispose(); }
+    }
+
+    [AvaloniaFact]
+    public void The_live_view_shows_the_fingers_and_what_they_do()
+    {
+        var (w, view, vm, _) = Open("Wacom PTH-651");
+        try
+        {
+            typeof(TabletDetailViewModel).GetMethod("OnTouchPoints", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!
+                .Invoke(vm, new object[] { new List<(double X, double Y)> { (0.4, 0.5), (0.6, 0.5) } });
+            Assert.Equal(2, vm.LiveTouches!.Count);
+            Assert.Equal("2 fingers: scrolling", vm.LiveTouchStatus);
+            var ed = view.FindControl<OpenTabletArtist.Controls.TouchAreaEditor>("TouchAreaEditorControl")!;
+            Assert.Equal(2, ed.Touches!.Count);
+            Assert.Equal("2 fingers: scrolling", ed.Status);
+            typeof(TabletDetailViewModel).GetMethod("OnTouchPoints", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!
+                .Invoke(vm, new object[] { new List<(double X, double Y)>() });
+            Assert.Null(vm.LiveTouchStatus);
+            Assert.Equal("TOUCH THE TABLET TO TEST IT", view.FindControl<TextBlock>("TouchTestHeading")!.Text);
+            Assert.True(view.FindControl<Control>("TouchThreeFingerDragRow")!.IsEnabled);    // a PTH-651 has more than 2 fingers
         }
         finally { w.Close(); vm.Dispose(); }
     }

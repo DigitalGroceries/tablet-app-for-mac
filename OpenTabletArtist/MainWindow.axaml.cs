@@ -586,4 +586,12 @@ public partial class MainWindow : Window
         vm.DropFile(path);
     }
 
+    /// <summary>V36: the Tablet page's Options… (moved up next to Advanced, Digital Groceries 22 Dec 2026).</summary>
+    private void OnNavOptions(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        foreach (var v in Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(this))
+            if (v is Views.TabletDetailView t && t.IsEffectivelyVisible) { t.OpenOptions(); return; }
+    }
+
+
 }

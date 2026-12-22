@@ -21,11 +21,11 @@ internal static class DigitalGroceriesTablet
 {
     public const string Name = "Wacom PTK-440";
 
-    public static Settings Document()
+    public static Settings Document(string name = Name)
     {
         var p = new Profile
         {
-            Tablet = Name,
+            Tablet = name,
             OutputMode = new PluginSettingStore(typeof(OpenTabletDriver.Desktop.Output.AbsoluteMode)),
             AbsoluteModeSettings = new AbsoluteModeSettings
             {
@@ -49,14 +49,15 @@ internal static class DigitalGroceriesTablet
     }
 
     /// <summary>The Tablet page's view model for that tablet: connected, writable (a fake driver takes the changes).</summary>
-    public static TabletDetailViewModel Page()
+    /// <param name="name">Another connected model for pictures of model-specific tabs (V36 item 22: a PTH-651 for the Touch tab).</param>
+    public static TabletDetailViewModel Page(string name = Name, (float W, float H)? digitizer = null)
     {
-        var s = Document();
+        var s = Document(name);
         Settings current = s;
         return new TabletDetailViewModel(s.Profiles[0], s,
             applyAction: x => { current = x; return Task.FromResult(SettingsApplyOutcome.Live); },
             refreshAction: () => Task.FromResult<(Settings?, Profile?)>((current, current.Profiles[0])),
-            tabletDigitizer: (157.5f, 98.4f),
+            tabletDigitizer: digitizer ?? (157.5f, 98.4f),
             isDetected: () => true,
             editBinding: (_, _) => Task.FromResult<AuxBinding?>(null));   // as in the app: the cards offer Change… and Default
     }

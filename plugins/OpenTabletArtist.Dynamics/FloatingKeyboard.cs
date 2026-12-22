@@ -98,6 +98,9 @@ public static class FloatingKeyboardKeys
         }
     }
 
+    /// <summary>V36 item 22: press keys now (the Touch tab's own gestures), on the driver's keyboard device.</summary>
+    public static void PressNow(string? keys) => Press(keys);
+
     private static void Press(string? keys)
     {
         if (string.IsNullOrWhiteSpace(keys)) return;
