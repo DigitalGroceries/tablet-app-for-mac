@@ -236,6 +236,7 @@
   "tablet.tab.pen": "kalamu",
   "tablet.tab.eraser": "kifutio",
   "tablet.tab.keyboard": "kibodi",
+  "tablet.tab.touch": "mguso",
   "tablet.tab.mapping": "upangaji",
   "tablet.tab.about": "kuhusu",
   "tablet.tab.calibration": "urekebishaji",
@@ -973,5 +974,18 @@
   "tablet.ring.popup_transparency": "Uwazi",
   "tablet.ring.popup_small": "Ndogo",
   "tablet.ring.popup_medium": "Wastani",
-  "tablet.ring.popup_large": "Kubwa"
+  "tablet.ring.popup_large": "Kubwa",
+  "touch.on": "Mguso",
+  "touch.on_hint": "Vidole vyako husogeza kielekezi, hubofya na kusogeza ukurasa.",
+  "touch.pointer": "Kielekezi",
+  "touch.tap_to_click": "Gusa ili kubofya",
+  "touch.two_finger_right_click": "Bofya kulia kwa vidole 2",
+  "touch.gestures": "Ishara",
+  "touch.two_finger_scroll": "Sogeza kwa vidole 2",
+  "touch.reverse": "Geuza mwelekeo",
+  "touch.area": "Eneo la mguso",
+  "touch.area_hint": "Buruta pembe za kijani ili kuzuia mguso kwenye sehemu ya uso.",
+  "touch.whole_surface": "Uso mzima",
+  "touch.palm": "Kukataa kiganja",
+  "touch.palm_hint": "Mguso unabaki umezimwa kwa muda huu baada ya kalamu kuondoka kwenye kibao."
 }

@@ -232,6 +232,7 @@
   "tablet.tab.pen": "перо",
   "tablet.tab.eraser": "ластик",
   "tablet.tab.keyboard": "клавиатура",
+  "tablet.tab.touch": "сенсор",
   "tablet.tab.mapping": "привязка",
   "tablet.tab.about": "сведения",
   "tablet.tab.calibration": "калибровка",
@@ -973,5 +974,18 @@
   "tablet.ring.popup_transparency": "Прозрачность",
   "tablet.ring.popup_small": "Маленький",
   "tablet.ring.popup_medium": "Средний",
-  "tablet.ring.popup_large": "Большой"
+  "tablet.ring.popup_large": "Большой",
+  "touch.on": "Сенсор",
+  "touch.on_hint": "Пальцы двигают указатель, щёлкают и прокручивают.",
+  "touch.pointer": "Указатель",
+  "touch.tap_to_click": "Касание для щелчка",
+  "touch.two_finger_right_click": "Правый щелчок двумя пальцами",
+  "touch.gestures": "Жесты",
+  "touch.two_finger_scroll": "Прокрутка двумя пальцами",
+  "touch.reverse": "Обратное направление",
+  "touch.area": "Сенсорная область",
+  "touch.area_hint": "Перетащите зелёные углы, чтобы ограничить сенсор частью поверхности.",
+  "touch.whole_surface": "Вся поверхность",
+  "touch.palm": "Защита от ладони",
+  "touch.palm_hint": "Сенсор остаётся выключенным столько времени после того, как перо покинет планшет."
 }

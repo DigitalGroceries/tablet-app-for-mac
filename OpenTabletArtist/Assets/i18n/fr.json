@@ -232,6 +232,7 @@
   "tablet.tab.pen": "stylet",
   "tablet.tab.eraser": "gomme",
   "tablet.tab.keyboard": "clavier",
+  "tablet.tab.touch": "tactile",
   "tablet.tab.mapping": "correspondance",
   "tablet.tab.about": "à propos",
   "tablet.tab.calibration": "étalonnage",
@@ -973,5 +974,18 @@
   "tablet.ring.popup_transparency": "Transparence",
   "tablet.ring.popup_small": "Petit",
   "tablet.ring.popup_medium": "Moyen",
-  "tablet.ring.popup_large": "Grand"
+  "tablet.ring.popup_large": "Grand",
+  "touch.on": "Tactile",
+  "touch.on_hint": "Vos doigts déplacent le pointeur, cliquent et font défiler.",
+  "touch.pointer": "Pointeur",
+  "touch.tap_to_click": "Toucher pour cliquer",
+  "touch.two_finger_right_click": "Clic droit à 2 doigts",
+  "touch.gestures": "Gestes",
+  "touch.two_finger_scroll": "Défilement à 2 doigts",
+  "touch.reverse": "Inverser le sens",
+  "touch.area": "Zone tactile",
+  "touch.area_hint": "Faites glisser les coins verts pour limiter le tactile à une partie de la surface.",
+  "touch.whole_surface": "Surface entière",
+  "touch.palm": "Rejet de la paume",
+  "touch.palm_hint": "Le tactile reste coupé pendant ce temps après que le stylet quitte la tablette."
 }

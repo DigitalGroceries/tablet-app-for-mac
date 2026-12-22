@@ -51,6 +51,31 @@ public class TouchTrackpadFilter : IPositionedPipelineElement<IDeviceReport>, ID
     [Property("Scroll momentum"), DefaultPropertyValue(false)]
     public bool ScrollMomentum { get; set; }
 
+    // V36 item 22 (Digital Groceries 21 Dec 2026: "We need a new app tab for Touch settings similar to the mocktab app"; layout from the
+    // owner's own picture): the Touch tab's switches. All default to today's behaviour, so an update changes nothing.
+    [Property("Tap to click"), DefaultPropertyValue(true)]
+    public bool TapToClick { get; set; } = true;
+
+    [Property("Two-finger right-click"), DefaultPropertyValue(true)]
+    public bool TwoFingerRightClick { get; set; } = true;
+
+    [Property("Two-finger scroll"), DefaultPropertyValue(true)]
+    public bool TwoFingerScroll { get; set; } = true;
+
+    /// <summary>Scroll the other way (content against the fingers, like a mouse wheel).</summary>
+    [Property("Reverse scroll direction"), DefaultPropertyValue(false)]
+    public bool ReverseScroll { get; set; }
+
+    /// <summary>Palm rejection: touch stays off this long after the pen was last seen (ms). 500 = before Version 36.</summary>
+    [Property("Palm rejection (ms)"), DefaultPropertyValue(500)]
+    public int PalmRejectionMs { get; set; } = 500;
+
+    /// <summary>Touch area: only fingers inside this part of the surface count (fractions 0-1 of the touch sensor). Whole surface by default.</summary>
+    [Property("Touch area left"), DefaultPropertyValue(0f)] public float AreaLeft { get; set; }
+    [Property("Touch area top"), DefaultPropertyValue(0f)] public float AreaTop { get; set; }
+    [Property("Touch area right"), DefaultPropertyValue(1f)] public float AreaRight { get; set; } = 1f;
+    [Property("Touch area bottom"), DefaultPropertyValue(1f)] public float AreaBottom { get; set; } = 1f;
+
     public PipelinePosition Position => PipelinePosition.PreTransform;
     public event Action<IDeviceReport>? Emit;
 
@@ -113,9 +138,10 @@ public class TouchTrackpadFilter : IPositionedPipelineElement<IDeviceReport>, ID
             _last = null; _lastCount = 0;
             return;
         }
-        var points = (report.Touches ?? Array.Empty<TouchPoint?>()).Where(p => p != null).Select(p => p!.Position).ToArray();
+        var points = (report.Touches ?? Array.Empty<TouchPoint?>()).Where(p => p != null).Select(p => p!.Position)
+            .Where(InArea).ToArray();
         var now = DateTime.UtcNow;
-        if (now - _penSeen < TouchTrackpadMath.PenGuard)
+        if (now - _penSeen < TimeSpan.FromMilliseconds(Math.Clamp(PalmRejectionMs, 0, 3000)))
         {
             Do(_taps.Cancel());
             StopMomentum();
@@ -147,8 +173,9 @@ public class TouchTrackpadFilter : IPositionedPipelineElement<IDeviceReport>, ID
             }
             else if (points.Length == 2)
             {
-                // Content follows the fingers, like macOS natural scrolling.
-                var wanted = mm * TouchTrackpadMath.ScrollPixelsPerMm;
+                // Content follows the fingers, like macOS natural scrolling (Reverse: the other way). Off: two fingers do nothing.
+                if (!TwoFingerScroll) { _last = centre; _lastCount = points.Length; return; }
+                var wanted = mm * TouchTrackpadMath.ScrollPixelsPerMm * (ReverseScroll ? -1f : 1f);
                 _scrollVelocity.Add(wanted, now);
                 var px = TouchTrackpadMath.Step(wanted, ref _scrollRemainder);
                 if (px != Vector2.Zero) MacPointer.ScrollPixels((int)px.Y, (int)px.X);
@@ -197,6 +224,9 @@ public class TouchTrackpadFilter : IPositionedPipelineElement<IDeviceReport>, ID
     {
         foreach (var a in actions)
         {
+            // V36 item 22: the Touch tab's switches (taps and tap-and-move drags need Tap to click; the two-finger tap needs its own switch).
+            if (!TapToClick && a is TouchButtonAction.LeftDown or TouchButtonAction.LeftUp or TouchButtonAction.LeftClick or TouchButtonAction.LeftSecondClick) continue;
+            if (!TwoFingerRightClick && a == TouchButtonAction.RightClick) continue;
             switch (a)
             {
                 case TouchButtonAction.LeftDown: MacPointer.Button(MacPointer.LeftDown, 1); break;
@@ -221,6 +251,16 @@ public class TouchTrackpadFilter : IPositionedPipelineElement<IDeviceReport>, ID
     {
         try { lock (_gate) Do(_taps.Tick(DateTime.UtcNow)); }
         catch (Exception) { /* a timer must never throw */ }
+    }
+
+    /// <summary>V36 item 22: whether a finger is inside the Touch area.</summary>
+    private bool InArea(Vector2 p)
+    {
+        if (AreaLeft <= 0 && AreaTop <= 0 && AreaRight >= 1 && AreaBottom >= 1) return true;
+        var t = Tablet?.Properties?.Specifications?.Touch;
+        if (t == null || t.MaxX <= 0 || t.MaxY <= 0) return true;
+        float x = p.X / t.MaxX, y = p.Y / t.MaxY;
+        return x >= AreaLeft && x <= AreaRight && y >= AreaTop && y <= AreaBottom;
     }
 
     private Vector2 MmPerUnit()

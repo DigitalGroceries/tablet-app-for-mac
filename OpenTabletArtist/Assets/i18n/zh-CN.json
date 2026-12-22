@@ -232,6 +232,7 @@
   "tablet.tab.pen": "笔",
   "tablet.tab.eraser": "橡皮擦",
   "tablet.tab.keyboard": "键盘",
+  "tablet.tab.touch": "触控",
   "tablet.tab.mapping": "映射",
   "tablet.tab.about": "关于",
   "tablet.tab.calibration": "校准",
@@ -973,5 +974,18 @@
   "tablet.ring.popup_transparency": "透明度",
   "tablet.ring.popup_small": "小",
   "tablet.ring.popup_medium": "中",
-  "tablet.ring.popup_large": "大"
+  "tablet.ring.popup_large": "大",
+  "touch.on": "触控",
+  "touch.on_hint": "手指可移动指针、点按和滚动。",
+  "touch.pointer": "指针",
+  "touch.tap_to_click": "轻点以点按",
+  "touch.two_finger_right_click": "双指右键点按",
+  "touch.gestures": "手势",
+  "touch.two_finger_scroll": "双指滚动",
+  "touch.reverse": "反转方向",
+  "touch.area": "触控区域",
+  "touch.area_hint": "拖动绿色角，将触控限制在表面的一部分。",
+  "touch.whole_surface": "整个表面",
+  "touch.palm": "防误触",
+  "touch.palm_hint": "笔离开数位板后，触控在这段时间内保持关闭。"
 }

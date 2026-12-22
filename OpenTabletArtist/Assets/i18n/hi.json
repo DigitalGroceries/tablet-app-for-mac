@@ -236,6 +236,7 @@
   "tablet.tab.pen": "पेन",
   "tablet.tab.eraser": "इरेज़र",
   "tablet.tab.keyboard": "कीबोर्ड",
+  "tablet.tab.touch": "टच",
   "tablet.tab.mapping": "मैपिंग",
   "tablet.tab.about": "जानकारी",
   "tablet.tab.calibration": "कैलिब्रेशन",
@@ -973,5 +974,18 @@
   "tablet.ring.popup_transparency": "पारदर्शिता",
   "tablet.ring.popup_small": "छोटा",
   "tablet.ring.popup_medium": "मध्यम",
-  "tablet.ring.popup_large": "बड़ा"
+  "tablet.ring.popup_large": "बड़ा",
+  "touch.on": "टच",
+  "touch.on_hint": "आपकी उंगलियाँ पॉइंटर चलाती हैं, क्लिक करती हैं और स्क्रॉल करती हैं।",
+  "touch.pointer": "पॉइंटर",
+  "touch.tap_to_click": "क्लिक के लिए टैप करें",
+  "touch.two_finger_right_click": "2 उंगलियों से राइट-क्लिक",
+  "touch.gestures": "जेस्चर",
+  "touch.two_finger_scroll": "2 उंगलियों से स्क्रॉल",
+  "touch.reverse": "दिशा उलटें",
+  "touch.area": "टच क्षेत्र",
+  "touch.area_hint": "टच को सतह के एक हिस्से तक सीमित करने के लिए हरे कोनों को खींचें।",
+  "touch.whole_surface": "पूरी सतह",
+  "touch.palm": "हथेली अस्वीकृति",
+  "touch.palm_hint": "पेन टैबलेट छोड़ने के बाद टच इतनी देर बंद रहता है।"
 }

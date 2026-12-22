@@ -236,6 +236,7 @@
   "tablet.tab.pen": "pen",
   "tablet.tab.eraser": "eraser",
   "tablet.tab.keyboard": "keyboard",
+  "tablet.tab.touch": "touch",
   "tablet.tab.mapping": "mapping",
   "tablet.tab.about": "about",
   "tablet.tab.calibration": "calibration",
@@ -973,5 +974,18 @@
   "tablet.ring.popup_transparency": "Transparency",
   "tablet.ring.popup_small": "Small",
   "tablet.ring.popup_medium": "Medium",
-  "tablet.ring.popup_large": "Large"
+  "tablet.ring.popup_large": "Large",
+  "touch.on": "Touch",
+  "touch.on_hint": "Your fingers move the pointer, click and scroll.",
+  "touch.pointer": "Pointer",
+  "touch.tap_to_click": "Tap to click",
+  "touch.two_finger_right_click": "2-finger right-click",
+  "touch.gestures": "Gestures",
+  "touch.two_finger_scroll": "2-finger scroll",
+  "touch.reverse": "Reverse direction",
+  "touch.area": "Touch area",
+  "touch.area_hint": "Drag the green corners to limit touch to part of the surface.",
+  "touch.whole_surface": "Whole surface",
+  "touch.palm": "Palm rejection",
+  "touch.palm_hint": "Touch stays off this long after the pen leaves the tablet."
 }

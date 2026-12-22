@@ -236,6 +236,7 @@
   "tablet.tab.pen": "caneta",
   "tablet.tab.eraser": "borracha",
   "tablet.tab.keyboard": "teclado",
+  "tablet.tab.touch": "toque",
   "tablet.tab.mapping": "mapeamento",
   "tablet.tab.about": "sobre",
   "tablet.tab.calibration": "calibração",
@@ -973,5 +974,18 @@
   "tablet.ring.popup_transparency": "Transparência",
   "tablet.ring.popup_small": "Pequeno",
   "tablet.ring.popup_medium": "Médio",
-  "tablet.ring.popup_large": "Grande"
+  "tablet.ring.popup_large": "Grande",
+  "touch.on": "Toque",
+  "touch.on_hint": "Seus dedos movem o ponteiro, clicam e rolam.",
+  "touch.pointer": "Ponteiro",
+  "touch.tap_to_click": "Tocar para clicar",
+  "touch.two_finger_right_click": "Clique direito com 2 dedos",
+  "touch.gestures": "Gestos",
+  "touch.two_finger_scroll": "Rolar com 2 dedos",
+  "touch.reverse": "Inverter direção",
+  "touch.area": "Área de toque",
+  "touch.area_hint": "Arraste os cantos verdes para limitar o toque a uma parte da superfície.",
+  "touch.whole_surface": "Superfície inteira",
+  "touch.palm": "Rejeição da palma",
+  "touch.palm_hint": "O toque fica desligado por esse tempo depois que a caneta sai da mesa."
 }

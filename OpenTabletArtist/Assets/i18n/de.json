@@ -232,6 +232,7 @@
   "tablet.tab.pen": "stift",
   "tablet.tab.eraser": "radierer",
   "tablet.tab.keyboard": "tastatur",
+  "tablet.tab.touch": "Touch",
   "tablet.tab.mapping": "zuordnung",
   "tablet.tab.about": "info",
   "tablet.tab.calibration": "kalibrierung",
@@ -973,5 +974,18 @@
   "tablet.ring.popup_transparency": "Transparenz",
   "tablet.ring.popup_small": "Klein",
   "tablet.ring.popup_medium": "Mittel",
-  "tablet.ring.popup_large": "Groß"
+  "tablet.ring.popup_large": "Groß",
+  "touch.on": "Touch",
+  "touch.on_hint": "Deine Finger bewegen den Zeiger, klicken und scrollen.",
+  "touch.pointer": "Zeiger",
+  "touch.tap_to_click": "Tippen zum Klicken",
+  "touch.two_finger_right_click": "Rechtsklick mit 2 Fingern",
+  "touch.gestures": "Gesten",
+  "touch.two_finger_scroll": "Scrollen mit 2 Fingern",
+  "touch.reverse": "Richtung umkehren",
+  "touch.area": "Touch-Bereich",
+  "touch.area_hint": "Ziehe die grünen Ecken, um Touch auf einen Teil der Fläche zu begrenzen.",
+  "touch.whole_surface": "Ganze Fläche",
+  "touch.palm": "Handballen-Erkennung",
+  "touch.palm_hint": "Touch bleibt so lange aus, nachdem der Stift das Tablet verlässt."
 }

@@ -236,6 +236,7 @@
   "tablet.tab.pen": "penna",
   "tablet.tab.eraser": "suddgummi",
   "tablet.tab.keyboard": "tangentbord",
+  "tablet.tab.touch": "touch",
   "tablet.tab.mapping": "mappning",
   "tablet.tab.about": "om",
   "tablet.tab.calibration": "kalibrering",
@@ -973,5 +974,18 @@
   "tablet.ring.popup_transparency": "Genomskinlighet",
   "tablet.ring.popup_small": "Liten",
   "tablet.ring.popup_medium": "Mellan",
-  "tablet.ring.popup_large": "Stor"
+  "tablet.ring.popup_large": "Stor",
+  "touch.on": "Touch",
+  "touch.on_hint": "Fingrarna flyttar pekaren, klickar och rullar.",
+  "touch.pointer": "Pekare",
+  "touch.tap_to_click": "Tryck för att klicka",
+  "touch.two_finger_right_click": "Högerklick med 2 fingrar",
+  "touch.gestures": "Gester",
+  "touch.two_finger_scroll": "Rulla med 2 fingrar",
+  "touch.reverse": "Omvänd riktning",
+  "touch.area": "Touchområde",
+  "touch.area_hint": "Dra de gröna hörnen för att begränsa touch till en del av ytan.",
+  "touch.whole_surface": "Hela ytan",
+  "touch.palm": "Handflatsskydd",
+  "touch.palm_hint": "Touch är av så länge efter att pennan lämnat plattan."
 }

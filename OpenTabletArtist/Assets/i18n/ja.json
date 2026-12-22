@@ -232,6 +232,7 @@
   "tablet.tab.pen": "ペン",
   "tablet.tab.eraser": "消しゴム",
   "tablet.tab.keyboard": "キーボード",
+  "tablet.tab.touch": "タッチ",
   "tablet.tab.mapping": "マッピング",
   "tablet.tab.about": "情報",
   "tablet.tab.calibration": "キャリブレーション",
@@ -973,5 +974,18 @@
   "tablet.ring.popup_transparency": "透明度",
   "tablet.ring.popup_small": "小",
   "tablet.ring.popup_medium": "中",
-  "tablet.ring.popup_large": "大"
+  "tablet.ring.popup_large": "大",
+  "touch.on": "タッチ",
+  "touch.on_hint": "指でポインタを動かし、クリックやスクロールができます。",
+  "touch.pointer": "ポインタ",
+  "touch.tap_to_click": "タップでクリック",
+  "touch.two_finger_right_click": "2本指で右クリック",
+  "touch.gestures": "ジェスチャ",
+  "touch.two_finger_scroll": "2本指でスクロール",
+  "touch.reverse": "方向を逆にする",
+  "touch.area": "タッチ範囲",
+  "touch.area_hint": "緑の角をドラッグして、タッチを面の一部に限定します。",
+  "touch.whole_surface": "面全体",
+  "touch.palm": "パームリジェクション",
+  "touch.palm_hint": "ペンがタブレットから離れた後、この時間だけタッチはオフのままです。"
 }

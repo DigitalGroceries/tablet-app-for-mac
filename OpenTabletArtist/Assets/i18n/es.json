@@ -236,6 +236,7 @@
   "tablet.tab.pen": "lápiz",
   "tablet.tab.eraser": "borrador",
   "tablet.tab.keyboard": "teclado",
+  "tablet.tab.touch": "táctil",
   "tablet.tab.mapping": "asignación",
   "tablet.tab.about": "acerca de",
   "tablet.tab.calibration": "calibración",
@@ -973,5 +974,18 @@
   "tablet.ring.popup_transparency": "Transparencia",
   "tablet.ring.popup_small": "Pequeño",
   "tablet.ring.popup_medium": "Mediano",
-  "tablet.ring.popup_large": "Grande"
+  "tablet.ring.popup_large": "Grande",
+  "touch.on": "Táctil",
+  "touch.on_hint": "Tus dedos mueven el puntero, hacen clic y desplazan.",
+  "touch.pointer": "Puntero",
+  "touch.tap_to_click": "Tocar para hacer clic",
+  "touch.two_finger_right_click": "Clic derecho con 2 dedos",
+  "touch.gestures": "Gestos",
+  "touch.two_finger_scroll": "Desplazar con 2 dedos",
+  "touch.reverse": "Invertir dirección",
+  "touch.area": "Zona táctil",
+  "touch.area_hint": "Arrastra las esquinas verdes para limitar el táctil a una parte de la superficie.",
+  "touch.whole_surface": "Toda la superficie",
+  "touch.palm": "Rechazo de la palma",
+  "touch.palm_hint": "El táctil sigue apagado este tiempo después de que el lápiz deja la tableta."
 }

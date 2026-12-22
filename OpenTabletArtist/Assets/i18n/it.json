@@ -236,6 +236,7 @@
   "tablet.tab.pen": "penna",
   "tablet.tab.eraser": "gomma",
   "tablet.tab.keyboard": "tastiera",
+  "tablet.tab.touch": "tocco",
   "tablet.tab.mapping": "mappatura",
   "tablet.tab.about": "info",
   "tablet.tab.calibration": "calibrazione",
@@ -973,5 +974,18 @@
   "tablet.ring.popup_transparency": "Trasparenza",
   "tablet.ring.popup_small": "Piccolo",
   "tablet.ring.popup_medium": "Medio",
-  "tablet.ring.popup_large": "Grande"
+  "tablet.ring.popup_large": "Grande",
+  "touch.on": "Tocco",
+  "touch.on_hint": "Le dita muovono il puntatore, fanno clic e scorrono.",
+  "touch.pointer": "Puntatore",
+  "touch.tap_to_click": "Tocca per fare clic",
+  "touch.two_finger_right_click": "Clic destro con 2 dita",
+  "touch.gestures": "Gesti",
+  "touch.two_finger_scroll": "Scorrimento con 2 dita",
+  "touch.reverse": "Inverti direzione",
+  "touch.area": "Area tocco",
+  "touch.area_hint": "Trascina gli angoli verdi per limitare il tocco a una parte della superficie.",
+  "touch.whole_surface": "Intera superficie",
+  "touch.palm": "Rifiuto del palmo",
+  "touch.palm_hint": "Il tocco resta spento per questo tempo dopo che la penna lascia la tavoletta."
 }

@@ -1719,6 +1719,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
             _deviceData is not Services.IConnectionState c || c.IsAppOwnedDaemon);
         TouchSpeed = Domain.TouchTrackpad.ReadSpeed(_profile);
         ScrollMomentum = Domain.TouchTrackpad.ReadMomentum(_profile);
+        LoadTouchOptions(Domain.TouchTrackpad.ReadOptions(_profile));
         _skipTouchPersist = false;
 
         RefreshCalibrationStatus();
@@ -4129,12 +4130,70 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         _touchPersistDebounce.Schedule(PersistTouchFeelAsync);
     }
 
+    // ── Touch tab (V36 item 22, Digital Groceries 21 Dec 2026: "We need a new app tab for Touch settings similar to the mocktab app";
+    // layout from the owner's own picture: one settings column, the live touch view on the right) ──
+    [ObservableProperty] private bool _touchTapToClick = true;
+    [ObservableProperty] private bool _touchTwoFingerRightClick = true;
+    [ObservableProperty] private bool _touchTwoFingerScroll = true;
+    [ObservableProperty] private bool _touchReverseScroll;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TouchPalmRejectionText))]
+    private double _touchPalmRejectionMs = Domain.TouchTrackpad.DefaultPalmRejectionMs;
+    public string TouchPalmRejectionText => (TouchPalmRejectionMs / 1000.0).ToString("0.0") + " s";
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TouchWholeSurface))]
+    private Avalonia.Rect _touchArea = new(0, 0, 1, 1);
+    public bool TouchWholeSurface => TouchArea.X <= 0 && TouchArea.Y <= 0 && TouchArea.Right >= 1 && TouchArea.Bottom >= 1;
+
+    /// <summary>The Touch tab shows only for a tablet with a touch sensor (Digital Groceries 21 Dec 2026, asked "Should the Touch tab only
+    /// appear for tablets that have touch?": "Yes").</summary>
+    public bool ShowTouchTab => TouchTrackpadAvailable;
+    partial void OnTouchTrackpadAvailableChanged(bool value) => OnPropertyChanged(nameof(ShowTouchTab));
+
+    private void LoadTouchOptions(Domain.TouchTrackpad.TouchOptions o)
+    {
+        TouchTapToClick = o.TapToClick;
+        TouchTwoFingerRightClick = o.TwoFingerRightClick;
+        TouchTwoFingerScroll = o.TwoFingerScroll;
+        TouchReverseScroll = o.ReverseScroll;
+        TouchPalmRejectionMs = o.PalmRejectionMs;
+        TouchArea = new Avalonia.Rect(o.AreaLeft, o.AreaTop, Math.Max(0, o.AreaRight - o.AreaLeft), Math.Max(0, o.AreaBottom - o.AreaTop));
+    }
+
+    private Domain.TouchTrackpad.TouchOptions CurrentTouchOptions() => new(TouchTapToClick, TouchTwoFingerRightClick, TouchTwoFingerScroll,
+        TouchReverseScroll, (int)Math.Round(TouchPalmRejectionMs), (float)TouchArea.X, (float)TouchArea.Y, (float)TouchArea.Right, (float)TouchArea.Bottom);
+
+    partial void OnTouchTapToClickChanged(bool value) => SchedulePersistTouchFeel();
+    partial void OnTouchTwoFingerRightClickChanged(bool value) => SchedulePersistTouchFeel();
+    partial void OnTouchTwoFingerScrollChanged(bool value) => SchedulePersistTouchFeel();
+    partial void OnTouchReverseScrollChanged(bool value) => SchedulePersistTouchFeel();
+    partial void OnTouchPalmRejectionMsChanged(double value) => SchedulePersistTouchFeel();
+    partial void OnTouchAreaChanged(Avalonia.Rect value) => SchedulePersistTouchFeel();
+
+    public string TouchOnLabel => Localizer.Te("touch.on", "Touch");
+    public string TouchOnHint => Localizer.Te("touch.on_hint", "Your fingers move the pointer, click and scroll.");
+    public string TouchPointerLabel => Localizer.Te("touch.pointer", "Pointer");
+    public string TouchTapToClickLabel => Localizer.Te("touch.tap_to_click", "Tap to click");
+    public string TouchTwoFingerRightClickLabel => Localizer.Te("touch.two_finger_right_click", "2-finger right-click");
+    public string TouchGesturesLabel => Localizer.Te("touch.gestures", "Gestures");
+    public string TouchTwoFingerScrollLabel => Localizer.Te("touch.two_finger_scroll", "2-finger scroll");
+    public string TouchReverseLabel => Localizer.Te("touch.reverse", "Reverse direction");
+    public string TouchAreaLabel => Localizer.Te("touch.area", "Touch area");
+    public string TouchAreaHint => Localizer.Te("touch.area_hint", "Drag the green corners to limit touch to part of the surface.");
+    public string TouchWholeSurfaceLabel => Localizer.Te("touch.whole_surface", "Whole surface");
+    public string TouchPalmLabel => Localizer.Te("touch.palm", "Palm rejection");
+    public string TouchPalmHint => Localizer.Te("touch.palm_hint", "Touch stays off this long after the pen leaves the tablet.");
+
+    [RelayCommand]
+    private void TouchWholeSurfaceArea() => TouchArea = new Avalonia.Rect(0, 0, 1, 1);
+
     private async Task PersistTouchFeelAsync()
     {
         DraftSubmitted(DraftGroup.Touch);
         if (_applyAction == null || _settings == null) return;
         var draft = _draftGeneration;
         Domain.TouchTrackpad.WriteFeel(_settings, _profile.Tablet ?? "", (int)Math.Round(TouchSpeed), ScrollMomentum);
+        Domain.TouchTrackpad.WriteOptions(_settings, _profile.Tablet ?? "", CurrentTouchOptions());
         UpdateFiltersDisplay();
         AppLog.Info($"Touch: speed {(int)Math.Round(TouchSpeed)}, scroll momentum {(ScrollMomentum ? "on" : "off")} for {_profile.Tablet}.");
         TakeOutcome(await SubmitAsync(_settings), draft);

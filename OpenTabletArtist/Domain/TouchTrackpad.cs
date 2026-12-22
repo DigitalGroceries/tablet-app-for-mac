@@ -75,6 +75,50 @@ public static class TouchTrackpad
         }
     }
 
+    // V36 item 22 (Digital Groceries 21 Dec 2026, the Touch tab from the owner's own picture): the filter's other switches. Names are the
+    // plugin's property names; each default is the behaviour before Version 36, so reading a profile without them changes nothing.
+    public const string TapToClickProperty = "TapToClick";
+    public const string TwoFingerRightClickProperty = "TwoFingerRightClick";
+    public const string TwoFingerScrollProperty = "TwoFingerScroll";
+    public const string ReverseScrollProperty = "ReverseScroll";
+    public const string PalmRejectionMsProperty = "PalmRejectionMs";
+    public const int DefaultPalmRejectionMs = 500;
+    public static readonly string[] AreaProperties = { "AreaLeft", "AreaTop", "AreaRight", "AreaBottom" };
+
+    /// <summary>The Touch tab's settings for one tablet.</summary>
+    public sealed record TouchOptions(bool TapToClick = true, bool TwoFingerRightClick = true, bool TwoFingerScroll = true,
+        bool ReverseScroll = false, int PalmRejectionMs = DefaultPalmRejectionMs,
+        float AreaLeft = 0, float AreaTop = 0, float AreaRight = 1, float AreaBottom = 1)
+    {
+        public bool WholeSurface => AreaLeft <= 0 && AreaTop <= 0 && AreaRight >= 1 && AreaBottom >= 1;
+    }
+
+    public static TouchOptions ReadOptions(Profile? profile) => new(
+        Read(profile, TapToClickProperty, true), Read(profile, TwoFingerRightClickProperty, true), Read(profile, TwoFingerScrollProperty, true),
+        Read(profile, ReverseScrollProperty, false), Math.Clamp(Read(profile, PalmRejectionMsProperty, DefaultPalmRejectionMs), 0, 3000),
+        Math.Clamp(Read(profile, AreaProperties[0], 0f), 0f, 1f), Math.Clamp(Read(profile, AreaProperties[1], 0f), 0f, 1f),
+        Math.Clamp(Read(profile, AreaProperties[2], 1f), 0f, 1f), Math.Clamp(Read(profile, AreaProperties[3], 1f), 0f, 1f));
+
+    /// <summary>Writes the Touch tab's settings (same rules as <see cref="WriteFeel"/>).</summary>
+    public static void WriteOptions(Settings? settings, string tabletName, TouchOptions o)
+    {
+        var profile = settings?.Profiles?.FirstOrDefault(p => p.Tablet == tabletName);
+        if (profile?.Filters == null || !Wanted(profile)) return;
+        SyncFilter(profile);
+        foreach (var f in profile.Filters.OfType<PluginSettingStore>().Where(f => f.Path == FilterTypeName))
+        {
+            Set(f, TapToClickProperty, o.TapToClick);
+            Set(f, TwoFingerRightClickProperty, o.TwoFingerRightClick);
+            Set(f, TwoFingerScrollProperty, o.TwoFingerScroll);
+            Set(f, ReverseScrollProperty, o.ReverseScroll);
+            Set(f, PalmRejectionMsProperty, Math.Clamp(o.PalmRejectionMs, 0, 3000));
+            Set(f, AreaProperties[0], Math.Clamp(o.AreaLeft, 0f, 1f));
+            Set(f, AreaProperties[1], Math.Clamp(o.AreaTop, 0f, 1f));
+            Set(f, AreaProperties[2], Math.Clamp(o.AreaRight, 0f, 1f));
+            Set(f, AreaProperties[3], Math.Clamp(o.AreaBottom, 0f, 1f));
+        }
+    }
+
     /// <summary>Whether touch starts on for a tablet the app hasn't set up yet: only the PTH-651.</summary>
     public static bool StartsOn(string? tabletName) => tabletName == "Wacom PTH-651";
 

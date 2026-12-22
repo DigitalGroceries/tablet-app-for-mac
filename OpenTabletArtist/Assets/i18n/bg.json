@@ -232,6 +232,7 @@
   "tablet.tab.pen": "писалка",
   "tablet.tab.eraser": "гума",
   "tablet.tab.keyboard": "клавиатура",
+  "tablet.tab.touch": "докосване",
   "tablet.tab.mapping": "мащабиране",
   "tablet.tab.about": "за таблета",
   "tablet.tab.calibration": "калибриране",
@@ -973,5 +974,18 @@
   "tablet.ring.popup_transparency": "Прозрачност",
   "tablet.ring.popup_small": "Малък",
   "tablet.ring.popup_medium": "Среден",
-  "tablet.ring.popup_large": "Голям"
+  "tablet.ring.popup_large": "Голям",
+  "touch.on": "Докосване",
+  "touch.on_hint": "Пръстите движат показалеца, щракат и превъртат.",
+  "touch.pointer": "Показалец",
+  "touch.tap_to_click": "Докосване за щракване",
+  "touch.two_finger_right_click": "Десен клик с 2 пръста",
+  "touch.gestures": "Жестове",
+  "touch.two_finger_scroll": "Превъртане с 2 пръста",
+  "touch.reverse": "Обратна посока",
+  "touch.area": "Зона за докосване",
+  "touch.area_hint": "Плъзнете зелените ъгли, за да ограничите докосването до част от повърхността.",
+  "touch.whole_surface": "Цялата повърхност",
+  "touch.palm": "Защита от длан",
+  "touch.palm_hint": "Докосването остава изключено толкова време, след като писалката напусне таблета."
 }
