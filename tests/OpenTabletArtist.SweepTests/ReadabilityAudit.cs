@@ -133,6 +133,12 @@ internal static class ReadabilityAudit
                 // a text that is not drawn at all (a see-through copy that only holds the room for the longest wording):
                 // the ink found here is the visible word over it, which is measured as its own text
                 if (alpha < 0.05) continue;
+                // V36 item 43 (22 Dec 2026): a page still fading in or out (the subpage switched just before the picture) is drawn part
+                // see-through for a moment; its words were measured as unreadable (26-36 words, a different count each run). Only
+                // words on a page that is fully shown count: everything the word sits in at full opacity.
+                double pageAlpha = 1;
+                foreach (var a in t.GetVisualAncestors()) pageAlpha *= a.Opacity;
+                if (pageAlpha < 0.99) continue;
             }
             Color Over((byte R, byte G, byte B) under)
             {
