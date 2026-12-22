@@ -40,7 +40,9 @@ public static class ScreenMasks
             if (!double.TryParse(p[3], NumberStyles.Float, CultureInfo.InvariantCulture, out var h)) continue;
             if (w < MinSize || h < MinSize) continue;
             // 19 Dec 2026: test build 3a5 made every right-click a 64 x 64 box, a dot nobody could grab; those are dropped.
-            if (w <= OldDotSize && h <= OldDotSize) continue;
+            // 22 Dec 2026 (Briel, PTH-460: "I found it hard to make them smaller"): only the exact 64 x 64 dots go;
+            // a smaller patch made by hand is kept (it used to vanish on the next redraw and after a restart).
+            if (IsOldDot(w, h)) continue;
             list.Add(new Mask(x, y, w, h));
         }
         return list;
@@ -52,6 +54,10 @@ public static class ScreenMasks
         !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("OTA_APPDATA"))
         || Environment.GetEnvironmentVariable("OTA_UNDER_TEST") == "1"
         || PermissionReset.IsTestProcess();
+
+    /// <summary>A box exactly the size test build 3a5 gave every right-click (64 x 64), not a box a user sized by hand.</summary>
+    internal static bool IsOldDot(double w, double h) =>
+        Math.Abs(w - OldDotSize) < 0.001 && Math.Abs(h - OldDotSize) < 0.001;
 
     public static string Raw() => AppSettings.Get(Key) ?? "";
 
