@@ -124,10 +124,19 @@ public class SiteTestedTabletsTests
     {
         var name = Regex.Replace(tablet, @"\([^)]*\)", " ");
         var words = name.Split(' ', System.StringSplitOptions.RemoveEmptyEntries)
-            .Where(w => !Sizes.Contains(w) && !Regex.IsMatch(w, @"^\d+x\d+$"));
+            .Where(w => !Sizes.Contains(w) && !Regex.IsMatch(w, @"^\d+x\d+$") && !Regex.IsMatch(w, @"^\d+[A-Za-z]*$"));   // "Cintiq 22HD" is a "Cintiq"
         return string.Join(" ", words);
     }
     static readonly string[] Sizes = { "Small", "Medium", "Large", "XS", "S", "M", "L", "XL", "touch" };
+
+    /// <summary>Names the family on its own, not only inside a longer family from the same list: "Intuos Pro" and
+    /// "Intuos Bluetooth" do not name a plain "Intuos" (Grok Bot's review, 22 Dec 2026).</summary>
+    static bool NamesFamilyAlone(string text, string family, IEnumerable<string> all)
+    {
+        foreach (var longer in all.Where(f => f.Length > family.Length && Names(f, family)).OrderByDescending(f => f.Length))
+            text = Regex.Replace(text, @"(?<![A-Za-z0-9])" + Regex.Escape(longer) + @"(?![A-Za-z0-9])", " ");
+        return Names(text, family);
+    }
 
     static bool Names(string text, string family) => Regex.IsMatch(text, @"(?<![A-Za-z0-9])" + Regex.Escape(family) + @"(?![A-Za-z0-9])");
 
@@ -163,6 +172,10 @@ public class SiteTestedTabletsTests
         Assert.True(Names("with the Intuos3, Intuos5 and Intuos Pro.", "Intuos5"));
         Assert.False(Names("with the Intuos3 and Intuos5.", "Intuos Bluetooth"));
         Assert.False(Names("with the Intuos3 and Intuos5.", "Intuos"));   // "Intuos3" does not name the plain Intuos
+        Assert.Equal("Cintiq", Family("Cintiq 22HD"));
+        Assert.Equal("Cintiq", Family("Cintiq 27QHD"));
+        Assert.False(NamesFamilyAlone("Intuos Pro and Intuos Bluetooth", "Intuos", new[] { "Intuos", "Intuos Pro", "Intuos Bluetooth" }));
+        Assert.True(NamesFamilyAlone("Intuos, Intuos Pro and Intuos Bluetooth", "Intuos", new[] { "Intuos", "Intuos Pro", "Intuos Bluetooth" }));
     }
 
     /// <summary>Lower on Home, after the install steps: our own test system on one of the short "chips", and under them the
@@ -182,8 +195,8 @@ public class SiteTestedTabletsTests
 
     /// <summary>Digital Groceries, 22 Dec 2026: "Add a check if this button text needs update". The text the Tell a friend
     /// button on Home gives the user to send ("home.recommend.text") says which tablets users have tested the app with, by
-    /// family ("Wacom Intuos3, Intuos4, ... and Bamboo Fun"). Nothing checked it, so a tablet added to the list would have
-    /// been left out of it. It must name the family of our own tablet and of every tablet in the list, in every language
+    /// family ("Wacom Intuos3, Intuos4, ... and Bamboo Fun"). RecommendButtonTests checks it against a fixed list of
+    /// families, so a tablet added to the manual's list would have been left out of it. It must name the family of our own tablet and of every tablet in the list, in every language
     /// (the family names are not translated).</summary>
     [Fact]
     public void Tell_a_friend_names_the_family_of_every_tested_tablet_in_every_language()
@@ -196,9 +209,12 @@ public class SiteTestedTabletsTests
         {
             using var j = System.Text.Json.JsonDocument.Parse(File.ReadAllText(f));
             Assert.True(j.RootElement.TryGetProperty("home.recommend.text", out var p), $"{Path.GetFileName(f)} has no home.recommend.text (the Tell a friend text).");
-            var text = p.GetString()!;
+            // Only the sentence with the tested tablets counts: "Wacom's last Intuos driver" earlier on must not stand in for a
+            // plain Intuos. It is the sentence that names the most families (sentence ends in every script: . 。 । ! ?).
+            var text = Regex.Split(p.GetString()!, @"(?<=[.。।!?！？])\s+|\n+")
+                .OrderByDescending(sentence => families.Count(fam => NamesFamilyAlone(sentence, fam, families))).First();
             foreach (var fam in families)
-                Assert.True(Names(text, fam),
+                Assert.True(NamesFamilyAlone(text, fam, families),
                     $"The Tell a friend text in {Path.GetFileName(f)} (home.recommend.text) does not name the {fam}, a tested tablet.{Where}\n  It says: {text}");
         }
     }
