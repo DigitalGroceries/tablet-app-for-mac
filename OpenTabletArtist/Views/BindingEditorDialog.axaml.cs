@@ -26,6 +26,9 @@ public partial class BindingEditorDialog : Window, OpenTabletArtist.Helpers.InWi
         NameMediaKeys();
         DataContext = vm;
         vm.CloseRequested += OnCloseRequested;
+        // V36 item 31: while Record keys is on, every key goes to the recording first (before buttons, Escape = Cancel or Tab moving on).
+        AddHandler(KeyDownEvent, (_, e) => { if (vm.RecordKeyDown(e.Key, e.KeyModifiers, e.PhysicalKey)) e.Handled = true; }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+        AddHandler(KeyUpEvent, (_, e) => { if (vm.RecordKeyUp(e.Key, e.KeyModifiers, e.PhysicalKey)) e.Handled = true; }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
         KeyDown += (_, e) =>
         {
             if (e.Key == Key.Escape)

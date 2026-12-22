@@ -1056,6 +1056,19 @@
         </LinearGradientBrush>
         <SolidColorBrush x:Key="DangerPressedBrush" Color="#5C1818" />
         <SolidColorBrush x:Key="DangerBorderBrush" Color="#3A0E0E" />
+        <SolidColorBrush x:Key="RecordEdgeBrush" Color="#E03C31" />
+        <!-- V36 item 31 (Digital Groceries 22 Dec 2026: "The red dot on the recording key has to have 2 colours - dark red for not recording and
+             bright red for recording"): the Record buttons' dot, lit from the top left like every raised part (item 34, nothing flat). -->
+        <RadialGradientBrush x:Key="RecordDotIdleBrush" GradientOrigin="30%,28%" Center="40%,38%" RadiusX="70%" RadiusY="70%">
+            <GradientStop Color="#A63A32" Offset="0" />
+            <GradientStop Color="#7A1C16" Offset="0.55" />
+            <GradientStop Color="#4C0D09" Offset="1" />
+        </RadialGradientBrush>
+        <RadialGradientBrush x:Key="RecordDotOnBrush" GradientOrigin="30%,28%" Center="40%,38%" RadiusX="70%" RadiusY="70%">
+            <GradientStop Color="#FFA59C" Offset="0" />
+            <GradientStop Color="#FF3B2E" Offset="0.45" />
+            <GradientStop Color="#C41E14" Offset="1" />
+        </RadialGradientBrush>
         <SolidColorBrush x:Key="AttentionBubbleBrush" Color="#FACC15" />
         <SolidColorBrush x:Key="AttentionBubbleTextBrush" Color="#1C1600" />
 
@@ -1606,5 +1619,24 @@
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Padding" Value="10,7" />
         <Setter Property="CornerRadius" Value="6" />
+    </Style>
+
+    <!-- V36 item 31 (Digital Groceries 21-22 Dec 2026): the two Record buttons (report "Record the problem", key editor "Record keys")
+         have a 1 px red edge lit from the top left ("Use the original thickness. The red outline should follow the highlight/shadow law";
+         "Much better"). Declared last so it wins over the raised button's grey edge, which used to hide the old red outline. -->
+    <Style Selector="Button.recordButton /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="BorderBrush" Value="{DynamicResource RecordEdgeBrush}" />
+    </Style>
+    <Style Selector="Button.recordButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="BorderBrush" Value="{DynamicResource RecordEdgeBrush}" />
+    </Style>
+    <Style Selector="Button.recordButton:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="BorderBrush" Value="{DynamicResource RecordEdgeBrush}" />
+    </Style>
+    <Style Selector="Ellipse.recordDot">
+        <Setter Property="Fill" Value="{StaticResource RecordDotIdleBrush}" />
+    </Style>
+    <Style Selector="Ellipse.recordDot.on">
+        <Setter Property="Fill" Value="{StaticResource RecordDotOnBrush}" />
     </Style>
 </Styles>

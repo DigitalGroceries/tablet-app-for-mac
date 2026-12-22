@@ -1,4 +1,5 @@
 using System;
+using Avalonia.Input;
 using System.Collections.Generic;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -323,6 +324,7 @@ public partial class BindingEditorViewModel : ObservableObject
 
     partial void OnSelectedTabIndexChanged(int value)
     {
+        if (value != KeyboardTab) IsRecordingKeys = false;   // V36 item 31: recording belongs to the Keyboard tab
         if (_logReady) AppLog.Info($"Binding editor '{Title}': {TabName(value)} tab chosen (Save is {(CanSave ? "enabled" : "disabled until a choice is made on this tab")}).");
         SaveCommand.NotifyCanExecuteChanged();
         OnPropertyChanged(nameof(IsKeyboardTab));
@@ -403,6 +405,97 @@ public partial class BindingEditorViewModel : ObservableObject
         Result = null;
         AppLog.Info($"Binding editor '{Title}': Cancel (nothing changed).");
         CloseRequested?.Invoke();
+    }
+
+    // ── Record keys (V36 item 31) ───────────────────────────────────────────────
+    // Digital Groceries 21 Dec 2026: "The user should be able to use their keyboard to setup a keyboard commands", Record button chosen
+    // ("I agree with you"), same look as the report's "Record the problem" ("Use this design"), 1 px red edge lit from the top left
+    // ("Much better"). Click Record keys, press the combination on the real keyboard: the on-screen keys show it and recording stops.
+    // Every key counts while recording, Escape, Return, Tab and Delete too (click Stop recording to stop without a change). A modifier
+    // on its own (Shift, Control, Option, Command) is recorded when it is let go with no other key pressed. Keys are taken by their
+    // place on the keyboard (PhysicalKey), not by the letter typed, so Option characters and other layouts give the key itself.
+
+    [ObservableProperty] private bool _isRecordingKeys;
+    private KeyModifiers _heldWhileRecording;
+    private bool _keyWhileRecording;
+
+    public string RecordKeysLabel => IsRecordingKeys
+        ? Localizer.Te("report.record.stop", "Stop recording")
+        : Localizer.Te("binding.keyboard.record", "Record keys");
+    public string RecordKeysStatus => IsRecordingKeys ? Localizer.Te("binding.keyboard.record_press", "Press the keys on your keyboard…") : "";
+    public string RecordKeysTip => Localizer.Te("binding.keyboard.record_tip",
+        "Click, then press the keys on your keyboard. Keys the Mac keeps for itself (for example Cmd-Tab or Cmd-Space) never reach the app: pick those on the keys above.");
+
+    partial void OnIsRecordingKeysChanged(bool value)
+    {
+        _heldWhileRecording = KeyModifiers.None;
+        _keyWhileRecording = false;
+        OnPropertyChanged(nameof(RecordKeysLabel));
+        OnPropertyChanged(nameof(RecordKeysStatus));
+        if (_logReady) AppLog.Info($"Binding editor '{Title}': key recording {(value ? "started" : "stopped")}.");
+    }
+
+    [RelayCommand]
+    private void ToggleRecordKeys() => IsRecordingKeys = !IsRecordingKeys;
+
+    static KeyModifiers ModifierOfKey(Key key) => key switch
+    {
+        Key.LeftCtrl or Key.RightCtrl => KeyModifiers.Control,
+        Key.LeftShift or Key.RightShift => KeyModifiers.Shift,
+        Key.LeftAlt or Key.RightAlt => KeyModifiers.Alt,
+        Key.LWin or Key.RWin => KeyModifiers.Meta,
+        _ => KeyModifiers.None,
+    };
+
+    /// <summary>A key pressed while recording. Returns true when the key was taken (always, while recording).</summary>
+    public bool RecordKeyDown(Key key, KeyModifiers modifiers, PhysicalKey physical = PhysicalKey.None)
+    {
+        if (!IsRecordingKeys) return false;
+        key = ByPlace(key, physical);
+        var mod = ModifierOfKey(key);
+        if (mod != KeyModifiers.None) { _heldWhileRecording |= mod | modifiers; return true; }
+        _keyWhileRecording = true;
+        if (Controls.KeyCaptureBox.KeyName(key) is not { } name || KeyOptions.All(o => o.Value != name))
+        {
+            if (_logReady) AppLog.Info($"Binding editor '{Title}': key {key} can't be sent by the driver; still recording.");
+            return true;
+        }
+        SetModifiers(modifiers);
+        SelectKey(name);
+        if (_logReady) AppLog.Info($"Binding editor '{Title}': recorded key {name} (Ctrl {Ctrl}, Shift {Shift}, Option {Alt}, Cmd {Cmd}).");
+        IsRecordingKeys = false;
+        return true;
+    }
+
+    /// <summary>A key let go while recording: a modifier let go with no other key pressed is recorded on its own.</summary>
+    public bool RecordKeyUp(Key key, KeyModifiers modifiers, PhysicalKey physical = PhysicalKey.None)
+    {
+        if (!IsRecordingKeys) return false;
+        key = ByPlace(key, physical);
+        var mod = ModifierOfKey(key);
+        if (mod == KeyModifiers.None || _keyWhileRecording || _heldWhileRecording == KeyModifiers.None) return true;
+        SetModifiers(_heldWhileRecording);
+        SelectKey(null);
+        if (_logReady) AppLog.Info($"Binding editor '{Title}': recorded the modifier(s) {_heldWhileRecording} on their own.");
+        IsRecordingKeys = false;
+        return true;
+    }
+
+    /// <summary>The key by its place on the keyboard (the US layout's name for that place), as the driver sends keys by place: on a French
+    /// keyboard the key left of Z types A but is the Q place, and on a Bulgarian one no key types a Latin letter at all.</summary>
+    internal static Key ByPlace(Key key, PhysicalKey physical)
+    {
+        if (physical == PhysicalKey.None) return key;
+        var q = physical.ToQwertyKey();
+        return q == Key.None ? key : q;
+    }
+
+    private void SetModifiers(KeyModifiers m)
+    {
+        Ctrl = m.HasFlag(KeyModifiers.Control);
+        Shift = m.HasFlag(KeyModifiers.Shift);
+        Alt = m.HasFlag(KeyModifiers.Alt);
+        Cmd = m.HasFlag(KeyModifiers.Meta);
     }
 
     // ── On-screen keyboard (Keyboard tab) ───────────────────────────────────────

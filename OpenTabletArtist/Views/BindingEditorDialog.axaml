@@ -147,6 +147,20 @@
                                       VerticalAlignment="Top" />
                     </StackPanel>
 
+                    <!-- V36 item 31 (Digital Groceries 21-22 Dec 2026, Record button chosen, "Use this design", 1 px lit red edge "Much better"):
+                         Record keys under the keys, the report's Record button look (Button.recordButton, Themes/Styles.axaml). -->
+                    <StackPanel x:Name="RecordKeysRow" Orientation="Horizontal" Spacing="12">
+                        <Button x:Name="RecordKeysButton" Classes="recordButton" Command="{Binding ToggleRecordKeysCommand}"
+                                ToolTip.Tip="{Binding RecordKeysTip}" HorizontalAlignment="Left">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock x:Name="RecordKeysText" Text="{Binding RecordKeysLabel}" VerticalAlignment="Center" />
+                                <Ellipse x:Name="RecordKeysDot" Classes="recordDot" Classes.on="{Binding IsRecordingKeys}" Width="14" Height="14" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <TextBlock x:Name="RecordKeysStatus" Text="{Binding RecordKeysStatus}" VerticalAlignment="Center"
+                                   IsVisible="{Binding IsRecordingKeys}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </StackPanel>
+
                     <TextBlock Text="{Binding ModifierHint}"
                                Foreground="{DynamicResource TextMutedBrush}" />
 

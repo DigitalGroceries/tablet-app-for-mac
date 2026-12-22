@@ -67,7 +67,7 @@ public static class InWindowSheet
         if (aside) _aside.Add(s.Sheet); else _aside.Remove(s.Sheet);
         bool onTop = _stack.TryPeek(out var top) && ReferenceEquals(top, s.Sheet);
         if (onTop) s.Sheet.IsVisible = !aside;
-        s.Host.IsVisible = _stack.Any(x => !_aside.Contains(x));
+        s.Host.IsVisible = AnyShownIn(s.Host);
         return true;
     }
 
@@ -227,6 +227,16 @@ public static class InWindowSheet
                 e.Handled = true;
         }, RoutingStrategies.Tunnel);
 
+        // V36 item 31: key releases too (Record keys takes a modifier let go on its own, e.g. Shift).
+        sheet.AddHandler(InputElement.KeyUpEvent, (_, e) =>
+        {
+            if (e.Handled) return;
+            var copy = new KeyEventArgs { RoutedEvent = InputElement.KeyUpEvent, Key = e.Key, KeyModifiers = e.KeyModifiers,
+                PhysicalKey = e.PhysicalKey, KeySymbol = e.KeySymbol, Source = dialog };
+            dialog.RaiseEvent(copy);
+            if (copy.Handled) e.Handled = true;
+        }, RoutingStrategies.Tunnel);
+
         bool closedFired = false;
         dialog.Closed += (_, _) => closedFired = true;
         dialog.Closing += (_, e) =>
@@ -280,6 +290,11 @@ public static class InWindowSheet
         if (before is { IsEffectivelyVisible: true, IsEffectivelyEnabled: true } && TopLevel.GetTopLevel(before) != null) before.Focus();
     }
 
+    /// <summary>V36 item 41b (found 22 Dec 2026 by OpenClaude): whether this window's sheet layer still has a sheet showing. Only sheets
+    /// in this host count: a sheet left in the list by another (closed) window kept the layer up, so the page behind stayed covered
+    /// while the report stepped aside to record (ReportRecordTests failed about 1 run in 8, then every sheet test after it).</summary>
+    static bool AnyShownIn(Panel host) => _stack.Any(x => !_aside.Contains(x) && ReferenceEquals(x.Parent, host));
+
     static void Detach(Panel host, Control sheet)
     {
         host.Children.Remove(sheet);
@@ -289,7 +304,7 @@ public static class InWindowSheet
         _aside.Remove(sheet);
         // V29 #167: a sheet that stepped aside (the report while recording) stays hidden when one opened over it closes.
         if (_stack.TryPeek(out var top)) top.IsVisible = !_aside.Contains(top);
-        host.IsVisible = _stack.Any(x => !_aside.Contains(x));
+        host.IsVisible = AnyShownIn(host);
     }
 
     static void Invoke(Window w, string method, EventArgs e)

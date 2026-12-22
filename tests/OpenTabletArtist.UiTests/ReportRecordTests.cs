@@ -58,16 +58,18 @@ public class ReportRecordTests
             var text = Named<TextBlock>(sheet, "ReportRecordText");
             Assert.Equal("Record the problem", text.Text);
             // #314 (Digital Groceries 4 Dec 2026): a thin red outline and a big red dot after the words, like Logic's record button.
-            Assert.Equal(new Thickness(1), record.BorderThickness);
-            Assert.Equal(Color.FromRgb(0xE0, 0x3C, 0x31), ((ISolidColorBrush)record.BorderBrush!).Color);
+            // V36 item 31: the outline is drawn now (it was hidden under the raised button's grey edge): 1 px red, lit from the top left.
+            RecordKeysTests.AssertRecordButton(record);
             var dot = Named<Avalonia.Controls.Shapes.Ellipse>(sheet, "ReportRecordDot");
             Assert.True(dot.Width >= 12);
+            int idleDot = RecordKeysTests.DotBrightness(dot);
             Assert.True(Named<TextBlock>(sheet, "ReportRecordHint").IsVisible);
 
             await vm.ToggleRecordCommand.ExecuteAsync(null);
             Dispatcher.UIThread.RunJobs();
             Assert.True(vm.IsRecording);
             Assert.Equal("Stop recording", text.Text);
+            Assert.True(RecordKeysTests.DotBrightness(dot) > idleDot + 120, "the dot does not turn bright red while recording");
             d.Emit();
             Dispatcher.UIThread.RunJobs();
             Assert.Equal("Recording… messages from the tablet so far: 1", Named<TextBlock>(sheet, "ReportRecordStatus").Text);
