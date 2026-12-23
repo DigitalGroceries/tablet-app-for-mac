@@ -775,7 +775,7 @@
   "home.no_tablets_hint": "Collega una tavoletta e comparirà qui, oppure scegli il modello e configurala adesso.",
   "choose.title": "Scegli la tua tavoletta",
   "choose.body": "Configura la tavoletta adesso, anche prima di collegarla. Le impostazioni vengono usate appena viene collegata. Il numero di modello è sull'etichetta sul retro della tavoletta (ad esempio PTK-440).",
-  "choose.search": "Cerca, ad esempio PTK-440 o Wacom",
+  "choose.search": "Cerca, ad esempio Intuos 4, PTK-440 o Wacom",
   "choose.sample": "Usa una tavoletta di esempio",
   "choose.setup": "Configura questa tavoletta",
   "choose.no_driver": "Il driver non è in esecuzione, quindi la tavoletta non può ancora essere aggiunta. Avvia il driver nella pagina Home e riprova.",

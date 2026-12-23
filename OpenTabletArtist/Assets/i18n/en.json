@@ -775,7 +775,7 @@
   "home.no_tablets_hint": "Connect a tablet and it appears here, or choose your model and set it up now.",
   "choose.title": "Choose your tablet",
   "choose.body": "Set up your tablet now, even before you plug it in. Your settings are used as soon as it is connected. The model number is on the label on the back of the tablet (for example PTK-440).",
-  "choose.search": "Search, for example PTK-440 or Wacom",
+  "choose.search": "Search, for example Intuos 4, PTK-440 or Wacom",
   "choose.sample": "Use a sample tablet",
   "choose.setup": "Set up this tablet",
   "choose.no_driver": "The driver isn't running, so the tablet can't be added yet. Start the driver on Home and try again.",

@@ -775,7 +775,7 @@
   "home.no_tablets_hint": "Conecta una tableta y aparecerá aquí, o elige tu modelo y configúralo ahora.",
   "choose.title": "Elige tu tableta",
   "choose.body": "Configura tu tableta ahora, incluso antes de conectarla. Tus ajustes se usarán en cuanto esté conectada. El número de modelo está en la etiqueta de la parte trasera de la tableta (por ejemplo, PTK-440).",
-  "choose.search": "Busca, por ejemplo PTK-440 o Wacom",
+  "choose.search": "Busca, por ejemplo Intuos 4, PTK-440 o Wacom",
   "choose.sample": "Usar una tableta de ejemplo",
   "choose.setup": "Configurar esta tableta",
   "choose.no_driver": "El controlador no está en marcha, así que aún no se puede añadir la tableta. Inicia el controlador en Inicio e inténtalo de nuevo.",

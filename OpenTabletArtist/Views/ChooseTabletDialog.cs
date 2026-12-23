@@ -23,7 +23,7 @@ internal static class ChooseTabletDialog
         string? chosen = null;
         var all = SupportedTabletsCatalog.All;
 
-        var search = new TextBox { Watermark = Localizer.Te("choose.search", "Search, for example PTK-440 or Wacom") };
+        var search = new TextBox { Watermark = Localizer.Te("choose.search", "Search, for example Intuos 4, PTK-440 or Wacom") };
         var list = new ListBox { Height = 300, MinWidth = 440, SelectionMode = SelectionMode.Single };
         void Reload()
         {
@@ -107,8 +107,11 @@ internal static class ChooseTabletDialog
         if (words.Length == 0) return tablets;
         return tablets.Where(t =>
         {
-            var compact = t.Name.Replace("-", "").Replace(" ", "");
-            return words.All(w => t.Name.Contains(w, StringComparison.OrdinalIgnoreCase)
+            // V36 item 2: the family name counts too ("intuos 4", "bamboo", "graphire"), not only the model code.
+            var family = Domain.TabletFamilyNames.For(t.Name) ?? "";
+            var text = t.Name + " " + family;
+            var compact = text.Replace("-", "").Replace(" ", "");
+            return words.All(w => text.Contains(w, StringComparison.OrdinalIgnoreCase)
                                || compact.Contains(w, StringComparison.OrdinalIgnoreCase));
         });
     }

@@ -775,7 +775,7 @@
   "home.no_tablets_hint": "Conecte uma mesa digitalizadora e ela aparece aqui, ou escolha seu modelo e configure agora.",
   "choose.title": "Escolha seu tablet",
   "choose.body": "Configure sua mesa digitalizadora agora, mesmo antes de conectá-la. Seus ajustes são usados assim que ela for conectada. O número do modelo está na etiqueta atrás da mesa digitalizadora (por exemplo, PTK-440).",
-  "choose.search": "Buscar, por exemplo, PTK-440 ou Wacom",
+  "choose.search": "Buscar, por exemplo, Intuos 4, PTK-440 ou Wacom",
   "choose.sample": "Usar um tablet de exemplo",
   "choose.setup": "Configurar este tablet",
   "choose.no_driver": "O driver não está em execução, então a mesa digitalizadora ainda não pode ser adicionada. Inicie o driver em Início e tente de novo.",

@@ -775,7 +775,7 @@
   "home.no_tablets_hint": "Schließ ein Tablet an, dann erscheint es hier, oder wähle dein Modell und richte es jetzt ein.",
   "choose.title": "Wähle dein Tablet",
   "choose.body": "Richte dein Tablet jetzt ein, noch bevor du es anschließt. Deine Einstellungen gelten, sobald es angeschlossen ist. Die Modellnummer steht auf dem Etikett auf der Rückseite des Tablets (zum Beispiel PTK-440).",
-  "choose.search": "Suchen, zum Beispiel PTK-440 oder Wacom",
+  "choose.search": "Suchen, zum Beispiel Intuos 4, PTK-440 oder Wacom",
   "choose.sample": "Beispiel-Tablet verwenden",
   "choose.setup": "Dieses Tablet einrichten",
   "choose.no_driver": "Der Treiber läuft nicht, daher kann das Tablet noch nicht hinzugefügt werden. Starte den Treiber unter Start und versuche es erneut.",

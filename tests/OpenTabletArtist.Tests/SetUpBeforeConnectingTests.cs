@@ -170,6 +170,30 @@ public class SetUpBeforeConnectingTests
         Assert.Equal(found, hits.Contains("Wacom PTK-440"));
     }
 
+    // V36 item 2 (Digital Groceries 19 Dec 2026: "My tablet is called Intuos 4 and the model is PTK 440 ... the app doesnt recognise single one
+    // by their family name"): the family name finds the tablet too.
+    [Theory]
+    [InlineData("Intuos 4", "Wacom PTK-440")]
+    [InlineData("intuos4", "Wacom PTK-440")]
+    [InlineData("Intuos2", "Wacom XD-0608-U")]
+    [InlineData("graphire", "Wacom ET-0405-U")]
+    [InlineData("bamboo", "Wacom CTE-460")]
+    [InlineData("intuos pro 2025", "Wacom PTK-670")]
+    [InlineData("wacom one", "Wacom CTC-4110WL")]
+    public void Picker_FindsTheTabletByItsFamilyName(string query, string expected)
+    {
+        var tablets = SupportedTabletsCatalog.All.Select(t => (t.Name, t.ActiveArea));
+        Assert.Contains(expected, ChooseTabletDialog.Filter(tablets, query).Select(t => t.Name));
+    }
+
+    [Fact]
+    public void Most_code_only_Wacom_models_have_a_family_name()
+    {
+        Assert.True(Domain.TabletFamilyNames.Count >= 80, $"only {Domain.TabletFamilyNames.Count}");
+        Assert.Equal("Wacom Intuos4 4x6", Domain.TabletFamilyNames.For("Wacom PTK-440"));
+        Assert.Null(Domain.TabletFamilyNames.For("Huion H420"));
+    }
+
     [Fact]
     public void EveryLanguageHasTheNewTexts()
     {

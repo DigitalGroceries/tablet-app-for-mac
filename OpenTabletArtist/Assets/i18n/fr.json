@@ -775,7 +775,7 @@
   "home.no_tablets_hint": "Connecte une tablette et elle apparaîtra ici, ou choisis ton modèle et règle-la maintenant.",
   "choose.title": "Choisis ta tablette",
   "choose.body": "Règle ta tablette maintenant, avant même de la brancher. Tes réglages seront utilisés dès qu'elle sera connectée. Le numéro de modèle figure sur l'étiquette au dos de la tablette (par exemple PTK-440).",
-  "choose.search": "Rechercher, par exemple PTK-440 ou Wacom",
+  "choose.search": "Rechercher, par exemple Intuos 4, PTK-440 ou Wacom",
   "choose.sample": "Utiliser une tablette d'exemple",
   "choose.setup": "Régler cette tablette",
   "choose.no_driver": "Le pilote ne fonctionne pas, la tablette ne peut donc pas encore être ajoutée. Démarre le pilote depuis Accueil et réessaie.",

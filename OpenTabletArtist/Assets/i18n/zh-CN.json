@@ -775,7 +775,7 @@
   "home.no_tablets_hint": "连接数位板后会显示在这里，也可以选择你的型号并现在设置。",
   "choose.title": "选择你的数位板",
   "choose.body": "现在就设置你的数位板，即使还没有连接。一连接就会使用你的设置。型号印在数位板背面的标签上（例如 PTK-440）。",
-  "choose.search": "搜索，例如 PTK-440 或 Wacom",
+  "choose.search": "搜索，例如 Intuos 4, PTK-440 或 Wacom",
   "choose.sample": "使用示例数位板",
   "choose.setup": "设置此数位板",
   "choose.no_driver": "驱动程序未运行，暂时无法添加数位板。请在主页启动驱动程序后重试。",

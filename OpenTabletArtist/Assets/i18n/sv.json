@@ -775,7 +775,7 @@
   "home.no_tablets_hint": "Anslut en ritplatta så visas den här, eller välj din modell och ställ in den nu.",
   "choose.title": "Välj din ritplatta",
   "choose.body": "Ställ in ritplattan nu, redan innan du ansluter den. Dina inställningar används så snart den ansluts. Modellnumret står på etiketten på ritplattans baksida (till exempel PTK-440).",
-  "choose.search": "Sök, till exempel PTK-440 eller Wacom",
+  "choose.search": "Sök, till exempel Intuos 4, PTK-440 eller Wacom",
   "choose.sample": "Använd en exempelritplatta",
   "choose.setup": "Ställ in den här ritplattan",
   "choose.no_driver": "Drivrutinen körs inte, så ritplattan kan inte läggas till än. Starta drivrutinen på Hem och försök igen.",
