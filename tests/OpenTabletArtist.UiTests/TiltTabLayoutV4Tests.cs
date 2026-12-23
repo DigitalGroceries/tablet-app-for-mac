@@ -52,4 +52,16 @@ public class TiltTabLayoutV4Tests
         Assert.Equal(5, Grid.GetColumnSpan(view.FindControl<Control>("TiltDrawingColumn")!));
         w.Close();
     }
+
+    [AvaloniaFact]
+    public void A_wider_window_does_not_pull_the_parts_apart()
+    {
+        var (_, view, w) = Open();
+        double Gap() => view.FindControl<Control>("TiltReadouts")!.TranslatePoint(new Point(0, 0), view)!.Value.X
+                      - view.FindControl<Control>("TiltSettingsColumn")!.TranslatePoint(new Point(0, 0), view)!.Value.X;
+        double narrow = Gap();
+        w.Width = 1600; Dispatcher.UIThread.RunJobs(); w.UpdateLayout();
+        Assert.Equal(narrow, Gap(), 1);   // the owner, 22 Dec 2026: anchor all menus together
+        w.Close();
+    }
 }
