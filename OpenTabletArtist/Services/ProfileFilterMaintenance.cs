@@ -31,6 +31,7 @@ public static class ProfileFilterMaintenance
         Domain.RadialMenuBinding.FilterTypeName, // OpenTabletArtist.Dynamics.RadialMenuFilter (TASKS #42)
         Domain.TouchTrackpad.FilterTypeName,    // OpenTabletArtist.Dynamics.TouchTrackpadFilter (Discussion #31)
         InBetweenProfile.FilterTypeName,        // OpenTabletArtist.Dynamics.InBetweenFilter (#40, TASKS #57)
+        "OpenTabletArtist.Dynamics.PrecisionModeFilter", // V36 item 23 (precision mode; offered in the app after the owner OKs its picture)
     };
 
     /// <summary>Class names (last path segment) of filters this app has ever shipped, including
@@ -39,7 +40,7 @@ public static class ProfileFilterMaintenance
     private static readonly HashSet<string> OurClassNames = new(StringComparer.Ordinal)
     {
         "DynamicsFilter", "HoverFilter", "CalibrationFilter", "PressureCurveFilter", "RingGestureGate",
-        "PenScrollFilter", "PenZoomFilter", "TouchTrackpadFilter", "RadialMenuFilter", "InBetweenFilter",
+        "PenScrollFilter", "PenZoomFilter", "TouchTrackpadFilter", "RadialMenuFilter", "InBetweenFilter", "PrecisionModeFilter",
     };
 
     /// <summary>Namespace prefixes this app's plugin has used across renames. Anything we write has
