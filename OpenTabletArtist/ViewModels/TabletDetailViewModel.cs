@@ -3907,6 +3907,31 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         RaiseChosenPatch();
     }
 
+    // V36 item 48 M2: arrow keys move the chosen patch; a whole held run (first press to key release) is one Undo step.
+    private string? _nudgeBefore;
+
+    /// <summary>Move the chosen patch by (dx, dy) screen pixels. False (and nothing done) when no patch is chosen.</summary>
+    public bool NudgeChosenPatch(double dx, double dy)
+    {
+        if (PatchFrame is not { } f) return false;
+        var list = new List<ScreenMasks.Mask>(ScreenMasks.Load());
+        int i = ScreenMasks.Chosen;
+        if (i < 0 || i >= list.Count) return false;
+        _nudgeBefore ??= ScreenMasks.Raw();
+        var moved = ScreenMasks.Nudge(list[i], f, dx, dy);
+        if (moved != list[i]) { list[i] = moved; ScreenMasks.Save(list); }
+        RaiseChosenPatch();
+        return true;
+    }
+
+    /// <summary>The arrow key was let go: the run of moves becomes one Undo step.</summary>
+    public void EndPatchNudge()
+    {
+        if (_nudgeBefore is not { } before) return;
+        _nudgeBefore = null;
+        ScreenMasks.SaveEdit(ScreenMasks.Load(), before);
+    }
+
     /// <summary>V36 item 48 M1: the X / Y / Width / Height boxes can be typed in whenever there is a mapped screen (Remove patch still needs a chosen patch).</summary>
     public bool CanTypePatch => PatchFrame is not null;
 

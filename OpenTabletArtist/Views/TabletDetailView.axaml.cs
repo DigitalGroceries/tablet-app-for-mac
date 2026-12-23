@@ -86,6 +86,7 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         // Build L: arrow keys scroll the visible tab (Page Up/Down, Home/End are handled by ScrollViewer itself).
         // Not while a control that uses the arrows has focus (text box, slider, dropdown, list).
         AddHandler(KeyDownEvent, OnTabKeyDown, RoutingStrategies.Bubble, handledEventsToo: false);
+        AddHandler(KeyUpEvent, OnTabKeyUp, RoutingStrategies.Bubble, handledEventsToo: true);   // V36 item 48 M2: end of a held run
         // Build O: the Tool tile follows the open tab (and picks the tab group), from load on.
         foreach (var t in new[] { ButtonsTab, WheelsTab, PenTab, KeyboardTab, TiltTab, TouchTab, MappingTab, AboutTab, CalibrationTab, FiltersTab, JsonTab, HoverTab })
             t.IsCheckedChanged += (_, _) => SyncToolChips();
@@ -731,6 +732,7 @@ public partial class TabletDetailView : UserControl, ITabbedContent
 
     private void OnTabKeyDown(object? sender, Avalonia.Input.KeyEventArgs e)
     {
+        if (!e.Handled && TryNudgePatch(e)) { e.Handled = true; return; }
         if (e.Handled || e.KeyModifiers != Avalonia.Input.KeyModifiers.None) return;
         if (e.Key is not (Avalonia.Input.Key.Up or Avalonia.Input.Key.Down)) return;
         if (e.Source is TextBox or Slider or ComboBox or ListBox or NumericUpDown) return;
@@ -740,6 +742,29 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         if (tab == null || tab.Extent.Height <= tab.Viewport.Height) return;
         if (e.Key == Avalonia.Input.Key.Down) tab.LineDown(); else tab.LineUp();
         e.Handled = true;
+    }
+
+    /// <summary>V36 item 48 M2 (the owner's test 23 Dec 2026): on the Mapping tab, the arrow keys move the chosen patch 1 screen pixel,
+    /// or 10 with Shift; a held key keeps moving it (the key repeats). Not while typing in a box or using a slider or list: there the arrows
+    /// keep their own job. Before the tab's own Up/Down scrolling.</summary>
+    private bool TryNudgePatch(Avalonia.Input.KeyEventArgs e)
+    {
+        if (MappingTab.IsChecked != true || Vm is not { HasChosenPatch: true } vm) return false;
+        if (e.KeyModifiers is not (Avalonia.Input.KeyModifiers.None or Avalonia.Input.KeyModifiers.Shift)) return false;
+        if (e.Source is TextBox or Slider or ComboBox or ListBox or NumericUpDown) return false;
+        double step = e.KeyModifiers == Avalonia.Input.KeyModifiers.Shift ? 10 : 1;
+        (double dx, double dy) = e.Key switch
+        {
+            Avalonia.Input.Key.Left => (-step, 0d), Avalonia.Input.Key.Right => (step, 0d),
+            Avalonia.Input.Key.Up => (0d, -step), Avalonia.Input.Key.Down => (0d, step),
+            _ => (double.NaN, double.NaN),
+        };
+        return !double.IsNaN(dx) && vm.NudgeChosenPatch(dx, dy);
+    }
+
+    private void OnTabKeyUp(object? sender, Avalonia.Input.KeyEventArgs e)
+    {
+        if (e.Key is Avalonia.Input.Key.Left or Avalonia.Input.Key.Right or Avalonia.Input.Key.Up or Avalonia.Input.Key.Down) Vm?.EndPatchNudge();
     }
 
     private TabletDetailViewModel? Vm => DataContext as TabletDetailViewModel;
@@ -981,7 +1006,7 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         }
     }
 
-    /// <summary>V36 item 48 T3: Return in a Tilt & rotation value box applies the typed number at once (leaving the box does too, through
+    /// <summary>V36 item 48 T3: Return in a Tilt &amp; rotation value box applies the typed number at once (leaving the box does too, through
     /// the binding); Escape puts the current value back. The box then shows the real value (clamped, or the old one if it wasn't a number).</summary>
     private void HookTypedTiltBoxes()
     {

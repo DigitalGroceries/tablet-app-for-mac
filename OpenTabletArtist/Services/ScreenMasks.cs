@@ -84,6 +84,13 @@ public static class ScreenMasks
     private static int _chosen = -1;
     public static event Action? ChosenChanged;
 
+    /// <summary>V36 item 48 M2 (the owner's test 23 Dec 2026: "Selected patch should be able to be moved and repositioned with the keyboard arrow
+    /// keys 1 pixelper click or 10 pixels per click if Shift+arrow key are held together"): the patch moved by (dx, dy) screen pixels, kept
+    /// inside the mapped screen, its size unchanged (pure, unit-tested).</summary>
+    public static Mask Nudge(Mask m, Avalonia.Rect frame, double dx, double dy) =>
+        m with { X = Math.Clamp(m.X + dx, frame.X, Math.Max(frame.X, frame.Right - m.Width)),
+                 Y = Math.Clamp(m.Y + dy, frame.Y, Math.Max(frame.Y, frame.Bottom - m.Height)) };
+
     /// <summary>V36 item 48 M1 (the owner's test 23 Dec 2026: "Adding any value by keyboard should be equal to right mouse click creating a new
     /// patch"): which patch a typed X / Y / Width / Height goes to. The chosen one; else, when patches exist but none is chosen, the last one
     /// added; else a new patch the size a right-click makes (a quarter of the screen's shorter side) in the middle of the mapped screen.

@@ -149,6 +149,7 @@ public sealed class ActiveAreaDiagram : Control
         }
         if (hit < 0) { ScreenMasks.Chosen = -1; InvalidateVisual(); return false; }
         ScreenMasks.Chosen = hit;   // V36 item 38: a left press chooses the patch (its numbers show under the drawing)
+        Focus();   // V36 item 48 M2: the drawing takes the keyboard, so the arrow keys move the chosen patch (not a box that had focus)
         _patchIndex = hit; _patchCorner = corner; _patchGrab = p; _patchOrigin = _patches[hit];
         _patchBefore = ScreenMasks.Raw();
         e.Pointer.Capture(this);
@@ -185,6 +186,8 @@ public sealed class ActiveAreaDiagram : Control
 
     static ActiveAreaDiagram()
     {
+        FocusableProperty.OverrideDefaultValue<ActiveAreaDiagram>(true);   // V36 item 48 M2: takes the arrow keys after a patch is chosen
+        FocusAdornerProperty.OverrideDefaultValue<ActiveAreaDiagram>(null);   // no focus ring around the drawing
         AffectsRender<ActiveAreaDiagram>(PatchFrameProperty, PatchBrushProperty);
         AffectsRender<ActiveAreaDiagram>(AreaProperty, AccentBrushProperty, EditableProperty,
             InkBrushProperty);
