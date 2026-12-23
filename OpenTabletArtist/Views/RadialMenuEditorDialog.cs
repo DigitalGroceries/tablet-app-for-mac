@@ -315,7 +315,8 @@ public sealed class RadialMenuEditorDialog : Window
         transparencyBox.LostFocus += (_, _) => Avalonia.Threading.Dispatcher.UIThread.Post(() => transparencyBox.Text = vm.TransparencyInput);
         var transparencyPanel = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 16, 0) };
         transparencyPanel.Children.Add(transparencyBox);
-        transparencyPanel.Children.Add(new TextBlock { Text = "%", VerticalAlignment = VerticalAlignment.Center, FontWeight = FontWeight.SemiBold, Margin = new Thickness(4, 6, 0, 0) });
+        // V36 item 17: the % sign gets the Pen > Manual Pressure look and gap.
+        transparencyPanel.Children.Add(new TextBlock { Text = "%", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 6, 0, 0) });
         Put(transparencyPanel, 4, 1);
         var reset = new Button { Content = vm.ResetLabel, Command = vm.ResetCommand, Padding = new Thickness(12, 6), HorizontalAlignment = HorizontalAlignment.Left };
         Put(reset, 5); Grid.SetRowSpan(reset, 2); reset.VerticalAlignment = VerticalAlignment.Center;
