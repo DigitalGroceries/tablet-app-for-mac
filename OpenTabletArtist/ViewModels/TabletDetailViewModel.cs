@@ -1527,7 +1527,14 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         get => Math.Round(_tiltShape.Sensitivity * 100);
         set => SetTiltShape(_tiltShape with { Sensitivity = Math.Clamp(value, 50, 200) / 100.0 });
     }
-    public string TiltSensitivityText => $"{TiltSensitivityPercent:0}%";
+    // V36 item 48 T3 (the owner's test 23 Dec 2026: "The 3 Tilt sensitivity values can not be added by click and type with the keyboard.
+    // Make it possible."): the three boxes take a typed number (point or comma, % or ° may be typed), clamped to the slider's range; anything
+    // else puts the old value back.
+    public string TiltSensitivityText
+    {
+        get => $"{TiltSensitivityPercent:0}%";
+        set { if (TypedValue.TryParse(StripUnit(value), 50, 200, 0, out var v)) TiltSensitivityPercent = v; OnPropertyChanged(); }
+    }
 
     /// <summary>Tilt offset slider, 0-60°: how much of the resting hold is taken away (its direction comes from "Use how I hold the pen").</summary>
     public double TiltOffsetDegrees
@@ -1535,7 +1542,11 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         get => Math.Round(_tiltShape.OffsetAmount);
         set => SetTiltShape(_tiltShape.WithOffsetAmount(value));
     }
-    public string TiltOffsetText => $"{TiltOffsetDegrees:0}°";
+    public string TiltOffsetText
+    {
+        get => $"{TiltOffsetDegrees:0}°";
+        set { if (TypedValue.TryParse(StripUnit(value), 0, 60, 0, out var v)) TiltOffsetDegrees = v; OnPropertyChanged(); }
+    }
 
     /// <summary>Rotation offset slider, -180 to 180°.</summary>
     public double RotationOffsetDegrees
@@ -1543,7 +1554,13 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         get => Math.Round(_tiltShape.RotationOffset);
         set => SetTiltShape(_tiltShape with { RotationOffset = Math.Clamp(Math.Round(value), -180, 180) });
     }
-    public string RotationOffsetText => $"{RotationOffsetDegrees:0}°";
+    public string RotationOffsetText
+    {
+        get => $"{RotationOffsetDegrees:0}°";
+        set { if (TypedValue.TryParse(StripUnit(value), -180, 180, 0, out var v)) RotationOffsetDegrees = v; OnPropertyChanged(); }
+    }
+
+    private static string StripUnit(string? text) => (text ?? "").Replace("°", "").Replace("%", "").Trim();
 
     /// <summary>"Use how I hold the pen" works once the pen has reported a tilt on this page.</summary>
     public bool CanUseMyHold => _lastRawTilt != null;

@@ -2411,8 +2411,8 @@
                     <Grid x:Name="TiltSensitivityRow" ColumnDefinitions="*,8,62">
                         <Slider x:Name="TiltSensitivitySlider" Classes="compact" TickFrequency="10" TickPlacement="BottomRight" Minimum="50" Maximum="200" Value="{Binding TiltSensitivityPercent, Mode=TwoWay}" VerticalAlignment="Center"
                                 AutomationProperties.Name="{Binding TiltTabSensitivityLabel}" />
-                        <TextBox x:Name="TiltSensitivityBox" Grid.Column="2" Classes="lcd" IsReadOnly="True" Focusable="False" MinWidth="0" Width="62"
-                                 HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding TiltSensitivityText}" />
+                        <TextBox x:Name="TiltSensitivityBox" Grid.Column="2" Classes="lcd" MaxLength="6" MinWidth="0" Width="62"
+                                 HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding TiltSensitivityText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
                     </Grid>
                     </StackPanel>
                     <StackPanel Grid.Row="6">
@@ -2426,8 +2426,8 @@
                     <Grid x:Name="TiltOffsetRow" ColumnDefinitions="*,8,62">
                         <Slider x:Name="TiltOffsetSlider" Classes="compact" TickFrequency="5" TickPlacement="BottomRight" Minimum="0" Maximum="60" Value="{Binding TiltOffsetDegrees, Mode=TwoWay}" VerticalAlignment="Center"
                                 AutomationProperties.Name="{Binding TiltTabOffsetLabel}" />
-                        <TextBox x:Name="TiltOffsetBox" Grid.Column="2" Classes="lcd" IsReadOnly="True" Focusable="False" MinWidth="0" Width="62"
-                                 HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding TiltOffsetText}" />
+                        <TextBox x:Name="TiltOffsetBox" Grid.Column="2" Classes="lcd" MaxLength="6" MinWidth="0" Width="62"
+                                 HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding TiltOffsetText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
                     </Grid>
                     </StackPanel>
                     <StackPanel Grid.Row="8">
@@ -2435,8 +2435,8 @@
                     <Grid x:Name="RotationOffsetRow" ColumnDefinitions="*,8,62">
                         <Slider x:Name="RotationOffsetSlider" Classes="compact" TickFrequency="15" TickPlacement="BottomRight" Minimum="-180" Maximum="180" Value="{Binding RotationOffsetDegrees, Mode=TwoWay}" VerticalAlignment="Center"
                                 AutomationProperties.Name="{Binding TiltTabRotationOffsetLabel}" />
-                        <TextBox x:Name="RotationOffsetBox" Grid.Column="2" Classes="lcd" IsReadOnly="True" Focusable="False" MinWidth="0" Width="62"
-                                 HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding RotationOffsetText}" />
+                        <TextBox x:Name="RotationOffsetBox" Grid.Column="2" Classes="lcd" MaxLength="6" MinWidth="0" Width="62"
+                                 HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding RotationOffsetText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
                     </Grid>
                     </StackPanel>
                 </Grid>

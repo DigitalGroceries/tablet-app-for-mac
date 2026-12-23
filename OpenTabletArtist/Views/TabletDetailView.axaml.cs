@@ -93,6 +93,7 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         SyncToolChips();
         ApplyLanguage();
         HookRadialSliders();
+        HookTypedTiltBoxes();
         HookAppDrag();   // V33 #296
         // Digital Groceries 18 Dec: the inside of the Eraser and Tip circles does the same as Eraser Feel and Tip Feel. No new drawing.
         AppRowAddItem.Header = AppProfileTile.AddMenuLabel;   // V33 #298
@@ -977,6 +978,27 @@ public partial class TabletDetailView : UserControl, ITabbedContent
             case TabletDetailTab.PenDynamics:
                 SelectTool(ToolPenButton); PenTab.IsChecked = true; FeelDetails.IsVisible = true; break;
             // R14: every pen deep-link (behaviour, inputs, tilt) lands on Tablet › Pen; the PEN page is gone.
+        }
+    }
+
+    /// <summary>V36 item 48 T3: Return in a Tilt & rotation value box applies the typed number at once (leaving the box does too, through
+    /// the binding); Escape puts the current value back. The box then shows the real value (clamped, or the old one if it wasn't a number).</summary>
+    private void HookTypedTiltBoxes()
+    {
+        foreach (var (name, get, set) in new (string, Func<TabletDetailViewModel, string>, Action<TabletDetailViewModel, string>)[]
+        {
+            ("TiltSensitivityBox", v => v.TiltSensitivityText, (v, t) => v.TiltSensitivityText = t),
+            ("TiltOffsetBox", v => v.TiltOffsetText, (v, t) => v.TiltOffsetText = t),
+            ("RotationOffsetBox", v => v.RotationOffsetText, (v, t) => v.RotationOffsetText = t),
+        })
+        {
+            if (this.FindControl<TextBox>(name) is not { } box) { AppLog.Warn($"Tilt & rotation: the {name} is missing."); continue; }
+            box.AddHandler(InputElement.KeyDownEvent, (_, e) =>
+            {
+                if (Vm is not { } vm) return;
+                if (e.Key is Key.Enter or Key.Return) { set(vm, box.Text ?? ""); box.Text = get(vm); box.SelectAll(); e.Handled = true; }
+                else if (e.Key == Key.Escape) { box.Text = get(vm); box.SelectAll(); e.Handled = true; }
+            }, RoutingStrategies.Tunnel);
         }
     }
 
