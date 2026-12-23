@@ -9,7 +9,7 @@ rm -rf out test10; mkdir -p out test10
 for a in arm64 x64; do
   suf=""; [ $a = x64 ] && suf="-Intel"
   D=out/$a; APP="$D/Tablet App for Mac.app"; mkdir -p $D
-  cp -a "dmgroot/Tablet App for Mac.app" "$APP"; rm -rf "$APP/Contents/_CodeSignature" "$APP/Contents/Library/LaunchAgents"; rmdir "$APP/Contents/Library" 2>/dev/null || true
+  cp -a "dmgroot.noindex/Tablet App for Mac.app" "$APP"; rm -rf "$APP/Contents/_CodeSignature" "$APP/Contents/Library/LaunchAgents"; rmdir "$APP/Contents/Library" 2>/dev/null || true
   M="$APP/Contents/MacOS"; rm -rf "$M"/*; mkdir -p "$M/Daemon/$a"
   cp pub/app-$a/OpenTabletArtist "$M/OpenTabletArtist"
   cp pub/daemon-$a/OpenTabletDriver.Daemon "$M/Daemon/$a/OpenTabletDriver.Daemon"

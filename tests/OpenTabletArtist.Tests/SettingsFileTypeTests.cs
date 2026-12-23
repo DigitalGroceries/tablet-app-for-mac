@@ -18,7 +18,7 @@ public class SettingsFileTypeTests
     }
 
     [Theory]
-    [InlineData("grok-scripts/dmgroot/Tablet App for Mac.app/Contents/Info.plist")]
+    [InlineData("grok-scripts/dmgroot.noindex/Tablet App for Mac.app/Contents/Info.plist")]
     [InlineData("scripts/bundle-macos-app.sh")]
     public void InfoPlist_DeclaresTheSettingsType(string file)
     {

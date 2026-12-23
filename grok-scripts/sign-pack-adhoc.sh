@@ -4,7 +4,7 @@ set -euo pipefail
 cd /workspace/otaE/V7
 RC=$HOME/.cargo/bin/rcodesign; PEM=$HOME/.signing/release-signing.pem; BID=com.freetabletapp.mac
 OUT=out; APP="$OUT/Tablet App for Mac.app"; rm -rf $OUT; mkdir -p $OUT
-cp -a "dmgroot/Tablet App for Mac.app" "$APP"; rm -rf "$APP/Contents/_CodeSignature"
+cp -a "dmgroot.noindex/Tablet App for Mac.app" "$APP"; rm -rf "$APP/Contents/_CodeSignature"
 M="$APP/Contents/MacOS"; rm -rf "$M/Daemon"; mkdir -p "$M/Daemon/arm64" "$M/Daemon/x64"
 cp launcher/OpenTabletArtist "$M/OpenTabletArtist"
 for a in arm64 x64; do cp pub/app-$a/OpenTabletArtist "$M/OpenTabletArtist-$a"; cp pub/daemon-$a/OpenTabletDriver.Daemon "$M/Daemon/$a/OpenTabletDriver.Daemon"; done
