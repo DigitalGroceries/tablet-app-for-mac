@@ -89,6 +89,30 @@ public partial class BindingEditorViewModel : ObservableObject
     /// <summary>The switch shows for Move pen to scroll only (zooming has no page to follow).</summary>
     public bool ShowGestureInvert => SelectedScroll == PenScrollBinding.ScrollValue;
 
+    // ── Precision mode (V36 item 23, picture approved by Digital Groceries 23 Dec 2026) ─────────────────────────────
+    /// <summary>How many times finer the pointer moves, 1.5 to 16 (default 4).</summary>
+    [ObservableProperty] private double _precisionFactor = PrecisionMath.DefaultFactor;
+    /// <summary>False: only while the button is held. True: on until the button is pressed again.</summary>
+    [ObservableProperty] private bool _precisionToggle;
+    public bool PrecisionHold { get => !PrecisionToggle; set { if (value) PrecisionToggle = false; } }
+    public bool ShowPrecision => SelectedScroll == PrecisionModeBinding.Value;
+    public string PrecisionLabel => Localizer.Te("binding.scroll.precision", "Precision mode (finer pointer)");
+    public string PrecisionTip => Localizer.Te("binding.scroll.precision_tip",
+        "While it is on, the pen moves the pointer more finely around the spot where it was switched on, as in Wacom's precision mode.");
+    public string DirectionHeading => Localizer.Te("binding.scroll.direction", "Direction");
+    public string FinerHeading => Localizer.Te("binding.precision.finer", "Finer");
+    public string FinerLess => Localizer.Te("binding.precision.less", "Less");
+    public string FinerMore => Localizer.Te("binding.precision.more", "More");
+    public string PrecisionHoldLabel => Localizer.Te("binding.precision.hold", "While the button is held");
+    public string PrecisionToggleLabel => Localizer.Te("binding.precision.toggle", "On until pressed again");
+    /// <summary>"×4", "×1.5": the factor in the LCD box.</summary>
+    public string PrecisionFactorText => "×" + Math.Round(PrecisionMath.ClampFactor((float)PrecisionFactor), 1).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+    public string PrecisionHint => Localizer.Te("binding.precision.hint",
+        "The pointer moves {number} times more finely from where it is, as in Wacom's precision mode.\nGive other buttons other sizes.")
+        .Replace("{number}", Math.Round(PrecisionMath.ClampFactor((float)PrecisionFactor), 1).ToString("0.#", System.Globalization.CultureInfo.CurrentCulture));
+    partial void OnPrecisionFactorChanged(double value) { OnPropertyChanged(nameof(PrecisionFactorText)); OnPropertyChanged(nameof(PrecisionHint)); }
+    partial void OnPrecisionToggleChanged(bool value) => OnPropertyChanged(nameof(PrecisionHold));
+
     // ── Radial menu (TASKS #42) ─────────────────────────────────────────────────
     /// <summary>The Radial menu tab is offered for pen buttons and ExpressKeys, not where only keys can be kept
     /// (a Touch Ring mode's keystroke): see <see cref="BindingEditorContext"/>.</summary>
@@ -276,6 +300,8 @@ public partial class BindingEditorViewModel : ObservableObject
                 SelectedScroll = initial.Scroll == AuxKeyBinding.None ? null : initial.Scroll;
                 GestureSpeed = initial.GestureSpeed ?? PenScrollMath.DefaultSpeed;
                 GestureInvert = initial.GestureInvert;
+                PrecisionFactor = initial.PrecisionFactor ?? PrecisionMath.DefaultFactor;   // V36 item 23
+                PrecisionToggle = initial.PrecisionToggle;
                 break;
             default:
                 SelectedTabIndex = KeyboardTab;   // an unbound button opens on Keyboard
@@ -351,6 +377,7 @@ public partial class BindingEditorViewModel : ObservableObject
         SaveCommand.NotifyCanExecuteChanged();
         OnPropertyChanged(nameof(ShowGestureSpeed));
         OnPropertyChanged(nameof(ShowGestureInvert));
+        OnPropertyChanged(nameof(ShowPrecision));
     }
 
     /// <summary>Speed slider visible for pen scroll / zoom / pan+zoom.</summary>
@@ -382,7 +409,9 @@ public partial class BindingEditorViewModel : ObservableObject
             MouseTab => new AuxBinding(AuxKind.Mouse, AuxCombo.Unbound, SelectedMouseButton!, AuxKeyBinding.None),
             ScrollTab => new AuxBinding(AuxKind.Scroll, AuxCombo.Unbound, AuxKeyBinding.None, SelectedScroll!,
                 AuxKeyBinding.IsPenGestureScroll(SelectedScroll) ? GestureSpeed : null,
-                GestureInvert: SelectedScroll == PenScrollBinding.ScrollValue && GestureInvert),
+                GestureInvert: SelectedScroll == PenScrollBinding.ScrollValue && GestureInvert,
+                PrecisionFactor: SelectedScroll == PrecisionModeBinding.Value ? (float)PrecisionFactor : null,
+                PrecisionToggle: SelectedScroll == PrecisionModeBinding.Value && PrecisionToggle),
             // A media key is a keyboard binding with no modifiers.
             MediaTab => new AuxBinding(AuxKind.Keyboard, new AuxCombo(false, false, false, SelectedMediaKey!),
                                        AuxKeyBinding.None, AuxKeyBinding.None),

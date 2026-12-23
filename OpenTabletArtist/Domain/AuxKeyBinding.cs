@@ -31,7 +31,8 @@ public enum AuxKind { None, Keyboard, Mouse, Scroll, RadialMenu, TouchToggle, Di
 /// a mouse button, or a scroll direction. Carries each value so the UI keeps every editor's state
 /// while switching type.</summary>
 public sealed record AuxBinding(AuxKind Kind, AuxCombo Combo, string MouseButton, string Scroll, int? GestureSpeed = null,
-    string? Menu = null, bool GestureInvert = false, int Dial = 0, bool Strip = false, int Parts = 0, string? App = null)
+    string? Menu = null, bool GestureInvert = false, int Dial = 0, bool Strip = false, int Parts = 0, string? App = null,
+    float? PrecisionFactor = null, bool PrecisionToggle = false)
 {
     public static readonly AuxBinding Unbound =
         new(AuxKind.None, AuxCombo.Unbound, AuxKeyBinding.None, AuxKeyBinding.None);
@@ -223,6 +224,7 @@ public static class AuxKeyBinding
     /// not a scroll binding.</summary>
     public static string ReadScroll(PluginSettingStore? store)
     {
+        if (PrecisionModeBinding.Is(store)) return PrecisionModeBinding.Value;     // V36 item 23
         if (PenScrollBinding.IsSwipe(store)) return PenScrollBinding.SwipeValue;   // V36 item 45
         if (PenScrollBinding.Is(store)) return PenScrollBinding.ScrollValue;
         if (PenZoomBinding.Is(store))
@@ -237,9 +239,12 @@ public static class AuxKeyBinding
     }
 
     /// <summary>A Mouse Scroll Binding store for a direction, or null (unbound) for "None".</summary>
-    public static PluginSettingStore? MakeScrollBinding(string? scroll, int? gestureSpeed = null, bool gestureInvert = false)
+    public static PluginSettingStore? MakeScrollBinding(string? scroll, int? gestureSpeed = null, bool gestureInvert = false,
+        float? precisionFactor = null, bool precisionToggle = false)
     {
         if (string.IsNullOrEmpty(scroll) || scroll == None) return null;
+        if (scroll == PrecisionModeBinding.Value)   // V36 item 23
+            return PrecisionModeBinding.Make(precisionFactor ?? PrecisionMath.DefaultFactor, precisionToggle);
         var speed = gestureSpeed ?? PenScrollMath.DefaultSpeed;
         if (scroll == PenScrollBinding.SwipeValue) return PenScrollBinding.Make(axes: PenScrollAxes.Swipe);   // V36 item 45
         if (scroll == PenScrollBinding.ScrollValue) return PenScrollBinding.Make(speed, invert: gestureInvert);
@@ -270,6 +275,9 @@ public static class AuxKeyBinding
             return button == None ? AuxBinding.Unbound
                 : new AuxBinding(AuxKind.Mouse, AuxCombo.Unbound, button, None);
         }
+        if (PrecisionModeBinding.Is(store))   // V36 item 23
+            return new AuxBinding(AuxKind.Scroll, AuxCombo.Unbound, None, PrecisionModeBinding.Value,
+                PrecisionFactor: PrecisionModeBinding.ReadFactor(store), PrecisionToggle: PrecisionModeBinding.ReadToggle(store));
         if (store.Path == MouseScrollBindingPath || PenScrollBinding.Is(store) || PenZoomBinding.Is(store))
         {
             int? speed = PenScrollBinding.Is(store) ? PenScrollBinding.ReadSpeed(store)
@@ -288,7 +296,7 @@ public static class AuxKeyBinding
     {
         AuxKind.Keyboard => MakeBinding(binding.Combo),
         AuxKind.Mouse => MakeMouseBinding(binding.MouseButton),
-        AuxKind.Scroll => MakeScrollBinding(binding.Scroll, binding.GestureSpeed, binding.GestureInvert),
+        AuxKind.Scroll => MakeScrollBinding(binding.Scroll, binding.GestureSpeed, binding.GestureInvert, binding.PrecisionFactor, binding.PrecisionToggle),
         AuxKind.RadialMenu => RadialMenuBinding.Make(binding.Menu),
         AuxKind.TouchToggle => TouchToggleBinding.Make(),
         AuxKind.OpenApp => string.IsNullOrWhiteSpace(binding.App) ? null : OpenAppBinding.Make(binding.App),
@@ -324,6 +332,8 @@ public static class AuxKeyBinding
 
     private static string DescribeScroll(string scroll) => scroll switch
     {
+        _ when scroll == PrecisionModeBinding.Value =>   // V36 item 23
+            Localizer.Te("binding.scroll.precision", "Precision mode (finer pointer)"),
         _ when scroll == PenScrollBinding.SwipeValue =>
             Localizer.Te("binding.scroll.pen_swipe", "Move pen to go back / forward"),
         _ when scroll == PenScrollBinding.ScrollValue =>

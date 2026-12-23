@@ -221,30 +221,50 @@
                  language still needs more room. -->
             <ScrollViewer x:Name="ScrollTabScroller" VerticalScrollBarVisibility="Auto" IsVisible="{Binding IsScrollTab}">
             <StackPanel x:Name="ScrollTabPanel" Spacing="7">
-                <TextBlock Text="Direction" Classes="caption" />
-                <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="56"><StackPanel Spacing="6">
-                    <RadioButton Content="Scroll up" GroupName="sc"
+                <!-- V36 item 23 (Digital Groceries' edited picture, 23 Dec 2026): the choices in two rows of five columns, Precision mode alone in the fifth,
+                     a dividing line, then the chosen choice's settings under bigger grey headings. -->
+                <TextBlock x:Name="ScrollDirectionHeading" Text="{Binding DirectionHeading}" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
+                <Grid x:Name="ScrollChoicesGrid" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="28" RowSpacing="6">
+                    <RadioButton Grid.Row="0" Grid.Column="0" Content="Scroll up" GroupName="sc"
                                  IsChecked="{Binding SelectedScroll, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=Up}" />
-                    <RadioButton Content="Scroll down" GroupName="sc"
+                    <RadioButton Grid.Row="1" Grid.Column="0" Content="Scroll down" GroupName="sc"
                                  IsChecked="{Binding SelectedScroll, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=Down}" />
-                    <RadioButton Content="Scroll left" GroupName="sc"
+                    <RadioButton Grid.Row="0" Grid.Column="1" Content="Scroll left" GroupName="sc"
                                  IsChecked="{Binding SelectedScroll, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=Left}" />
-                    <RadioButton Content="Scroll right" GroupName="sc"
+                    <RadioButton Grid.Row="1" Grid.Column="1" Content="Scroll right" GroupName="sc"
                                  IsChecked="{Binding SelectedScroll, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=Right}" />
-                    </StackPanel><StackPanel Grid.Column="1" Spacing="6">
-                    <RadioButton Content="{Binding PenScrollLabel}" GroupName="sc"
+                    <RadioButton Grid.Row="0" Grid.Column="2" Content="{Binding PenScrollLabel}" GroupName="sc"
                                  ToolTip.Tip="{Binding PenScrollTip}"
                                  IsChecked="{Binding SelectedScroll, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=Pen}" />
-                    <RadioButton Content="{Binding PenZoomLabel}" GroupName="sc"
+                    <RadioButton Grid.Row="1" Grid.Column="2" Content="{Binding PenZoomLabel}" GroupName="sc"
                                  ToolTip.Tip="{Binding PenZoomTip}"
                                  IsChecked="{Binding SelectedScroll, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=Zoom}" />
-                    <RadioButton Content="{Binding PenPanZoomLabel}" GroupName="sc"
+                    <RadioButton Grid.Row="0" Grid.Column="3" Content="{Binding PenPanZoomLabel}" GroupName="sc"
                                  ToolTip.Tip="{Binding PenPanZoomTip}"
                                  IsChecked="{Binding SelectedScroll, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=PanZoom}" />
-                    <RadioButton x:Name="PenSwipeChoice" Content="{Binding PenSwipeLabel}" GroupName="sc"
+                    <RadioButton Grid.Row="1" Grid.Column="3" x:Name="PenSwipeChoice" Content="{Binding PenSwipeLabel}" GroupName="sc"
                                  ToolTip.Tip="{Binding PenSwipeTip}"
                                  IsChecked="{Binding SelectedScroll, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=Swipe}" />
-                </StackPanel></Grid>
+                    <RadioButton Grid.Row="0" Grid.Column="4" x:Name="PrecisionChoice" Content="{Binding PrecisionLabel}" GroupName="sc"
+                                 ToolTip.Tip="{Binding PrecisionTip}"
+                                 IsChecked="{Binding SelectedScroll, Mode=TwoWay, Converter={x:Static conv:EqualityConverter.Instance}, ConverterParameter=Precision}" />
+                </Grid>
+                <Border x:Name="ScrollChoicesDivider" Height="1" Background="{DynamicResource DividerBrush}" Margin="0,8,0,0" />
+                <StackPanel x:Name="PrecisionPanel" Spacing="6" Margin="0,8,0,0" IsVisible="{Binding ShowPrecision}">
+                    <TextBlock x:Name="FinerHeadingText" Text="{Binding FinerHeading}" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <Grid ColumnDefinitions="Auto,374,Auto,62" ColumnSpacing="8" HorizontalAlignment="Left">
+                        <TextBlock Text="{Binding FinerLess}" VerticalAlignment="Center" />
+                        <Slider x:Name="PrecisionSlider" Grid.Column="1" Minimum="1.5" Maximum="16" TickFrequency="0.5" IsSnapToTickEnabled="True" TickPlacement="BottomRight"
+                                Value="{Binding PrecisionFactor}" AutomationProperties.Name="{Binding FinerHeading}" />
+                        <TextBlock Grid.Column="2" Text="{Binding FinerMore}" VerticalAlignment="Center" />
+                        <TextBox x:Name="PrecisionFactorBox" Classes="lcd" Grid.Column="3" Width="62" MinWidth="0" IsReadOnly="True" Focusable="False" HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding PrecisionFactorText}" />
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="20" Margin="0,6,0,0">
+                        <RadioButton x:Name="PrecisionHoldChoice" Content="{Binding PrecisionHoldLabel}" GroupName="pm" IsChecked="{Binding PrecisionHold, Mode=TwoWay}" />
+                        <RadioButton x:Name="PrecisionToggleChoice" Content="{Binding PrecisionToggleLabel}" GroupName="pm" IsChecked="{Binding PrecisionToggle, Mode=TwoWay}" />
+                    </StackPanel>
+                    <TextBlock x:Name="PrecisionHintText" Text="{Binding PrecisionHint}" TextWrapping="Wrap" MaxWidth="820" HorizontalAlignment="Left" Foreground="{DynamicResource TextSecondaryBrush}" />
+                </StackPanel>
                 <TextBlock x:Name="PenSwipeHintText" Text="{Binding PenSwipeHint}" TextWrapping="Wrap" MaxWidth="600" HorizontalAlignment="Left"
                            Margin="0,8,0,0" IsVisible="{Binding ShowPenSwipeHint}" Foreground="{DynamicResource TextSecondaryBrush}" />
                 <StackPanel Spacing="6" Margin="0,8,0,0" IsVisible="{Binding ShowGestureSpeed}">

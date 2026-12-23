@@ -2,6 +2,7 @@ using System;
 using System.Numerics;
 using OpenTabletArtist.Domain;
 using OpenTabletArtist.Dynamics;
+using PrecisionModeBinding = OpenTabletArtist.Dynamics.PrecisionModeBinding;   // the plugin side (the app side is Domain.PrecisionModeBinding)
 using OpenTabletDriver.Plugin.Tablet;
 using Xunit;
 
