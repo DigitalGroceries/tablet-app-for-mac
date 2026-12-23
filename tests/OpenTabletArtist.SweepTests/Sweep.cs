@@ -357,7 +357,7 @@ internal static class Sweep
         sb.AppendLine($"## Defects ({Defects.Count})"); foreach (var d in Defects.OrderBy(x => x)) sb.AppendLine("- " + d);
         sb.AppendLine($"\n## Passed ({Passes.Count})"); foreach (var d in Passes) sb.AppendLine("- " + d);
         sb.AppendLine($"\n## Not clicked ({Skipped.Count})"); foreach (var d in Skipped) sb.AppendLine("- " + d);
-        sb.AppendLine($"\n## Screenshots ({ShotFiles.Count})"); foreach (var d in ShotFiles) sb.AppendLine("- " + d);
+        sb.AppendLine($"\n## Screenshots ({ShotFiles.Count})"); foreach (var d in ShotFiles) sb.AppendLine("- " + Path.GetRelativePath(Root, d));   // V36 item 46: no Mac user name in the report
         File.WriteAllText(Path.Combine(Shots, "sweep-report.md"), sb.ToString());
     }
 }

@@ -22,6 +22,9 @@ public sealed class PaletteColourDialog : Window
         Title = Localizer.Te("palette.change_title", "Change this colour");
         Width = 380; SizeToContent = SizeToContent.Height; CanResize = false;
         _picker = new OpenTabletArtist.Controls.ColorPicker { Color = Color.Parse(hex) };
+        // V36 item 46 (Grok Bot's review, 23 Dec 2026): since Cancel and Save became 36 px high (efea823, two button heights) the open drop-down
+        // started 1 px above their bottom edge. Here only (not in the shared picker, which Settings > Theme also uses) it opens 3 px lower.
+        if (_picker.FindControl<Button>("Trigger")?.Flyout is Avalonia.Controls.Primitives.PopupFlyoutBase flyout) flyout.VerticalOffset = 3;
         var save = new Button { Content = Localizer.Te("save.button", "Save"), Padding = new Thickness(16, 6) };
         var cancel = new Button { Content = Localizer.Te("app.cancel", "Cancel"), Padding = new Thickness(16, 6) };
         save.Click += (_, _) => { _result.TrySetResult(Hex(_picker.Color)); Close(); };
