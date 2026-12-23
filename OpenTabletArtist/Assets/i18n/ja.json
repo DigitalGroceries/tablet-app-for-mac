@@ -381,7 +381,7 @@
   "tablet.expresskeys.per_app": "アプリケーションごとに別の設定にもできます：上の「アプリケーション」の行で選んでください。",
   "tablet.mapping.screen_area": "画面領域:",
   "tablet.mapping.all_displays": "すべてのディスプレイ",
-  "tablet.mapping.one_display": "1 台のディスプレイ",
+  "tablet.mapping.one_display": "1台のディスプレイ",
   "tablet.mapping.patch_help": "割り当てた画面を右クリックすると、範囲をブロックできます。\nブロック範囲の枠をドラッグすると移動、角をドラッグするとサイズ変更できます。\nブロック範囲の枠を右クリックすると削除できます。\nペンはブロック範囲の外側にとどまります（例：ホットコーナーの動作を防ぐ）",
   "tablet.mapping.in_use": "✓ 使用中",
   "tablet.mapping.force_proportions": "縦横比を固定",

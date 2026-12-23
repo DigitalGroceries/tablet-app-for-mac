@@ -386,7 +386,7 @@
   "tablet.mapping.screen_area": "Área da tela:",
   "tablet.mapping.all_displays": "Todas as telas",
   "tablet.mapping.one_display": "Uma tela",
-  "tablet.mapping.patch_help": "Clique com o botão direito na tela mapeada para bloquear uma área.\nArraste a caixa de uma área para movê-la, ou um canto para mudar o tamanho.\nClique com o botão direito na caixa de uma área para removê-la.\nA caneta ficará fora das suas caixas (exemplo: para não acionar os cantos ativos)",
+  "tablet.mapping.patch_help": "Clique com o botão direito na tela mapeada para bloquear uma área.\nArraste uma área bloqueada para movê-la, ou um canto para redimensioná-la.\nClique com o botão direito em uma área bloqueada para removê-la.\nA caneta ficará fora das áreas bloqueadas (exemplo: para não acionar os cantos ativos)",
   "tablet.mapping.in_use": "✓ em uso",
   "tablet.mapping.force_proportions": "Forçar proporções",
   "tablet.mapping.or_click_one": "ou clique em uma tela abaixo",

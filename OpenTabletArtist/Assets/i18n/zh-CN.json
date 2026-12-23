@@ -382,7 +382,7 @@
   "tablet.mapping.screen_area": "屏幕区域：",
   "tablet.mapping.all_displays": "所有显示器",
   "tablet.mapping.one_display": "单个显示器",
-  "tablet.mapping.patch_help": "右键点击已映射的屏幕，即可屏蔽一块区域。\n拖动区域框可移动它，拖动角可调整大小。\n右键点击区域框可删除它。\n笔将停留在你的区域框之外（例如：避免触发触发角操作）",
+  "tablet.mapping.patch_help": "右键点击已映射的屏幕，即可屏蔽一块区域。\n拖动区域框可移动它，拖动角可调整大小。\n右键点击区域框可删除它。\n笔将停留在你的区域框之外（例如：避免误触触发角）",
   "tablet.mapping.in_use": "✓ 使用中",
   "tablet.mapping.force_proportions": "强制比例",
   "tablet.mapping.or_click_one": "或点击下方某个显示器",
