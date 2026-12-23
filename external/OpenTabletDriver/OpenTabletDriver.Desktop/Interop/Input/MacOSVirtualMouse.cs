@@ -117,6 +117,28 @@ namespace OpenTabletDriver.Desktop.Interop.Input
 
         private readonly MacOSMouseEventNumbers _eventNumbers = new();
 
+        // V36 item 47 hack: over Messages (MacOSPlainClickApps) the pen's events go out as plain mouse events. Looked up at most every
+        // 300 ms and on every button change, from the window under the pointer.
+        private bool _plainClicks;
+        private string? _plainClicksApp;
+        private readonly Stopwatch _plainClicksClock = Stopwatch.StartNew();
+        private const int PlainClicksRefreshMs = 300;
+
+        private void RefreshPlainClicks(bool force)
+        {
+            if (!force && _plainClicksClock.ElapsedMilliseconds < PlainClicksRefreshMs) return;
+            _plainClicksClock.Restart();
+            var at = CursorLocation();
+            var id = MacOSAppActivator.BundleIdAt(new Vector2((float)at.x, (float)at.y), DisplayRects);
+            var plain = MacOSPlainClickApps.Contains(id);
+            if (plain == _plainClicks) return;
+            _plainClicks = plain;
+            Log.Write("MacOSVirtualMouse", plain
+                ? $"Pen over {id}: its clicks are sent as plain mouse clicks (no pen data)."
+                : $"Pen left {_plainClicksApp}: pen data is sent again.", LogLevel.Info);
+            _plainClicksApp = plain ? id : null;
+        }
+
         private void PostClickEvent(CGEventType type, CGPoint pos, int clickState, long eventNumber)
         {
             var evt = CGEventCreateMouseEvent(_eventSource, type, pos, CGMouseButton.kCGMouseButtonLeft);
@@ -463,6 +485,15 @@ namespace OpenTabletDriver.Desktop.Interop.Input
 
         private void ApplyTabletValues()
         {
+            // V36 item 47 hack: over Messages, a plain mouse event (no subtype, no tablet fields, no proximity), pressure as a mouse gives it.
+            RefreshPlainClicks(force: _currButtonStates != _prevButtonStates);
+            if (_plainClicks)
+            {
+                CGEventSetDoubleValueField(_mouseEvent, CGEventField.mouseEventPressure, _currButtonStates != 0 ? 1.0 : 0.0);
+                ApplyEventFlags();
+                return;
+            }
+
             // Send proximity events if there are no reports for a while.
             if (_currButtonStates == 0 && _prevButtonStates == 0)
             {
@@ -521,6 +552,11 @@ namespace OpenTabletDriver.Desktop.Interop.Input
             // (e.g., if a modifier key is released after we check its status but before the event is posted).
             // However, this flag has not effects for synthetic keyboard events, so we manually set the flags if there are modifiers bindings.
 
+            ApplyEventFlags();
+        }
+
+        private void ApplyEventFlags()
+        {
             if (_keyboard.getCurrentFlags() != 0)
                 CGEventSetFlags(_mouseEvent, _keyboard.getCurrentFlags());
             else

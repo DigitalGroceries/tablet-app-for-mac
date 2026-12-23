@@ -53,6 +53,7 @@ namespace OpenTabletDriver.Desktop.Interop.Input
         [DllImport(ObjC, EntryPoint = "objc_msgSend")] [return: MarshalAs(UnmanagedType.I1)]
         private static extern bool SendULongBool(IntPtr obj, IntPtr sel, nuint a);
         [DllImport(ObjC, EntryPoint = "objc_msgSend")] private static extern nint SendNInt(IntPtr obj, IntPtr sel);
+        [DllImport(ObjC, EntryPoint = "objc_msgSend")] private static extern IntPtr SendPtr(IntPtr obj, IntPtr sel);
         [DllImport(ObjC, EntryPoint = "objc_msgSend")] [return: MarshalAs(UnmanagedType.I1)]
         private static extern bool SendBool(IntPtr obj, IntPtr sel);
         [DllImport(ObjC, EntryPoint = "objc_msgSend")] [return: MarshalAs(UnmanagedType.I1)]
@@ -85,6 +86,34 @@ namespace OpenTabletDriver.Desktop.Interop.Input
                 if (!_warned) { _warned = true; Log.Write("MacOSAppActivator", $"Couldn't activate the app under the pen; clicks are posted as before. {ex.Message}", LogLevel.Warning); }
                 if (ex is DllNotFoundException or EntryPointNotFoundException) _failed = true;
             }
+            finally
+            {
+                if (pool != IntPtr.Zero) objc_autoreleasePoolPop(pool);
+            }
+        }
+
+        /// <summary>V36 item 47 (the owner, 23 Dec 2026: "can we hack this problem by telling the messages app that we use a mouse click
+        /// when we do a pen click?"): the bundle id of the app whose window is under the pen, or null. Same window pick as
+        /// ActivateAt, but it doesn't depend on the App window switching fix and never activates anything. Fails quietly.</summary>
+        public static string? BundleIdAt(Vector2 point, IReadOnlyList<MacOSScreenEdge.Rect>? displays)
+        {
+            if (_failed || !OperatingSystem.IsMacOS()) return null;
+            var pool = IntPtr.Zero;
+            try
+            {
+                Init();
+                pool = objc_autoreleasePoolPush();
+                if (MacOSWindowPick.Pick(Windows(), point, displays) is not { } w) return null;
+                var cls = objc_getClass("NSRunningApplication");
+                if (!Responds(cls, "runningApplicationWithProcessIdentifier:")) return null;
+                var app = SendInt(cls, sel_registerName("runningApplicationWithProcessIdentifier:"), w.OwnerPid);
+                if (!Responds(app, "bundleIdentifier")) return null;
+                var str = SendPtr(app, sel_registerName("bundleIdentifier"));
+                if (!Responds(str, "UTF8String")) return null;
+                var utf8 = SendPtr(str, sel_registerName("UTF8String"));
+                return utf8 == IntPtr.Zero ? null : Marshal.PtrToStringUTF8(utf8);
+            }
+            catch (Exception) { return null; }
             finally
             {
                 if (pool != IntPtr.Zero) objc_autoreleasePoolPop(pool);
