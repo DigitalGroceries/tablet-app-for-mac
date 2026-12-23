@@ -814,6 +814,7 @@
   "keyboard.no_free_slice": "Alla sektorer i radialmenyn används. För att lägga tangentbordet där, töm först en sektor: klicka på bilden av radialmenyn på fliken Penna.",
   "keyboard.resize_tip": "Dra för att göra tangentbordet större eller mindre",
   "keyboard.section": "Flytande tangentbord",
+  "keyboard.picture_tip": "Klicka för att öppna eller stänga det flytande tangentbordet",
   "keyboard.section_intro": "Ett litet tangentbord som svävar över ditt arbete, så att du kan skriva med pennan. Dra i den övre listen för att flytta det och i det nedre högra hörnet för att göra det större eller mindre.",
   "keyboard.size": "Tangentbordets storlek",
   "keyboard.slice": "Sektor i radialmenyn",

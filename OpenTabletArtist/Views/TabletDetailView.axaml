@@ -2655,7 +2655,8 @@
                         <!-- Digital Groceries 20 Nov (build 7): "The keyboard should be shown in that menu the way the radial menu is shown on the top
                              part of the app page": the keyboard itself, at its size and transparency, with the Mac's layout. -->
                         <ctrl:KeyboardPreview x:Name="FloatingKeyboardPicture" Grid.Row="2" Grid.ColumnSpan="3" HorizontalAlignment="Center"
-                                              Margin="0,0,0,16" IsHitTestVisible="False"
+                                              Margin="0,0,0,16" Cursor="Hand" PointerPressed="OnKeyboardPicturePressed"
+                                              ToolTip.Tip="{Binding KeyboardLook.PictureTip}"
                                               SizePercent="{Binding KeyboardLook.Size}" Transparency="{Binding KeyboardLook.Transparency}"
                                               AutomationProperties.Name="Floating keyboard picture" />
                         <StackPanel x:Name="FloatingKeyboardOpens" Grid.Row="3" Spacing="6">

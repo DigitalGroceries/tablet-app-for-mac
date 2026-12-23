@@ -814,6 +814,7 @@
   "keyboard.no_free_slice": "Todos los sectores del menú radial están en uso. Para poner el teclado en uno, primero vacía un sector: haz clic en la imagen del menú radial en la pestaña Lápiz.",
   "keyboard.resize_tip": "Arrastra para hacer el teclado más grande o más pequeño",
   "keyboard.section": "Teclado flotante",
+  "keyboard.picture_tip": "Haz clic para abrir o cerrar el teclado flotante",
   "keyboard.section_intro": "Un teclado pequeño que flota sobre tu trabajo para que puedas escribir con el lápiz. Arrastra su barra superior para moverlo y su esquina inferior derecha para hacerlo más grande o más pequeño.",
   "keyboard.size": "Tamaño del teclado",
   "keyboard.slice": "Sector del menú radial",

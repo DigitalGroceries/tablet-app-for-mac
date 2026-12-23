@@ -814,6 +814,7 @@
   "keyboard.no_free_slice": "Toutes les parts du menu radial sont utilisées. Pour y placer le clavier, videz d'abord une part : cliquez sur l'image du menu radial dans l'onglet Stylet.",
   "keyboard.resize_tip": "Faites glisser pour agrandir ou réduire le clavier",
   "keyboard.section": "Clavier flottant",
+  "keyboard.picture_tip": "Cliquez pour ouvrir ou fermer le clavier flottant",
   "keyboard.section_intro": "Un petit clavier qui flotte au-dessus de votre travail, pour taper avec le stylet. Faites glisser sa barre du haut pour le déplacer, et son coin inférieur droit pour l'agrandir ou le réduire.",
   "keyboard.size": "Taille du clavier",
   "keyboard.slice": "Part du menu radial",

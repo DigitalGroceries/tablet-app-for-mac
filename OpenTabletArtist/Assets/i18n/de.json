@@ -814,6 +814,7 @@
   "keyboard.no_free_slice": "Jedes Feld des Radialmenüs ist belegt. Um die Tastatur auf eines zu legen, leere zuerst ein Feld: Klicke im Tab „Stift“ auf das Bild des Radialmenüs.",
   "keyboard.resize_tip": "Ziehen, um die Tastatur größer oder kleiner zu machen",
   "keyboard.section": "Schwebende Tastatur",
+  "keyboard.picture_tip": "Klicken, um die schwebende Tastatur zu öffnen oder zu schließen",
   "keyboard.section_intro": "Eine kleine Tastatur, die über deiner Arbeit schwebt, damit du mit dem Stift tippen kannst. Ziehe an ihrer oberen Leiste, um sie zu verschieben, und an der Ecke unten rechts, um sie größer oder kleiner zu machen.",
   "keyboard.size": "Tastaturgröße",
   "keyboard.slice": "Feld im Radialmenü",

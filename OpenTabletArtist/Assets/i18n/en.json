@@ -814,6 +814,7 @@
   "keyboard.no_free_slice": "Every slice of the radial menu is in use. To put the keyboard on one, first empty a slice: click the radial menu picture on the Pen tab.",
   "keyboard.resize_tip": "Drag to make the keyboard bigger or smaller",
   "keyboard.section": "Floating keyboard",
+  "keyboard.picture_tip": "Click to open or close the floating keyboard",
   "keyboard.section_intro": "A small keyboard that floats over your work, so you can type with the pen. Drag its top bar to move it, and its bottom-right corner to make it bigger or smaller.",
   "keyboard.size": "Keyboard size",
   "keyboard.slice": "Radial menu slice",

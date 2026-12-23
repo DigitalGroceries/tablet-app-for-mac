@@ -814,6 +814,7 @@
   "keyboard.no_free_slice": "Tutti gli spicchi del menu radiale sono occupati. Per mettervi la tastiera, svuota prima uno spicchio: fai clic sull'immagine del menu radiale nella scheda Penna.",
   "keyboard.resize_tip": "Trascina per ingrandire o rimpicciolire la tastiera",
   "keyboard.section": "Tastiera fluttuante",
+  "keyboard.picture_tip": "Fai clic per aprire o chiudere la tastiera mobile",
   "keyboard.section_intro": "Una piccola tastiera che fluttua sopra il tuo lavoro, così puoi scrivere con la penna. Trascina la barra in alto per spostarla e l'angolo in basso a destra per ingrandirla o rimpicciolirla.",
   "keyboard.size": "Dimensione tastiera",
   "keyboard.slice": "Spicchio del menu radiale",

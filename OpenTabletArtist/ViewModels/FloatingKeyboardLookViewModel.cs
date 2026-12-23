@@ -21,6 +21,7 @@ public partial class FloatingKeyboardLookViewModel : ObservableObject
     }
 
     // ── V29 #163 (Digital Groceries 20 Nov ~09:10): the Floating keyboard section of the Pen page ──
+    public string PictureTip => Localizer.Te("keyboard.picture_tip", "Click to open or close the floating keyboard");
     public string Heading => Localizer.Te("keyboard.section", "Floating keyboard");
     public string Intro => Localizer.Te("keyboard.section_intro",
         "A small keyboard that floats over your work, so you can type with the pen. Drag its top bar to move it, and its bottom-right corner to make it bigger or smaller.");

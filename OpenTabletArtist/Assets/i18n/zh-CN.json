@@ -814,6 +814,7 @@
   "keyboard.no_free_slice": "径向菜单的所有扇区都已占用。要放键盘，请先清空一个扇区：点击“笔”标签中的径向菜单图。",
   "keyboard.resize_tip": "拖动以放大或缩小键盘",
   "keyboard.section": "浮动键盘",
+  "keyboard.picture_tip": "点击打开或关闭浮动键盘",
   "keyboard.section_intro": "一个浮在作品上方的小键盘，让你用笔打字。拖动顶部栏可移动它，拖动右下角可放大或缩小它。",
   "keyboard.size": "键盘大小",
   "keyboard.slice": "径向菜单扇区",
