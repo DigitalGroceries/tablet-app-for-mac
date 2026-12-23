@@ -54,7 +54,7 @@ public class TiltTabTests
             Assert.Equal("tilt & rotation", tab.Content);
             tab.IsChecked = true;
             for (int i = 0; i < 4; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
-            Assert.Equal("—", view.FindControl<TextBox>("TiltRotationBox")!.Text);
+            Assert.Equal("0°", view.FindControl<TextBox>("TiltRotationBox")!.Text);   // the owner's mockup v2: "Pens without it show: 0"
 
             var (tx, ty) = TiltFor(173, 53);
             Feed(vm, new PenSample(100, 100, 1000, 1000, 0.5, tx, ty, 302, true, RawPressure: 3020, HasTilt: true));
@@ -62,14 +62,14 @@ public class TiltTabTests
             var dir = int.Parse(vm.LiveAzimuthText.TrimEnd('°')); var alt = int.Parse(vm.LiveAltitudeText.TrimEnd('°'));
             Assert.InRange(dir, 171, 175); Assert.InRange(alt, 51, 55);
             Assert.Equal("302°", view.FindControl<TextBox>("TiltRotationBox")!.Text);
-            Assert.Equal("3020", view.FindControl<TextBox>("TiltPressureBox")!.Text);
+            Assert.Null(view.FindControl<TextBox>("TiltPressureBox"));   // the owner's mockup v2: no Pressure row
             var pen = view.FindControl<OpenTabletArtist.Controls.PenTilt3D>("PenTilt3DControl")!;
             Assert.True(pen.HasTilt); Assert.InRange(pen.Azimuth, 171, 175); Assert.Equal(302, pen.Rotation);
 
-            // a pen without barrel rotation (Twist 0) shows Rotation: —
+            // a pen without barrel rotation (Twist 0) shows Rotation: 0°
             Feed(vm, new PenSample(100, 100, 1000, 1000, 0.5, tx, ty, 0, true, RawPressure: 1000, HasTilt: true));
             Dispatcher.UIThread.RunJobs();
-            Assert.Equal("—", vm.LiveRotationText);
+            Assert.Equal("0°", vm.LiveRotationText);
             Assert.Null(pen.Rotation);
         }
         finally { w.Close(); vm.Dispose(); }

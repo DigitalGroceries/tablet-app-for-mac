@@ -3573,7 +3573,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     [ObservableProperty] private double? _liveRotation;
     [ObservableProperty] private string _liveAzimuthText = "—";
     [ObservableProperty] private string _liveAltitudeText = "—";
-    [ObservableProperty] private string _liveRotationText = "—";
+    [ObservableProperty] private string _liveRotationText = "0°";   // the owner's mockup v2: "Pens without it show: 0"
     [ObservableProperty] private string _liveRawPressureText = "0";
     [ObservableProperty] private double _liveRawPressureFraction;
 
@@ -3595,13 +3595,13 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         else { LiveAzimuthText = "—"; LiveAltitudeText = "—"; }
         // Rotation (Twist): only pens that have it (Art Pen) report a non-zero value.
         if (s.Twist != 0) { LiveRotation = _tiltShape.ApplyRotationDegrees(((s.Twist % 360) + 360) % 360); LiveRotationText = $"{Math.Round(LiveRotation.Value):0}°"; }
-        else { LiveRotation = null; LiveRotationText = "—"; }
+        else { LiveRotation = null; LiveRotationText = "0°"; }
         PenOrientationLog.Record(s.HasTilt, LiveAzimuth, LiveAltitude, LiveRotation);   // V36 item 24 step 3: for the diagnostic file
         LiveRawPressureText = s.IsDown ? $"{Math.Round(s.RawPressure):0}" : "0";
         LiveRawPressureFraction = s.IsDown ? Clamp01(s.Pressure) : 0;
     }
 
-    public string TiltTabHeading => Localizer.Te("tilt.heading", "MOVE YOUR PEN OVER THE TABLET TO TEST TILT AND ROTATION");
+    public string TiltTabHeading => Localizer.Te("tilt.heading", "MOVE YOUR PEN OVER THE TABLET\nTO TEST TILT AND ROTATION");
     public string TiltTabTiltLabel => Localizer.Te("tilt.tilt", "Tilt");
     public string TiltTabTiltHint => Localizer.Te("tilt.tilt_hint", "Photoshop, Krita and Clip Studio shape the brush by how you hold the pen.");
     public string TiltTabDirection => Localizer.Te("tilt.direction", "Direction");
@@ -3611,7 +3611,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     public string TiltTabRotation => Localizer.Te("tilt.rotation", "Rotation");
     public string TiltTabRotationSub => Localizer.Te("tilt.rotation_sub", "(Art Pen)");
     public string TiltTabPressure => Localizer.Te("tilt.pressure", "Pressure");
-    public string TiltTabRotationNote => Localizer.Te("tilt.rotation_note", "Rotation needs a pen that has it (Art Pen). Other pens show Rotation: —");
+    public string TiltTabRotationNote => Localizer.Te("tilt.rotation_note", "Rotation needs an Art Pen.\nPens without it show: 0");
 
     private void OnPenSample(PenSample s)
     {

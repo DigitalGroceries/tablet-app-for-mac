@@ -1003,7 +1003,7 @@
   "tilt.rotation": "Giro",
   "tilt.rotation_sub": "(lápiz Art Pen)",
   "tilt.pressure": "Presión",
-  "tilt.rotation_note": "El giro necesita un lápiz que lo tenga (Art Pen). Otros lápices muestran Giro: —",
+  "tilt.rotation_note": "El giro necesita Art Pen.\nLos lápices sin él muestran: 0",
   "tilt.barrel": "Giro del cuerpo",
   "tilt.barrel_hint": "Solo Art Pen. Al girar el lápiz, el pincel gira en las apps de Mac.",
   "tilt.sensitivity": "Sensibilidad de inclinación",

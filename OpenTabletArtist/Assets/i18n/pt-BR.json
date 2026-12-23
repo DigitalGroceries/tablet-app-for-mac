@@ -1003,7 +1003,7 @@
   "tilt.rotation": "Rotação",
   "tilt.rotation_sub": "(Art Pen)",
   "tilt.pressure": "Pressão",
-  "tilt.rotation_note": "A rotação precisa de uma caneta que a tenha (Art Pen). Outras canetas mostram Rotação: —",
+  "tilt.rotation_note": "A rotação precisa da Art Pen.\nCanetas sem ela mostram: 0",
   "tilt.barrel": "Rotação do corpo",
   "tilt.barrel_hint": "Somente Art Pen. Girar a caneta gira o pincel nos apps do Mac.",
   "tilt.sensitivity": "Sensibilidade da inclinação",

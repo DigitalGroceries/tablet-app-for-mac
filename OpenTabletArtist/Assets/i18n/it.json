@@ -1003,7 +1003,7 @@
   "tilt.rotation": "Rotazione",
   "tilt.rotation_sub": "(Art Pen)",
   "tilt.pressure": "Pressione",
-  "tilt.rotation_note": "La rotazione richiede una penna che la abbia (Art Pen). Le altre penne mostrano Rotazione: —",
+  "tilt.rotation_note": "La rotazione richiede l’Art Pen.\nLe penne senza mostrano: 0",
   "tilt.barrel": "Rotazione del corpo",
   "tilt.barrel_hint": "Solo Art Pen. Ruotando la penna ruota il pennello nelle app per Mac.",
   "tilt.sensitivity": "Sensibilità inclinazione",

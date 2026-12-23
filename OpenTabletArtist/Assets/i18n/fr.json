@@ -1003,7 +1003,7 @@
   "tilt.rotation": "Rotation",
   "tilt.rotation_sub": "(Art Pen)",
   "tilt.pressure": "Pression",
-  "tilt.rotation_note": "La rotation demande un stylet qui l’a (Art Pen). Les autres stylets affichent Rotation : —",
+  "tilt.rotation_note": "La rotation demande l’Art Pen.\nLes stylets sans elle affichent : 0",
   "tilt.barrel": "Rotation du corps",
   "tilt.barrel_hint": "Art Pen uniquement. Tourner le stylet fait tourner le pinceau dans les apps Mac.",
   "tilt.sensitivity": "Sensibilité de l'inclinaison",
