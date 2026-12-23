@@ -104,18 +104,24 @@ namespace OpenTabletDriver.Desktop.Interop.Input
             var pos = new CGPoint(click.X, click.Y);
             var at = CursorLocation();
             MacOSAppActivator.ActivateAt(new Vector2((float)at.x, (float)at.y), DisplayRects);
-            PostClickEvent(CGEventType.kCGEventLeftMouseDown, pos, clickState: 1);
-            PostClickEvent(CGEventType.kCGEventLeftMouseUp, pos, clickState: 1);
-            PostClickEvent(CGEventType.kCGEventLeftMouseDown, pos, clickState: 2);
-            PostClickEvent(CGEventType.kCGEventLeftMouseUp, pos, clickState: 2);
+            // V36 item 47 (Grok Bot's review): the Double Click binding's own clicks get event numbers too, one per click.
+            var first = _eventNumbers.Down(0);
+            PostClickEvent(CGEventType.kCGEventLeftMouseDown, pos, clickState: 1, first);
+            PostClickEvent(CGEventType.kCGEventLeftMouseUp, pos, clickState: 1, _eventNumbers.Up(0));
+            var second = _eventNumbers.Down(0);
+            PostClickEvent(CGEventType.kCGEventLeftMouseDown, pos, clickState: 2, second);
+            PostClickEvent(CGEventType.kCGEventLeftMouseUp, pos, clickState: 2, _eventNumbers.Up(0));
             // A synthesised double-click must not leave a pending tip double-tap sequence.
             _doubleClick.Reset();
         }
 
-        private void PostClickEvent(CGEventType type, CGPoint pos, int clickState)
+        private readonly MacOSMouseEventNumbers _eventNumbers = new();
+
+        private void PostClickEvent(CGEventType type, CGPoint pos, int clickState, long eventNumber)
         {
             var evt = CGEventCreateMouseEvent(_eventSource, type, pos, CGMouseButton.kCGMouseButtonLeft);
             CGEventSetIntegerValueField(evt, CGEventField.mouseEventClickState, clickState);
+            CGEventSetIntegerValueField(evt, CGEventField.mouseEventNumber, eventNumber);
             CGEventPost(CGEventTapLocation.kCGHIDEventTap, evt);
             CFRelease(evt);
         }
@@ -176,6 +182,9 @@ namespace OpenTabletDriver.Desktop.Interop.Input
                     var cgEventType = ToDragCGEventType(_lastButton, lastButtonSet);
                     CGEventSetType(_mouseEvent, cgEventType);
                     SetPendingPosition(_mouseEvent, position.X, position.Y);
+                    // V36 item 47: a drag carries the number of the press it belongs to; a plain move carries none.
+                    CGEventSetIntegerValueField(_mouseEvent, CGEventField.mouseEventNumber,
+                        lastButtonSet ? _eventNumbers.Held((int)_lastButton) : 0);
                     ApplyTabletValues();
                     PostEvent();
                 }
@@ -387,6 +396,8 @@ namespace OpenTabletDriver.Desktop.Interop.Input
                     }
                     CGEventSetIntegerValueField(_mouseEvent, CGEventField.mouseEventButtonNumber, i);
                     CGEventSetIntegerValueField(_mouseEvent, CGEventField.mouseEventClickState, clickState); // clickState should be set to 1 (or more) during up, down, and drag events
+                    // V36 item 47: every press gets a new event number, and its up the same one, as with a real mouse (Messages pairs them).
+                    CGEventSetIntegerValueField(_mouseEvent, CGEventField.mouseEventNumber, currState ? _eventNumbers.Down(i) : _eventNumbers.Up(i));
                     ApplyTabletValues();
                     PostEvent();
                     _lastButton = button;
