@@ -18,8 +18,9 @@ namespace OpenTabletDriver.Configurations.Parsers.Wacom.IntuosV3
 
             Tilt = new Vector2
             {
-                X = report[9].IsBitSet(7) ? report[9] - 0xFF : report[9],
-                Y = report[11].IsBitSet(7) ? report[11] - 0xFF : report[11]
+                // V36 item 30 (b): signed bytes (two's complement), as OpenTabletDriver 0.6.x does: 0xFF is -1, 0x80 is -128 (the old "- 0xFF" read them one too high).
+                X = (sbyte)report[9],
+                Y = (sbyte)report[11]
             };
 
             Pressure = Unsafe.ReadUnaligned<ushort>(ref report[7]);
