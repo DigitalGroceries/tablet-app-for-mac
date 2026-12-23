@@ -64,4 +64,16 @@ public class TiltTabLayoutV4Tests
         Assert.Equal(narrow, Gap(), 1);   // the owner, 22 Dec 2026: anchor all menus together
         w.Close();
     }
+
+    [AvaloniaFact]
+    public void A_taller_window_does_not_pull_the_parts_apart()
+    {
+        var (_, view, w) = Open();
+        double Y(string n) => view.FindControl<Control>(n)!.TranslatePoint(new Point(0, 0), view)!.Value.Y;
+        double gap = Y("TiltSensitivityRow") - Y("TiltSettingsColumn"), readouts = Y("TiltSensitivityRow") - Y("TiltReadouts");
+        w.Height = 1600; Dispatcher.UIThread.RunJobs(); w.UpdateLayout();
+        Assert.Equal(gap, Y("TiltSensitivityRow") - Y("TiltSettingsColumn"), 1);   // Grok Bot's review of item 52: vertical anchoring too
+        Assert.Equal(readouts, Y("TiltSensitivityRow") - Y("TiltReadouts"), 1);
+        w.Close();
+    }
 }

@@ -2386,7 +2386,7 @@
                      the drawing centred between; their bottoms end on one line. -->
             <!-- the owner, 22 Dec 2026: "anker all menus together so no window resizing can move them and separate them": the width the owner's
                      picture has at the smallest window, anchored left; a wider window adds space on the right, never between the parts. -->
-            <Grid x:Name="TiltTabContent" ColumnDefinitions="282,16,*,16,282" Width="970" HorizontalAlignment="Left" VerticalAlignment="Stretch">
+            <Grid x:Name="TiltTabContent" ColumnDefinitions="282,16,*,16,282" Width="970" Height="510" HorizontalAlignment="Left" VerticalAlignment="Top">
                 <!-- the owner's mockup v2 (23 Dec 2026, with guide lines): the three columns start on one top line (Tilt, the heading, Direction)
                      and end on one bottom line (Rotation offset, the tablet slab's bottom, the note's last line); the drawing stays in its column. -->
                 <Grid x:Name="TiltDrawingColumn" Grid.Column="0" Grid.ColumnSpan="5" Width="490" HorizontalAlignment="Center" RowDefinitions="Auto,8,*,Auto">
