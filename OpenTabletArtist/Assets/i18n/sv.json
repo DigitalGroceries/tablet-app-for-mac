@@ -1012,7 +1012,7 @@
   "tilt.rotation": "Rotation",
   "tilt.rotation_sub": "(Art Pen)",
   "tilt.pressure": "Tryck",
-  "tilt.rotation_note": "Rotation kräver Art Pen.\nPennor utan den visar: 0",
+  "tilt.rotation_note": "Rotation kräver Art Pen",
   "tilt.barrel": "Pennskaftets rotation",
   "tilt.barrel_hint": "Endast Art Pen. När du vrider pennan vrids penseln i Mac-appar.",
   "tilt.sensitivity": "Lutningskänslighet",

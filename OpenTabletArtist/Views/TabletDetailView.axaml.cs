@@ -783,6 +783,7 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         // off-screen mapping) instead of the default About tab. Also handle a request that arrives while
         // the page is already shown (re-navigation wouldn't re-attach the view).
         if (Vm != null) Vm.TabRequested += OnTabRequested;
+        if (Vm != null) Vm.UseMyHoldNeedsPen += OnUseMyHoldNeedsPen;
         // V30 #200 B3: a key, ring or strip with nothing on it that the user presses while this window is in front opens its card.
         if (Vm != null)
         {
@@ -836,6 +837,7 @@ public partial class TabletDetailView : UserControl, ITabbedContent
     {
         base.OnDetachedFromVisualTree(e);
         if (Vm != null) Vm.TabRequested -= OnTabRequested;
+        if (Vm != null) Vm.UseMyHoldNeedsPen -= OnUseMyHoldNeedsPen;
         if (Vm != null) { Vm.UnsetControlUsed -= OnUnsetControlUsed; Vm.IsAppInFront = () => false; Vm.ShowKeyMapping = null; Vm.AskSetUpButtons = null; Vm.PropertyChanged -= OnVmChangedForKeyOffer; }
         if (PerAppBindingRuntime.Shared is { } runtime) runtime.PenSeen -= OnPenSeen;
         if (_screens != null) { _screens.Changed -= OnScreensChanged; _screens = null; }
@@ -1025,6 +1027,14 @@ public partial class TabletDetailView : UserControl, ITabbedContent
                 else if (e.Key == Key.Escape) { box.Text = get(vm); box.SelectAll(); e.Handled = true; }
             }, RoutingStrategies.Tunnel);
         }
+    }
+
+    /// <summary>V36 item 48: "Use how I hold the pen" pressed before the pen reported a tilt: show its tooltip (what to do) for a few seconds.</summary>
+    private void OnUseMyHoldNeedsPen()
+    {
+        if (this.FindControl<Button>("TiltUseHoldButton") is not { } b) return;
+        ToolTip.SetIsOpen(b, true);
+        Avalonia.Threading.DispatcherTimer.RunOnce(() => ToolTip.SetIsOpen(b, false), TimeSpan.FromSeconds(4));
     }
 
     private void OnLiveTabChanged(object? sender, RoutedEventArgs e) => UpdateLiveInput();

@@ -1012,7 +1012,7 @@
   "tilt.rotation": "Drehung",
   "tilt.rotation_sub": "(Art Pen)",
   "tilt.pressure": "Druck",
-  "tilt.rotation_note": "Drehung braucht den Art Pen.\nStifte ohne sie zeigen: 0",
+  "tilt.rotation_note": "Drehung braucht den Art Pen",
   "tilt.barrel": "Schaftdrehung",
   "tilt.barrel_hint": "Nur Art Pen. Drehst du den Stift, dreht sich der Pinsel in Mac-Apps.",
   "tilt.sensitivity": "Neigungsempfindlichkeit",

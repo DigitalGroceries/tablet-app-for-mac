@@ -1012,7 +1012,7 @@
   "tilt.rotation": "घुमाव",
   "tilt.rotation_sub": "(Art Pen)",
   "tilt.pressure": "दबाव",
-  "tilt.rotation_note": "घुमाव के लिए Art Pen चाहिए।\nइसके बिना वाले पेन दिखाते हैं: 0",
+  "tilt.rotation_note": "घुमाव के लिए Art Pen चाहिए",
   "tilt.barrel": "बैरल घुमाव",
   "tilt.barrel_hint": "केवल Art Pen। पेन घुमाने पर Mac ऐप्स में ब्रश भी घूमता है।",
   "tilt.sensitivity": "झुकाव संवेदनशीलता",

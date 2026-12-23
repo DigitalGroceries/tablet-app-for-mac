@@ -38,11 +38,12 @@ public class PenTilt3D : Control
     public bool ShowPen { get => GetValue(ShowPenProperty); set => SetValue(ShowPenProperty, value); }
 
     // the slab, in units of the gauge radius R: back corners (±BackX, -BackY), front corners (±FrontX, +FrontY)
+    const double TopLineGap = 12;   // + the 8 px row above = one 20 px text line under the heading
     const double BackX = 1.38, BackY = 1.6, FrontX = 1.7, FrontY = 1.8, PenLen = 1.6;
 
     // V36 item 24, the owner's mockup v2 (23 Dec 2026): the drawing fills its middle column (its height comes from the row it is in, so its
     // bottom lines up with the settings column and the note) and never runs wider than the column.
-    protected override Size MeasureOverride(Size availableSize) => new(double.IsInfinity(availableSize.Width) ? 440 : availableSize.Width, 300);
+    protected override Size MeasureOverride(Size availableSize) => new(double.IsInfinity(availableSize.Width) ? 440 : availableSize.Width, 380);   // V36 item 48 (the owner's picture 23 Dec 20:15): taller, so the sliders sit in the lower half
 
     // a point in 3D (x right, y toward the viewer, z up) on screen
     Point P(double cx, double cy, double x, double y, double z) => new(cx + x, cy + y * Squash - z);
@@ -52,8 +53,11 @@ public class PenTilt3D : Control
         double w = Bounds.Width, h = Bounds.Height;
         // the slab is 2 x FrontX R wide at the front: keep it inside the column, and its bottom edge on the column's bottom
         double R = Math.Max(40, Math.Min(Math.Min(w / 2.0 / FrontX - 2, 170), (h - 24) / (FrontY * Squash + 0.09 + (ShowPen ? PenLen * 0.95 + 0.1 : BackY * Squash + 0.25))));
-        double Edge = Math.Max(8, R * 0.09);   // the slab's front edge (its thickness)
-        double cx = w / 2, cy = h - 2 - Edge - R * FrontY * Squash;
+        // the owner's picture 23 Dec 20:15: the tablet about three quarters of the column wide, with a gap above the note under it
+        if (ShowSurface && ShowPen) R = Math.Max(40, Math.Min(R, w * 0.39 / FrontX));
+        double Edge = Math.Max(8, R * (ShowSurface && ShowPen ? 0.12 : 0.09));   // the slab's front edge (its thickness)
+        double SlabGap = ShowSurface && ShowPen ? 33 : 0;
+        double cx = w / 2, cy = h - 2 - Edge - R * FrontY * Squash - SlabGap;
         if (!ShowPen) cy = h / 2 + R * (FrontY - BackY) * Squash / 2 - Edge / 2;
         if (!ShowSurface) R = Math.Min(h * 0.75, w * 0.8) / PenLen;   // the pen alone fills the picture
         double az = (HasTilt ? Azimuth : 0) * Math.PI / 180, alt = (HasTilt ? Altitude : 90) * Math.PI / 180;
@@ -72,7 +76,7 @@ public class PenTilt3D : Control
         ctx.DrawGeometry(new LinearGradientBrush
         {
             StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative), EndPoint = new RelativePoint(0, 1, RelativeUnit.Relative),
-            GradientStops = { new GradientStop(Color.FromRgb(0xBE, 0xBE, 0xBE), 0), new GradientStop(Color.FromRgb(0x84, 0x84, 0x84), 0.35), new GradientStop(Color.FromRgb(0x46, 0x46, 0x46), 1) },
+            GradientStops = { new GradientStop(Color.FromRgb(0x93, 0x93, 0x93), 0), new GradientStop(Color.FromRgb(0x6C, 0x6C, 0x6C), 0.35), new GradientStop(Color.FromRgb(0x2C, 0x2C, 0x2C), 1) },   // V36 item 48 (the owner's picture 23 Dec 20:15): a darker front edge
         }, null, edge);
         var slab = new StreamGeometry();
         using (var g = slab.Open()) { g.BeginFigure(BL, true); g.LineTo(BR); g.LineTo(FR); g.LineTo(FL); g.EndFigure(true); }
@@ -81,7 +85,7 @@ public class PenTilt3D : Control
             StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative), EndPoint = new RelativePoint(1, 1, RelativeUnit.Relative),
             GradientStops = { new GradientStop(Color.FromRgb(0x54, 0x54, 0x54), 0), new GradientStop(Color.FromRgb(0x42, 0x42, 0x42), 1) },
         }, new Pen(TopLeftBrush(Color.FromRgb(0x90, 0x90, 0x90), Color.FromRgb(0x3E, 0x3E, 0x3E)), 1), slab);
-        ctx.DrawLine(new Pen(new SolidColorBrush(Color.FromRgb(0xE2, 0xE2, 0xE2)), 1), FL, FR);   // the lit top of the front edge
+        ctx.DrawLine(new Pen(new SolidColorBrush(Color.FromRgb(0x6A, 0x6A, 0x6A)), 1), FL, FR);   // the lit top of the front edge
         // the drawing area: a thin dashed rectangle inside the slab
         var dash = new Pen(new SolidColorBrush(Color.FromRgb(0x9A, 0x9A, 0x9A)), 1) { DashStyle = new DashStyle(new double[] { 4, 3 }, 0) };
         Point dBL = P(cx, cy, -R * (BackX - 0.17), -R * (BackY - 0.25), 0), dBR = P(cx, cy, R * (BackX - 0.17), -R * (BackY - 0.25), 0),
@@ -123,6 +127,10 @@ public class PenTilt3D : Control
 
         // the pen: tip at the centre, top along (cos alt cos az, cos alt sin az, sin alt)
         double L = R * PenLen;   // the pen's length
+        // V36 item 48 T5 (the owner's test 23 Dec 2026: "Make the pen as tall as the space above it allows when the pen is at its highest straight
+        // position with at least 1 font line of space left"): upright, the pen's top sits one text line (the heading is 8 px above this control)
+        // below the top; never shorter than before.
+        if (ShowSurface) L = Math.Max(L, cy - TopLineGap);
         var axis = (X: Math.Cos(alt) * Math.Cos(az), Y: Math.Cos(alt) * Math.Sin(az), Z: Math.Sin(alt));
         if (!ShowSurface) { var mid = P(0, 0, axis.X * L * 0.5, axis.Y * L * 0.5, axis.Z * L * 0.5); cx = w / 2 - mid.X; cy = h / 2 - mid.Y; }   // the pen alone: centred
         Point At(double t) => P(cx, cy, axis.X * L * t, axis.Y * L * t, axis.Z * L * t);
@@ -165,7 +173,8 @@ public class PenTilt3D : Control
                 for (int i = 0; i <= 72; i++)
                 {
                     double t = i * Math.PI * 2 / 72;
-                    if (Front(t) == front) { if (!open) { g.BeginFigure(Ring(t), false); open = true; } else g.LineTo(Ring(t)); }
+                    double dt = Math.PI * 2 / 72;   // V36 item 48 T6: each half runs one step past the crossings, so the ring is never broken
+                    if (Front(t) == front || Front(t - dt) == front || Front(t + dt) == front) { if (!open) { g.BeginFigure(Ring(t), false); open = true; } else g.LineTo(Ring(t)); }
                     else if (open) { g.EndFigure(false); open = false; }
                 }
                 if (open) g.EndFigure(false);
@@ -174,12 +183,12 @@ public class PenTilt3D : Control
         }
         double rot = (Rotation ?? 0) * Math.PI / 180;
         RingHalf(false);
-        if (!Front(rot) && Rotation != null) Dot(ctx, Ring(rot), Pink, 0.85);
+        if (!Front(rot)) Dot(ctx, Ring(rot), Pink, 0.85);   // V36 item 48 T6: the dot always shows (0° for pens without rotation)
 
         DrawPen(ctx, At, tip, top, Math.Max(5, L * 0.042));
 
         RingHalf(true);
-        if (Front(rot) && Rotation != null) Dot(ctx, Ring(rot), Pink, 1);
+        if (Front(rot)) Dot(ctx, Ring(rot), Pink, 1);
     }
 
     /// <summary>The pen body, drawn like the owner's pen in his mockup v2 (23 Dec 2026): one long, slim, neutral grey body with a soft metal sheen

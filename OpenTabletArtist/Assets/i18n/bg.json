@@ -1012,7 +1012,7 @@
   "tilt.rotation": "Завъртане",
   "tilt.rotation_sub": "(Art Pen)",
   "tilt.pressure": "Натиск",
-  "tilt.rotation_note": "Завъртането изисква Art Pen.\nПисалките без него показват: 0",
+  "tilt.rotation_note": "Завъртането изисква Art Pen",
   "tilt.barrel": "Въртене на тялото",
   "tilt.barrel_hint": "Само Art Pen. Завъртането на писалката завърта четката в приложенията за Mac.",
   "tilt.sensitivity": "Чувствителност на наклона",

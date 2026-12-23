@@ -105,7 +105,7 @@ public class TiltTabStep2Tests
             Assert.Equal("0°", view.FindControl<TextBox>("TiltOffsetBox")!.Text);
             Assert.Equal("0°", view.FindControl<TextBox>("RotationOffsetBox")!.Text);
             var hold = view.FindControl<Button>("TiltUseHoldButton")!;
-            Assert.False(hold.IsEnabled);   // the pen has not reported a tilt yet
+            Assert.True(hold.IsEnabled);   // V36 item 48 (the owner, 23 Dec 2026: always a bright raised key): usable before any tilt; a press then shows its tooltip
 
             var (tx, ty) = TiltTabTests.TiltFor(173, 53);
             TiltTabTests.Feed(vm, new PenSample(100, 100, 1000, 1000, 0.5, tx, ty, 302, true, RawPressure: 3020, HasTilt: true));

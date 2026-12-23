@@ -2382,76 +2382,79 @@
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Focusable="True" Background="Transparent" Classes="tabScroll"
                       IsVisible="{Binding #TiltTab.IsChecked}">
             <Border Classes="wacomPane" HorizontalAlignment="Stretch">
-            <Grid x:Name="TiltTabContent" ColumnDefinitions="230,16,*,16,250" Width="954" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <!-- the owner's picture 23 Dec 20:15 (guide lines): the three parts fill the pane - settings at the left edge, readouts at the right edge,
+                     the drawing centred between; their bottoms end on one line. -->
+            <Grid x:Name="TiltTabContent" ColumnDefinitions="282,16,*,16,282" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                <!-- the owner's mockup v2 (23 Dec 2026, with guide lines): the three columns start on one top line (Tilt, the heading, Direction)
+                     and end on one bottom line (Rotation offset, the tablet slab's bottom, the note's last line); the drawing stays in its column. -->
+                <Grid x:Name="TiltDrawingColumn" Grid.Column="0" Grid.ColumnSpan="5" Width="490" HorizontalAlignment="Center" RowDefinitions="Auto,8,*,Auto">
+                    <TextBlock x:Name="TiltTabHeadingText" Text="{Binding TiltTabHeading}" FontSize="16" FontWeight="Bold" TextAlignment="Center"
+                               TextWrapping="Wrap" HorizontalAlignment="Center" MaxWidth="420" />
+                    <ctrl:PenTilt3D x:Name="PenTilt3DControl" Grid.Row="2" HasTilt="{Binding LiveHasTilt}" Azimuth="{Binding LiveAzimuth}"
+                                    Altitude="{Binding LiveAltitude}" Rotation="{Binding LiveRotation}" ClipToBounds="True" />
+                    <TextBlock x:Name="TiltRotationNoteText" Grid.Row="3" Text="{Binding TiltTabRotationNote}" FontWeight="SemiBold" HorizontalAlignment="Center"
+                               Margin="0,6,0,14" Foreground="{DynamicResource TextMutedBrush}" />
+                </Grid>
                 <!-- the owner's mockup v2 (23 Dec 2026): the five settings are spread down the whole column, so Tilt starts on the top line and the
                      Rotation offset slider ends on the bottom line with the tablet and the note (equal gaps between the groups). -->
-                <Grid x:Name="TiltSettingsColumn" RowDefinitions="Auto,*,Auto,*,Auto,*,Auto,*,Auto">
-                    <StackPanel Grid.Row="0">
-                    <TextBlock Text="{Binding TiltTabTiltLabel}" FontWeight="SemiBold" />
-                    <StackPanel Orientation="Horizontal" Spacing="6">
+                <!-- the owner's edited picture (23 Dec 2026 20:15, CHANGES-v2.md): the two switches together at the top (their help lines are tooltips),
+                     open space, then the three sliders in the lower half: Tilt sensitivity, Rotation offset, Tilt offset. -->
+                <Grid x:Name="TiltSettingsColumn" RowDefinitions="Auto,10,Auto,*,Auto,3,Auto,21,Auto" Margin="14,14,0,0">
+                    <StackPanel Grid.Row="0" Spacing="2">
+                    <TextBlock Text="{Binding TiltTabTiltLabel}" FontWeight="SemiBold" ToolTip.Tip="{Binding TiltTabTiltHint}" />
+                    <StackPanel Orientation="Horizontal" Spacing="6" ToolTip.Tip="{Binding TiltTabTiltHint}">
                         <TextBlock Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                         <ToggleSwitch x:Name="TiltTabSwitch" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center"
                                       IsChecked="{Binding TiltOn, Mode=TwoWay}" AutomationProperties.Name="{Binding TiltTabTiltLabel}" />
                         <TextBlock Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                     </StackPanel>
-                    <TextBlock Text="{Binding TiltTabTiltHint}" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
                     </StackPanel>
-                    <StackPanel Grid.Row="2">
-
-                    <TextBlock Text="{Binding TiltTabBarrelLabel}" FontWeight="SemiBold" />
-                    <StackPanel Orientation="Horizontal" Spacing="6">
+                    <StackPanel Grid.Row="2" Spacing="2">
+                    <TextBlock Text="{Binding TiltTabBarrelLabel}" FontWeight="SemiBold" ToolTip.Tip="{Binding TiltTabBarrelHint}" />
+                    <StackPanel Orientation="Horizontal" Spacing="6" ToolTip.Tip="{Binding TiltTabBarrelHint}">
                         <TextBlock Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                         <ToggleSwitch x:Name="TiltBarrelSwitch" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center"
                                       IsChecked="{Binding BarrelRotationOn, Mode=TwoWay}" AutomationProperties.Name="{Binding TiltTabBarrelLabel}" />
                         <TextBlock Text="{Binding MenuSwitchOnText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
                     </StackPanel>
-                    <TextBlock Text="{Binding TiltTabBarrelHint}" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
                     </StackPanel>
-                    <StackPanel Grid.Row="4">
-                    <TextBlock Text="{Binding TiltTabSensitivityLabel}" FontWeight="SemiBold" />
-                    <Grid x:Name="TiltSensitivityRow" ColumnDefinitions="*,8,62">
-                        <Slider x:Name="TiltSensitivitySlider" Classes="compact" TickFrequency="10" TickPlacement="BottomRight" Minimum="50" Maximum="200" Value="{Binding TiltSensitivityPercent, Mode=TwoWay}" VerticalAlignment="Center"
-                                AutomationProperties.Name="{Binding TiltTabSensitivityLabel}" />
-                        <TextBox x:Name="TiltSensitivityBox" Grid.Column="2" Classes="lcd" MaxLength="6" MinWidth="0" Width="62"
+                    <StackPanel x:Name="TiltSensitivityRow" Grid.Row="4" Spacing="0" Width="200" HorizontalAlignment="Left">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="{Binding TiltTabSensitivityLabel}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <TextBox x:Name="TiltSensitivityBox" Margin="0,0,22,0" Height="34" MinHeight="0" Padding="6,0" FontSize="16" Grid.Column="1" Classes="lcd" MaxLength="6" MinWidth="0" Width="58"
                                  HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding TiltSensitivityText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
                     </Grid>
+                    <Slider x:Name="TiltSensitivitySlider" TickFrequency="10" TickPlacement="BottomRight" Minimum="50" Maximum="200" Value="{Binding TiltSensitivityPercent, Mode=TwoWay}"
+                            AutomationProperties.Name="{Binding TiltTabSensitivityLabel}" />
                     </StackPanel>
-                    <StackPanel Grid.Row="6">
-                    <!-- the owner's mockup v2: "Use how I hold the pen" is a small one-line button right after the words "Tilt offset" -->
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock Text="{Binding TiltTabOffsetLabel}" FontWeight="SemiBold" VerticalAlignment="Center" />
-                        <Button x:Name="TiltUseHoldButton" Content="{Binding TiltTabUseHoldText}" Command="{Binding UseMyHoldCommand}"
-                                IsEnabled="{Binding CanUseMyHold}" FontSize="11" Padding="6,0" MinWidth="0" MinHeight="0" Height="22" VerticalAlignment="Center"
-                                ToolTip.Tip="{Binding TiltTabUseHoldTip}" AutomationProperties.Name="{Binding TiltTabUseHoldText}" />
-                    </StackPanel>
-                    <Grid x:Name="TiltOffsetRow" ColumnDefinitions="*,8,62">
-                        <Slider x:Name="TiltOffsetSlider" Classes="compact" TickFrequency="5" TickPlacement="BottomRight" Minimum="0" Maximum="60" Value="{Binding TiltOffsetDegrees, Mode=TwoWay}" VerticalAlignment="Center"
-                                AutomationProperties.Name="{Binding TiltTabOffsetLabel}" />
-                        <TextBox x:Name="TiltOffsetBox" Grid.Column="2" Classes="lcd" MaxLength="6" MinWidth="0" Width="62"
-                                 HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding TiltOffsetText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
-                    </Grid>
-                    </StackPanel>
-                    <StackPanel Grid.Row="8">
-                    <TextBlock Text="{Binding TiltTabRotationOffsetLabel}" FontWeight="SemiBold" />
-                    <Grid x:Name="RotationOffsetRow" ColumnDefinitions="*,8,62">
-                        <Slider x:Name="RotationOffsetSlider" Classes="compact" TickFrequency="15" TickPlacement="BottomRight" Minimum="-180" Maximum="180" Value="{Binding RotationOffsetDegrees, Mode=TwoWay}" VerticalAlignment="Center"
-                                AutomationProperties.Name="{Binding TiltTabRotationOffsetLabel}" />
-                        <TextBox x:Name="RotationOffsetBox" Grid.Column="2" Classes="lcd" MaxLength="6" MinWidth="0" Width="62"
+                    <StackPanel x:Name="RotationOffsetRow" Grid.Row="6" Spacing="0" Width="200" HorizontalAlignment="Left">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="{Binding TiltTabRotationOffsetLabel}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <TextBox x:Name="RotationOffsetBox" Margin="0,0,22,0" Height="34" MinHeight="0" Padding="6,0" FontSize="16" Grid.Column="1" Classes="lcd" MaxLength="6" MinWidth="0" Width="62"
                                  HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding RotationOffsetText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
                     </Grid>
+                    <Slider x:Name="RotationOffsetSlider" TickFrequency="15" TickPlacement="BottomRight" Minimum="-180" Maximum="180" Value="{Binding RotationOffsetDegrees, Mode=TwoWay}"
+                            AutomationProperties.Name="{Binding TiltTabRotationOffsetLabel}" />
                     </StackPanel>
-                </Grid>
-                <!-- the owner's mockup v2 (23 Dec 2026, with guide lines): the three columns start on one top line (Tilt, the heading, Direction)
-                     and end on one bottom line (Rotation offset, the tablet slab's bottom, the note's last line); the drawing stays in its column. -->
-                <Grid x:Name="TiltDrawingColumn" Grid.Column="2" RowDefinitions="Auto,8,*">
-                    <TextBlock x:Name="TiltTabHeadingText" Text="{Binding TiltTabHeading}" FontSize="16" FontWeight="Bold" TextAlignment="Center"
-                               TextWrapping="Wrap" HorizontalAlignment="Center" MaxWidth="420" />
-                    <ctrl:PenTilt3D x:Name="PenTilt3DControl" Grid.Row="2" HasTilt="{Binding LiveHasTilt}" Azimuth="{Binding LiveAzimuth}"
-                                    Altitude="{Binding LiveAltitude}" Rotation="{Binding LiveRotation}" ClipToBounds="True" />
+                    <StackPanel x:Name="TiltOffsetRow" Grid.Row="8" Spacing="0" HorizontalAlignment="Left">
+                    <Grid ColumnDefinitions="Auto,*" Width="200" HorizontalAlignment="Left">
+                        <TextBlock Text="{Binding TiltTabOffsetLabel}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <Button x:Name="TiltUseHoldButton" Grid.Column="1" Classes="ownFill" HorizontalAlignment="Right" Content="{Binding TiltTabUseHoldText}" Command="{Binding UseMyHoldCommand}"
+                                FontSize="10.5" Padding="4,0" MinWidth="0" MinHeight="0" Height="22" VerticalAlignment="Center" Margin="4,0,0,2" Foreground="#D8D8D8" BorderBrush="#2A2A2A" CornerRadius="3"
+                                Background="#6A6A6A"
+                                ToolTip.Tip="{Binding TiltTabUseHoldTip}" AutomationProperties.Name="{Binding TiltTabUseHoldText}" />
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Slider x:Name="TiltOffsetSlider" Width="200" TickFrequency="5" TickPlacement="BottomRight" Minimum="0" Maximum="60" Value="{Binding TiltOffsetDegrees, Mode=TwoWay}"
+                                AutomationProperties.Name="{Binding TiltTabOffsetLabel}" />
+                        <TextBox x:Name="TiltOffsetBox" Height="34" MinHeight="0" Padding="6,0" FontSize="16" Classes="lcd" MaxLength="6" MinWidth="0" Width="62"
+                                 HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding TiltOffsetText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                    </StackPanel>
+                    </StackPanel>
                 </Grid>
                 <!-- the readouts: each with its icon (direction dial, tilt angle, rotation ring), spread down the column; the note at its bottom.
                      No Pressure row (the owner's mockup v2). -->
-                <Grid x:Name="TiltReadouts" Grid.Column="4" RowDefinitions="Auto,*,Auto,*,Auto,*,Auto">
+                <Grid x:Name="TiltReadouts" Grid.Column="4" RowDefinitions="*,Auto,22,Auto,24,Auto" Margin="0,0,14,12" HorizontalAlignment="Right">
                     <!-- the owner's design rule 1b (23 Dec 2026: "make only 1 and then copy it so they are all the same"): the three readout rows share
                          one look - the same name line, the same 40 x 40 icon frame and the same LCD box; only the words, colour and value differ. -->
                     <Grid.Styles>
@@ -2460,11 +2463,11 @@
                         <Style Selector="StackPanel.readoutName > TextBlock.name"><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="VerticalAlignment" Value="Center" /></Style>
                         <Style Selector="StackPanel.readoutName > TextBlock.sub"><Setter Property="FontSize" Value="12" /><Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" /><Setter Property="VerticalAlignment" Value="Center" /></Style>
                         <Style Selector="StackPanel.readoutValue"><Setter Property="Orientation" Value="Horizontal" /><Setter Property="Spacing" Value="10" /></Style>
-                        <Style Selector="Canvas.readoutIcon"><Setter Property="Width" Value="40" /><Setter Property="Height" Value="40" /><Setter Property="VerticalAlignment" Value="Center" /></Style>
-                        <Style Selector="TextBox.readoutBox"><Setter Property="IsReadOnly" Value="True" /><Setter Property="Focusable" Value="False" /><Setter Property="Width" Value="124" />
+                        <Style Selector="Canvas.readoutIcon"><Setter Property="RenderTransform" Value="scale(1.15)" /><Setter Property="Width" Value="40" /><Setter Property="Height" Value="40" /><Setter Property="VerticalAlignment" Value="Center" /></Style>
+                        <Style Selector="TextBox.readoutBox"><Setter Property="IsReadOnly" Value="True" /><Setter Property="Focusable" Value="False" /><Setter Property="Width" Value="134" /><Setter Property="Height" Value="47" /><Setter Property="MinHeight" Value="47" />
                             <Setter Property="MinWidth" Value="0" /><Setter Property="HorizontalContentAlignment" Value="Right" /><Setter Property="VerticalAlignment" Value="Center" /><Setter Property="FontSize" Value="26" /></Style>
                     </Grid.Styles>
-                    <StackPanel Grid.Row="0" Spacing="4">
+                    <StackPanel Grid.Row="1" Spacing="4">
                         <StackPanel Classes="readoutName">
                             <Ellipse Fill="#5D6BF0" />
                             <TextBlock Classes="name" Text="{Binding TiltTabDirection}" />
@@ -2482,7 +2485,7 @@
                             <TextBox x:Name="TiltDirectionBox" Classes="lcd readoutBox" Text="{Binding LiveAzimuthText}" />
                         </StackPanel>
                     </StackPanel>
-                    <StackPanel Grid.Row="2" Spacing="4">
+                    <StackPanel Grid.Row="3" Spacing="4">
                         <StackPanel Classes="readoutName">
                             <Ellipse Fill="#E8A030" />
                             <TextBlock Classes="name" Text="{Binding TiltTabAltitude}" />
@@ -2501,7 +2504,7 @@
                             <TextBox x:Name="TiltAltitudeBox" Classes="lcd readoutBox" Text="{Binding LiveAltitudeText}" />
                         </StackPanel>
                     </StackPanel>
-                    <StackPanel Grid.Row="4" Spacing="4">
+                    <StackPanel Grid.Row="5" Spacing="4">
                         <StackPanel Classes="readoutName">
                             <Ellipse Fill="#C74BAE" />
                             <TextBlock Classes="name" Text="{Binding TiltTabRotation}" />
@@ -2520,8 +2523,6 @@
                         </StackPanel>
                     </StackPanel>
                     <!-- the owner's mockup v2: the note in larger, bold words -->
-                    <TextBlock x:Name="TiltRotationNoteText" Grid.Row="6" Text="{Binding TiltTabRotationNote}" TextWrapping="Wrap" FontSize="16" FontWeight="Bold"
-                               Foreground="{DynamicResource TextMutedBrush}" />
                 </Grid>
             </Grid>
             </Border>

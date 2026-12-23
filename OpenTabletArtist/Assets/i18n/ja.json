@@ -1012,7 +1012,7 @@
   "tilt.rotation": "回転",
   "tilt.rotation_sub": "(アートペン)",
   "tilt.pressure": "筆圧",
-  "tilt.rotation_note": "回転にはアートペンが必要です。\n対応していないペンは 0 と表示します",
+  "tilt.rotation_note": "回転にはアートペンが必要です",
   "tilt.barrel": "軸の回転",
   "tilt.barrel_hint": "Art Pen のみ。ペンを回すと Mac アプリでブラシも回ります。",
   "tilt.sensitivity": "傾きの感度",

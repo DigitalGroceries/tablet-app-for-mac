@@ -1562,13 +1562,17 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
 
     private static string StripUnit(string? text) => (text ?? "").Replace("°", "").Replace("%", "").Trim();
 
+    /// <summary>V36 item 48 (the owner's picture 23 Dec 2026: the button is always a bright raised key): pressed before the pen has reported a
+    /// tilt, it does nothing but the view shows its tooltip ("Hold the pen over the tablet ... then press").</summary>
+    public event Action? UseMyHoldNeedsPen;
+
     /// <summary>"Use how I hold the pen" works once the pen has reported a tilt on this page.</summary>
     public bool CanUseMyHold => _lastRawTilt != null;
 
     [RelayCommand]
     private void UseMyHold()
     {
-        if (_lastRawTilt is not { } t) return;
+        if (_lastRawTilt is not { } t) { AppLog.Info("Tilt offset: 'Use how I hold the pen' pressed before the pen reported a tilt."); UseMyHoldNeedsPen?.Invoke(); return; }
         SetTiltShape(_tiltShape.WithHold(t));
         AppLog.Info($"Tilt offset: the present hold ({t.X:0}°, {t.Y:0}°) now counts as upright for {_profile.Tablet}.");
     }
@@ -3628,7 +3632,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     public string TiltTabRotation => Localizer.Te("tilt.rotation", "Rotation");
     public string TiltTabRotationSub => Localizer.Te("tilt.rotation_sub", "(Art Pen)");
     public string TiltTabPressure => Localizer.Te("tilt.pressure", "Pressure");
-    public string TiltTabRotationNote => Localizer.Te("tilt.rotation_note", "Rotation needs an Art Pen.\nPens without it show: 0");
+    public string TiltTabRotationNote => Localizer.Te("tilt.rotation_note", "Rotation needs an Art Pen");   // the owner's picture 23 Dec 2026 20:15: one line under the tablet
 
     private void OnPenSample(PenSample s)
     {

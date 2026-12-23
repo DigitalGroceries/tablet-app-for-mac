@@ -1012,7 +1012,7 @@
   "tilt.rotation": "旋转",
   "tilt.rotation_sub": "(艺术笔)",
   "tilt.pressure": "压力",
-  "tilt.rotation_note": "旋转需要艺术笔（Art Pen）。\n不支持的笔显示：0",
+  "tilt.rotation_note": "旋转需要艺术笔（Art Pen）",
   "tilt.barrel": "笔杆旋转",
   "tilt.barrel_hint": "仅限 Art Pen。转动笔时，Mac 应用中的画笔也会转动。",
   "tilt.sensitivity": "倾斜灵敏度",

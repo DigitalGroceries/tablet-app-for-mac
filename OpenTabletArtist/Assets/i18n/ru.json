@@ -1012,7 +1012,7 @@
   "tilt.rotation": "Поворот",
   "tilt.rotation_sub": "(Art Pen)",
   "tilt.pressure": "Нажим",
-  "tilt.rotation_note": "Для поворота нужно перо Art Pen.\nПерья без него показывают: 0",
+  "tilt.rotation_note": "Для поворота нужно перо Art Pen",
   "tilt.barrel": "Вращение корпуса",
   "tilt.barrel_hint": "Только Art Pen. Поворот пера поворачивает кисть в приложениях Mac.",
   "tilt.sensitivity": "Чувствительность наклона",
