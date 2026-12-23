@@ -3596,6 +3596,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         // Rotation (Twist): only pens that have it (Art Pen) report a non-zero value.
         if (s.Twist != 0) { LiveRotation = _tiltShape.ApplyRotationDegrees(((s.Twist % 360) + 360) % 360); LiveRotationText = $"{Math.Round(LiveRotation.Value):0}°"; }
         else { LiveRotation = null; LiveRotationText = "—"; }
+        PenOrientationLog.Record(s.HasTilt, LiveAzimuth, LiveAltitude, LiveRotation);   // V36 item 24 step 3: for the diagnostic file
         LiveRawPressureText = s.IsDown ? $"{Math.Round(s.RawPressure):0}" : "0";
         LiveRawPressureFraction = s.IsDown ? Clamp01(s.Pressure) : 0;
     }

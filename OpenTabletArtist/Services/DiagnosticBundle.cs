@@ -82,6 +82,10 @@ public static class DiagnosticBundle
             sb.AppendLine("USB devices:");
             sb.AppendLine((usbDevices ?? HardwareReport.CollectUsb)());
             sb.AppendLine();
+            // V36 item 24 step 3: does this pen send tilt and barrel rotation?
+            sb.AppendLine("Pen tilt and rotation:");
+            sb.AppendLine(PenOrientationLog.Text());
+            sb.AppendLine();
             sb.AppendLine("Permissions:");
             sb.AppendLine((permissions ?? SystemInputReport.CollectPermissions)());
             sb.AppendLine();

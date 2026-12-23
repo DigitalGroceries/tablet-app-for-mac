@@ -133,6 +133,32 @@ public class TiltShapingTests
         Assert.Equal(-900, cfg.MinRotation); Assert.Equal(899u, cfg.MaxRotation);
     }
 
+    // ---- step 3: the diagnostic file says whether the pen sends tilt and rotation ----
+
+    [Fact]
+    public void The_diagnostic_file_shows_the_pens_tilt_and_rotation()
+    {
+        PenOrientationLog.Reset();
+        Assert.Contains("No pen reports since the app started", PenOrientationLog.Text());
+        PenOrientationLog.Record(true, 173, 53, null);
+        PenOrientationLog.Record(true, 170, 60, 302);
+        PenOrientationLog.Record(true, 171, 58, 40);
+        var dir = Directory.CreateTempSubdirectory().FullName;
+        var zip = DiagnosticBundle.Create(dir, new[] { "Intuos" }, Array.Empty<string>(), "1.0",
+            permissions: () => "", eventTaps: () => "", inputDevices: () => "", tabletInterfaces: () => "", macAndScreens: () => "", usbDevices: () => "");
+        using var z = System.IO.Compression.ZipFile.OpenRead(zip);
+        using var r = new StreamReader(z.GetEntry("summary.txt")!.Open());
+        var text = r.ReadToEnd();
+        Assert.Contains("Pen tilt and rotation:", text);
+        Assert.Contains("Last report: direction 171°, tilt 58° (90° = upright), rotation 40°", text);
+        Assert.Contains("(3 reports): tilt seen, barrel rotation seen (40° to 302°)", text);
+        PenOrientationLog.Reset();
+        PenOrientationLog.Record(false, 0, 0, null);
+        Assert.Contains("Last report: no tilt, rotation —", PenOrientationLog.Text());
+        Assert.Contains("tilt never seen, barrel rotation never seen", PenOrientationLog.Text());
+        PenOrientationLog.Reset();
+    }
+
     // ---- the Mac output: before step 2 only Linux sent rotation ----
 
     private static string Source(string relative, [CallerFilePath] string thisFile = "") =>
