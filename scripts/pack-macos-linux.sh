@@ -30,6 +30,13 @@ TEST=${TEST:-}
 # No build (test or release) is packed until that line names this version.
 MANUAL_MD="$(cd "$(dirname "$0")/.." && pwd)/OpenTabletArtist/Assets/manual/manual.md"
 grep -q "^App version $VER\. " "$MANUAL_MD" || { echo "The user manual's first line must say \"App version $VER.\" (TABLET-APP-RELEASE-STEPS step 9a). Update OpenTabletArtist/Assets/manual/manual.md. Nothing is packed." >&2; exit 1; }
+# Digital Groceries, 23 Dec 2026 ("Never make another app without fixing all known issues is a team rule. Yes?", "Why are you ignoring
+# team rules and what can you do to sto that?", "Add all app rules there"): test build 2 of Version 36 held one fix while 8 known issues
+# waited (rule 7.6). No build (test or release) is packed until the team's build gate passes: every app rule in
+# Team/MDs/TABLET-APP-BUILD-GATE.md, every open item fixed or marked "WAITS FOR:". No T7, no gate, no build.
+GATE_PY="${TEAM_DIR:-/Volumes/4TB T7/AI/Team}/Tools/test-build-gate.py"
+[ -f "$GATE_PY" ] || { echo "The team build gate ($GATE_PY) is not reachable: connect the T7. No build without it (rule 7.6)." >&2; exit 1; }
+python3 "$GATE_PY" check "$VER" --repo "$(cd "$(dirname "$0")/.." && pwd)" || { echo "Build gate refused (see above). Nothing was built." >&2; exit 1; }
 # Digital Groceries, 16 Nov 2026: no release without every test suite passing. Only an unpublished TEST build may skip them.
 # Release pack (Digital Groceries, 2 Dec 2026: the Version 32 pack took over an hour because it ran every suite again).
 # The "build" workflow runs the suites on every push. Since 4 Dec 2026 (team rule 7.16) that is its mac-local job on the team's
