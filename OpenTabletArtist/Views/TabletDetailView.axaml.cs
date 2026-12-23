@@ -796,6 +796,10 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         // (Wheels tab), so watch those tabs.
         ButtonsTab.IsCheckedChanged += OnLiveTabChanged;
         WheelsTab.IsCheckedChanged += OnLiveTabChanged;
+        // V36 item 48 T4 (the owner's test 23 Dec 2026: "The pen graphic does not move when the pen moves"): the Tilt & rotation tab's pen
+        // picture and the Touch tab's finger dots follow the same live stream, so those tabs keep it on too.
+        TiltTab.IsCheckedChanged += OnLiveTabChanged;
+        TouchTab.IsCheckedChanged += OnLiveTabChanged;
         UpdateLiveInput(); // start now if we opened on a live tab
 
         // Interactive active-area edits from the diagram → persist through the VM (#199).
@@ -811,6 +815,8 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         if (_screens != null) { _screens.Changed -= OnScreensChanged; _screens = null; }
         ButtonsTab.IsCheckedChanged -= OnLiveTabChanged;
         WheelsTab.IsCheckedChanged -= OnLiveTabChanged;
+        TiltTab.IsCheckedChanged -= OnLiveTabChanged;
+        TouchTab.IsCheckedChanged -= OnLiveTabChanged;
         MappingTab.IsCheckedChanged -= OnMappingTabChanged;
         ActiveAreaDiagramControl.AreaCommitted -= OnActiveAreaCommitted;
         Vm?.StopLiveInput();
@@ -979,7 +985,7 @@ public partial class TabletDetailView : UserControl, ITabbedContent
     private void UpdateLiveInput()
     {
         if (Vm is not { } vm) return;
-        if (ButtonsTab.IsChecked == true || WheelsTab.IsChecked == true || PenTab.IsChecked == true)
+        if (ButtonsTab.IsChecked == true || WheelsTab.IsChecked == true || PenTab.IsChecked == true || TiltTab.IsChecked == true || TouchTab.IsChecked == true)
             vm.StartLiveInput();
         else vm.StopLiveInput();
     }
