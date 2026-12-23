@@ -84,7 +84,7 @@ for a in $ARCHES; do
     --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o "$P/daemon" -nologo -v q
 
   D="$OUT/$a"; APP="$D/Tablet App for Mac.app"; rm -rf "$D"; mkdir -p "$D"
-  cp -a "$ROOT/grok-scripts/dmgroot/Tablet App for Mac.app" "$APP"
+  cp -a "$ROOT/grok-scripts/dmgroot.noindex/Tablet App for Mac.app" "$APP"
   rm -rf "$APP/Contents/_CodeSignature" "$APP/Contents/Library"
   M="$APP/Contents/MacOS"; mkdir -p "$M/Daemon/$a" "$APP/Contents/Resources/BundledPlugins/OpenTabletArtistDynamics"
   cp "$P/app/OpenTabletArtist" "$M/OpenTabletArtist"
