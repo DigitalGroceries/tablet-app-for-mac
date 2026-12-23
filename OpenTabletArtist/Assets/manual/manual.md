@@ -1,6 +1,6 @@
 # Tablet App for Mac – User Manual
 
-App version 35. British English. Screens are real screenshots from a Mac; a few come from earlier versions, so some may differ slightly.
+App version 36. British English. Screens are real screenshots from a Mac; a few come from earlier versions, so some may differ slightly.
 
 ## Before you start
 
