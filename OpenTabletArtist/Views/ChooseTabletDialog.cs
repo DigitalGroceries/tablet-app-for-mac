@@ -30,7 +30,7 @@ internal static class ChooseTabletDialog
             var items = Filter(all.Select(t => (t.Name, t.ActiveArea)), search.Text)
                 .Select(t => new ListBoxItem
                 {
-                    Content = string.IsNullOrWhiteSpace(t.Area) ? t.Name : $"{t.Name}   ({t.Area})",
+                    Content = RowText(t.Name, t.Area),
                     Tag = t.Name,
                 }).ToList();
             list.ItemsSource = items;
@@ -97,6 +97,19 @@ internal static class ChooseTabletDialog
 
         await InWindowSheet.ShowDialogAsync(dialog, owner);
         return chosen;
+    }
+
+    /// <summary>V36 item 2 (Digital Groceries 23 Dec 2026, picture OK): what a row of the list says: the model name, then the family name people
+    /// know it by when the name is only a code ("Wacom PTK-440  ·  Intuos4 4×6"), then the active area. The maker's name is not repeated.</summary>
+    internal static string RowText(string name, string? area)
+    {
+        string text = name;
+        if (Domain.TabletFamilyNames.For(name) is { Length: > 0 } family)
+        {
+            string maker = name.Split(' ')[0] + " ";
+            text += "  ·  " + (family.StartsWith(maker, System.StringComparison.OrdinalIgnoreCase) ? family[maker.Length..] : family);
+        }
+        return string.IsNullOrWhiteSpace(area) ? text : $"{text}   ({area})";
     }
 
     /// <summary>Pure: the tablets whose name contains every word typed (any order, any case), so "ptk 440",

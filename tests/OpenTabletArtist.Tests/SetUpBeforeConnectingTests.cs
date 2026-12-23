@@ -234,3 +234,31 @@ public class SetUpBeforeConnectingTests
         return Path.Combine(dir!, "OpenTabletArtist", "Assets", "i18n");
     }
 }
+
+/// <summary>V36 item 2 (Digital Groceries 23 Dec 2026, picture OK): the Choose your tablet list shows the family name beside a code-only model.</summary>
+public class ChooseTabletRowTextTests
+{
+    [Fact]
+    public void A_code_only_model_shows_its_family_name_and_area()
+    {
+        Assert.Equal("Wacom PTK-440  ·  Intuos4 4x6   (157 × 98 mm)", OpenTabletArtist.Views.ChooseTabletDialog.RowText("Wacom PTK-440", "157 × 98 mm"));
+    }
+
+    [Fact]
+    public void A_model_without_a_known_family_name_stays_as_it_is()
+    {
+        Assert.Equal("Nobody Tablet X1   (100 × 50 mm)", OpenTabletArtist.Views.ChooseTabletDialog.RowText("Nobody Tablet X1", "100 × 50 mm"));
+        Assert.Equal("Nobody Tablet X1", OpenTabletArtist.Views.ChooseTabletDialog.RowText("Nobody Tablet X1", ""));
+    }
+
+    [Fact]
+    public void Every_tablet_of_the_catalogue_gets_a_row_that_starts_with_its_own_name()
+    {
+        foreach (var tab in OpenTabletArtist.Services.SupportedTabletsCatalog.All)
+        {
+            string row = OpenTabletArtist.Views.ChooseTabletDialog.RowText(tab.Name, tab.ActiveArea);
+            Assert.StartsWith(tab.Name, row);
+            Assert.DoesNotContain("·  " + tab.Name.Split(' ')[0] + " ", row);   // the maker's name is not said twice
+        }
+    }
+}
