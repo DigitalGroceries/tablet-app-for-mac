@@ -19,6 +19,20 @@ Made and tested on an Apple silicon Mac with macOS 27.0.1 and a Wacom Intuos4 Sm
 
 ![Device Control and Data Access, with the switch for Tablet App for Mac turned on](img/setup-move-pointer.png)
 
+**On macOS 27.3 and newer** this permission moved to System Settings › Privacy & Security › **System & App Protection Override**. When you add Tablet App for Mac there, macOS asks which apps it may control:
+
+1. Click **Override System Protections**, not the blue **Choose Apps**. With Choose Apps, the pen moves the pointer only in the apps you pick.
+
+![The "Choose Apps for Tablet App for Mac to Control" message, with the Override System Protections, Cancel and Choose Apps buttons](img/setup-27-3-1-choose-apps.png)
+
+2. macOS then lists what an app with this permission could do. Click each of the five locks to unlock it, then click **Allow System & App Protection Override**. The app uses this only to move the pointer, click and press keys for your pen and buttons.
+
+![The warning "Your Mac will not be able to protect your data from Tablet App for Mac", with five unlocked items and the Allow System & App Protection Override button](img/setup-27-3-3-allow.png)
+
+3. Tablet App for Mac is now in the list with **Control your entire Mac and all apps**. Click **Restart the app**.
+
+![System & App Protection Override, with Tablet App for Mac and the line Control your entire Mac and all apps](img/setup-27-3-4-granted.png)
+
 - If the pen draws in Scribble but the pointer doesn't move, Accessibility is missing. Home shows **Open Device Control and Data Access** (called Accessibility on older macOS).
 - On **Home**, check the tablet card shows your tablet as connected.
 - Open the tablet, choose **Pen** in the Tool row, and set **Tip Feel**.
@@ -39,7 +53,7 @@ In the app, each answer has a button that does it for you. The buttons are only 
 
 [Open the Touch Ring](app:ring)
 
-**The pen moves on the tablet, but the pointer doesn't.** macOS needs **Device Control and Data Access** (called **Accessibility** on older macOS) turned on for Tablet App for Mac.
+**The pen moves on the tablet, but the pointer doesn't.** macOS needs **Device Control and Data Access** (called **Accessibility** on older macOS) turned on for Tablet App for Mac. On macOS 27.3 and newer it is **System & App Protection Override**: if Tablet App for Mac shows there with only some apps chosen, the pointer moves only in those apps; remove it with **−**, add it again with **+** and choose **Override System Protections** (see Setup above).
 
 [Open Device Control and Data Access](app:pointer)
 
