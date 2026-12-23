@@ -84,6 +84,20 @@ public static class ScreenMasks
     private static int _chosen = -1;
     public static event Action? ChosenChanged;
 
+    /// <summary>V36 item 48 M1 (the owner's test 23 Dec 2026: "Adding any value by keyboard should be equal to right mouse click creating a new
+    /// patch"): which patch a typed X / Y / Width / Height goes to. The chosen one; else, when patches exist but none is chosen, the last one
+    /// added; else a new patch the size a right-click makes (a quarter of the screen's shorter side) in the middle of the mapped screen.
+    /// Pure: returns the list to save (with the new patch, if one was made) and the index to edit.</summary>
+    public static (List<Mask> List, int Index, bool Created) TypingTarget(IReadOnlyList<Mask> masks, int chosen, Avalonia.Rect frame)
+    {
+        var list = new List<Mask>(masks);
+        if (chosen >= 0 && chosen < list.Count) return (list, chosen, false);
+        if (list.Count > 0) return (list, list.Count - 1, false);
+        double size = Math.Max(MinSize, Math.Min(frame.Width, frame.Height) / 4.0);
+        list.Add(new Mask(frame.X + (frame.Width - size) / 2, frame.Y + (frame.Height - size) / 2, size, size));
+        return (list, list.Count - 1, true);
+    }
+
     /// <summary>Replace patch <paramref name="index"/> with <paramref name="m"/> as one hand edit (one Undo step); false when out of range.</summary>
     public static bool Replace(int index, Mask m)
     {

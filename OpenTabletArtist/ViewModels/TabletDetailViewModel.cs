@@ -3869,6 +3869,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     private void RaiseChosenPatch()
     {
         OnPropertyChanged(nameof(HasChosenPatch));
+        OnPropertyChanged(nameof(CanTypePatch));
         OnPropertyChanged(nameof(ChosenPatchX)); OnPropertyChanged(nameof(ChosenPatchY));
         OnPropertyChanged(nameof(ChosenPatchWidth)); OnPropertyChanged(nameof(ChosenPatchHeight));
     }
@@ -3887,17 +3888,27 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         ChosenMask() is { } m && PatchFrame is { } f ? TypedValue.Format(Math.Round(get(m, f)), 0) : "";
 
     /// <summary>Set one value of the chosen patch, kept inside the mapped screen and at least ScreenMasks.MinSize big.</summary>
+    /// <remarks>V36 item 48 M1: with no patch chosen, a typed value goes to the last patch, or makes a new one like a right-click
+    /// (ScreenMasks.TypingTarget); making it and setting the value are one Undo step.</remarks>
     private void SetPatchValue(string? text, Func<ScreenMasks.Mask, Avalonia.Rect, double, ScreenMasks.Mask> with)
     {
-        if (ChosenMask() is not { } m || PatchFrame is not { } f) return;
+        if (PatchFrame is not { } f) return;
         if (!TypedValue.TryParse(text, 0, Math.Max(f.Width, f.Height), 0, out var v)) { RaiseChosenPatch(); return; }
+        var before = ScreenMasks.Raw();
+        var (list, index, created) = ScreenMasks.TypingTarget(ScreenMasks.Load(), ScreenMasks.Chosen, f);
+        var m = list[index];
         var n = with(m, f, v);
         double w = Math.Clamp(n.Width, ScreenMasks.MinSize, f.Width), h = Math.Clamp(n.Height, ScreenMasks.MinSize, f.Height);
         double x = Math.Clamp(n.X, f.X, f.Right - w), y = Math.Clamp(n.Y, f.Y, f.Bottom - h);
         var fixedUp = new ScreenMasks.Mask(x, y, w, h);
-        if (fixedUp != m) ScreenMasks.Replace(ScreenMasks.Chosen, fixedUp);
+        if (created || fixedUp != m) { list[index] = fixedUp; ScreenMasks.SaveEdit(list, before); }
+        if (created) AppLog.Info("Mapping: a value was typed with no patch: a new patch was made in the middle of the screen.");
+        ScreenMasks.Chosen = index;
         RaiseChosenPatch();
     }
+
+    /// <summary>V36 item 48 M1: the X / Y / Width / Height boxes can be typed in whenever there is a mapped screen (Remove patch still needs a chosen patch).</summary>
+    public bool CanTypePatch => PatchFrame is not null;
 
     public string ChosenPatchX
     {
