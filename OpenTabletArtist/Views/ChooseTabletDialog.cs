@@ -105,7 +105,11 @@ internal static class ChooseTabletDialog
     {
         var words = (query ?? "").Split(new[] { ' ', '-' }, StringSplitOptions.RemoveEmptyEntries);
         if (words.Length == 0) return tablets;
-        return tablets.Where(t =>
+        // V36 item 2: "intuos 4" also matches "480" and "4x5"; the tablets whose name holds the words together ("Intuos4") come first.
+        var together = new System.Text.RegularExpressions.Regex(@"(?<![\p{L}\p{N}])" + string.Join(@"[\s-]*", words.Select(System.Text.RegularExpressions.Regex.Escape))
+            + @"(?![\p{L}\p{N}])", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+        bool Together((string Name, string Area) t) => together.IsMatch(t.Name + " " + (Domain.TabletFamilyNames.For(t.Name) ?? ""));
+        var hits = tablets.Where(t =>
         {
             // V36 item 2: the family name counts too ("intuos 4", "bamboo", "graphire"), not only the model code.
             var family = Domain.TabletFamilyNames.For(t.Name) ?? "";
@@ -114,5 +118,6 @@ internal static class ChooseTabletDialog
             return words.All(w => text.Contains(w, StringComparison.OrdinalIgnoreCase)
                                || compact.Contains(w, StringComparison.OrdinalIgnoreCase));
         });
+        return hits.OrderBy(t => Together(t) ? 0 : 1);
     }
 }

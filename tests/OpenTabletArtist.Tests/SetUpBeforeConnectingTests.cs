@@ -187,6 +187,15 @@ public class SetUpBeforeConnectingTests
     }
 
     [Fact]
+    public void Intuos_4_lists_the_Intuos4_tablets_first()
+    {
+        var hits = ChooseTabletDialog.Filter(SupportedTabletsCatalog.All.Select(t => (t.Name, t.ActiveArea)), "Intuos 4").Select(t => t.Name).ToList();
+        var first = hits.TakeWhile(n => (Domain.TabletFamilyNames.For(n) ?? "").Replace(" ", "").Contains("Intuos4", StringComparison.OrdinalIgnoreCase)).ToList();
+        Assert.Contains("Wacom PTK-440", first);
+        Assert.True(first.Count >= 4, string.Join(", ", hits.Take(8)));
+    }
+
+    [Fact]
     public void Most_code_only_Wacom_models_have_a_family_name()
     {
         Assert.True(Domain.TabletFamilyNames.Count >= 80, $"only {Domain.TabletFamilyNames.Count}");
