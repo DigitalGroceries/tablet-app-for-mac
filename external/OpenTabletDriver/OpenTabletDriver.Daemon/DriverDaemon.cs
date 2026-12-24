@@ -40,6 +40,7 @@ namespace OpenTabletDriver.Daemon
 
             Log.Output += (sender, message) =>
             {
+                _logMemory.Add(message);
                 _logFile.Write(message);
                 Message?.Invoke(sender, message);
             };
@@ -903,8 +904,11 @@ namespace OpenTabletDriver.Daemon
         public Task<IEnumerable<LogMessage>> GetCurrentLog()
         {
             // One whole-file read at a time; callers in the meantime share it (user report 24 Dec 2026).
-            return (_logRead ??= new SharedRead<IEnumerable<LogMessage>>(() => _logFile.Read().ToList())).Run();
+            // Answered from memory (the last 5,000 lines plus earlier warnings), not by re-reading the file.
+            return (_logRead ??= new SharedRead<IEnumerable<LogMessage>>(() => _logMemory.Snapshot())).Run();
         }
+
+        private readonly LogMemory _logMemory = new();
 
         private SharedRead<IEnumerable<LogMessage>>? _logRead;
 

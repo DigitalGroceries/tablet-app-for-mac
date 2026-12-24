@@ -187,7 +187,9 @@ internal sealed class DaemonClient : IDaemonTransport, IDaemonSettingsChannel, I
                         _channel = null;
                         _pipe = null;
                     }
-                    lock (_debugLock) _debugRefs.Reset();
+                    // The count is kept: whoever wanted the pen stream still wants it, and it is turned
+                    // back on when the driver is reached again (user report 24 Dec 2026: after a reconnect
+                    // the stream stayed off).
                     pipe.Dispose();
                     Disconnected?.Invoke();
                     if (AutoReconnect && !_disposed)
@@ -209,6 +211,7 @@ internal sealed class DaemonClient : IDaemonTransport, IDaemonSettingsChannel, I
                     _pipe = pipe;
                 }
                 rpc.StartListening();
+                RestorePenStream(rpc);
                 if (ReferenceEquals(_rpc, rpc)) Connected?.Invoke();
                 _lastTimeoutLogTick = 0;
                 _lastConnectErrorLogTick = 0;
@@ -468,19 +471,19 @@ internal sealed class DaemonClient : IDaemonTransport, IDaemonSettingsChannel, I
 
     public async Task SetTabletDebugAsync(bool enabled)
     {
-        if (_rpc == null) return;
-
         // Only hit the daemon on a 0↔1 transition: the first consumer turns the stream on, the last
-        // turns it off. Intermediate acquires/releases just adjust the count.
+        // turns it off. Intermediate acquires/releases just adjust the count. The count is kept while
+        // disconnected too, so a release then is not lost, and the stream comes back on reconnect.
         bool send;
         lock (_debugLock)
             send = enabled ? _debugRefs.Acquire() : _debugRefs.Release();
 
-        if (!send) return;
+        var rpc = _rpc;
+        if (!send || rpc == null) return;
 
         try
         {
-            await _rpc.InvokeAsync("SetTabletDebug", enabled);
+            await rpc.InvokeAsync("SetTabletDebug", enabled);
         }
         catch
         {
@@ -492,6 +495,22 @@ internal sealed class DaemonClient : IDaemonTransport, IDaemonSettingsChannel, I
             throw; // callers already catch and treat as a failed start/stop
         }
     }
+
+    /// <summary>A new driver connection starts with the pen stream off: turn it on again if anything
+    /// in the app still holds it.</summary>
+    private void RestorePenStream(JsonRpc rpc)
+    {
+        int wanted;
+        lock (_debugLock) wanted = _debugRefs.Count;
+        if (wanted == 0) return;
+        _ = rpc.InvokeAsync("SetTabletDebug", true).ContinueWith(t =>
+        {
+            if (t.IsFaulted) _log.Debug("Couldn't turn the pen stream back on after reconnecting.", t.Exception);
+        }, TaskScheduler.Default);
+    }
+
+    /// <summary>How many parts of the app hold the pen stream now (for tests).</summary>
+    internal int PenStreamHolders { get { lock (_debugLock) return _debugRefs.Count; } }
 
     // --- Plugin management ---
 

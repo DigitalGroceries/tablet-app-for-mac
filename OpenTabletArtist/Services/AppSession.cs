@@ -1888,6 +1888,9 @@ public partial class AppSession : ObservableObject, IConnectionState, ISettingsC
 
     /// <summary>R11: the system-quit variant (Cmd+Q, Dock Quit, logout, shutdown). Never asks; stops only
     /// a daemon this app started, captured while still connected. A foreign daemon is left running.</summary>
+    /// <summary>The connected driver's process, for the CPU/memory watchdog.</summary>
+    public int? WatchdogDriverProcessId() => _session.ConnectedProcessId() ?? _session.ConnectedPeerProcessId();
+
     public Func<Task>? PrepareOwnedDaemonStopForSystemQuit()
     {
         if (!IsAppOwnedDaemon) return null;

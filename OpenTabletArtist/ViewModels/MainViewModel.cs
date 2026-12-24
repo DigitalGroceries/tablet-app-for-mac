@@ -34,6 +34,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private readonly Intuos4OledLabels _oledLabels;
     private readonly Avalonia.Threading.DispatcherTimer _oledTimer;
     private readonly HealthService _health;
+    private readonly UsageWatchdogService _watchdog;
     private readonly ProfileSwitchService _profileSwitch;
     // One shared hotkey window holds every global hotkey; the managers each register their own ids on it.
     private readonly GlobalHotkeyService _globalHotkeys;
@@ -274,6 +275,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         // Health-check catalog (#317): shared source of the "Needs attention" issues for Home + pages.
         // Takes the conflict monitor too so a conflicting driver surfaces as a health issue.
         _health = new HealthService(_session, _session, _conflicts);
+        _watchdog = new UsageWatchdogService(_session);   // CPU/memory watchdog (user report 24 Dec 2026)
 
         // First-detection auto-mapping (#362): map a brand-new tablet to the primary display so it
         // doesn't span every monitor out of the box. Only ever acts once per tablet (persisted).
@@ -1426,6 +1428,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         VMulti.Dispose();         // cancels the VMulti install/uninstall token
         DriverCleanup.Dispose();
         _conflicts.Dispose();
+        _watchdog.Dispose();
         _health.Dispose();        // unsubscribes from DataLoaded + connection changes
         _profileHotkeys.Dispose(); // drops its registrations + event hook (shared service, not disposed here)
         _monitorHotkeys.Dispose(); // drops its registration + event hook

@@ -6,6 +6,7 @@ using System.Threading.Channels;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using OpenTabletDriver.Desktop.RPC;
 using OpenTabletDriver.Plugin.Logging;
 using SysDirectory = System.IO.Directory;
 
@@ -14,11 +15,7 @@ namespace OpenTabletDriver.Daemon
     public sealed class LogFile : IDisposable
     {
         private const int MAX_LOG_FILES = 20;
-        private readonly string _fileName;
-        private readonly FileStream _stream;
-        private readonly StreamWriter _writer;
-        private readonly Channel<LogMessage> _channel = Channel.CreateUnbounded<LogMessage>();
-        private readonly CancellationTokenSource _cts = new CancellationTokenSource();
+        private readonly JsonLogWriter _writer;
         private bool _disposed;
 
         public string Directory { get; }
@@ -27,40 +24,24 @@ namespace OpenTabletDriver.Daemon
         {
             Directory = logDirectory;
             PrepareDirectory(logDirectory);
-
-            int? i = null;
-            var currentDate = DateTime.Now;
-            string? logFile;
-
-            while (File.Exists(logFile = GetFileName(Directory, currentDate, i)))
-                i = (i + 1) ?? 1;
-
-            _fileName = logFile;
-            _stream = File.Open(_fileName, FileMode.CreateNew, FileAccess.Write, FileShare.ReadWrite);
-            _writer = new StreamWriter(_stream);
-
-            Task.Factory.StartNew(async () =>
+            // A new file at 20 MB and at most 10,000 waiting lines (user report 24 Dec 2026).
+            bool first = true;
+            _writer = new JsonLogWriter(() =>
             {
-                var token = _cts.Token;
-                var writer = _writer;
-                await writer.WriteLineAsync("[");
-                await foreach (var logMessage in _channel.Reader.ReadAllAsync(token))
-                {
-                    if (token.IsCancellationRequested)
-                        break;
-
-                    var log = JsonConvert.SerializeObject(logMessage, Formatting.Indented) + ",";
-                    await writer.WriteLineAsync(log);
-                    await writer.FlushAsync();
-                }
-                await writer.WriteLineAsync("]");
-            }, _cts.Token, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+                if (!first) PrepareDirectory(Directory);   // the 20-file limit holds within one run too
+                first = false;
+                int? i = null;
+                var currentDate = DateTime.Now;
+                string? logFile;
+                while (File.Exists(logFile = GetFileName(Directory, currentDate, i)))
+                    i = (i + 1) ?? 1;
+                return logFile;
+            });
         }
 
-        public void Write(LogMessage message)
-        {
-            while (!_channel.Writer.TryWrite(message)) ;
-        }
+        private string _fileName => _writer.CurrentFile;
+
+        public void Write(LogMessage message) => _writer.Write(message);
 
         public IEnumerable<LogMessage> Read()
         {
@@ -125,13 +106,7 @@ namespace OpenTabletDriver.Daemon
         {
             if (_disposed)
                 return;
-
-            _cts.Cancel();
-            _writer.Flush();
-            _cts.Dispose();
             _writer.Dispose();
-            _stream.Dispose();
-
             _disposed = true;
         }
     }
