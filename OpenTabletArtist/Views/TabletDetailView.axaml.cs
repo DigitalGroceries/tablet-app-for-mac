@@ -556,12 +556,12 @@ public partial class TabletDetailView : UserControl, ITabbedContent
     }
 
     /// <summary>V36 item 67a (the owner's test 24 Dec 2026: "the click in the circle duplicates what the Eraser feel and Tip feel buttons do +
-    /// the preset options the ExpressKeys have"): the Tip circle shows the tip's settings, lights up and opens the tip's presets.</summary>
+    /// the preset options the ExpressKeys have"): the Tip circle shows the tip's settings and lights up. V36 item 69 (the owner 24 Dec 2026:
+    /// "This menu should not exist as the pen tip should do only 1 thing always. Its a pen after all so it need to pen... Clicking the circle
+    /// should highlight it and switch to Tip Feel button menu."): it opens NO menu (67a had given it the Eraser's).</summary>
     private void OnPenV2TipPressed(object? s, Avalonia.Input.TappedEventArgs e)
     {
-        if (Vm is not { } vm) return;
-        vm.TipSettingsShown = true;
-        if (vm.PenTipRow is { } row && s is Control c) PenActionMenu.OpenAt(c, row, PenPress.Main);
+        if (Vm is { } vm) vm.TipSettingsShown = true;
     }
 
     private void OnPenV2SinglePress(object? s, Avalonia.Input.TappedEventArgs e)

@@ -1991,7 +1991,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         PenEraserRow.MainIsOn = () => !DisableEraser;
         PenEraserRow.SetMainOnAsync = (_, on) => { DisableEraser = !on; return Task.CompletedTask; };
         // ... and offers the same presets as the ExpressKeys (the owner: "the same preset options as the ExpressKeys including On or Of").
-        foreach (var end in new[] { PenEraserRow, PenTipRow })   // V36 item 67a: the Tip circle has the same presets
+        foreach (var end in new[] { PenEraserRow })   // V36 item 69: the Eraser only; the tip has no menu (the owner: "the pen tip should do only 1 thing always")
         {
             end.Actions = AppActions.For(SelectedAppBundleId);
             end.ChooseAppActionAsync = ChoosePenEndAppActionAsync;

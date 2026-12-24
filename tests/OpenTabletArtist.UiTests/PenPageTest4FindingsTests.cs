@@ -26,6 +26,8 @@ namespace OpenTabletArtist.UiTests;
 /// </summary>
 public class PenPageTest4FindingsTests
 {
+    static int EditorOpened;   // how many times a menu's Edit… opened the action editor
+
     static (TabletDetailViewModel Vm, TabletDetailView View, Window W) Open()
     {
         _ = new ThemeViewModel();
@@ -37,7 +39,7 @@ public class PenPageTest4FindingsTests
             { PenSwitchBinding.MakeAdaptiveBinding(PenSwitchKind.PenButton, 1), PenSwitchBinding.MakeAdaptiveBinding(PenSwitchKind.PenButton, 2) };
         var settings = new OpenTabletDriver.Desktop.Settings { Profiles = new ProfileCollection { profile } };
         var vm = new TabletDetailViewModel(profile, settings, applyAction: _ => Task.FromResult(OtdInterop.SettingsApplyOutcome.Live),
-            editBinding: (b, _) => Task.FromResult<AuxBinding?>(b));
+            editBinding: (b, _) => { EditorOpened++; return Task.FromResult<AuxBinding?>(b); });
         var view = new TabletDetailView { DataContext = vm };
         var w = new Window { Content = view, Width = 1100, Height = 1150 }; w.Show();
         view.FindControl<RadioButton>("PenTab")?.SetCurrentValue(RadioButton.IsCheckedProperty, true);
@@ -106,20 +108,23 @@ public class PenPageTest4FindingsTests
         PenActionMenu.LastOpened.Hide(); w.Close();
     }
 
+    // V36 item 69, the owner 24 Dec 2026: "This menu should not exist as the pen tip should do only 1 thing always. Its a pen after all so
+    // it need to pen... Clicking the circle should highlight it and switch to Tip Feel button menu."
     [AvaloniaFact]
-    public void A_click_on_the_Tip_circle_shows_the_tips_settings_lights_the_circle_and_opens_its_presets_without_an_Off()
+    public void A_click_on_the_Tip_circle_lights_it_and_shows_the_tips_settings_and_opens_no_menu()
     {
         var (vm, view, w) = Open();
         vm.EraserSettingsShown = true; Settle(w);
+        PenActionMenu.LastOpened?.Hide();
         var before = PenActionMenu.LastOpened;
         Click(w, Named<Border>(view, "PenV2Tip"));
         Assert.True(vm.TipSettingsShown);
+        Assert.False(vm.EraserSettingsShown);
         Assert.Contains("selected", Named<Border>(view, "PenV2Tip").Classes);
-        Assert.NotSame(before, PenActionMenu.LastOpened);
-        var names = PenActionMenu.LastOpened!.Items.OfType<MenuItem>().Select(i => i.Name).ToList();
-        Assert.Contains(PenActionMenu.EditName, names);
-        Assert.DoesNotContain(PenActionMenu.ToggleName, names);   // the owner: "The pen tip should not have an On Off switch"
-        PenActionMenu.LastOpened.Hide(); w.Close();
+        Assert.DoesNotContain("selected", Named<Border>(view, "PenV2Eraser").Classes);
+        Assert.True(Named<StackPanel>(view, "PenV2TipFeel").IsVisible);
+        Assert.Same(before, PenActionMenu.LastOpened);   // no menu opened
+        w.Close();
     }
 
     // 67b: "The Eraser Feel button is not showing the Eraser feel menu that should replace the Tip Feel menu when the Eraser Feel
@@ -298,6 +303,49 @@ public class PenPageTest4FindingsTests
         await Press(on);
         Assert.Equal(wordsOn, Words());
         Assert.NotNull(profileButtons()[0]);       // its action is back
+        w.Close();
+    }
+
+    // The owner's screenshot of test build 6 (24 Dec 2026 23:22): the Single press box reads "None" with its menu open
+    // (Edit…, Clear greyed, Turn off), and "Nothing in that menu is clickable and active."
+    [AvaloniaFact]
+    public async Task With_no_action_the_single_press_menu_still_works()
+    {
+        var (vm, view, w) = Open();
+        vm.SelectPenButton(1); Settle(w);
+        var box = Named<Border>(view, "PenV2SingleBox");
+        string Words() => box.GetVisualDescendants().OfType<TextBlock>().Single().Text!;
+        async Task<MenuItem> Item(string name)
+        {
+            await Task.Delay(700);   // not a double click
+            PenActionMenu.LastOpened?.Hide();
+            var before = PenActionMenu.LastOpened;
+            Click(w, box);
+            Assert.True(!ReferenceEquals(before, PenActionMenu.LastOpened), "the click on the Single press box opened no menu");
+            return PenActionMenu.LastOpened!.Items.OfType<MenuItem>().Single(i => i.Name == name);
+        }
+        async Task Press(MenuItem item)
+        {
+            Assert.True(item.IsEnabled, $"{item.Header} is greyed out");
+            if (item.Command is { } c) c.Execute(item.CommandParameter);
+            item.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(MenuItem.ClickEvent));
+            for (int i = 0; i < 20; i++) { await Task.Delay(20); Settle(w); }
+            PenActionMenu.LastOpened?.Hide();
+        }
+        await Press(await Item(PenActionMenu.ClearName));
+        var none = Words();
+        Assert.False((await Item(PenActionMenu.ClearName)).IsEnabled);   // nothing left to clear: greyed, as in the screenshot
+
+        var opened = EditorOpened;
+        await Press(await Item(PenActionMenu.EditName));
+        Assert.True(EditorOpened > opened, "Edit… opened no editor");
+
+        await Press(await Item(PenActionMenu.ToggleName));
+        Assert.Equal("OFF", Words());
+        var on = await Item(PenActionMenu.ToggleName);
+        Assert.Equal("Turn on", on.Header);
+        await Press(on);
+        Assert.Equal(none, Words());
         w.Close();
     }
 }
