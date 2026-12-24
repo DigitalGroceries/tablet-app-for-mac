@@ -88,13 +88,18 @@ public partial class DynamicsView : UserControl
         PreviewCanvas2.Clear();
     }
 
+    /// <summary>The 16 pt gap between the two copied drawings in snapshot pixels: the snapshots are in screen pixels, so on a
+    /// Retina screen (scale 2) the gap is 32 px, as wide as on screen (Grok Bot's review, 24 Dec 2026).</summary>
+    public static int GapPixels(double renderScaling) => (int)Math.Round(16 * (renderScaling > 0 ? renderScaling : 1));
+
     // Copy the pressure-preview drawing to the clipboard (the two canvases hold the same drawing). A clipboard failure surfaces a toast rather than
     // silently doing nothing — most likely no wl-copy/xclip on a minimal Linux install (#609).
     private void OnCopyPreview(object? sender, RoutedEventArgs e)
     {
-        // Both drawings, raw left and processed right, as on screen (16 px apart, the grid's ColumnSpacing): the point of the
+        // Both drawings, raw left and processed right, as on screen (16 pt apart, the grid's ColumnSpacing): the point of the
         // two boxes is comparing them (Digital Groceries 24 Dec 2026: "Correct. Fix that").
-        if (PenTestCanvas.SideBySide(PreviewCanvas.Snapshot(), PreviewCanvas2.Snapshot(), 16) is not { } snap) return;
+        if (PenTestCanvas.SideBySide(PreviewCanvas.Snapshot(), PreviewCanvas2.Snapshot(),
+                GapPixels(TopLevel.GetTopLevel(this)?.RenderScaling ?? 1)) is not { } snap) return;
         if (ClipboardImage.CopyBgra(snap.Bgra, snap.Width, snap.Height))
             OpenTabletArtist.Services.ActionConfirmation.Show("confirm.image_copied", "Image copied");
         else

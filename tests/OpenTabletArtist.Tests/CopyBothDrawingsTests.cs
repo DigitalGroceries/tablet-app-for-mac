@@ -52,4 +52,12 @@ public class CopyBothDrawingsTests
         Assert.Equal(3, PenTestCanvas.SideBySide(only, null, 16)!.Value.Width);
         Assert.Null(PenTestCanvas.SideBySide(null, null, 16));
     }
+
+    /// <summary>Grok Bot's review (24 Dec 2026): the snapshots are in screen pixels, so the gap scales with the screen.</summary>
+    [Theory]
+    [InlineData(1.0, 16)]
+    [InlineData(2.0, 32)]
+    [InlineData(0.0, 16)]
+    public void The_gap_is_as_wide_as_on_screen(double scale, int pixels) =>
+        Assert.Equal(pixels, OpenTabletArtist.Views.DynamicsView.GapPixels(scale));
 }
