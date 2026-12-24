@@ -11,7 +11,7 @@ namespace OpenTabletArtist.Views;
 /// tablet ExpressKeys?" / "They should work just like they do in the ExperessKeys"): a pen button's Change…, Long press… and Double press…
 /// open the ExpressKey menu, the same items in the same order: "Search tool or action" and "{App} actions ▸ group ▸ action (shortcut)"
 /// when the Application row has an application with an action list (KeyActionMenu), a separator, then Edit… (the chooser), Clear and
-/// Turn off / Turn on. The button's own press has no Off switch, so its Turn off is shown greyed.
+/// Turn off / Turn on (V36 item 68: for the button's own press too; it was greyed).
 /// </summary>
 public static class PenActionMenu
 {

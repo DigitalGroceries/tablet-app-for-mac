@@ -80,7 +80,7 @@ public class PenActionMenuTests
         Assert.Equal(new[] { PenActionMenu.EditName, PenActionMenu.ClearName, PenActionMenu.ToggleName }, Names(menu));
         var toggle = (MenuItem)menu.Items[2]!;
         Assert.Equal("Turn off", toggle.Header);
-        Assert.False(toggle.IsEnabled);   // the button's own press has no Off switch
+        Assert.True(toggle.IsEnabled);   // V36 item 68 (the owner 24 Dec 2026: "the single press buttons menu the On and Off dont work and is greyd out")
         menu.Hide(); w.Close();
     }
 

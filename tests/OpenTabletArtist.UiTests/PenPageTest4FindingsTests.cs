@@ -254,4 +254,50 @@ public class PenPageTest4FindingsTests
         Assert.True(d180.Y > 0.4, $"180°: toward the viewer, got y {d180.Y:0.00}");
         Assert.True(d270.X < -0.4, $"270°: left, got x {d270.X:0.00}");
     }
+
+    // V36 item 68, the owner's test 24 Dec 2026: "Double press and Long press both have the menu to turn them on or off, but the single
+    // press buttons menu the On and Off dont work and is greyd out."
+    [AvaloniaFact]
+    public async Task The_single_press_menu_turns_the_button_off_and_on_again()
+    {
+        var (vm, view, w) = Open();
+        vm.SelectPenButton(1); Settle(w);
+        var box = Named<Border>(view, "PenV2SingleBox");
+        string Words() => box.GetVisualDescendants().OfType<TextBlock>().Single().Text!;
+        var wordsOn = Words();
+        MenuItem Toggle()
+        {
+            PenActionMenu.LastOpened?.Hide();
+            var before = PenActionMenu.LastOpened;
+            Click(w, box);
+            Assert.True(!ReferenceEquals(before, PenActionMenu.LastOpened), "the click on the Single press box opened no menu");
+            return PenActionMenu.LastOpened!.Items.OfType<MenuItem>().Single(i => i.Name == PenActionMenu.ToggleName);
+        }
+        async Task Press(MenuItem item)
+        {
+            item.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(MenuItem.ClickEvent));
+            for (int i = 0; i < 20; i++) { await Task.Delay(20); Settle(w); }
+            PenActionMenu.LastOpened?.Hide();
+        }
+        var profileButtons = () => ((OpenTabletDriver.Desktop.Profiles.Profile)typeof(TabletDetailViewModel)
+            .GetField("_profile", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(vm)!).BindingSettings.PenButtons;
+        Assert.NotNull(profileButtons()[0]);
+
+        var off = Toggle();
+        Assert.True(off.IsEnabled, "Turn off is greyed out in the single press menu");
+        Assert.Equal("Turn off", off.Header);
+        await Press(off);
+        Assert.Equal("OFF", Words());
+        Assert.Null(profileButtons()[0]);          // the driver gets nothing for the button: the press does nothing
+        Assert.NotNull(profileButtons()[1]);       // the other button is untouched
+
+        await Task.Delay(700);   // a second click sooner than this counts as a double click, which opens nothing
+        var on = Toggle();
+        Assert.True(on.IsEnabled);
+        Assert.Equal("Turn on", on.Header);
+        await Press(on);
+        Assert.Equal(wordsOn, Words());
+        Assert.NotNull(profileButtons()[0]);       // its action is back
+        w.Close();
+    }
 }

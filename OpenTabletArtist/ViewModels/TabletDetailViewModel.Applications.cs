@@ -243,7 +243,11 @@ public partial class TabletDetailViewModel
             _profile.BindingSettings);
         // TASKS #28: the new application starts as a copy of All, so All's Off keys are Off there too.
         if (isNew)
+        {
             AuxKeyOffStore.CopyScope(AuxKeyOffStore.ScopeKey(tablet), AuxKeyOffStore.ScopeKey(tablet, appBundleId: candidate.BundleId));
+            AuxKeyOffStore.CopyScope(PenButtonOffScopeOf(AuxKeyOffStore.ScopeKey(tablet)),
+                PenButtonOffScopeOf(AuxKeyOffStore.ScopeKey(tablet, appBundleId: candidate.BundleId)));   // V36 item 68
+        }
             KeyNameStore.CopyScope(KeyNameStore.ScopeOf(AuxKeyOffStore.ScopeKey(tablet)),
                 KeyNameStore.ScopeOf(AuxKeyOffStore.ScopeKey(tablet, appBundleId: candidate.BundleId)));   // V33 #286
         LoadAppProfiles();
@@ -272,6 +276,7 @@ public partial class TabletDetailViewModel
             return false;
         PerAppBindingStore.Remove(tablet, bundleId);
         AuxKeyOffStore.Save(AuxKeyOffStore.ScopeKey(tablet, appBundleId: bundleId), new());
+        AuxKeyOffStore.Save(PenButtonOffScopeOf(AuxKeyOffStore.ScopeKey(tablet, appBundleId: bundleId)), new());   // V36 item 68
         if (string.Equals(SelectedAppBundleId, bundleId, StringComparison.OrdinalIgnoreCase)) SelectedAppBundleId = null;
         LoadAppProfiles();
         PerAppBindingRuntime.Shared?.Kick();

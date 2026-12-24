@@ -154,6 +154,8 @@ public partial class PenSwitchRowViewModel : ObservableObject
     {
         get
         {
+            // V36 item 68: a pen button whose own press is turned Off reads OFF, as the Long / Double press box does
+            if (_kind == PenSwitchKind.PenButton && MainIsOn != null && !MainIsOn()) return ScreenOffText;
             // V35 #358: an application action picked in the menu shows its name ("Undo"), as on an ExpressKey
             if (MainName != null && AuxKeyBinding.ReadBinding(_store) is { Kind: AuxKind.Keyboard }) return MainName;
             if (!RadialMenuBinding.Is(_store) || RadialMenuBinding.IsPaletteOnly(_store)) return CurrentPlainLabel;
@@ -278,7 +280,7 @@ public partial class PenSwitchRowViewModel : ObservableObject
 
     /// <summary>V36 item 57 (the owner's Pen page mockup, 24 Dec 2026): the Eraser has no Off/On switch on the page any more; its menu's
     /// Turn off / Turn on turns the whole eraser off and on (the owner: "the same preset options as the ExpressKeys including On or Of").
-    /// Set by the page for the Eraser row only; null = the press has no Off (a pen button's own press).</summary>
+    /// Set by the page for the Eraser row and, since V36 item 68, for each pen button's own press; null = the press has no Off.</summary>
     public Func<bool>? MainIsOn { get; set; }
     public Func<PenSwitchRowViewModel, bool, Task>? SetMainOnAsync { get; set; }
 
@@ -286,7 +288,7 @@ public partial class PenSwitchRowViewModel : ObservableObject
     public string ToggleHeader(PenPress press) => Localizer.Te(IsPressOn(press) ? "tablet.expresskeys.key_turn_off" : "tablet.expresskeys.key_turn_on",
         IsPressOn(press) ? "Turn off" : "Turn on");
 
-    /// <summary>Long press and Double press have their switches; the button's own press has none, so the item is greyed.</summary>
+    /// <summary>Long press, Double press and (V36 item 68) the button's own press can all be turned off and on from the menu.</summary>
     public bool CanTogglePress(PenPress press) => CanEdit && press switch
     {
         PenPress.Long => SetLongPressOnAsync != null,

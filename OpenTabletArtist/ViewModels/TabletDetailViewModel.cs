@@ -1954,8 +1954,10 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
             new(PenSwitchKind.Eraser, 1, bindings.EraserButton, canEdit, ApplyPenSwitchBindingAsync,
                 _editBinding != null ? ChoosePenButtonActionAsync : null),   // V28 #78: the eraser end too
         };
+        // V36 item 68: a pen button's own press can be turned Off (its action is kept aside, as an Off ExpressKey's is).
+        var penOff = AuxKeyOffStore.Load(PenButtonOffScope());
         for (int i = 0; i < bindings.PenButtons.Count; i++)
-            rows.Add(new(PenSwitchKind.PenButton, i + 1, bindings.PenButtons[i], canEdit, ApplyPenSwitchBindingAsync,
+            rows.Add(new(PenSwitchKind.PenButton, i + 1, AuxKeyOffStore.Shown(bindings.PenButtons, penOff, i + 1), canEdit, ApplyPenSwitchBindingAsync,
                 _editBinding != null ? ChoosePenButtonActionAsync : null));
         // V35 #342 / #342b: each pen button's long press and double press, with their Off/On switches.
         var pressNames = KeyNameStore.Load(KeyNameStore.ScopeOf(AuxKeyOffScope()));   // V35 #358
@@ -1971,6 +1973,9 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
             r.ChooseLongPressAsync = _editBinding != null ? ChooseLongPressAsync : null;
             r.SetLongPressOnAsync = SetLongPressOnAsync;
             r.SetDoublePressOnAsync = SetDoublePressOnAsync;
+            var mainOn = AuxKeyOffStore.IsOn(penOff, r.PenButtonIndex);   // V36 item 68
+            r.MainIsOn = () => mainOn;
+            r.SetMainOnAsync = SetPenMainOnAsync;
             r.Actions = AppActions.For(SelectedAppBundleId);        // V35 #358: the Application row's actions, as on the ExpressKeys
             r.ChooseAppActionAsync = ChoosePenAppActionAsync;
             r.ClearPressAsync = ClearPenPressAsync;
@@ -2146,6 +2151,31 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         RefreshPenSwitchRows();
     }
 
+    /// <summary>Where this table's Off pen buttons are kept (the same table as <see cref="AuxKeyOffScope"/>, its own key).</summary>
+    private string PenButtonOffScope() => PenButtonOffScopeOf(AuxKeyOffScope());
+    internal static string PenButtonOffScopeOf(string auxKeyOffScope) => "PenButtonOff" + auxKeyOffScope.Substring("AuxKeyOff".Length);
+
+    /// <summary>V36 item 68 (the owner's test 24 Dec 2026: "Double press and Long press both have the menu to turn them on or off, but the
+    /// single press buttons menu the On and Off dont work and is greyd out"): Turn off / Turn on for a pen button's own press. Off: the
+    /// button's action leaves the table the driver gets (the press does nothing) and is kept aside; On puts it back. Stored as the
+    /// ExpressKeys' Off keys are (AuxKeyOffStore), under PenButtonOff:{tablet}[...].</summary>
+    private async Task SetPenMainOnAsync(PenSwitchRowViewModel row, bool on)
+    {
+        var scope = PenButtonOffScope();
+        var off = AuxKeyOffStore.Load(scope);
+        var initial = AuxKeyBinding.ReadBinding(row.Store) ?? AuxBinding.Unbound;
+        using var restoring = RadialMenuShare.Restoring();
+        var applied = await ApplyBindingMutationAsync(b =>
+        {
+            if (on) AuxKeyOffStore.TurnOn(b.PenButtons, off, row.PenButtonIndex);
+            else AuxKeyOffStore.TurnOff(b.PenButtons, off, row.PenButtonIndex);
+            AuxKeyOffStore.Save(scope, off);   // before the page refreshes from the new table
+        });
+        if (!on) RadialMenuOverlay.ReplaceLive(initial, AuxBinding.Unbound);
+        AppLog.Info($"Pen button {row.PenButtonIndex}: single press turned {(on ? "On" : "Off")}{(applied ? ", applied and saved." : " NOT applied.")}");
+        RefreshPenSwitchRows();
+    }
+
     /// <summary>V35 #342b: the Long press switch. On with no action chosen yet opens Long press…; Off keeps the action.</summary>
     private async Task SetLongPressOnAsync(PenSwitchRowViewModel row, bool on)
     {
@@ -2190,7 +2220,10 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
                     {
                         // V35 #342b: an older "click, hold for the keyboard" button keeps its hold as Long press On = keyboard.
                         if (!HoldKeyboardBinding.Is(store)) PenLongPress.Normalize(b, penButtonIndex - 1);
-                        b.PenButtons[penButtonIndex - 1] = store;
+                        // V36 item 68: an Off button only changes what is kept (the driver still gets nothing for it), as an Off ExpressKey
+                        var penOffScope = PenButtonOffScope(); var penOff = AuxKeyOffStore.Load(penOffScope);
+                        AuxKeyOffStore.SetBinding(b.PenButtons, penOff, penButtonIndex, store);
+                        AuxKeyOffStore.Save(penOffScope, penOff);
                         mutated = true;
                     }
                     break;
