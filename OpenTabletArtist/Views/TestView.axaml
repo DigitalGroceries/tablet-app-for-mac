@@ -21,7 +21,7 @@
     </UserControl.Styles>
 
     <!-- DataContext is the TestViewModel, supplied by the typed-nav DataTemplate (#15). -->
-    <DockPanel LastChildFill="True">
+    <DockPanel LastChildFill="True" VerticalAlignment="Top">
 
         <StackPanel DockPanel.Dock="Top">
             <!-- No page title — the "scribble" wordmark names the section (Zune). -->
@@ -153,13 +153,16 @@
 
         <!-- test build 3 (the owner, 30 Nov 2026): the last keys the app received, to test a tablet button, the ring or
              the floating keyboard here. -->
-        <StackPanel x:Name="KeysRow" DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0">
+        <!-- V36 (the owner, 24 Dec 2026: "window resizing does not pull them apart. Resizing of window can show more or less of the app not
+             changing how the app looks."): the paint surface has a fixed size and the Keys line sits right under it, so a taller window no
+             longer pushes the line and the canvas note apart. -->
+        <StackPanel x:Name="KeysRow" DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0" VerticalAlignment="Top">
             <TextBlock x:Name="LblKeys" Text="Keys:" Width="58" Foreground="{DynamicResource TextSecondaryBrush}" />
             <TextBlock x:Name="KeysText" Text="—" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
         </StackPanel>
 
         <!-- Paint surface fills the rest. Square corners (override the default card rounding). -->
-        <c:Canvas CornerRadius="0" Padding="0" ClipToBounds="True" MinHeight="320">
+        <c:Canvas CornerRadius="0" Padding="0" ClipToBounds="True" Height="420" VerticalAlignment="Top">
             <Grid>
                 <c:PenTestCanvas x:Name="PaintCanvas"
                                  Cursor="{x:Static c:CrosshairCursor.Cursor}"

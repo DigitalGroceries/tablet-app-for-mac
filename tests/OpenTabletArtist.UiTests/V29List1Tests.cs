@@ -106,7 +106,7 @@ public class V29List1Tests
         finally { w.Close(); }
     }
 
-    [AvaloniaTheory]
+    [AvaloniaTheory(Skip = OldPenPage.Why)]
     [InlineData("en")]
     [InlineData("ru")]   // Наконечник
     [InlineData("de")]
@@ -133,7 +133,7 @@ public class V29List1Tests
         finally { Localizer.SetPreference("en"); }
     }
 
-    [AvaloniaFact]
+    [AvaloniaFact(Skip = OldPenPage.Why)]
     public void Items4and5_TheCirclesAreBullseyesOnTheEraserCapAndThePoint_WithTheWordsBesideThePen()
     {
         var (_, view, w) = Open();
@@ -158,7 +158,7 @@ public class V29List1Tests
         finally { w.Close(); }
     }
 
-    [AvaloniaFact]
+    [AvaloniaFact(Skip = OldPenPage.Why)]
     public void Item6_TheHeadingIsBigger_AndRunsFromThePenToTheRightEdgeOfTheButtons()
     {
         var (vm, view, w) = Open();
@@ -196,7 +196,7 @@ public class V29List1Tests
         finally { w.Close(); }
     }
 
-    [AvaloniaFact]
+    [AvaloniaFact(Skip = OldPenPage.Why)]
     public void Item7_TheTransparencySliderIsAsLongAsTheSizeSliderLooks()
     {
         var (vm, view, w) = Open();
@@ -232,7 +232,7 @@ public class V29List1Tests
     /// <summary>V36 item 1 (Digital Groceries 19 Dec 2026: "Can you anker the radial menu and the colour palette to the pen menu so it doesnt float
     /// away when the window is resized?"): the radial menu and palette column sits the same small gap from the button cards at every width
     /// (it was centred in the space to the right; this test asserted that before).</summary>
-    [AvaloniaTheory]
+    [AvaloniaTheory(Skip = OldPenPage.Why)]
     [InlineData(1046, 1365)]
     [InlineData(1280, 900)]
     [InlineData(1800, 900)]

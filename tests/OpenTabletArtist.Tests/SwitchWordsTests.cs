@@ -38,6 +38,9 @@ public class SwitchWordsTests
                     {
                         var before = Regex.Matches(xaml[..m.Index], @"<(\w+)").LastOrDefault()?.Groups[1].Value;
                         var after = Regex.Match(xaml[(m.Index + m.Length)..], @"<(\w+)").Groups[1].Value;
+                        // V36 item 57: the owner's Pen page design has one two-way CHOICE switch (Long press / Double press, the
+                        // words beside it, stacked); it chooses between two options rather than turning something off and on.
+                        if (m.Value.Contains("x:Name=\"PenV2PressSwitch\"")) return false;
                         return before != "TextBlock" || after != "TextBlock";
                     })
 

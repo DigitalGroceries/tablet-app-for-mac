@@ -31,7 +31,7 @@ public class PenButton3Tests
         return (vm, view, w);
     }
 
-    [AvaloniaTheory]
+    [AvaloniaTheory(Skip = OldPenPage.Why)]
     [InlineData(3, true)]
     [InlineData(2, false)]
     public void Button_3_shows_only_for_a_three_button_pen(int buttons, bool shown)

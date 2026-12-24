@@ -537,9 +537,37 @@ public partial class TabletDetailView : UserControl, ITabbedContent
             var vm = Vm;
             if (vm == null) { AppLog.Warn("Colour palette settings: the page has no view model, so the window wasn't opened."); return; }
             if (TopLevel.GetTopLevel(this) is not Window owner) { AppLog.Warn("Colour palette settings: no window to open it in."); return; }
-            await vm.EditPaletteAsync(json => PaletteEditorDialog.ShowAsync(owner, json));
+            await vm.EditPaletteAsync(json => PaletteEditorDialog.ShowAsync(owner, json,
+                w => OpenTabletArtist.Controls.MenuOnOffRow.AddTo(w, vm.PaletteSwitchLabel, vm.PaletteSwitchOn, on => vm.PaletteSwitchOn = on)));
         }
         catch (Exception ex) { AppLog.Warn("Colour palette settings: opening the palette window failed.", ex); }
+    }
+
+    // ── V36 item 57: the new Pen page (the owner's mockup of 24 Dec 2026, pen-page-v15 / eraser-menu-v6) ──────────────────────
+    private void OnPenV2Clear(object? s, RoutedEventArgs e) => this.FindControl<OpenTabletArtist.Controls.PressurePreviewPair>("PenV2Preview")?.Clear();
+    private void OnPenV2Copy(object? s, RoutedEventArgs e) => this.FindControl<OpenTabletArtist.Controls.PressurePreviewPair>("PenV2Preview")?.Copy();
+
+    /// <summary>Clicking the Eraser opens the ExpressKeys menu for it (the owner: "the same preset options as the ExpressKeys including On or Of").</summary>
+    private void OnPenV2EraserPressed(object? s, Avalonia.Input.TappedEventArgs e)
+    {
+        if (Vm?.PenEraserRow is { } row && s is Control c) PenActionMenu.OpenAt(c, row, PenPress.Main);
+    }
+
+    private void OnPenV2SinglePress(object? s, Avalonia.Input.TappedEventArgs e)
+    {
+        if (Vm?.SelectedPenRow is { } row && s is Control c) PenActionMenu.OpenAt(c, row, PenPress.Main);
+    }
+
+    /// <summary>The box under the Long press / Double press switch: the menu of the press the switch shows (up = Long press).</summary>
+    private void OnPenV2OtherPress(object? s, Avalonia.Input.TappedEventArgs e)
+    {
+        var up = this.FindControl<ToggleSwitch>("PenV2PressSwitch")?.IsChecked == true;
+        if (Vm?.SelectedPenRow is { } row && s is Control c) PenActionMenu.OpenAt(c, row, up ? PenPress.Long : PenPress.Double);
+    }
+
+    private void OnPenV2WheelClick(object? s, RoutedEventArgs e)
+    {
+        if (Vm?.PenWheelShowsRadial == true) OnRadialSpotClick(s, e); else OnPaletteSpotClick(s, e);
     }
 
     private async void OnRadialSpotClick(object? s, RoutedEventArgs e)
@@ -550,7 +578,8 @@ public partial class TabletDetailView : UserControl, ITabbedContent
             if (vm == null) { AppLog.Warn("Radial menu settings: the page has no view model, so the editor wasn't opened."); return; }
             if (TopLevel.GetTopLevel(this) is not Window owner) { AppLog.Warn("Radial menu settings: no window to open the editor in."); return; }
             await vm.EditRadialMenuAsync(json => RadialMenuEditorDialog.ShowAsync(owner, json, Localizer.Te("radial.title", "Radial menu"), null, -1,
-                OpenTabletArtist.Domain.AppActions.For(vm.SelectedAppBundleId)));   // V33 #305: this application's actions on each slice
+                OpenTabletArtist.Domain.AppActions.For(vm.SelectedAppBundleId),   // V33 #305: this application's actions on each slice
+                w => OpenTabletArtist.Controls.MenuOnOffRow.AddTo(w, vm.RadialSwitchLabel, vm.RadialSwitchOn, on => vm.RadialSwitchOn = on)));
         }
         catch (Exception ex) { AppLog.Warn("Radial menu settings: opening the radial menu editor failed.", ex); }
     }

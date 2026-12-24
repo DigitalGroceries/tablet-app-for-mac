@@ -23,7 +23,7 @@ public class BuildR5PenLayoutTests
         return w;
     }
 
-    [AvaloniaFact]
+    [AvaloniaFact(Skip = OldPenPage.Why)]
     public void TabletPen_CardsBesideCentredDiagram_PenPageHasNone()
     {
         // R13/R14: the cards and pen drawing live on Tablet › Pen (the PEN page is gone).

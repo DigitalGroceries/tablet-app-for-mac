@@ -140,6 +140,23 @@ public class SettingsFooterTests
     private static Button Named(Button[] buttons, string content) =>
         buttons.Single(b => (b.Content as string) == content);
 
+    /// <summary>V36 item 60 (the owner's picture "Glitching bottom bar", 24 Dec 2026): at the smallest window the reconnect notice was
+    /// squeezed between Redo and Save, one word per line, and the bar grew tall. It now has a line of its own under the buttons.</summary>
+    [AvaloniaFact]
+    public void At_the_smallest_window_the_notice_has_its_own_line_and_the_bar_stays_short()
+    {
+        var (window, _, buttons) = Footer(canEdit: true, width: 1040,
+            notice: "Reconnected to the driver. Its current settings replaced your earlier unsaved changes.");
+        var notice = window.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Text?.StartsWith("Reconnected") == true);
+        Assert.True(notice.Bounds.Width > 500, $"the notice is only {notice.Bounds.Width:0} px wide");
+        Assert.True(notice.Bounds.Height < 30, $"the notice wraps to {notice.Bounds.Height:0} px");
+        var save = Named(buttons, "Save");
+        var footer = window.GetVisualDescendants().OfType<SettingsFooterView>().Single();
+        Assert.True(footer.DesiredSize.Height < 110, $"the bar is {footer.DesiredSize.Height:0} px tall");
+        Assert.True(notice.TranslatePoint(new Point(0, 0), footer)!.Value.Y > save.TranslatePoint(new Point(0, 0), footer)!.Value.Y);
+        window.Close();
+    }
+
     // ── the unsaved-changes signal on Save ───────────────────────────────────────────────────────
 
     private static PathIcon? IconOf(Button b) => b.GetVisualDescendants().OfType<PathIcon>().SingleOrDefault();

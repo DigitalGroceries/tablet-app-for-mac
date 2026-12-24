@@ -274,7 +274,13 @@ public partial class PenSwitchRowViewModel : ObservableObject
     public Task ClearPress(PenPress press) => CanClearPress(press) ? ClearPressAsync!(this, press) : Task.CompletedTask;
 
     /// <summary>The press is On (the button's own press has no Off).</summary>
-    public bool IsPressOn(PenPress press) => press switch { PenPress.Long => LongPressOn, PenPress.Double => DoublePressOn, _ => true };
+    public bool IsPressOn(PenPress press) => press switch { PenPress.Long => LongPressOn, PenPress.Double => DoublePressOn, _ => MainIsOn?.Invoke() ?? true };
+
+    /// <summary>V36 item 57 (the owner's Pen page mockup, 24 Dec 2026): the Eraser has no Off/On switch on the page any more; its menu's
+    /// Turn off / Turn on turns the whole eraser off and on (the owner: "the same preset options as the ExpressKeys including On or Of").
+    /// Set by the page for the Eraser row only; null = the press has no Off (a pen button's own press).</summary>
+    public Func<bool>? MainIsOn { get; set; }
+    public Func<PenSwitchRowViewModel, bool, Task>? SetMainOnAsync { get; set; }
 
     /// <summary>"Turn off" on an On press, "Turn on" on an Off one (the ExpressKeys' words).</summary>
     public string ToggleHeader(PenPress press) => Localizer.Te(IsPressOn(press) ? "tablet.expresskeys.key_turn_off" : "tablet.expresskeys.key_turn_on",
@@ -285,11 +291,15 @@ public partial class PenSwitchRowViewModel : ObservableObject
     {
         PenPress.Long => SetLongPressOnAsync != null,
         PenPress.Double => SetDoublePressOnAsync != null,
-        _ => false,
+        _ => SetMainOnAsync != null,
     };
 
-    public Task TogglePress(PenPress press) => !CanTogglePress(press) ? Task.CompletedTask : press == PenPress.Long
-        ? SetLongPressOnAsync!(this, !LongPressOn) : SetDoublePressOnAsync!(this, !DoublePressOn);
+    public Task TogglePress(PenPress press) => !CanTogglePress(press) ? Task.CompletedTask : press switch
+    {
+        PenPress.Long => SetLongPressOnAsync!(this, !LongPressOn),
+        PenPress.Double => SetDoublePressOnAsync!(this, !DoublePressOn),
+        _ => SetMainOnAsync!(this, !IsPressOn(PenPress.Main)),
+    };
 
     [RelayCommand]
     private Task ChooseLongPress() => ChooseLongPressAsync?.Invoke(this) ?? Task.CompletedTask;

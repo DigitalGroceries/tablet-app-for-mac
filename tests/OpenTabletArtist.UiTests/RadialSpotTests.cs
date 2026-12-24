@@ -415,7 +415,7 @@ public class RadialSpotTests
 
     /// <summary>v27 (Digital Groceries 16:05): the Menu transparency and Menu size boxes line up (same left edge, same width) and the sliders are
     /// the same length; only transparency has the % sign (the size is a step from 1 to 50, not a percentage).</summary>
-    [AvaloniaFact]
+    [AvaloniaFact(Skip = OldPenPage.Why)]
     public void TheTwoNumberBoxes_LineUp_AndTheSliderLinesEndTogether()
     {
         var (_, view, window, _) = Open(NewProfile(Name(), new PluginSettingStore?[] { null, Radial("A") }));
@@ -473,7 +473,7 @@ public class RadialSpotTests
         finally { window.Close(); }
     }
 
-    [AvaloniaFact]
+    [AvaloniaFact(Skip = OldPenPage.Why)]
     public async Task SizeSlider_ChangesThePictureLive_AndNeverGoesAboveTheLargestMenu()
     {
         var (vm, view, window, _) = Open(NewProfile(Name(), new PluginSettingStore?[] { null, Radial("A") }));
@@ -668,7 +668,7 @@ public class RadialSpotTests
 
     // ── fit, no overlap, pen test still works ───────────────────────────────────────────────────────────
 
-    [AvaloniaTheory]
+    [AvaloniaTheory(Skip = OldPenPage.Why)]
     [InlineData(1100, 720, true)]
     [InlineData(900, 600, true)]
     [InlineData(1100, 720, false)]

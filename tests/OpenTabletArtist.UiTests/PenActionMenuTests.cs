@@ -46,8 +46,8 @@ public class PenActionMenuTests
 
     static void Settle(Window w) { for (int i = 0; i < 6; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); } }
 
-    static PenSwitchCard Card(TabletDetailView view) => view.GetVisualDescendants().OfType<PenSwitchCard>()
-        .First(c => c.IsEffectivelyVisible && c.DataContext is PenSwitchRowViewModel { Kind: PenSwitchKind.PenButton });
+    // V36 item 57: the new Pen page (the owner's mockup of 24 Dec 2026) has the press boxes instead of the old cards; the same menus.
+    static Control Box(TabletDetailView view, string name) => view.GetVisualDescendants().OfType<Control>().First(c => c.Name == name && c.IsEffectivelyVisible);
 
     static string[] Names(MenuFlyout m) => m.Items.Select(i => i is Separator ? "-" : ((MenuItem)i!).Name ?? "?").ToArray();
 
@@ -56,10 +56,9 @@ public class PenActionMenuTests
     {
         using var mac = UiPlatform.PretendMac();
         var (vm, view, w) = Open("com.adobe.Photoshop");
-        var card = Card(view);
-        foreach (var (button, press) in new[] { ("BtnChange", PenPress.Main), ("BtnLongPress", PenPress.Long), ("BtnDoublePress", PenPress.Double) })
+        foreach (var (box, press) in new[] { ("PenV2SingleBox", PenPress.Main), ("PenV2OtherBox", PenPress.Long), ("PenV2OtherBox", PenPress.Double) })
         {
-            var menu = PenActionMenu.Open(card.FindControl<Button>(button)!, (PenSwitchRowViewModel)card.DataContext!, press);
+            var menu = PenActionMenu.OpenAt(Box(view, box), vm.SelectedPenRow!, press);
             Settle(w);
             Assert.Equal(new[] { "KeyActionsFind", "KeyActionsMenu", "-", PenActionMenu.EditName, PenActionMenu.ClearName, PenActionMenu.ToggleName }, Names(menu));
             Assert.Equal("Search tool or action", ((MenuItem)menu.Items[0]!).Header);
@@ -75,9 +74,8 @@ public class PenActionMenuTests
     public void On_All_the_menu_has_Edit_Clear_and_Turn_off_only()
     {
         using var mac = UiPlatform.PretendMac();
-        var (_, view, w) = Open(null);
-        var card = Card(view);
-        var menu = PenActionMenu.Open(card.FindControl<Button>("BtnChange")!, (PenSwitchRowViewModel)card.DataContext!, PenPress.Main);
+        var (vm, view, w) = Open(null);
+        var menu = PenActionMenu.OpenAt(Box(view, "PenV2SingleBox"), vm.SelectedPenRow!, PenPress.Main);
         Settle(w);
         Assert.Equal(new[] { PenActionMenu.EditName, PenActionMenu.ClearName, PenActionMenu.ToggleName }, Names(menu));
         var toggle = (MenuItem)menu.Items[2]!;

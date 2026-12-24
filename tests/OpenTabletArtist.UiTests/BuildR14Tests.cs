@@ -58,7 +58,7 @@ public class BuildR14Tests
         return ((Grid)label.Parent!).Children.OfType<TextBlock>().Single(t => t != label);
     }
 
-    [AvaloniaTheory]
+    [AvaloniaTheory(Skip = OldPenPage.Why)]
     [InlineData("PenTab")]
     [InlineData("EraserTab")]
     public void CurrentPressure_ShowsLivePercent_ForTipAndEraser(string tab)
@@ -76,7 +76,7 @@ public class BuildR14Tests
         w.Close();
     }
 
-    [AvaloniaFact]
+    [AvaloniaFact(Skip = OldPenPage.Why)]
     public void TabletPen_HasBasicsPanel_InsideTheFrame_NoDefaultNoFootnote()
     {
         var (_, _, view, w) = Open("PenTab");

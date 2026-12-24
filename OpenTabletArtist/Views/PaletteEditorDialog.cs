@@ -137,9 +137,10 @@ public sealed class PaletteEditorDialog : AppWindow
 
     public Task<string?> Result => _result.Task;
 
-    public static async Task<string?> ShowAsync(Window owner, string menuJson)
+    public static async Task<string?> ShowAsync(Window owner, string menuJson, Action<Window>? decorate = null)
     {
         var dialog = new PaletteEditorDialog(menuJson);
+        decorate?.Invoke(dialog);   // V36 item 57: the Off/On switch row (MenuOnOffRow)
         await OpenTabletArtist.Helpers.InWindowSheet.ShowDialogAsync(dialog, owner);
         return await dialog._result.Task;
     }

@@ -31,7 +31,7 @@
          padding — it is the vertical that was buying nothing. -->
     <Border Padding="24,6" Background="{DynamicResource GlassBgBrush}"
             BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="0,1,0,0">
-        <Grid ColumnDefinitions="Auto,*,Auto">
+        <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
             <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="0,0,16,0"
                         IsVisible="{Binding !SettingsSession.SettingsPaused}"
                         IsEnabled="{Binding !SettingsSession.SettingsBusy}">
@@ -53,22 +53,7 @@
                 <!-- The two notices describe something that already happened and ask for nothing, which
                      is the opposite of what text beside Save usually means. They leave when the artist
                      says so, or when they become history (an edit, a save, a reload, a reconnect). -->
-                <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding Connection.HasSettingsNotice}">
-                    <StackPanel>
-                        <TextBlock Text="{Binding Connection.DiscardedChangeNotice}" TextWrapping="Wrap"
-                                   IsVisible="{Binding Connection.HasDiscardedChangeNotice}" />
-                        <!-- The driver changed its own settings while nothing was half-edited, so the page
-                             followed along. Quiet: nothing was lost and nothing is being asked (#920). -->
-                        <TextBlock Text="{Binding Connection.SettingsRefreshedNotice}" TextWrapping="Wrap"
-                                   Foreground="{DynamicResource TextSecondaryBrush}"
-                                   IsVisible="{Binding Connection.HasSettingsRefreshedNotice}" />
-                    </StackPanel>
-                    <Button Grid.Column="1" x:Name="DismissNotices" Content="Dismiss"
-                            Theme="{StaticResource LinkButton}" Margin="12,0,0,0"
-                            VerticalAlignment="Center" Foreground="{DynamicResource AccentBrush}"
-                            Command="{Binding Connection.DismissSettingsNoticesCommand}"
-                            ToolTip.Tip="Hide these notices. Nothing else changes." />
-                </Grid>
+
             </StackPanel>
 
             <!-- Two buttons, ranked rather than equal. Save is wanted almost every time and reads
@@ -118,6 +103,24 @@
                         IsEnabled="{Binding SettingsSession.CanEditSettings}"
                         ToolTip.Tip="Reset everything to the original factory defaults. Asks for confirmation first. Your own saved default is kept." />
             </StackPanel>
+                <!-- V36 item 60 (the owner's picture "Glitching bottom bar", 24 Dec 2026): the notices get a line of their own under the buttons;
+             squeezed between Redo and Save they broke one word per line and the bar grew tall. -->
+            <Grid x:Name="SettingsNoticesRow" Grid.Row="1" Grid.ColumnSpan="3" Margin="0,6,0,0" ColumnDefinitions="*,Auto" IsVisible="{Binding Connection.HasSettingsNotice}">
+                <StackPanel>
+                    <TextBlock Text="{Binding Connection.DiscardedChangeNotice}" TextWrapping="Wrap"
+                               IsVisible="{Binding Connection.HasDiscardedChangeNotice}" />
+                    <!-- The driver changed its own settings while nothing was half-edited, so the page
+                         followed along. Quiet: nothing was lost and nothing is being asked (#920). -->
+                    <TextBlock Text="{Binding Connection.SettingsRefreshedNotice}" TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               IsVisible="{Binding Connection.HasSettingsRefreshedNotice}" />
+                </StackPanel>
+                <Button Grid.Column="1" x:Name="DismissNotices" Content="Dismiss"
+                        Theme="{StaticResource LinkButton}" Margin="12,0,0,0"
+                        VerticalAlignment="Center" Foreground="{DynamicResource AccentBrush}"
+                        Command="{Binding Connection.DismissSettingsNoticesCommand}"
+                        ToolTip.Tip="Hide these notices. Nothing else changes." />
+            </Grid>
         </Grid>
     </Border>
 </UserControl>

@@ -89,7 +89,7 @@
                 <!-- Empty / no-matches state -->
                 <TextBlock Text="{Binding EmptyStateText}"
                            Foreground="{DynamicResource TextMutedBrush}"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,48,0,0"
                            IsHitTestVisible="False"
                            IsVisible="{Binding ShowEmptyState}" />
         </Panel>

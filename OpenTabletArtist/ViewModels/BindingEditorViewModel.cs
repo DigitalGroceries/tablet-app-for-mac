@@ -17,7 +17,7 @@ namespace OpenTabletArtist.ViewModels;
 /// </summary>
 public partial class BindingEditorViewModel : ObservableObject
 {
-    public const int KeyboardTab = 0, MouseTab = 1, ScrollTab = 2, MediaTab = 3, RadialTab = 4, TouchTab = 5, DialTab = 6, AppTab = 7;
+    public const int KeyboardTab = 0, MouseTab = 1, ScrollTab = 2, MediaTab = 3, RadialTab = 4, TouchTab = 5, DialTab = 6, AppTab = 7, PaletteTab = 8;
 
     /// <summary>Media / consumer keys, surfaced on their own MEDIA tab. They're keyboard keys under the
     /// hood, so a media binding is still an <see cref="AuxKind.Keyboard"/> binding (no modifiers).</summary>
@@ -122,6 +122,10 @@ public partial class BindingEditorViewModel : ObservableObject
     /// <summary>Opens the menu editor (set by the dialog, which owns the window): current JSON in, new JSON or null out.</summary>
     public Func<string, System.Threading.Tasks.Task<string?>>? EditRadialMenu { get; set; }
     public string RadialTabLabel => Localizer.Te("radial.title", "Radial menu");
+    /// <summary>V36 item 63: "Colour palette" beside "Radial menu", offered wherever the radial menu is.</summary>
+    public bool ShowPaletteTab => ShowRadialTab;
+    public string PaletteTabLabel => Localizer.Te("palette_spot.switch", "Colour palette");
+    public string PaletteIntro => Localizer.Te("binding.palette_intro", "Press this button to show the colour palette around the pen. Tap a colour with the pen tip to use it. To close it, tap the × in the centre, press the button again or press Esc.");
     public string RadialIntro => Localizer.Te("radial.intro",
         "Press this button to show a round menu with 8 slices around the pen. Tap a slice with the pen tip to use it. Tap the centre, an empty slice or outside the menu, or press the button again, to close it. Hold the button while you tap to keep the menu open.");
     public string RadialEditLabel => Localizer.Te("radial.edit", "Edit menu…");
@@ -281,6 +285,10 @@ public partial class BindingEditorViewModel : ObservableObject
                 SelectedTabIndex = RadialTab;
                 RadialMenuText = Domain.RadialMenuJson.Serialize(Domain.RadialMenuJson.Parse(initial.Menu));
                 break;
+            case AuxKind.ColourPalette when ShowPaletteTab:
+                SelectedTabIndex = PaletteTab;
+                RadialMenuText = Domain.RadialMenuJson.Serialize(Domain.RadialMenuJson.Parse(initial.Menu));
+                break;
             case AuxKind.TouchToggle when ShowTouchTab:
                 SelectedTabIndex = TouchTab;
                 break;
@@ -318,11 +326,11 @@ public partial class BindingEditorViewModel : ObservableObject
 
     private static string TabName(int tab) => tab switch
     {
-        KeyboardTab => "Keyboard", MouseTab => "Mouse", ScrollTab => "Scroll", MediaTab => "Media", RadialTab => "Radial menu", TouchTab => "Touch", DialTab => "Dial", AppTab => "App", _ => $"tab {tab}",
+        KeyboardTab => "Keyboard", MouseTab => "Mouse", ScrollTab => "Scroll", MediaTab => "Media", RadialTab => "Radial menu", PaletteTab => "Colour palette", TouchTab => "Touch", DialTab => "Dial", AppTab => "App", _ => $"tab {tab}",
     };
 
     private static string Describe(AuxBinding b) =>
-        b.Kind == AuxKind.RadialMenu ? "Radial menu" : b.Kind == AuxKind.TouchToggle ? "Touch on/off" : b.Kind == AuxKind.OnScreenKeyboard ? "On-screen keyboard"
+        b.Kind == AuxKind.RadialMenu ? "Radial menu" : b.Kind == AuxKind.ColourPalette ? "Colour palette" : b.Kind == AuxKind.TouchToggle ? "Touch on/off" : b.Kind == AuxKind.OnScreenKeyboard ? "On-screen keyboard"
         : b.Kind == AuxKind.DialToggle ? (b.Strip ? $"Strip {b.Dial + 1} toggle" : $"Dial {b.Dial + 1} toggle") : $"{b.Kind}: {AuxKeyBinding.Describe(b)}";
 
     /// <summary>Save is enabled only when the active tab has a complete selection.</summary>
@@ -335,6 +343,7 @@ public partial class BindingEditorViewModel : ObservableObject
         ScrollTab => !string.IsNullOrEmpty(SelectedScroll),
         MediaTab => !string.IsNullOrEmpty(SelectedMediaKey),
         RadialTab => ShowRadialTab,
+        PaletteTab => ShowPaletteTab,
         TouchTab => ShowTouchTab,
         DialTab => ShowDialTab,
         AppTab => ShowAppTab && !string.IsNullOrWhiteSpace(AppPath),
@@ -350,6 +359,7 @@ public partial class BindingEditorViewModel : ObservableObject
     /// <summary>V29 #87: the brightness keys are macOS events (the driver posts them only on a Mac).</summary>
     public bool ShowBrightnessKeys => Services.UiPlatform.IsMac;
     public bool IsRadialTab { get => SelectedTabIndex == RadialTab; set { if (value) SelectedTabIndex = RadialTab; } }
+    public bool IsPaletteTab { get => SelectedTabIndex == PaletteTab; set { if (value) SelectedTabIndex = PaletteTab; } }
     public bool IsTouchTab { get => SelectedTabIndex == TouchTab; set { if (value) SelectedTabIndex = TouchTab; } }
     public bool IsDialTab { get => SelectedTabIndex == DialTab; set { if (value) SelectedTabIndex = DialTab; } }
     public bool IsAppTab { get => SelectedTabIndex == AppTab; set { if (value) SelectedTabIndex = AppTab; } }
@@ -364,6 +374,7 @@ public partial class BindingEditorViewModel : ObservableObject
         OnPropertyChanged(nameof(IsScrollTab));
         OnPropertyChanged(nameof(IsMediaTab));
         OnPropertyChanged(nameof(IsRadialTab));
+        OnPropertyChanged(nameof(IsPaletteTab));
         OnPropertyChanged(nameof(IsTouchTab));
         OnPropertyChanged(nameof(IsDialTab));
         OnPropertyChanged(nameof(IsAppTab));
@@ -416,6 +427,7 @@ public partial class BindingEditorViewModel : ObservableObject
             MediaTab => new AuxBinding(AuxKind.Keyboard, new AuxCombo(false, false, false, SelectedMediaKey!),
                                        AuxKeyBinding.None, AuxKeyBinding.None),
             RadialTab => AuxBinding.RadialMenu(RadialMenuText),
+            PaletteTab => AuxBinding.ColourPalette(RadialMenuText),
             TouchTab => AuxBinding.TouchToggle,
             DialTab => _toggle,
             AppTab => AuxBinding.OpenApp(AppPath),

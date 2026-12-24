@@ -1416,6 +1416,16 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     /// effect, because the output stage drops pressure entirely (#469).</summary>
     public bool PressureDisabledNote => DisablePressure;
 
+    /// <summary>V36 item 57: the Pressure Off/On switch in the Manual Pressure box (On = pressure sensitivity on).</summary>
+    public bool PressureOn
+    {
+        get => !DisablePressure;
+        set { if (DisablePressure == value) DisablePressure = !value; }
+    }
+
+    /// <summary>V36 item 57: the Pen page's "Colour palette / Radial menu" switch (true = Radial menu shown).</summary>
+    [ObservableProperty] private bool _penWheelShowsRadial;
+
     /// <summary>R18: OTD's own DisablePressure only stops the output stage from setting pressure (apps then
     /// see no pressure at all, not 30%). So the switch is realised in our Pen Dynamics filter instead: a flat
     /// curve (Minimum = Maximum = 0.30) gives every pressed sample exactly 30% in the daemon, for every app and
@@ -1423,6 +1433,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     /// switch goes off. Scribble and the live bars read the same filter settings, so they agree.</summary>
     partial void OnDisablePressureChanged(bool value)
     {
+        OnPropertyChanged(nameof(PressureOn));
         if (_skipPenInputPersist) return;
         _ = ApplySettingsChange(p =>
         {
@@ -1971,6 +1982,13 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         // Expose each switch by slot so the visual pen diagram can bind tip/eraser/buttons (#pen-switch-diagram).
         PenTipRow = rows[0];
         PenEraserRow = rows[1];
+        // V36 item 57: the Eraser's menu turns the eraser off and on (no switch beside it on the page any more).
+        PenEraserRow.MainIsOn = () => !DisableEraser;
+        PenEraserRow.SetMainOnAsync = (_, on) => { DisableEraser = !on; return Task.CompletedTask; };
+        // ... and offers the same presets as the ExpressKeys (the owner: "the same preset options as the ExpressKeys including On or Of").
+        PenEraserRow.Actions = AppActions.For(SelectedAppBundleId);
+        PenEraserRow.ChooseAppActionAsync = ChooseEraserAppActionAsync;
+        PenEraserRow.ClearPressAsync = ClearEraserAsync;
         var buttons = rows.Skip(2).ToList();
         PenButton1Row = buttons.ElementAtOrDefault(0);
         PenButton2Row = buttons.ElementAtOrDefault(1);
@@ -2055,8 +2073,9 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     private async Task ChoosePenAppActionAsync(PenSwitchRowViewModel row, PenPress press, AppAction action)
     {
         var index = row.PenButtonIndex - 1;
-        var binding = new AuxBinding(AuxKind.Keyboard, action.Combo, AuxKeyBinding.None, AuxKeyBinding.None);
-        AppLog.Info($"Pen button {row.PenButtonIndex} ({press}): {Actions?.App ?? "application"} action '{action.Name}' ({AuxKeyBinding.Describe(binding)}) chosen.");
+        var own = OwnActions.Binding(action);   // V36 item 64: "Radial menu" / "Colour palette" from the search
+        var binding = own ?? new AuxBinding(AuxKind.Keyboard, action.Combo, AuxKeyBinding.None, AuxKeyBinding.None);
+        AppLog.Info($"Pen button {row.PenButtonIndex} ({press}): {(own != null ? "the app's own" : Actions?.App ?? "application")} action '{action.Name}' ({AuxKeyBinding.Describe(binding)}) chosen.");
         switch (press)
         {
             case PenPress.Main:
@@ -2071,7 +2090,26 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
                 await ApplyBindingMutationAsync(b => PenDoublePress.Write(b, index, binding, on: true));
                 break;
         }
-        SetPenPressName(row.PenButtonIndex, press, action.Name);   // as an ExpressKey keeps the action's name
+        SetPenPressName(row.PenButtonIndex, press, own != null ? null : action.Name);   // as an ExpressKey keeps the action's name
+        RefreshPenSwitchRows();
+    }
+
+    /// <summary>V36 item 57: an application action (or the app's own Radial menu / Colour palette) chosen in the Eraser's menu.</summary>
+    private async Task ChooseEraserAppActionAsync(PenSwitchRowViewModel row, PenPress press, AppAction action)
+    {
+        var binding = OwnActions.Binding(action) ?? new AuxBinding(AuxKind.Keyboard, action.Combo, AuxKeyBinding.None, AuxKeyBinding.None);
+        AppLog.Info($"Eraser: action '{action.Name}' ({AuxKeyBinding.Describe(binding)}) chosen in its menu.");
+        var initial = AuxKeyBinding.ReadBinding(row.Store) ?? AuxBinding.Unbound;
+        await ApplyPenSwitchBindingAsync(PenSwitchKind.Eraser, 0, AuxKeyBinding.MakeBinding(binding));
+        RadialMenuOverlay.ReplaceLive(initial, binding);
+        RefreshPenSwitchRows();
+    }
+
+    /// <summary>V36 item 57: Clear in the Eraser's menu puts the eraser back to erasing (its default), not to nothing.</summary>
+    private async Task ClearEraserAsync(PenSwitchRowViewModel row, PenPress press)
+    {
+        AppLog.Info("Eraser: Clear chosen in its menu (back to erasing).");
+        await ApplyPenSwitchBindingAsync(PenSwitchKind.Eraser, 0, PenSwitchBinding.MakeAdaptiveBinding(PenSwitchKind.Eraser));
         RefreshPenSwitchRows();
     }
 
@@ -3407,6 +3445,17 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     [ObservableProperty] private bool _smoothAfterCurve = true;
 
     public string PressureSmoothingText => PressureSmoothing.ToString("0.00");
+
+    /// <summary>V36 item 57: the typed box next to the Pressure smoothing slider on the new Pen page (every slider has one, TypedValueBoxTests).</summary>
+    public string PressureSmoothingInput
+    {
+        get => PressureSmoothing.ToString("0.00", System.Globalization.CultureInfo.CurrentCulture);
+        set
+        {
+            if (TypedValue.TryParse(value, 0, 0.5, 2, out var v)) PressureSmoothing = v;
+            OnPropertyChanged();
+        }
+    }
     // #251 S3: the user's own decimal sign, like the Mapping tab's numbers (TypedValue.TryParse takes a point or a comma).
     public string PositionSmoothingText => PositionSmoothingScale.ToString("0.0", System.Globalization.CultureInfo.CurrentCulture);
 
@@ -3449,6 +3498,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     partial void OnPressureSmoothingChanged(double value)
     {
         OnPropertyChanged(nameof(PressureSmoothingText));
+        OnPropertyChanged(nameof(PressureSmoothingInput));
         NotifyDynamicsStatus();
         SchedulePersist();
     }

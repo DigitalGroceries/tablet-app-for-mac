@@ -83,4 +83,15 @@ public partial class BindingEditorDialog : Window, OpenTabletArtist.Helpers.InWi
         await OpenTabletArtist.Helpers.InWindowSheet.ShowDialogAsync(dialog, owner);
         return await dialog._resultTcs.Task;
     }
+
+    /// <summary>V36 item 63: the Colour palette type's "Edit colours…" opens the palette window for this button's colours.</summary>
+    private async void OnEditColours(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        try
+        {
+            if (DataContext is not BindingEditorViewModel vm) return;
+            if (await PaletteEditorDialog.ShowAsync(this, vm.RadialMenuText) is { } json) vm.RadialMenuText = json;
+        }
+        catch (System.Exception ex) { OpenTabletArtist.Services.AppLog.Warn("Button editor: opening the colour palette window failed.", ex); }
+    }
 }

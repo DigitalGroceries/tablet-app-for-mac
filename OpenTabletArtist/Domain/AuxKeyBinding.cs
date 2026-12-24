@@ -25,7 +25,7 @@ public sealed record AuxCombo(bool Ctrl, bool Shift, bool Alt, string Key, bool 
 
 /// <summary>The kind of action an express key performs. <see cref="None"/> is an explicit "do
 /// nothing" so an intentionally-unbound button reads clearly in the UI.</summary>
-public enum AuxKind { None, Keyboard, Mouse, Scroll, RadialMenu, TouchToggle, DialToggle, OpenApp, OnScreenKeyboard }
+public enum AuxKind { None, Keyboard, Mouse, Scroll, RadialMenu, TouchToggle, DialToggle, OpenApp, OnScreenKeyboard, ColourPalette }
 
 /// <summary>A full express-key binding the editor can model: nothing, a keyboard <see cref="AuxCombo"/>,
 /// a mouse button, or a scroll direction. Carries each value so the UI keeps every editor's state
@@ -43,6 +43,7 @@ public sealed record AuxBinding(AuxKind Kind, AuxCombo Combo, string MouseButton
         AuxKind.Mouse => IsSet(MouseButton),
         AuxKind.Scroll => IsSet(Scroll),
         AuxKind.RadialMenu => true,   // a radial menu with no slices set still opens (and closes on a tap)
+        AuxKind.ColourPalette => true,
         AuxKind.TouchToggle => true,
         AuxKind.DialToggle => true,
         AuxKind.OpenApp => !string.IsNullOrWhiteSpace(App),
@@ -73,6 +74,10 @@ public sealed record AuxBinding(AuxKind Kind, AuxCombo Combo, string MouseButton
         new(AuxKind.OpenApp, AuxCombo.Unbound, AuxKeyBinding.None, AuxKeyBinding.None, App: app);
 
     /// <summary>TASKS #42: a radial-menu binding holding <paramref name="menuJson"/> (null = the default menu).</summary>
+    /// <summary>V36 item 63 (the owner 24 Dec 2026: "Add it so the user can assign a button to open either of them"): a button that opens
+    /// the colour palette alone (the radial-menu binding with NoMenu, as pen buttons already had). The menu JSON carries the colours.</summary>
+    public static AuxBinding ColourPalette(string? menuJson) => RadialMenu(menuJson) with { Kind = AuxKind.ColourPalette };
+
     public static AuxBinding RadialMenu(string? menuJson) =>
         new(AuxKind.RadialMenu, AuxCombo.Unbound, AuxKeyBinding.None, AuxKeyBinding.None, null,
             RadialMenuJson.Serialize(string.IsNullOrWhiteSpace(menuJson)
@@ -265,6 +270,7 @@ public static class AuxKeyBinding
     public static AuxBinding? ReadBinding(PluginSettingStore? store)
     {
         if (store?.Path == null) return AuxBinding.Unbound;
+        if (RadialMenuBinding.IsPaletteOnly(store)) return AuxBinding.ColourPalette(RadialMenuBinding.ReadMenuJson(store));   // V36 item 63
         if (RadialMenuBinding.Is(store)) return AuxBinding.RadialMenu(RadialMenuBinding.ReadMenuJson(store));
         if (TouchToggleBinding.Is(store)) return AuxBinding.TouchToggle;
         if (OpenAppBinding.Is(store)) return AuxBinding.OpenApp(OpenAppBinding.ReadApp(store));
@@ -298,6 +304,7 @@ public static class AuxKeyBinding
         AuxKind.Mouse => MakeMouseBinding(binding.MouseButton),
         AuxKind.Scroll => MakeScrollBinding(binding.Scroll, binding.GestureSpeed, binding.GestureInvert, binding.PrecisionFactor, binding.PrecisionToggle),
         AuxKind.RadialMenu => RadialMenuBinding.Make(binding.Menu),
+        AuxKind.ColourPalette => RadialMenuBinding.PaletteOnly(binding.Menu),
         AuxKind.TouchToggle => TouchToggleBinding.Make(),
         AuxKind.OpenApp => string.IsNullOrWhiteSpace(binding.App) ? null : OpenAppBinding.Make(binding.App),
         AuxKind.OnScreenKeyboard => OnScreenKeyboardBinding.Make(),
@@ -313,6 +320,7 @@ public static class AuxKeyBinding
         AuxKind.Mouse => IsBoundValue(binding.MouseButton) ? DescribeMouse(binding.MouseButton) : "Do nothing",
         AuxKind.Scroll => DescribeScroll(binding.Scroll),
         AuxKind.RadialMenu => RadialMenuBinding.Describe(RadialMenuJson.Parse(binding.Menu), Localizer.Te),
+        AuxKind.ColourPalette => Localizer.Te("palette_spot.switch", "Colour palette"),
         AuxKind.TouchToggle => TouchToggleBinding.Describe(),
         AuxKind.OpenApp => OpenAppBinding.Describe(binding.App),
         AuxKind.OnScreenKeyboard => OnScreenKeyboardBinding.Describe(),

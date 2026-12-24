@@ -56,11 +56,12 @@ public sealed class RadialMenuEditorDialog : Window
 
     /// <summary>As above, opened on slice <paramref name="slice"/> of the ring reached by <paramref name="path"/>.</summary>
     public static async Task<string?> ShowAsync(Window owner, string menuJson, string title, System.Collections.Generic.IReadOnlyList<int>? path, int slice,
-        OpenTabletArtist.Domain.AppActionList? actions = null)
+        OpenTabletArtist.Domain.AppActionList? actions = null, Action<Window>? decorate = null)
     {
         var vm = new RadialMenuEditorViewModel(menuJson, title, actions);
         if (slice >= 0) vm.GoTo(path ?? Array.Empty<int>(), slice);
         var dialog = new RadialMenuEditorDialog(vm);
+        decorate?.Invoke(dialog);   // V36 item 57: the Off/On switch row (MenuOnOffRow)
         vm.PickKeystroke = initial => BindingEditorDialog.ShowAsync(owner, initial, vm.Heading + " · " + vm.SliceCaption);
         vm.PickApp = () => PickAppAsync(owner);
         await OpenTabletArtist.Helpers.InWindowSheet.ShowDialogAsync(dialog, owner);

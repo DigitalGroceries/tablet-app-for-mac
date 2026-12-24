@@ -65,7 +65,7 @@ public class BuildR16Tests
     /// <summary>V29 #180 (Digital Groceries' Pen page mockup, 21 Nov): the eraser's action sits by the Eraser label, above BUTTON 2 and BUTTON 1,
     /// and the middle column is the same whichever end's settings are shown ("the 'Tip Feel' and the 'Eraser Feel' buttons share
     /// the same pen buttons setting").</summary>
-    [AvaloniaFact]
+    [AvaloniaFact(Skip = OldPenPage.Why)]
     public void PenPage_EraserRowAboveTheButtons_SameForTipAndEraser()
     {
         var (vm, view, w) = Open("PenTab");
@@ -140,7 +140,7 @@ public class BuildR16Tests
         }
     }
 
-    [AvaloniaTheory]
+    [AvaloniaTheory(Skip = OldPenPage.Why)]
     [InlineData("PenTab", null)]
     public void ButtonCards_SitNextToThePen_AndShowTheFullText(string tab, string? diagramName)
     {

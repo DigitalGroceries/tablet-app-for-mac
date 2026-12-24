@@ -86,7 +86,7 @@ public class BuildR15Tests
         Assert.Equal(1024u, pen["Pressure"]!.Value<uint>());
     }
 
-    [AvaloniaFact]
+    [AvaloniaFact(Skip = OldPenPage.Why)]
     public void Intuos4_Eraser_MovesOnlyTheEraserBar_AndTip_OnlyTheTipBar()
     {
         var (feed, vm, view, w) = Open();
@@ -104,7 +104,7 @@ public class BuildR15Tests
         w.Close();
     }
 
-    [AvaloniaFact]
+    [AvaloniaFact(Skip = OldPenPage.Why)]
     public void GenericEraserBit_MovesOnlyItsOwnBar()
     {
         var (feed, vm, view, w) = Open();

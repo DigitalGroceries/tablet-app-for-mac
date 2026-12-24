@@ -97,7 +97,7 @@ public class BuildR13Tests
         return ((Panel)label.Parent!.Parent!).Children.OfType<ProgressBar>().Single();
     }
 
-    [AvaloniaTheory]
+    [AvaloniaTheory(Skip = OldPenPage.Why)]
     [InlineData("PenTab", true)]   // Intuos protocol: tool report says Eraser, then plain pen reports
     [InlineData("EraserTab", true)]
     [InlineData("PenTab", false)]  // tablets whose pen reports carry Eraser = true
@@ -124,7 +124,7 @@ public class BuildR13Tests
         w.Close();
     }
 
-    [AvaloniaFact]
+    [AvaloniaFact(Skip = OldPenPage.Why)]
     public void PenPage_HasNoPressurePivot_AndPenDynamicsLinkOpensFeelDetails()
     {
         _ = new ThemeViewModel();

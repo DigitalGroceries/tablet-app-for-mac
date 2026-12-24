@@ -134,6 +134,19 @@ public partial class ButtonBinding : ObservableObject
     public async Task ChooseActionAsync(AppAction action)
     {
         if (!CanEdit) return;
+        if (OwnActions.Binding(action) is { } own)   // V36 item 64: "Radial menu" / "Colour palette" from the search
+        {
+            await SetNameAsync(null);
+            var before = _applied;
+            _applied = own;
+            IsOtherBinding = false;
+            OnPropertyChanged(nameof(Summary)); OnPropertyChanged(nameof(SummaryLine)); OnPropertyChanged(nameof(IsNotSetUp)); OnPropertyChanged(nameof(ShowSummary));
+            OnPropertyChanged(nameof(KeysText));
+            ClearCommand.NotifyCanExecuteChanged();
+            if (_applyBinding != null) await _applyBinding(Index, own);
+            Services.RadialMenuOverlay.ReplaceLive(before, own);
+            return;
+        }
         // The name first: setting the shortcut can rebuild the page's key rows, and the new rows read the names as they are kept.
         await SetNameAsync(action.Name);
         await SetKeys(action.Combo);

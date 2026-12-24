@@ -34,7 +34,7 @@ public static class KeyActionSearch
 
     /// <summary>V33 #303: the same item for anything that takes an action (a ring mode's pair, the centre button).</summary>
     public static MenuItem FindItem(AppActionList list, Func<AppAction, System.Threading.Tasks.Task> pick, Control? anchor, Func<AppAction, string>? label = null,
-        Func<string, string?>? explainNone = null)
+        Func<string, string?>? explainNone = null, bool includeOwn = false)
     {
         var item = new MenuItem
         {
@@ -46,7 +46,7 @@ public static class KeyActionSearch
         {
             if (anchor == null) return;
             // Open after the menu has closed, so the box keeps the keyboard.
-            Dispatcher.UIThread.Post(() => Open(list, pick, anchor, label, explainNone), DispatcherPriority.Background);
+            Dispatcher.UIThread.Post(() => Open(list, pick, anchor, label, explainNone, includeOwn), DispatcherPriority.Background);
         };
         return item;
     }
@@ -55,10 +55,10 @@ public static class KeyActionSearch
     public static Flyout Open(ButtonBinding key, AppActionList list, Control anchor) => Open(list, key.ChooseActionAsync, anchor);
 
     public static Flyout Open(AppActionList list, Func<AppAction, System.Threading.Tasks.Task> pick, Control anchor, Func<AppAction, string>? label = null,
-        Func<string, string?>? explainNone = null)
+        Func<string, string?>? explainNone = null, bool includeOwn = false)
     {
         var flyout = new Flyout { Placement = PlacementMode.BottomEdgeAlignedLeft, ShowMode = FlyoutShowMode.Standard };
-        flyout.Content = Build(list, pick, () => flyout.Hide(), label, explainNone);
+        flyout.Content = Build(list, pick, () => flyout.Hide(), label, explainNone, includeOwn);
         flyout.ShowAt(anchor);
         return flyout;
     }
@@ -69,8 +69,10 @@ public static class KeyActionSearch
     /// <param name="label">V33 #303 (Digital Groceries' build 6 pictures: "Marker (⌥.)", "Track (Down)"): a ring pair's line names both halves and both keys.</param>
     /// <param name="explainNone">V33 #303 (Digital Groceries 3 Dec: when "Stop" exists in the app but not as a pair, say why instead of
     /// "Nothing found"): the words shown when nothing is found, or null for the usual line.</param>
+    /// <param name="includeOwn">V36 item 64: also list the app's own menus (Radial menu, Colour palette) first when the words match;
+    /// only where the pick sets a whole binding (ExpressKeys, pen buttons), not a ring mode's pair.</param>
     public static Control Build(AppActionList list, Func<AppAction, System.Threading.Tasks.Task> pick, Action close, Func<AppAction, string>? label = null,
-        Func<string, string?>? explainNone = null)
+        Func<string, string?>? explainNone = null, bool includeOwn = false)
     {
         var box = new TextBox
         {
@@ -102,7 +104,7 @@ public static class KeyActionSearch
         void Refresh()
         {
             results.Children.Clear();
-            var found = ActionSearch.Find(box.Text, list);
+            var found = (includeOwn ? OwnActions.Find(box.Text) : Array.Empty<AppAction>()).Concat(ActionSearch.Find(box.Text, list)).ToList();
             nothing.IsVisible = !string.IsNullOrWhiteSpace(box.Text) && found.Count == 0;
             if (nothing.IsVisible)
                 nothing.Text = explainNone?.Invoke(box.Text!)
@@ -112,12 +114,12 @@ public static class KeyActionSearch
                 var line = new StackPanel { Spacing = 1 };
                 line.Children.Add(new TextBlock
                 {
-                    Text = label?.Invoke(a) ?? $"{a.Name}   ({AuxKeyBinding.DescribeCombo(a.Combo)})",
+                    Text = OwnActions.IsOwn(a) ? a.Name : label?.Invoke(a) ?? $"{a.Name}   ({AuxKeyBinding.DescribeCombo(a.Combo)})",
                     FontWeight = FontWeight.SemiBold,
                 });
                 line.Children.Add(new TextBlock
                 {
-                    Text = $"{list.App} › {a.Group}",
+                    Text = OwnActions.IsOwn(a) ? a.Group : $"{list.App} › {a.Group}",
                     FontSize = 13,
                     Foreground = (IBrush?)Application.Current?.FindResource("TextMutedBrush") ?? Brushes.Gray,
                 });

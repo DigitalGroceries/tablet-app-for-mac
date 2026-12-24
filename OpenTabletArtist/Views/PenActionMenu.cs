@@ -29,6 +29,16 @@ public static class PenActionMenu
         return menu;
     }
 
+    /// <summary>The same menu opened under any control (the new Pen page's Eraser circle and press boxes, V36 item 57).</summary>
+    public static MenuFlyout OpenAt(Control anchor, PenSwitchRowViewModel row, PenPress press)
+    {
+        var menu = new MenuFlyout { Placement = PlacementMode.BottomEdgeAlignedLeft };
+        Fill(menu, row, press, anchor);
+        LastOpened = menu;
+        if (menu.Items.Count > 0) menu.ShowAt(anchor);
+        return menu;
+    }
+
     public static void Fill(MenuFlyout menu, PenSwitchRowViewModel row, PenPress press, Control? anchor)
     {
         menu.Items.Clear();

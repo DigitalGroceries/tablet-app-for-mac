@@ -121,6 +121,8 @@
                 <RadioButton Theme="{StaticResource PivotTab}" Content="{Binding RadialTabLabel}" GroupName="type"
                              IsVisible="{Binding ShowRadialTab}"
                              IsChecked="{Binding IsRadialTab, Mode=TwoWay}" />
+                <RadioButton x:Name="PaletteTabButton" Theme="{StaticResource PivotTab}" Content="{Binding PaletteTabLabel}" GroupName="type"
+                             IsVisible="{Binding ShowPaletteTab}" IsChecked="{Binding IsPaletteTab, Mode=TwoWay}" />
                 <RadioButton Theme="{StaticResource PivotTab}" Content="{Binding TouchTabLabel}" GroupName="type"
                              IsVisible="{Binding ShowTouchTab}"
                              IsChecked="{Binding IsTouchTab, Mode=TwoWay}" />
@@ -328,7 +330,7 @@
             </StackPanel>
 
             <!-- Radial menu (TASKS #42): the menu lives in this binding; the editor opens as its own sheet. -->
-            <StackPanel Spacing="12" IsVisible="{Binding IsRadialTab}" MaxWidth="620" HorizontalAlignment="Left">
+            <StackPanel x:Name="RadialTabPanel" Spacing="12" IsVisible="{Binding IsRadialTab}" MaxWidth="620" HorizontalAlignment="Left">
                 <TextBlock Text="{Binding RadialIntro}" TextWrapping="Wrap"
                            Foreground="{DynamicResource TextPrimaryBrush}" />
                 <TextBlock Text="{Binding RadialSummary}" TextWrapping="Wrap"
@@ -336,6 +338,11 @@
                 <Button Content="{Binding RadialEditLabel}" Command="{Binding EditRadialCommand}"
                         Theme="{StaticResource AccentButton}" Padding="16,8" HorizontalAlignment="Left" />
                 <!-- V29 #163: the floating keyboard is put on a slice in the Pen page's Floating keyboard section now. -->
+            </StackPanel>
+
+            <StackPanel x:Name="PaletteTabPanel" Spacing="12" IsVisible="{Binding IsPaletteTab}" MaxWidth="620" HorizontalAlignment="Left">
+                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}" Text="{Binding PaletteIntro}" />
+                <Button x:Name="EditColoursButton" Content="Edit colours…" Theme="{StaticResource AccentButton}" Padding="16,8" HorizontalAlignment="Left" Click="OnEditColours" />
             </StackPanel>
 
             <!-- Touch on/off (V28 #77): only for tablets whose finger touch the app drives. -->
