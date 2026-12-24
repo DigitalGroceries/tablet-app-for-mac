@@ -59,6 +59,8 @@ public sealed partial class HealthService : ObservableObject, IDisposable
     /// <summary>The last real collection report, before developer overrides or presentation.</summary>
     public HealthAnalysisReport? Analysis { get; private set; }
     private readonly DriverConflictMonitor _conflicts;
+    // Read once per driver connection, not every 30 s (user report 24 Dec 2026).
+    internal ConflictCache ConflictLog { get; } = new();
 
     // Avoid duplicate refreshes from the VMulti page. The collector owns the authoritative probe.
     private bool? _vmultiInstalled;
@@ -96,6 +98,8 @@ public sealed partial class HealthService : ObservableObject, IDisposable
 
     private void OnConnectionChanged(object? sender, PropertyChangedEventArgs e)
     {
+        if (e.PropertyName is nameof(IConnectionState.IsConnected) or nameof(IConnectionState.IsForeignDaemon))
+            ConflictLog.Reset();
         if (e.PropertyName is nameof(IConnectionState.IsConnected)
             or nameof(IConnectionState.ConnectionStatus)
             or nameof(IConnectionState.IsDaemonExeMissing)
@@ -160,7 +164,7 @@ public sealed partial class HealthService : ObservableObject, IDisposable
                 if (_collectForTest != null) report = await _collectForTest(cancellation.Token);
                 else
                 {
-                    var (sources, policy) = HealthCollectionAdapter.Capture(_connection, _device, _dataLoaded, diagnostics);
+                    var (sources, policy) = HealthCollectionAdapter.Capture(_connection, _device, _dataLoaded, diagnostics, ConflictLog);
                     report = await HealthCollector.CollectAsync(sources, policy, cancellationToken: cancellation.Token);
                 }
                 if (_disposed || cancellation.IsCancellationRequested) return;

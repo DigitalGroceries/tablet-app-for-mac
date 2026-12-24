@@ -95,6 +95,8 @@ public sealed class OtdSession : IDisposable
     public bool AutoReconnect { get => _connection.AutoReconnect; set => _connection.AutoReconnect = value; }
     /// <summary>Pipe-server process identity when supported and connected.</summary>
     public int? ConnectedProcessId() => _connection.GetServerProcessId();
+    /// <summary>The connected driver's process, read from the connection itself (works on macOS too).</summary>
+    public int? ConnectedPeerProcessId() => _connection.GetPeerProcessId();
     /// <summary>Begin connecting in the background; explicit requests enable automatic reconnect.</summary>
     public Task ConnectAsync(CancellationToken ct) => _disposed ? Task.CompletedTask : _connection.ConnectAsync(ct);
 

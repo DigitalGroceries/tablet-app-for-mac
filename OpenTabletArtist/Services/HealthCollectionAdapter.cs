@@ -15,7 +15,7 @@ namespace OpenTabletArtist.Services;
 internal static class HealthCollectionAdapter
 {
     internal static (HealthSources Sources, HealthPolicy Policy) Capture(IConnectionState connection,
-        IDeviceData device, bool dataLoaded, DiagnosticsConnection diagnostics)
+        IDeviceData device, bool dataLoaded, DiagnosticsConnection diagnostics, ConflictCache? conflictCache = null)
     {
         bool connected = connection.IsConnected;
         var profiles = ProfileInspector.Identify(device.Profiles.Select(p =>
@@ -38,7 +38,7 @@ internal static class HealthCollectionAdapter
             PluginDirectory = _ => Task.FromResult(pluginDir),
             ConfigurationDirectory = _ => Task.FromResult(configDir),
             Displays = _ => displayFailure != null ? throw displayFailure : Task.FromResult(displays!),
-            Conflicts = live.Conflicts,
+            Conflicts = conflictCache is { } cache ? cache.Wrap(live.Conflicts) : live.Conflicts,
             MacOSAccess = live.MacOSAccess,
         }, new HealthPolicy
         {

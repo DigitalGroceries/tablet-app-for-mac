@@ -902,8 +902,11 @@ namespace OpenTabletDriver.Daemon
 
         public Task<IEnumerable<LogMessage>> GetCurrentLog()
         {
-            return Task.FromResult(_logFile.Read());
+            // One whole-file read at a time; callers in the meantime share it (user report 24 Dec 2026).
+            return (_logRead ??= new SharedRead<IEnumerable<LogMessage>>(() => _logFile.Read().ToList())).Run();
         }
+
+        private SharedRead<IEnumerable<LogMessage>>? _logRead;
 
         public async Task<DiagnosticInfo> GetDiagnosticInfo()
         {

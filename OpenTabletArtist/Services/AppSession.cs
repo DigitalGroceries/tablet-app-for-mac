@@ -1893,8 +1893,11 @@ public partial class AppSession : ObservableObject, IConnectionState, ISettingsC
         if (!IsAppOwnedDaemon) return null;
         _session.AutoReconnect = false;
         if (OtdSystemdService.IsActive()) return () => OtdSystemdService.StopAsync();
-        if (_session.ConnectedProcessId() is { } pid)
+        // GetServerProcessId has no lookup on macOS, so before 24 Dec 2026 a Mac quit stopped nothing and
+        // the driver kept running for days (user report: 48 h, 573% CPU). The connection itself names it.
+        if ((_session.ConnectedProcessId() ?? _session.ConnectedPeerProcessId()) is { } pid)
             return () => { _daemonLifecycle.Stop(pid); return Task.CompletedTask; };
+        AppLog.Warn("Quit: this app's own driver could not be identified, so it was left running.");
         return null;
     }
 

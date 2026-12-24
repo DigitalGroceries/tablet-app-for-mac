@@ -286,6 +286,9 @@ internal sealed class FakeDaemonTransport : IDaemonTransport, IDaemonSettingsCha
     /// session and still get the right answer, which is precisely the mistake it existed to catch.
     /// </remarks>
     public int? GetServerProcessId() => IsDisposed || Incarnation == 0 ? null : ServerProcessId;
+    /// <summary>The process named by the connection itself (macOS/Linux peer lookup).</summary>
+    public int? PeerProcessId { get; set; }
+    public int? GetPeerProcessId() => IsDisposed || Incarnation == 0 ? null : PeerProcessId ?? ServerProcessId;
 
     /// <summary>How many times the debug stream was toggled -- proof a forwarder reached this object.</summary>
     public int DebugCalls { get; private set; }

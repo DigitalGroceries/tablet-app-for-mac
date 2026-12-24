@@ -452,6 +452,16 @@ internal sealed class DaemonClient : IDaemonTransport, IDaemonSettingsChannel, I
         return null;
     }
 
+    /// <inheritdoc />
+    public int? GetPeerProcessId()
+    {
+        if (OperatingSystem.IsWindows()) return GetServerProcessId();
+        var pipe = _pipe;
+        if (pipe == null || !pipe.IsConnected) return null;
+        try { return PipePeer.ProcessId(pipe.SafePipeHandle); }
+        catch (Exception ex) { _log.Debug("Couldn't read the driver's process id from the connection.", ex); return null; }
+    }
+
     [DllImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool GetNamedPipeServerProcessId(SafePipeHandle Pipe, out uint ServerProcessId);

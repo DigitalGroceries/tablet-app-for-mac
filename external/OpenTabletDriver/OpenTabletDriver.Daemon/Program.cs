@@ -194,7 +194,8 @@ namespace OpenTabletDriver.Daemon
 
         private static RpcHost<DriverDaemon> GetRpcHost()
         {
-            var host = new RpcHost<DriverDaemon>("OpenTabletDriver.Daemon");
+            // Pen reports (tablet debugging) are skipped for a client that is behind (user report 24 Dec 2026).
+            var host = new RpcHost<DriverDaemon>("OpenTabletDriver.Daemon", [nameof(DriverDaemon.DeviceReport)]);
             host.ConnectionStateChanged += (sender, state) =>
                 Log.Write("IPC", $"{(state ? "Connected to" : "Disconnected from")} a client.", LogLevel.Debug);
             return host;

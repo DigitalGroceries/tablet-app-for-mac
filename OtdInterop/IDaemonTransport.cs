@@ -76,4 +76,9 @@ internal interface IDaemonTransport : IDaemonDebugSession, IDaemonLogSource, IDa
     /// <summary>PID of the process answering the pipe, for daemon-identity checks. Null when it can't be
     /// read — an elevated or other-user daemon, or a platform without the lookup.</summary>
     int? GetServerProcessId();
+
+    /// <summary>The process on the other end of the connection, also where <see cref="GetServerProcessId"/>
+    /// has no lookup (macOS, Linux). Only for stopping our own driver when the app quits, so the
+    /// identity checks above keep their tested behaviour.</summary>
+    int? GetPeerProcessId() => GetServerProcessId();
 }
