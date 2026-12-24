@@ -356,6 +356,7 @@ public class DaemonLifecycleService : IDaemonLifecycleService
 
     private static int SendSignal(int pid, int signal)
     {
+        if (TestRunProcessGuard.RefuseInTestRun(pid)) return 1;   // a test run never stops the owner's driver (24 Dec 2026)
         try { return PosixKill(pid, signal) == 0 ? 0 : Marshal.GetLastPInvokeError(); }
         catch (Exception ex) { AppLog.Warn($"Driver stop: couldn't send signal {signal} to process {pid}.", ex); return -1; }
     }

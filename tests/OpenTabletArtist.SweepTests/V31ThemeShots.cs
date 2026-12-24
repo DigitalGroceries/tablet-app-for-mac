@@ -283,8 +283,13 @@ public class V31ThemeShots
                     for (int step = 0; step < LightnessService.Steps; step++)
                     {
                         vm.Theme.Lightness = step;
+                        // 24 Dec 2026: with no driver, MainViewModel.PageInputEnabled turns the page host off again whenever the session changes, so the
+                        // audit, which skips disabled words, sometimes saw only the window frame's 10 words. Turn it on right before measuring.
                         Pump(2); w.UpdateLayout(); Pump(1);
                         Assert.Equal(step, LightnessService.Saved);
+                        foreach (var host in w.GetVisualDescendants().OfType<TransitioningContentControl>())
+                            host.SetValue(Avalonia.Input.InputElement.IsEnabledProperty, true, Avalonia.Data.BindingPriority.Animation);   // above the binding
+                        w.UpdateLayout();
                         var words = ReadabilityAudit.Measure(w, $"{name} Lightness {step + 1}, {slug}");
                         Assert.True(words.Count >= 20, $"{name} Lightness {step + 1}, {slug}: only {words.Count} words were found - is the page drawn?");
                         measured += words.Count;

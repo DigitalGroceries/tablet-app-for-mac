@@ -235,6 +235,8 @@ public static class Updater
     public static string? ApplyPrepared()
     {
         if (_prepared is not { } p) return "No update is ready to install.";
+        // A test run never swaps, stops or opens anything on the owner's Mac (24 Dec 2026).
+        if (ScreenMasks.IsTestRun()) return "Updates aren't installed in a test run.";
         try
         {
             // After this app quits normally: move the old app aside, put the new one in place, reopen it.

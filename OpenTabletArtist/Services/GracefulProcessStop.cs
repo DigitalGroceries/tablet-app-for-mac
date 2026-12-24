@@ -26,6 +26,7 @@ internal static class GracefulProcessStop
     public static bool Stop(Process proc, TimeSpan? grace = null)
     {
         var wait = grace ?? DefaultGrace;
+        if (TestRunProcessGuard.RefuseInTestRun(proc.Id)) return false;   // a test run never stops the owner's programs (24 Dec 2026)
         if (!OperatingSystem.IsWindows())
         {
             try

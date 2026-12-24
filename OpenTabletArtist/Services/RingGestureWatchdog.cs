@@ -94,7 +94,7 @@ public sealed class RingGestureWatchdog : IDisposable
             {
                 using var p = Process.GetProcessById(pid);
                 // Only ever stop the driver this gesture came from.
-                if (p.ProcessName.Contains("OpenTabletDriver", StringComparison.OrdinalIgnoreCase))
+                if (p.ProcessName.Contains("OpenTabletDriver", StringComparison.OrdinalIgnoreCase) && !TestRunProcessGuard.RefuseInTestRun(pid))
                 {
                     p.Kill();
                     killed = true;

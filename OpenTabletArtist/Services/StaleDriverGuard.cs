@@ -51,7 +51,7 @@ internal static class StaleDriverGuard
     /// earlier — starts with its own driver instead of finding the old one still running.</summary>
     public static int[] DriverPidsOf(string appPath)
     {
-        if (!OperatingSystem.IsMacOS()) return Array.Empty<int>();
+        if (!OperatingSystem.IsMacOS() || ScreenMasks.IsTestRun()) return Array.Empty<int>();   // a test run stops no driver (24 Dec 2026)
         var pids = new System.Collections.Generic.List<int>();
         try
         {
@@ -83,7 +83,7 @@ internal static class StaleDriverGuard
     /// <summary>Stops any leftover bundled driver from an older version. Returns how many were stopped.</summary>
     public static int StopIfStale()
     {
-        if (!OperatingSystem.IsMacOS()) return 0;
+        if (!OperatingSystem.IsMacOS() || ScreenMasks.IsTestRun()) return 0;   // never in a test run (24 Dec 2026)
         int stopped = 0;
         try
         {
