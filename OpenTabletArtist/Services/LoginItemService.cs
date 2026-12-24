@@ -283,6 +283,7 @@ public sealed class MacLoginItemService : ILoginItemService
     {
         try
         {
+            if (ScreenMasks.IsTestRun()) { PlatformShell.TestRunOpenRequests.Enqueue("Login Items settings"); return; }   // never in a test run (the owner, 24 Dec 2026)
             Process.Start(new ProcessStartInfo("/usr/bin/open", "x-apple.systempreferences:com.apple.LoginItems-Settings.extension") { UseShellExecute = false });
         }
         catch (Exception ex) { AppLog.Warn("Couldn't open Login Items settings.", ex); }

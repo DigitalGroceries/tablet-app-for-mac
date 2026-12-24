@@ -209,6 +209,7 @@ public sealed class SetupWindow : Window
     /// <returns>False when the uninstaller wasn't found (Wacom's guide was opened instead).</returns>
     static bool OpenWacom()
     {
+        if (ScreenMasks.IsTestRun()) { PlatformShell.TestRunOpenRequests.Enqueue("Wacom utility"); return false; }   // never in a test run (the owner, 24 Dec 2026)
         try
         {
             foreach (var w in new[] { WacomDriverCheck.UtilityApp, WacomDriverCheck.UtilityAppAlt })
@@ -231,6 +232,7 @@ public sealed class SetupWindow : Window
     {
         var exe = Environment.ProcessPath ?? "";
         var i = exe.IndexOf(".app/", StringComparison.Ordinal);
+        if (ScreenMasks.IsTestRun()) { PlatformShell.TestRunOpenRequests.Enqueue("restart"); return; }
         if (i > 0)
             try
             {

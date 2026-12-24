@@ -245,5 +245,18 @@ public static class PlatformShell
     }
 
     /// <summary>The real launch. The only place in this class that starts a process.</summary>
-    private static void Start(ProcessStartInfo psi) => Process.Start(psi);
+    /// <summary>The owner, 24 Dec 2026 ("You have just now opened my mac system settings / device control and data access. Find why you
+    /// didi it and stop it."): the screen tests click the app's "Open settings" buttons, and this opened the owner's real System Settings.
+    /// In a test run nothing is ever opened: the request is only recorded (tests can read <see cref="TestRunOpenRequests"/>).</summary>
+    internal static readonly System.Collections.Concurrent.ConcurrentQueue<string> TestRunOpenRequests = new();
+
+    private static void Start(ProcessStartInfo psi)
+    {
+        if (ScreenMasks.IsTestRun())
+        {
+            TestRunOpenRequests.Enqueue(psi.FileName + (psi.ArgumentList.Count > 0 ? " " + string.Join(" ", psi.ArgumentList) : ""));
+            return;
+        }
+        Process.Start(psi);
+    }
 }
