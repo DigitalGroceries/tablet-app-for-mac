@@ -77,6 +77,9 @@
             <Setter Property="BoxShadow" Value="{DynamicResource SunkenPanelShadow}" />
         </Style>
         <!-- Kept in its place but hidden (Double Click Fix while the eraser's settings are shown): the page doesn't jump. -->
+        <Style Selector="Border.keepSpace">
+            <Setter Property="Opacity" Value="0" /><Setter Property="IsHitTestVisible" Value="False" /><Setter Property="IsEnabled" Value="False" />
+        </Style>
         <Style Selector="HeaderedContentControl.keepSpace">
             <Setter Property="Opacity" Value="0" /><Setter Property="IsHitTestVisible" Value="False" /><Setter Property="IsEnabled" Value="False" />
         </Style>
@@ -1997,17 +2000,29 @@
                                      IsChecked="{Binding TipSettingsShown, Mode=TwoWay}" HorizontalAlignment="Left" />
                     </StackPanel>
                     <Border x:Name="PenV2FeelBox" Classes="wacomBox">
-                        <StackPanel Spacing="4">
-                            <TextBlock Text="Tip Feel" FontSize="15" FontWeight="SemiBold" />
+                        <Panel>
+                        <StackPanel x:Name="PenV2TipFeel" Spacing="4" IsVisible="{Binding TipSettingsShown}">
+                            <TextBlock Text="{Binding TipFeelSwitchLabel}" FontSize="15" FontWeight="SemiBold" />
                             <ctrl:SliderLcdRow Minimum="-0.9" Maximum="0.9" Value="{Binding TipFeel}" TickFrequency="0.3" Text="{Binding TipFeelInput}" />
-                            <Grid ColumnDefinitions="*,70"><Grid ColumnDefinitions="*,*"><TextBlock Text="Soft" FontSize="14" /><TextBlock Grid.Column="1" Text="Firm" FontSize="14" HorizontalAlignment="Right" /></Grid></Grid>
+                            <Grid ColumnDefinitions="*,64"><Grid ColumnDefinitions="*,*"><TextBlock Text="Soft" FontSize="14" /><TextBlock Grid.Column="1" Text="Firm" FontSize="14" HorizontalAlignment="Right" /></Grid></Grid>
                             <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0"><TextBlock Text="Current pressure" FontSize="14" />
                                 <TextBlock Grid.Column="1" Text="{Binding LiveTipPercentText}" FontSize="14" FontWeight="SemiBold" /></Grid>
                             <ProgressBar Minimum="0" Maximum="1" Value="{Binding LiveTipPressure, FallbackValue=0, TargetNullValue=0}" Height="10" MinWidth="0" />
                             <Grid ColumnDefinitions="*,*"><TextBlock Text="Click" FontSize="14" /><TextBlock Grid.Column="1" Text="Full" FontSize="14" HorizontalAlignment="Right" /></Grid>
                         </StackPanel>
+                        <!-- V36 item 67b (the owner's test 24 Dec 2026): Eraser Feel (the button or the Eraser circle) shows the eraser's own settings here -->
+                        <StackPanel x:Name="PenV2EraserFeel" Spacing="4" IsVisible="{Binding EraserSettingsShown}">
+                            <TextBlock Text="{Binding EraserFeelSwitchLabel}" FontSize="15" FontWeight="SemiBold" />
+                            <ctrl:SliderLcdRow Minimum="-0.9" Maximum="0.9" Value="{Binding EraserFeel}" TickFrequency="0.3" Text="{Binding EraserFeelInput}" />
+                            <Grid ColumnDefinitions="*,64"><Grid ColumnDefinitions="*,*"><TextBlock Text="Soft" FontSize="14" /><TextBlock Grid.Column="1" Text="Firm" FontSize="14" HorizontalAlignment="Right" /></Grid></Grid>
+                            <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0"><TextBlock Text="Current pressure" FontSize="14" />
+                                <TextBlock Grid.Column="1" Text="{Binding LiveEraserPercentText}" FontSize="14" FontWeight="SemiBold" /></Grid>
+                            <ProgressBar Minimum="0" Maximum="1" Value="{Binding LiveEraserPressure, FallbackValue=0, TargetNullValue=0}" Height="10" MinWidth="0" />
+                            <Grid ColumnDefinitions="*,*"><TextBlock Text="Click" FontSize="14" /><TextBlock Grid.Column="1" Text="Full" FontSize="14" HorizontalAlignment="Right" /></Grid>
+                        </StackPanel>
+                        </Panel>
                     </Border>
-                    <Border Classes="wacomBox">
+                    <Border x:Name="PenV2DoubleClick" Classes="wacomBox" Classes.keepSpace="{Binding EraserSettingsShown}">
                         <StackPanel Spacing="4">
                             <TextBlock Text="Double Click Fix" FontSize="15" FontWeight="SemiBold" />
                             <ctrl:SliderLcdRow Minimum="0" Maximum="100" Value="{Binding TipDoubleClickDistance}" TickFrequency="25" Text="{Binding TipDoubleClickDistance}" />
@@ -2024,9 +2039,11 @@
                     <Border Classes="wacomBox">
                         <StackPanel Spacing="4">
                             <TextBlock Text="Manual Pressure" FontSize="15" FontWeight="SemiBold" />
-                            <ctrl:SliderLcdRow Minimum="0" Maximum="1" Value="{Binding ManualTipPressure}" TickFrequency="0.25" Text="{Binding ManualTipPercent}" />
+                            <ctrl:SliderLcdRow x:Name="PenV2ManualTip" Minimum="0" Maximum="1" Value="{Binding ManualTipPressure}" TickFrequency="0.25" Text="{Binding ManualTipPercent}" IsVisible="{Binding TipSettingsShown}" />
+                            <ctrl:SliderLcdRow x:Name="PenV2ManualEraser" Minimum="0" Maximum="1" Value="{Binding ManualEraserPressure}" TickFrequency="0.25" Text="{Binding ManualEraserPercent}" IsVisible="{Binding EraserSettingsShown}" />
                             <Grid ColumnDefinitions="*,*"><TextBlock Text="0%" FontSize="14" /><TextBlock Grid.Column="1" Text="100%" FontSize="14" HorizontalAlignment="Right" /></Grid>
-                            <TextBlock Text="Used for every stroke while pressure sensitivity is off." FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" />
+                            <TextBlock Text="Used for every stroke while pressure sensitivity is off." FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" IsVisible="{Binding TipSettingsShown}" />
+                            <TextBlock Text="Used for every eraser stroke while pressure sensitivity is off." FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" IsVisible="{Binding EraserSettingsShown}" />
                             <StackPanel x:Name="PenV2PressureSwitch" Orientation="Horizontal" Spacing="6">
                                 <TextBlock Text="Pressure" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,4,0" />
                                 <TextBlock Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
@@ -2058,10 +2075,11 @@
                             <Panel Width="80" Height="470" VerticalAlignment="Top">
                                 <views:PenDiagram HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,55,0,0" />
                                 <Border x:Name="PenV2Eraser" Classes="penEndLabel" Classes.selected="{Binding EraserSettingsShown}" HorizontalAlignment="Center" VerticalAlignment="Top"
-                                        Cursor="Hand" Tapped="OnPenV2EraserPressed" ToolTip.Tip="Choose what the eraser does, or turn it off">
+                                        Cursor="Hand" Tapped="OnPenV2EraserPressed" AutomationProperties.Name="Eraser" ToolTip.Tip="Show the eraser's settings, and choose what the eraser does or turn it off">
                                     <Viewbox><TextBlock Text="{Binding EraserLabel}" /></Viewbox>
                                 </Border>
-                                <Border Classes="penEndLabel" Classes.selected="{Binding TipSettingsShown}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,384,0,0">
+                                <Border x:Name="PenV2Tip" Classes="penEndLabel" Classes.selected="{Binding TipSettingsShown}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,384,0,0"
+                                        Cursor="Hand" Tapped="OnPenV2TipPressed" AutomationProperties.Name="Tip" ToolTip.Tip="Show the tip's settings, and choose what the tip does">
                                     <Viewbox><TextBlock Text="{Binding TipLabel}" /></Viewbox>
                                 </Border>
                             </Panel>
@@ -2084,11 +2102,14 @@
                                             <TextBlock Text="Double press Pen button" FontWeight="SemiBold" FontSize="13" />
                                         </StackPanel>
                                     </Grid>
-                                    <Border x:Name="PenV2OtherBox" Classes="penEndValue" Width="200" MinHeight="46" HorizontalAlignment="Left" Cursor="Hand" Tapped="OnPenV2OtherPress">
-                                        <Panel>
-                                            <TextBlock Text="{Binding LongPressScreen}" IsVisible="{Binding #PenV2PressSwitch.IsChecked}" />
-                                            <TextBlock Text="{Binding DoublePressScreen}" IsVisible="{Binding !#PenV2PressSwitch.IsChecked}" />
-                                        </Panel>
+                                    <!-- one box per press, the same style as the Single press box (its words green and centred); the switch shows one of them -->
+                                    <Border x:Name="PenV2OtherBox" Classes="penEndValue" Width="200" MinHeight="46" HorizontalAlignment="Left" Cursor="Hand" Tapped="OnPenV2OtherPress"
+                                            IsVisible="{Binding #PenV2PressSwitch.IsChecked}">
+                                        <TextBlock Text="{Binding LongPressScreen}" TextWrapping="Wrap" />
+                                    </Border>
+                                    <Border x:Name="PenV2OtherBoxDouble" Classes="penEndValue" Width="200" MinHeight="46" HorizontalAlignment="Left" Cursor="Hand" Tapped="OnPenV2OtherPress"
+                                            IsVisible="{Binding !#PenV2PressSwitch.IsChecked}">
+                                        <TextBlock Text="{Binding DoublePressScreen}" TextWrapping="Wrap" />
                                     </Border>
                                 </StackPanel>
                             </Panel>
@@ -2103,12 +2124,13 @@
                             <TextBlock Text="Radial menu" FontWeight="SemiBold" VerticalAlignment="Center" />
                         </StackPanel>
                         <Button x:Name="PenV2WheelButton" Classes="flat" Padding="0" Background="Transparent" BorderThickness="0" Cursor="Hand" HorizontalAlignment="Center"
-                                Margin="0,10,0,-22" Click="OnPenV2WheelClick" IsEnabled="{Binding CanEditRadialSliders}" ToolTip.Tip="Change this menu, or turn it off">
-                            <Panel Width="276" Height="276">
-                                <ctrl:EmbossRing Margin="-10" Brush="{DynamicResource EmbossRingBrush}" EdgeBrush="{DynamicResource EmbossRingEdgeBrush}" />
-                                <ctrl:ColourPaletteWheel Width="276" Height="276" MenuSize="{Binding RadialPreview.PaletteSize}" Menu="{Binding RadialPreview.PaletteMenu}"
+                                Margin="0,0,0,-32" Click="OnPenV2WheelClick" IsEnabled="{Binding CanEditRadialSliders}" ClipToBounds="False" ToolTip.Tip="Change this menu, or turn it off">
+                            <!-- V36 item 67c (the owner's test 24 Dec 2026: "Colour palette and radial menu images are cropped"): 296 = the 276 wheel + its 10 px ring all round -->
+                            <Panel x:Name="PenV2WheelArea" Width="296" Height="296">
+                                <ctrl:EmbossRing x:Name="PenV2WheelRing" Brush="{DynamicResource EmbossRingBrush}" EdgeBrush="{DynamicResource EmbossRingEdgeBrush}" />
+                                <ctrl:ColourPaletteWheel Width="276" Height="276" HorizontalAlignment="Center" VerticalAlignment="Center" MenuSize="{Binding RadialPreview.PaletteSize}" Menu="{Binding RadialPreview.PaletteMenu}"
                                                          IsVisible="{Binding !PenWheelShowsRadial}" IsHitTestVisible="False" />
-                                <Panel IsVisible="{Binding PenWheelShowsRadial}" IsHitTestVisible="False">
+                                <Panel Width="276" Height="276" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding PenWheelShowsRadial}" IsHitTestVisible="False">
                                     <Ellipse Fill="{DynamicResource RadialPictureBackingBrush}" Margin="1" />
                                     <ctrl:RadialMenuPie Width="276" Height="276" Labels="{Binding RadialPreview.Labels}" SetFlags="{Binding RadialPreview.SetFlags}"
                                                         SubmenuFlags="{Binding RadialPreview.SubmenuFlags}" Transparency="{Binding RadialPreview.Transparency}" />
@@ -2151,7 +2173,10 @@
                             </StackPanel>
                         </Grid>
                         <StackPanel Spacing="6">
-                            <TextBlock Text="Advanced Tip Feel" FontSize="17" FontWeight="SemiBold" />
+                            <Panel>
+                                <TextBlock x:Name="PenV2AdvancedTitleTip" Text="Advanced Tip Feel" FontSize="17" FontWeight="SemiBold" IsVisible="{Binding TipSettingsShown}" />
+                                <TextBlock x:Name="PenV2AdvancedTitleEraser" Text="Advanced Eraser Feel" FontSize="17" FontWeight="SemiBold" IsVisible="{Binding EraserSettingsShown}" />
+                            </Panel>
                             <Grid ColumnDefinitions="Auto,10,Auto">
                                 <ctrl:PressureCurveChart Curve="{Binding ActiveCurve, Mode=TwoWay}" LivePressure="{Binding LivePressure}" Width="159" Height="172" VerticalAlignment="Top" />
                                 <StackPanel Grid.Column="2" Spacing="2">

@@ -36,6 +36,15 @@ public static class DeviceReportSample
         var tiltX = tilt?["X"]?.Value<double>() ?? 0;
         var tiltY = tilt?["Y"]?.Value<double>() ?? 0;
 
+        // V36 item 67: barrel rotation (Art Pen). The report carries the pen's raw number; the tablet's specification has its range.
+        // Before, this was always 0, so the Tilt page's Rotation never moved with a real pen.
+        var penSpec = data["Tablet"]?["Properties"]?["Specifications"]?["Pen"];
+        double twist = 0;
+        if (report?["Rotation"] is { Type: JTokenType.Integer or JTokenType.Float } rot
+            && penSpec?["MinRotation"] is { Type: JTokenType.Integer or JTokenType.Float } minRot
+            && penSpec?["MaxRotation"] is { Type: JTokenType.Integer or JTokenType.Float } maxRot)
+            twist = DiagnosticsMath.RotationDegrees(rot.Value<double>(), minRot.Value<double>(), maxRot.Value<double>());
+
         // Hover height (0–255) is only on proximity-carrying reports; null when absent.
         int? hover = report?["HoverDistance"] is { } h ? h.Value<int>() : null;
 
@@ -47,7 +56,7 @@ public static class DeviceReportSample
             Pressure: Clamp01(pressure),
             TiltX: tiltX,
             TiltY: tiltY,
-            Twist: 0, // OTD device reports don't carry barrel twist
+            Twist: twist,
             IsDown: pressure > 0,
             HoverDistance: hover,
             RawPressure: rawPressure,

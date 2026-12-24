@@ -19,8 +19,8 @@ namespace OpenTabletArtist.Controls;
 /// </summary>
 public class PressurePreviewPair : Grid
 {
-    public PenTestCanvas Raw { get; } = new() { BrushMode = PenBrushMode.PressureToSize, IgnorePointer = true };
-    public PenTestCanvas Processed { get; } = new() { BrushMode = PenBrushMode.PressureToSize, IgnorePointer = true };
+    public PenTestCanvas Raw { get; } = new() { BrushMode = PenBrushMode.PressureToSize, IgnorePointer = true, FocusOnLoad = false };
+    public PenTestCanvas Processed { get; } = new() { BrushMode = PenBrushMode.PressureToSize, IgnorePointer = true, FocusOnLoad = false };
     public TextBlock RawValue { get; } = new() { Text = "0" };
     public TextBlock ProcessedValue { get; } = new() { Text = "0" };
     private TabletDetailViewModel? _vm;

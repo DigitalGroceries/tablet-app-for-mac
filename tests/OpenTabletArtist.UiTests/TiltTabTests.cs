@@ -31,7 +31,7 @@ public class TiltTabTests
         for (double x = -60; x <= 60; x += 0.5)
             for (double y = -60; y <= 60; y += 0.5)
             {
-                double a = DiagnosticsMath.TiltAzimuthDegrees(x, y), b = DiagnosticsMath.TiltAltitudeDegrees(x, y);
+                double a = DiagnosticsMath.TiltDirectionDegrees(x, y), b = DiagnosticsMath.TiltAltitudeDegrees(x, y);   // the Tilt page's compass (V36 item 67)
                 double da = Math.Abs(((a - azDeg) % 360 + 540) % 360 - 180), e = da + Math.Abs(b - altDeg);
                 if (e < err) { err = e; best = (x, y); }
             }

@@ -58,7 +58,7 @@ public static class PenActionMenu
         toggle.Click += (_, _) => Run(() => row.TogglePress(press), $"Pen button {row.PenButtonIndex}: {row.ToggleHeader(press)}");
         menu.Items.Add(edit);
         menu.Items.Add(clear);
-        menu.Items.Add(toggle);
+        if (row.Kind != OpenTabletArtist.Domain.PenSwitchKind.Tip) menu.Items.Add(toggle);   // V36 item 67a: the tip has no Off
         if (row.Actions is { } list && row.CanEdit)
             KeyActionMenu.InsertActions(menu, list, row.ActionsHeader, a => row.ChooseAppAction(press, a), anchor);
     }

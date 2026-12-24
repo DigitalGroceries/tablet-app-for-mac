@@ -36,6 +36,17 @@ public class DiagnosticsMathTests
     public void TiltAzimuth_IsNormalizedDegrees(double x, double y, double expected)
         => Assert.Equal(expected, DiagnosticsMath.TiltAzimuthDegrees(x, y), Precision);
 
+    // V36 item 67 (the owner's test 24 Dec 2026: "West shows North ...", "South points East and East points South"): the Tilt page's
+    // compass. Tilt X > 0 = leaning right (East), tilt Y > 0 = leaning toward the user (South).
+    [Theory]
+    [InlineData(1, 0, 0)]      // East
+    [InlineData(0, 1, 90)]     // South
+    [InlineData(-1, 0, 180)]   // West
+    [InlineData(0, -1, 270)]   // North
+    [InlineData(1, 1, 45)]
+    public void TiltDirection_IsTheTiltPagesCompass(double x, double y, double expected)
+        => Assert.Equal(expected, DiagnosticsMath.TiltDirectionDegrees(x, y), Precision);
+
     [Fact]
     public void TiltAltitude_IsNinetyMinusMagnitude()
     {

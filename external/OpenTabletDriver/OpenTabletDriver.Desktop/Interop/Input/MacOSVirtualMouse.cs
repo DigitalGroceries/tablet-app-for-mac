@@ -265,7 +265,17 @@ namespace OpenTabletDriver.Desktop.Interop.Input
         /// (before, only Linux sent it). <paramref name="percentage"/> 0-1 of a full turn.</summary>
         public void SetRotation(float percentage)
         {
-            _rotationDegrees = ((percentage % 1f) + 1f) % 1f * 360f;
+            _rotationDegrees = RotationDegreesFor(percentage);
+        }
+
+        /// <summary>V36 item 67 (Digital Groceries 24 Dec 2026: "check if the barell rotation isnt wrong as well"): the degrees Mac apps
+        /// receive for <paramref name="percentage"/> (0-1 of the pen's range, as the output mode sends it). The pen's own zero (its front
+        /// toward the top of the tablet, as Wacom's driver and Linux report it) is the MIDDLE of that range, so half is 0 degrees. Before,
+        /// the bottom of the range was 0 and every angle reached apps half a turn off.</summary>
+        public static float RotationDegreesFor(float percentage)
+        {
+            var turn = percentage - 0.5f;
+            return ((turn % 1f) + 1f) % 1f * 360f;
         }
 
         private static CGPoint CursorLocation()

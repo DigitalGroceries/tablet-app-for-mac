@@ -159,8 +159,7 @@ public class PenTilt3D : Control
         }
 
         // the rotation ring around the upper barrel, as in the owner's mockup v2: two axes perpendicular to the pen
-        var u = Normalize(Cross((axis.X, axis.Y, axis.Z), (0, 0, 1))); if (u.Len < 1e-3) u = (1, 0, 0, 1);
-        var v = Normalize(Cross((axis.X, axis.Y, axis.Z), (u.X, u.Y, u.Z)));
+        var (u, v) = RotationAxes((axis.X, axis.Y, axis.Z));
         double rr = Math.Max(22, L * 0.21); var ringC = (X: axis.X * L * 0.74, Y: axis.Y * L * 0.74, Z: axis.Z * L * 0.74);
         Point Ring(double t) => P(cx, cy, ringC.X + rr * (Math.Cos(t) * u.X + Math.Sin(t) * v.X), ringC.Y + rr * (Math.Cos(t) * u.Y + Math.Sin(t) * v.Y), ringC.Z + rr * (Math.Cos(t) * u.Z + Math.Sin(t) * v.Z));
         // a ring point is "in front" when it is nearer the viewer (larger y) than the barrel's middle there
@@ -273,6 +272,27 @@ public class PenTilt3D : Control
             RadiusX = new RelativeScalar(0.7, RelativeUnit.Relative), RadiusY = new RelativeScalar(0.7, RelativeUnit.Relative), Opacity = alpha,
             GradientStops = { new GradientStop(Mix(col, Light, 0.45), 0), new GradientStop(col, 0.55), new GradientStop(Mix(col, Colors.Black, 0.35), 1) },
         }, new Pen(TopLeftBrush(Color.FromArgb((byte)(255 * alpha), 0xE4, 0xE4, 0xE4), Color.FromArgb((byte)(255 * alpha), 0x80, 0x80, 0x80)), 1.3), c, 6, 6);
+    }
+
+    /// <summary>V36 item 67: the ring's two axes for a pen along <paramref name="axis"/> (x right, y toward the viewer, z up). The first is
+    /// where the dot sits at 0°: the side of the barrel facing the top of the tablet (away from the viewer), as Wacom defines rotation; the
+    /// second is a quarter turn clockwise seen from above (to the right for an upright pen). Before, the axes followed the way the pen leaned,
+    /// so the same rotation showed on a different side each time the lean changed.</summary>
+    public static ((double X, double Y, double Z) Zero, (double X, double Y, double Z) Quarter) RotationAxes((double X, double Y, double Z) axis)
+    {
+        double d = -axis.Y;   // how much of "away from the viewer" (0, -1, 0) lies along the pen
+        var n = Normalize((-d * axis.X, -1 - d * axis.Y, -d * axis.Z));
+        if (n.Len < 1e-3) n = (1, 0, 0, 1);   // a pen lying flat, pointing away: no "top" side
+        var q = Normalize(Cross(axis, (n.X, n.Y, n.Z)));
+        return ((n.X, n.Y, n.Z), (q.X, q.Y, q.Z));
+    }
+
+    /// <summary>Where the pink dot sits for a rotation, as a direction from the barrel's middle (x right, y toward the viewer, z up).</summary>
+    public static (double X, double Y, double Z) RotationDotSide(double azimuthDeg, double altitudeDeg, double rotationDeg)
+    {
+        double az = azimuthDeg * Math.PI / 180, alt = altitudeDeg * Math.PI / 180, t = rotationDeg * Math.PI / 180;
+        var (u, v) = RotationAxes((Math.Cos(alt) * Math.Cos(az), Math.Cos(alt) * Math.Sin(az), Math.Sin(alt)));
+        return (Math.Cos(t) * u.X + Math.Sin(t) * v.X, Math.Cos(t) * u.Y + Math.Sin(t) * v.Y, Math.Cos(t) * u.Z + Math.Sin(t) * v.Z);
     }
 
     static (double X, double Y, double Z) Cross((double X, double Y, double Z) a, (double X, double Y, double Z) b) =>

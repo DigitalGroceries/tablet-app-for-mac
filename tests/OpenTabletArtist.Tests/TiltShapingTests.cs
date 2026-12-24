@@ -181,9 +181,12 @@ public class TiltShapingTests
         // no real mouse event is made: only the stored value is read
         var m = (OpenTabletDriver.Desktop.Interop.Input.Absolute.MacOSAbsolutePointer)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(
             typeof(OpenTabletDriver.Desktop.Interop.Input.Absolute.MacOSAbsolutePointer));
-        m.SetRotation(0.25f);
         var f = typeof(OpenTabletDriver.Desktop.Interop.Input.MacOSVirtualMouse).GetField("_rotationDegrees",
             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
-        Assert.Equal(90f, (float?)f.GetValue(m));
+        // V36 item 67: the pen's zero is the MIDDLE of its range (this test held the half-turn fault: it expected 0.25 to be 90)
+        m.SetRotation(0.5f); Assert.Equal(0f, (float?)f.GetValue(m));
+        m.SetRotation(0.75f); Assert.Equal(90f, (float?)f.GetValue(m));
+        m.SetRotation(0f); Assert.Equal(180f, (float?)f.GetValue(m));
+        m.SetRotation(0.25f); Assert.Equal(270f, (float?)f.GetValue(m));
     }
 }

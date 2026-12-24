@@ -1986,9 +1986,12 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         PenEraserRow.MainIsOn = () => !DisableEraser;
         PenEraserRow.SetMainOnAsync = (_, on) => { DisableEraser = !on; return Task.CompletedTask; };
         // ... and offers the same presets as the ExpressKeys (the owner: "the same preset options as the ExpressKeys including On or Of").
-        PenEraserRow.Actions = AppActions.For(SelectedAppBundleId);
-        PenEraserRow.ChooseAppActionAsync = ChooseEraserAppActionAsync;
-        PenEraserRow.ClearPressAsync = ClearEraserAsync;
+        foreach (var end in new[] { PenEraserRow, PenTipRow })   // V36 item 67a: the Tip circle has the same presets
+        {
+            end.Actions = AppActions.For(SelectedAppBundleId);
+            end.ChooseAppActionAsync = ChoosePenEndAppActionAsync;
+            end.ClearPressAsync = ClearPenEndAsync;
+        }
         var buttons = rows.Skip(2).ToList();
         PenButton1Row = buttons.ElementAtOrDefault(0);
         PenButton2Row = buttons.ElementAtOrDefault(1);
@@ -2095,21 +2098,21 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     }
 
     /// <summary>V36 item 57: an application action (or the app's own Radial menu / Colour palette) chosen in the Eraser's menu.</summary>
-    private async Task ChooseEraserAppActionAsync(PenSwitchRowViewModel row, PenPress press, AppAction action)
+    private async Task ChoosePenEndAppActionAsync(PenSwitchRowViewModel row, PenPress press, AppAction action)
     {
         var binding = OwnActions.Binding(action) ?? new AuxBinding(AuxKind.Keyboard, action.Combo, AuxKeyBinding.None, AuxKeyBinding.None);
-        AppLog.Info($"Eraser: action '{action.Name}' ({AuxKeyBinding.Describe(binding)}) chosen in its menu.");
+        AppLog.Info($"{row.Kind}: action '{action.Name}' ({AuxKeyBinding.Describe(binding)}) chosen in its menu.");
         var initial = AuxKeyBinding.ReadBinding(row.Store) ?? AuxBinding.Unbound;
-        await ApplyPenSwitchBindingAsync(PenSwitchKind.Eraser, 0, AuxKeyBinding.MakeBinding(binding));
+        await ApplyPenSwitchBindingAsync(row.Kind, 0, AuxKeyBinding.MakeBinding(binding));
         RadialMenuOverlay.ReplaceLive(initial, binding);
         RefreshPenSwitchRows();
     }
 
     /// <summary>V36 item 57: Clear in the Eraser's menu puts the eraser back to erasing (its default), not to nothing.</summary>
-    private async Task ClearEraserAsync(PenSwitchRowViewModel row, PenPress press)
+    private async Task ClearPenEndAsync(PenSwitchRowViewModel row, PenPress press)
     {
-        AppLog.Info("Eraser: Clear chosen in its menu (back to erasing).");
-        await ApplyPenSwitchBindingAsync(PenSwitchKind.Eraser, 0, PenSwitchBinding.MakeAdaptiveBinding(PenSwitchKind.Eraser));
+        AppLog.Info($"{row.Kind}: Clear chosen in its menu (back to its default).");
+        await ApplyPenSwitchBindingAsync(row.Kind, 0, PenSwitchBinding.MakeAdaptiveBinding(row.Kind));
         RefreshPenSwitchRows();
     }
 
@@ -3658,7 +3661,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
             _lastRawTilt = new System.Numerics.Vector2((float)s.TiltX, (float)s.TiltY);
             if (!hadTilt) OnPropertyChanged(nameof(CanUseMyHold));
             var shaped = _tiltShape.Apply(_lastRawTilt.Value);
-            LiveAzimuth = Domain.DiagnosticsMath.TiltAzimuthDegrees(shaped.X, shaped.Y);
+            LiveAzimuth = Domain.DiagnosticsMath.TiltDirectionDegrees(shaped.X, shaped.Y);   // V36 item 67: the page's compass (0° right, 90° toward the user)
             LiveAltitude = Domain.DiagnosticsMath.TiltAltitudeDegrees(shaped.X, shaped.Y);
             LiveAzimuthText = $"{Math.Round(LiveAzimuth) % 360:0}°";
             LiveAltitudeText = $"{Math.Round(LiveAltitude):0}°";
