@@ -157,7 +157,7 @@
                                 Theme="{StaticResource GhostButton}" Padding="12,6" />
                         <Button Content="Copy" Click="OnCopyPreview"
                                 Theme="{StaticResource GhostButton}" Padding="12,6"
-                                ToolTip.Tip="Copy the drawing to the clipboard as an image" />
+                                ToolTip.Tip="Copy both drawings to the clipboard as one image" />
                     </StackPanel>
                 </StackPanel>
             </ctrl:Section>

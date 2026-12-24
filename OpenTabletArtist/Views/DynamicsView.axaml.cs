@@ -92,7 +92,9 @@ public partial class DynamicsView : UserControl
     // silently doing nothing — most likely no wl-copy/xclip on a minimal Linux install (#609).
     private void OnCopyPreview(object? sender, RoutedEventArgs e)
     {
-        if (PreviewCanvas.Snapshot() is not { } snap) return;
+        // Both drawings, raw left and processed right, as on screen (16 px apart, the grid's ColumnSpacing): the point of the
+        // two boxes is comparing them (Digital Groceries 24 Dec 2026: "Correct. Fix that").
+        if (PenTestCanvas.SideBySide(PreviewCanvas.Snapshot(), PreviewCanvas2.Snapshot(), 16) is not { } snap) return;
         if (ClipboardImage.CopyBgra(snap.Bgra, snap.Width, snap.Height))
             OpenTabletArtist.Services.ActionConfirmation.Show("confirm.image_copied", "Image copied");
         else
