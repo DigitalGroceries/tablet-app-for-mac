@@ -348,4 +348,32 @@ public class PenPageTest4FindingsTests
         Assert.Equal(none, Words());
         w.Close();
     }
+
+    // V36 item 70, the owner 24 Dec 2026 (test build 7): "Whatever you did worsened how the pen circles click responds. Turn it back the
+    // way it was. Now I have to click 2 times on a circle in order to register. Mouse or a pen the same."
+    [AvaloniaFact]
+    public void Every_single_click_on_a_circle_registers_also_quick_ones_and_with_the_erasers_menu_open()
+    {
+        var (vm, view, w) = Open();
+        var tip = Named<Border>(view, "PenV2Tip"); var eraser = Named<Border>(view, "PenV2Eraser");
+        void Press(Control c)   // one press, no wait: quick clicks one after another, as a hand does
+        {
+            var p = c.TranslatePoint(new Point(c.Bounds.Width / 2, c.Bounds.Height / 2), w)!.Value;
+            w.MouseDown(p, MouseButton.Left); Settle(w);
+            var shownOnPress = (vm.TipSettingsShown, vm.EraserSettingsShown);
+            w.MouseUp(p, MouseButton.Left); Settle(w);
+            Assert.Equal(shownOnPress, (vm.TipSettingsShown, vm.EraserSettingsShown));
+        }
+        tip.BringIntoView(); Settle(w);
+        for (int round = 0; round < 3; round++)
+        {
+            Press(eraser);
+            Assert.True(vm.EraserSettingsShown, $"round {round}: the click on the Eraser circle did not register");
+            Press(tip);   // the Eraser's menu is open at this moment
+            Assert.True(vm.TipSettingsShown, $"round {round}: the click on the Tip circle did not register");
+        }
+        Press(eraser); Press(eraser);   // twice on the same circle, quickly: still the eraser, and nothing breaks
+        Assert.True(vm.EraserSettingsShown);
+        PenActionMenu.LastOpened?.Hide(); w.Close();
+    }
 }

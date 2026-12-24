@@ -30,9 +30,11 @@ public static class PenActionMenu
     }
 
     /// <summary>The same menu opened under any control (the new Pen page's Eraser circle and press boxes, V36 item 57).</summary>
-    public static MenuFlyout OpenAt(Control anchor, PenSwitchRowViewModel row, PenPress press)
+    /// <param name="clicksPassThrough">V36 item 70: the click that closes the menu also reaches what is under it (the Eraser circle's menu:
+    /// a click on the Tip circle or a Feel button while it is open must count the first time).</param>
+    public static MenuFlyout OpenAt(Control anchor, PenSwitchRowViewModel row, PenPress press, bool clicksPassThrough = false)
     {
-        var menu = new MenuFlyout { Placement = PlacementMode.BottomEdgeAlignedLeft };
+        var menu = new MenuFlyout { Placement = PlacementMode.BottomEdgeAlignedLeft, OverlayDismissEventPassThrough = clicksPassThrough };
         Fill(menu, row, press, anchor);
         LastOpened = menu;
         if (menu.Items.Count > 0) menu.ShowAt(anchor);

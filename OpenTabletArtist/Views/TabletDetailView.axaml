@@ -2075,11 +2075,11 @@
                             <Panel Width="80" Height="470" VerticalAlignment="Top">
                                 <views:PenDiagram HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,55,0,0" />
                                 <Border x:Name="PenV2Eraser" Classes="penEndLabel" Classes.selected="{Binding EraserSettingsShown}" HorizontalAlignment="Center" VerticalAlignment="Top"
-                                        Cursor="Hand" Tapped="OnPenV2EraserPressed" AutomationProperties.Name="Eraser" ToolTip.Tip="Show the eraser's settings, and choose what the eraser does or turn it off">
+                                        Cursor="Hand" PointerPressed="OnPenV2EraserPressed" AutomationProperties.Name="Eraser" ToolTip.Tip="Show the eraser's settings, and choose what the eraser does or turn it off">
                                     <Viewbox><TextBlock Text="{Binding EraserLabel}" /></Viewbox>
                                 </Border>
                                 <Border x:Name="PenV2Tip" Classes="penEndLabel" Classes.selected="{Binding TipSettingsShown}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,384,0,0"
-                                        Cursor="Hand" Tapped="OnPenV2TipPressed" AutomationProperties.Name="Tip" ToolTip.Tip="Show the tip's settings, and choose what the tip does">
+                                        Cursor="Hand" PointerPressed="OnPenV2TipPressed" AutomationProperties.Name="Tip" ToolTip.Tip="Show the tip's settings, and choose what the tip does">
                                     <Viewbox><TextBlock Text="{Binding TipLabel}" /></Viewbox>
                                 </Border>
                             </Panel>
@@ -2088,7 +2088,7 @@
                                 <!-- no Off/On switch beside the Eraser (the owner's 21:00 mockup): its menu turns it off/on -->
                                 <StackPanel x:Name="PenV2Presses" Spacing="10" VerticalAlignment="Top" Margin="33,222,0,0" DataContext="{Binding SelectedPenRow}">
                                     <TextBlock Text="Single press Pen button" FontWeight="SemiBold" FontSize="13" />
-                                    <Border x:Name="PenV2SingleBox" Classes="penEndValue" Width="200" MinHeight="46" HorizontalAlignment="Left" Cursor="Hand" Tapped="OnPenV2SinglePress">
+                                    <Border x:Name="PenV2SingleBox" Classes="penEndValue" Width="200" MinHeight="46" HorizontalAlignment="Left" Cursor="Hand" PointerPressed="OnPenV2SinglePress">
                                         <TextBlock Text="{Binding CardLabel}" TextWrapping="Wrap" />
                                     </Border>
                                     <!-- vertical two-way switch: which press the box below shows (Long press up, Double press down) -->
@@ -2103,11 +2103,11 @@
                                         </StackPanel>
                                     </Grid>
                                     <!-- one box per press, the same style as the Single press box (its words green and centred); the switch shows one of them -->
-                                    <Border x:Name="PenV2OtherBox" Classes="penEndValue" Width="200" MinHeight="46" HorizontalAlignment="Left" Cursor="Hand" Tapped="OnPenV2OtherPress"
+                                    <Border x:Name="PenV2OtherBox" Classes="penEndValue" Width="200" MinHeight="46" HorizontalAlignment="Left" Cursor="Hand" PointerPressed="OnPenV2OtherPress"
                                             IsVisible="{Binding #PenV2PressSwitch.IsChecked}">
                                         <TextBlock Text="{Binding LongPressScreen}" TextWrapping="Wrap" />
                                     </Border>
-                                    <Border x:Name="PenV2OtherBoxDouble" Classes="penEndValue" Width="200" MinHeight="46" HorizontalAlignment="Left" Cursor="Hand" Tapped="OnPenV2OtherPress"
+                                    <Border x:Name="PenV2OtherBoxDouble" Classes="penEndValue" Width="200" MinHeight="46" HorizontalAlignment="Left" Cursor="Hand" PointerPressed="OnPenV2OtherPress"
                                             IsVisible="{Binding !#PenV2PressSwitch.IsChecked}">
                                         <TextBlock Text="{Binding DoublePressScreen}" TextWrapping="Wrap" />
                                     </Border>

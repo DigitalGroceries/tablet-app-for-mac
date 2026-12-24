@@ -548,32 +548,38 @@ public partial class TabletDetailView : UserControl, ITabbedContent
     private void OnPenV2Copy(object? s, RoutedEventArgs e) => this.FindControl<OpenTabletArtist.Controls.PressurePreviewPair>("PenV2Preview")?.Copy();
 
     /// <summary>Clicking the Eraser opens the ExpressKeys menu for it (the owner: "the same preset options as the ExpressKeys including On or Of").</summary>
-    private void OnPenV2EraserPressed(object? s, Avalonia.Input.TappedEventArgs e)
+    /// <remarks>V36 item 70 (the owner 24 Dec 2026: "Now I have to click 2 times on a circle in order to register. Mouse or a pen the same."
+    /// "Turn it back the way it was."): the circles and the press boxes act on the PRESS, as the circles did before the new page
+    /// (OnEraserCirclePressed). The new page had waited for a finished "tap", which a quick second click is not (it counts as a double
+    /// click), and the Eraser's open menu swallowed the next click anywhere.</remarks>
+    private void OnPenV2EraserPressed(object? s, PointerPressedEventArgs e)
     {
-        if (Vm is not { } vm) return;
+        if (Vm is not { } vm || !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
         vm.EraserSettingsShown = true;   // V36 item 67a: the circle does what Eraser Feel does, and lights up ...
-        if (vm.PenEraserRow is { } row && s is Control c) PenActionMenu.OpenAt(c, row, PenPress.Main);   // ... plus the presets
+        if (vm.PenEraserRow is { } row && s is Control c) PenActionMenu.OpenAt(c, row, PenPress.Main, clicksPassThrough: true);   // ... plus the presets
+        e.Handled = true;
     }
 
     /// <summary>V36 item 67a (the owner's test 24 Dec 2026: "the click in the circle duplicates what the Eraser feel and Tip feel buttons do +
     /// the preset options the ExpressKeys have"): the Tip circle shows the tip's settings and lights up. V36 item 69 (the owner 24 Dec 2026:
     /// "This menu should not exist as the pen tip should do only 1 thing always. Its a pen after all so it need to pen... Clicking the circle
     /// should highlight it and switch to Tip Feel button menu."): it opens NO menu (67a had given it the Eraser's).</summary>
-    private void OnPenV2TipPressed(object? s, Avalonia.Input.TappedEventArgs e)
-    {
-        if (Vm is { } vm) vm.TipSettingsShown = true;
-    }
+    private void OnPenV2TipPressed(object? s, PointerPressedEventArgs e) => SelectPenEndFromCircle(eraser: false, e);
 
-    private void OnPenV2SinglePress(object? s, Avalonia.Input.TappedEventArgs e)
+    private void OnPenV2SinglePress(object? s, PointerPressedEventArgs e)
     {
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
         if (Vm?.SelectedPenRow is { } row && s is Control c) PenActionMenu.OpenAt(c, row, PenPress.Main);
+        e.Handled = true;
     }
 
     /// <summary>The box under the Long press / Double press switch: the menu of the press the switch shows (up = Long press).</summary>
-    private void OnPenV2OtherPress(object? s, Avalonia.Input.TappedEventArgs e)
+    private void OnPenV2OtherPress(object? s, PointerPressedEventArgs e)
     {
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
         var up = this.FindControl<ToggleSwitch>("PenV2PressSwitch")?.IsChecked == true;
         if (Vm?.SelectedPenRow is { } row && s is Control c) PenActionMenu.OpenAt(c, row, up ? PenPress.Long : PenPress.Double);
+        e.Handled = true;
     }
 
     private void OnPenV2WheelClick(object? s, RoutedEventArgs e)
