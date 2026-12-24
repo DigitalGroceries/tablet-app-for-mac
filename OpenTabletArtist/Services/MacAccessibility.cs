@@ -122,6 +122,9 @@ public static class MacAccessibility
     public static (PointerGrant grant, bool fresh) FreshPointerGrant()
     {
         if (!OperatingSystem.IsMacOS()) return (PointerGrant.Full, false);
+        // A test run starts no other program (24 Dec 2026, item 56): there the "app" is the test host, which only answers
+        // "unknown option: --check-permissions".
+        if (ScreenMasks.IsTestRun()) return (PointerGrantNow(), false);
         try
         {
             var exe = Environment.ProcessPath;

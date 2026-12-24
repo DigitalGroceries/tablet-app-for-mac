@@ -175,7 +175,7 @@ public class V33DialShots
         Assert.Equal("Up", AuxKeyBinding.Describe(new AuxBinding(AuxKind.Keyboard, left.Rows[0].ToMode().CounterClockwise, AuxKeyBinding.None, AuxKeyBinding.None)));
         Assert.Equal(RingModeBinding.TurnTypeName, profile.BindingSettings.WheelBindings[0].CounterClockwiseRotation?.Path);   // plain keys became mode 1
         Assert.Equal("No key", left.ToggleKeyChoices![0]);
-        Assert.Equal("ExpressKey 3 - Ctrl + Z", left.ToggleKeyChoices[3]);
+        Assert.Equal(OperatingSystem.IsMacOS() ? "ExpressKey 3 - ⌃Z" : "ExpressKey 3 - Ctrl + Z", left.ToggleKeyChoices[3]);   // Mac key signs on a Mac (as ButtonBindingTests)
         Assert.Equal(0, left.ToggleKeyIndex);
         Assert.Contains("No key switches the strip's modes", left.Summary);
         Assert.Null(profile.BindingSettings.WheelBindings[1].ClockwiseRotation);   // a strip nobody set up stays doing nothing

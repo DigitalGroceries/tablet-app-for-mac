@@ -92,6 +92,7 @@ public class V1Shots
             Assert.True(System.Math.Abs(b.Bounds.Height - n.Bounds.Height) < 0.5, $"circle {i + 1}: {b.Bounds.Height} high, screen {n.Bounds.Height}");
             Assert.True(System.Math.Abs(by - ny) < 0.5, $"circle {i + 1}: middle at {by}, screen middle at {ny}");
         }
+        System.IO.Directory.CreateDirectory(Dir);   // runs on its own too, not only after the other shots made the folder
         w.CaptureRenderedFrame()!.Save($"{Dir}/v33-touchring-circles.png");
         w.Close();
     }
