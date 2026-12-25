@@ -21,7 +21,7 @@ namespace OpenTabletArtist.Services;
 /// the keyboard, and the plugin itself reads where the pen tip went down. While open, the slice under the
 /// pointer lights up (polled here, so it needs nothing from the driver).
 /// The Mac mouse works too (TASKS #54): a click on a slice runs it in the app underneath and the menu stays open,
-/// the X (centre, top left) or Esc closes it, the pencil edits the next slice you tap, the circular arrow restores the default slices (after a Yes / No) and the hand (bottom right) drags it. The window asks macOS not to activate this
+/// the X (centre, top left) closes it (not Esc: V36 item 74), the pencil edits the next slice you tap, the circular arrow restores the default slices (after a Yes / No) and the hand (bottom right) drags it. The window asks macOS not to activate this
 /// app when clicked, so the shortcut still goes to the app that was in front. The app can't press keys in other
 /// apps, so each click is written to a small command file the driver plugin reads (<see cref="RadialMenuCommand"/>).
 /// Also owns the Radial menu On/Off switch (Settings › System): Off writes a flag file the plugin checks.
@@ -134,10 +134,7 @@ public sealed class RadialMenuOverlay : IDisposable
     private int _size = RadialMenuDef.DefaultSize;
     private RadialMenuPress? _press;
     private long _lastMoveSent;
-    private bool _escWasDown;
 
-    /// <summary>Is Esc down right now? Tests replace it.</summary>
-    internal Func<bool> EscapeProbe { get; set; } = MacDesktop.IsEscapeDown;
     /// <summary>The pointer in global points: the OS cursor on a Mac; tests replace it.</summary>
     internal Func<Point?> CursorProbe { get; set; } = MacDesktop.CursorLocation;
 
@@ -517,7 +514,6 @@ public sealed class RadialMenuOverlay : IDisposable
                     }
                     catch (Exception ex) { AppLog.Warn("Radial menu: couldn't choose the application's slices.", ex); }
                 }
-                _escWasDown = EscapeProbe();      // an Esc that is already down isn't "close"
                 _window.Show();
             }
             if (_window.TryGetPlatformHandle() is Avalonia.Platform.IMacOSTopLevelPlatformHandle mac && mac.NSWindow != IntPtr.Zero)
@@ -578,8 +574,10 @@ public sealed class RadialMenuOverlay : IDisposable
             }
             if (u.Ok && u.Action == RadialActions.Keyboard)
             {
-                // V29 #141: the Keyboard slice shows or hides the floating keyboard (it appearing is the confirmation), under the menu.
-                FloatingKeyboard.Instance.Toggle(_cx, _cy + RadialMenuGeometry.OuterRadius(_size) + 12);
+                // V29 #141: the Keyboard slice shows the floating keyboard (it appearing is the confirmation), under the menu.
+                // V36 item 74 (Digital Groceries 25 Dec 2026: closed "ONLY by their own X buttons or a pen button or a tablet expresskey that is
+                // set to close them"): the slice only opens it; tapped while the keyboard is open, it does nothing.
+                if (!FloatingKeyboard.Instance.IsShown) FloatingKeyboard.Instance.Show(_cx, _cy + RadialMenuGeometry.OuterRadius(_size) + 12);
                 return;
             }
             var text = RadialMenuConfirm.Text(Localizer.Te, u.Label, u.Keys, u.Ok);
@@ -634,18 +632,16 @@ public sealed class RadialMenuOverlay : IDisposable
         _pointerTimer.Tick += (_, _) => Tick();
     }
 
-    /// <summary>One look at the pointer and the Esc key (every 33 ms while the menu is shown).</summary>
+    /// <summary>One look at the pointer (every 33 ms while the menu is shown).</summary>
     internal void Tick()
     {
         if (_pie == null) return;
         var h = HighlightNow();
         if (_shown is { IsPalette: true, Confirm: false }) { if (_paletteWheel != null && h != _paletteWheel.Highlight) _paletteWheel.Highlight = h; }
         else if (h != _pie.Highlight) _pie.Highlight = h;
-        // Esc closes the menu. The driver closes it (it owns the state); the window is hidden when it says so.
-        bool esc = EscapeProbe();
-        // V29 #154: the menu's and the palette's windows each watch Esc, so one Esc closes both (the X closes only its own).
-        if (esc && !_escWasDown) Send(RadialMenuCommand.Close);
-        _escWasDown = esc;
+        // V36 item 74 (Digital Groceries 25 Dec 2026: "Excape keyboard key should not close any floating menu. The floating keyboard , colour palette
+        // and radial menu can be closed ONLY by their own X buttons or a pen button or a tablet expresskey that is set to close them."):
+        // the Esc key is no longer read here; it closed the menu and the palette from V29 to V36 test 11.
     }
 
     // --- the Mac mouse ---

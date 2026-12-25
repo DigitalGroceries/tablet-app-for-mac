@@ -23,7 +23,7 @@ public class FloatingKeyboardUiTests
     private static void Pump() { for (int i = 0; i < 4; i++) Dispatcher.UIThread.RunJobs(); }
 
     [AvaloniaFact]
-    public void TheKeyboardSlice_ShowsTheKeyboardUnderTheMenu_ThenHidesIt_WithoutATextBubble()
+    public void TheKeyboardSlice_ShowsTheKeyboardUnderTheMenu_AndNeverHidesIt_WithoutATextBubble()
     {
         _ = new ThemeViewModel();
         var dir = Path.Combine(Path.GetTempPath(), "ota-kbui-" + Guid.NewGuid().ToString("N"));
@@ -54,6 +54,11 @@ public class FloatingKeyboardUiTests
 
             overlay.ShowUsedIfNew(Open(3, new RadialMenuOverlay.UsedSlice(2, "Keyboard", "", RadialActions.Keyboard, true)));
             Pump();
+            // V36 item 74 (the owner, 25 Dec 2026: closed "ONLY by their own X buttons or a pen button or a tablet expresskey that is set to
+            // close them"): a second tap on the slice leaves the keyboard open; its own close hides it.
+            Assert.True(kb.IsShown, "a second tap on the Keyboard slice closed the floating keyboard");
+            Assert.True(File.Exists(FloatingKeyboard.OpenFlagPath));
+            kb.Hide(); Pump();                                                 // what its X does
             Assert.False(kb.IsShown);
             Assert.False(File.Exists(FloatingKeyboard.OpenFlagPath));         // hidden: it can't type any more
         }

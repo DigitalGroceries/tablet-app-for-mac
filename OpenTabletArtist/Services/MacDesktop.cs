@@ -257,12 +257,6 @@ internal static class MacDesktop
         catch (Exception) { return false; }
     }
 
-    /// <summary>Is the Esc key down right now (the hardware or any app's synthetic event)? Reading the key state needs
-    /// no permission and doesn't need this app to be in front. False off macOS.</summary>
-    public static bool IsEscapeDown()
-    {
-        if (!OperatingSystem.IsMacOS()) return false;
-        try { return CGEventSourceKeyState(0 /* combined session state */, 0x35 /* kVK_Escape */); }
-        catch (Exception) { return false; }
-    }
+    // V36 item 74 (Digital Groceries 25 Dec 2026: "Excape keyboard key should not close any floating menu."): IsEscapeDown, which the radial
+    // menu and the colour palette read to close on Esc, is gone. Nothing in the app reads the Esc key state any more.
 }

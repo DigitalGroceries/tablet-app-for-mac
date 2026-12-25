@@ -22,7 +22,8 @@ namespace OpenTabletArtist.Dynamics;
 /// on the pointer. Tap a slice with the pen tip to use it. V29 #131 (Digital Groceries 19 Nov: "The radial menu should never close if not
 /// closed by the user by clicking the X"): the menu stays open after a slice is used, an empty slice does nothing, a tap
 /// outside the ring goes to the app underneath (as a mouse click does) and the menu never closes by itself; the X in the
-/// centre closes it, and so do pressing the button again and Esc (Digital Groceries: "Just dont close it when non of this is engaged").
+/// centre closes it, and so does pressing the button again (Digital Groceries: "Just dont close it when non of this is engaged"). V36 item 74
+/// (Digital Groceries 25 Dec 2026: "Excape keyboard key should not close any floating menu."): Esc no longer closes it.
 /// A Click slice makes the menu step aside for a moment (the app lets clicks through it) so its click lands on the work below. The menu lives in this binding's "Menu" setting (JSON), so it is
 /// saved with the tablet's settings, per application and per pen like any other binding.
 /// The app draws the menu (Services/RadialMenuOverlay) from the state file this writes. The pen taps are read here;

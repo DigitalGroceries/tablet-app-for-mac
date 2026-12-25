@@ -668,7 +668,7 @@
   "tablet.ring.one": "Touch Ring",
   "tablet.ring.n": "Touch Ring {number}",
   "radial.title": "Radial menu",
-  "radial.intro": "Press this button to show a round menu with 8 slices around the pen. Tap a slice with the pen tip to use it. The menu stays open, so you can use several slices one after another, and a tap outside it goes to your work. To close it, tap the × in the centre, press the button again or press Esc.",
+  "radial.intro": "Press this button to show a round menu with 8 slices around the pen. Tap a slice with the pen tip to use it. The menu stays open, so you can use several slices one after another, and a tap outside it goes to your work. To close it, tap the × in the centre or press the button again.",
   "radial.edit": "Edit menu…",
   "radial.empty": "No slices set yet.",
   "radial.editor_help": "Click a slice to choose what it does. Slices you leave empty do nothing when tapped.",
