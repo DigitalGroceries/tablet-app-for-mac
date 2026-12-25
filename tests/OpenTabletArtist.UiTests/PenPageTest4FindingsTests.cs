@@ -168,6 +168,35 @@ public class PenPageTest4FindingsTests
         w.Close();
     }
 
+    // V36 item 75 (the owner, 25 Dec 2026: "Switching between eraser and tip meny on the same app page resizes the bottom part of the menu / page.
+    // This should not happen."): nothing on the page moves or changes size when the pen end is switched, at any window width.
+    [AvaloniaTheory]
+    [InlineData(1046)]
+    [InlineData(1100)]
+    [InlineData(1500)]
+    public void Switching_between_Eraser_and_Tip_moves_and_resizes_nothing_on_the_page(int width)
+    {
+        var (vm, view, w) = Open();
+        w.Width = width; Settle(w);
+        string[] names = { "PenV2Root", "PenV2Left", "PenV2FeelBox", "PenV2DoubleClick", "PenV2PressureSwitch", "PenV2Movement", "PenV2RightSide", "PenV2Main", "PenV2Advanced", "PenV2Preview" };
+        System.Collections.Generic.Dictionary<string, Rect> Measure() => names.ToDictionary(n => n, n =>
+        {
+            var c = Named<Control>(view, n);
+            var at = c.TranslatePoint(new Point(0, 0), w)!.Value;
+            return new Rect(Math.Round(at.X, 1), Math.Round(at.Y, 1), Math.Round(c.Bounds.Width, 1), Math.Round(c.Bounds.Height, 1));
+        });
+        Click(w, Named<RadioButton>(view, "PenV2TipChip"));
+        var tip = Measure();
+        Click(w, Named<RadioButton>(view, "PenV2EraserChip"));
+        Assert.True(vm.EraserSettingsShown);
+        var eraser = Measure();
+        foreach (var n in names) Assert.True(tip[n] == eraser[n], $"{n} is {tip[n]} with Tip Feel and {eraser[n]} with Eraser Feel (window {width} wide)");
+        Click(w, Named<RadioButton>(view, "PenV2TipChip"));
+        var back = Measure();
+        foreach (var n in names) Assert.True(tip[n] == back[n], $"{n} did not come back: {tip[n]} before, {back[n]} after (window {width} wide)");
+        w.Close();
+    }
+
     // 67c: "Colour palette and radial menu images are cropped."
     [AvaloniaTheory]
     [InlineData(false)]

@@ -2042,8 +2042,10 @@
                             <ctrl:SliderLcdRow x:Name="PenV2ManualTip" Minimum="0" Maximum="1" Value="{Binding ManualTipPressure}" TickFrequency="0.25" Text="{Binding ManualTipPercent}" IsVisible="{Binding TipSettingsShown}" />
                             <ctrl:SliderLcdRow x:Name="PenV2ManualEraser" Minimum="0" Maximum="1" Value="{Binding ManualEraserPressure}" TickFrequency="0.25" Text="{Binding ManualEraserPercent}" IsVisible="{Binding EraserSettingsShown}" />
                             <Grid ColumnDefinitions="*,*"><TextBlock Text="0%" FontSize="14" /><TextBlock Grid.Column="1" Text="100%" FontSize="14" HorizontalAlignment="Right" /></Grid>
-                            <TextBlock Text="Used for every stroke while pressure sensitivity is off." FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" IsVisible="{Binding TipSettingsShown}" />
-                            <TextBlock Text="Used for every eraser stroke while pressure sensitivity is off." FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" IsVisible="{Binding EraserSettingsShown}" />
+                            <!-- V36 item 75 (Digital Groceries 25 Dec 2026: "Switching between eraser and tip meny on the same app page resizes the bottom part of the menu / page.
+                                 This should not happen."): ONE note for both pen ends. The eraser had its own, one word longer ("every eraser stroke"), which
+                                 wrapped to a third line and made this box, and everything under it, 17 px taller. -->
+                            <TextBlock x:Name="PenV2ManualNote" Text="Used for every stroke while pressure sensitivity is off." FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" />
                             <StackPanel x:Name="PenV2PressureSwitch" Orientation="Horizontal" Spacing="6">
                                 <TextBlock Text="Pressure" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,4,0" />
                                 <TextBlock Text="{Binding MenuSwitchOffText}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
