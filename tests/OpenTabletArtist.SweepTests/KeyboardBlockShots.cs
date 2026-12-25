@@ -23,7 +23,7 @@ public class KeyboardBlockShots
 {
     static string Dir => System.Environment.GetEnvironmentVariable("OTA_SHOTS") ?? Sweep.ShotsRoot;
 
-    [AvaloniaTheory]
+    [AvaloniaTheory(Skip = "Old Pen page layout, replaced by the owner's new Pen page (V36 item 57, 24 Dec 2026); see NewPenPageTests")]
     [InlineData(1046, 1365)]
     public void PenTab_KeyboardBlock(double w, double h)
     {

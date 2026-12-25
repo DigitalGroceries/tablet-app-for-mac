@@ -47,7 +47,7 @@ public class V30PaletteShots
         w.MouseUp(p, MouseButton.Left); await Settle(120);
     }
 
-    [AvaloniaFact]
+    [AvaloniaFact(Skip = "Old Pen page layout, replaced by the owner's new Pen page (V36 item 57, 24 Dec 2026); see NewPenPageTests")]
     public async Task Palette_window_for_Digital_Groceries()
     {
         foreach (var light in new[] { false, true })

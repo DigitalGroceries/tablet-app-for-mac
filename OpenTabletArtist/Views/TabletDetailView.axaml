@@ -1693,15 +1693,15 @@
                                          TRANSPARENCY choice", picture approved): Size and Transparency just under the tick box. Large / 55 % are today's look. -->
                                     <StackPanel x:Name="RingPopupLookRow" Orientation="Horizontal" Spacing="12" Margin="28,2,0,8"
                                                 IsVisible="{Binding RingModes.IsOn, FallbackValue=False}" IsEnabled="{Binding RingModes.ShowOnScreen}">
-                                        <TextBlock x:Name="LblRingPopupSize" Text="{Binding RingPopupSizeLabel}" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                        <ComboBox x:Name="RingPopupSizeBox" ItemsSource="{Binding RingPopupSizes}" SelectedIndex="{Binding RingPopupSizeIndex, Mode=TwoWay}"
+                                        <TextBlock x:Name="LblRingPopupSize" Text="{Binding $parent[UserControl].DataContext.RingPopupSizeLabel}" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                        <ComboBox x:Name="RingPopupSizeBox" ItemsSource="{Binding $parent[UserControl].DataContext.RingPopupSizes}" SelectedIndex="{Binding $parent[UserControl].DataContext.RingPopupSizeIndex, Mode=TwoWay}"
                                                   MinWidth="110" VerticalAlignment="Center" AutomationProperties.Name="Pop-up size" />
-                                        <TextBlock x:Name="LblRingPopupTransparency" Text="{Binding RingPopupTransparencyLabel}" Margin="16,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                        <TextBlock x:Name="LblRingPopupTransparency" Text="{Binding $parent[UserControl].DataContext.RingPopupTransparencyLabel}" Margin="16,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
                                         <Slider x:Name="RingPopupTransparencySlider" Minimum="0" Maximum="80" Width="180" TickFrequency="10" TickPlacement="BottomRight"
-                                                Value="{Binding RingPopupTransparency, Mode=TwoWay}" VerticalAlignment="Center" />
+                                                Value="{Binding $parent[UserControl].DataContext.RingPopupTransparency, Mode=TwoWay}" VerticalAlignment="Center" />
                                         <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                                             <TextBox x:Name="RingPopupTransparencyBox" Classes="lcd" Width="60" MinWidth="0" HorizontalContentAlignment="Right"
-                                                     Text="{Binding RingPopupTransparencyInput, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="Pop-up transparency" />
+                                                     Text="{Binding $parent[UserControl].DataContext.RingPopupTransparencyInput, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="Pop-up transparency" />
                                             <TextBlock Text="%" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </StackPanel>

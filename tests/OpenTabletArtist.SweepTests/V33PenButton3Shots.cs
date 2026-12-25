@@ -33,7 +33,7 @@ public class V33PenButton3Shots
         return (vm, view, w);
     }
 
-    [AvaloniaTheory]
+    [AvaloniaTheory(Skip = "Old Pen page layout, replaced by the owner's new Pen page (V36 item 57, 24 Dec 2026); see NewPenPageTests")]
     [InlineData(3, true)]
     [InlineData(2, false)]
     public void Button_3_shows_only_for_a_three_button_pen(int buttons, bool shown)
