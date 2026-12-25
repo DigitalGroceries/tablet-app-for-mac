@@ -1505,6 +1505,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     partial void OnDisableTiltChanged(bool value)
     {
         OnPropertyChanged(nameof(TiltOn));
+        RefreshLiveTiltPreview();   // V36 item 81: the picture and readouts follow the switch at once
         if (_skipPenInputPersist) return;
         _ = ApplySettingsChange(p => p.BindingSettings.DisableTilt = value);
     }
@@ -1523,6 +1524,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     partial void OnDisableRotationChanged(bool value)
     {
         OnPropertyChanged(nameof(BarrelRotationOn));
+        RefreshLiveTiltPreview();   // V36 item 81: the rotation readout follows the switch at once
         if (_skipPenInputPersist) return;
         _ = ApplySettingsChange(p => p.BindingSettings.DisableRotation = value);
     }
@@ -3725,8 +3727,24 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     [ObservableProperty] private string _liveRawPressureText = "0";
     [ObservableProperty] private double _liveRawPressureFraction;
 
+    private PenSample? _lastTiltSample;
+
+    private void RefreshLiveTiltPreview()
+    {
+        if (_lastTiltSample is { } s) UpdateLiveTilt(s);
+        else if (DisableTilt)
+        {
+            LiveHasTilt = false;
+            LiveAzimuth = 0;
+            LiveAltitude = 90;
+            LiveAzimuthText = "—";
+            LiveAltitudeText = "—";
+        }
+    }
+
     private void UpdateLiveTilt(PenSample s)
     {
+        _lastTiltSample = s;
         LiveHasTilt = s.HasTilt;
         if (s.HasTilt)
         {
@@ -3741,10 +3759,22 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
             LiveAltitudeText = $"{Math.Round(LiveAltitude):0}°";
         }
         else { LiveAzimuthText = "—"; LiveAltitudeText = "—"; }
+        // V36 item 81 (the owner 25 Dec 2026): with the Tilt switch Off, apps get no tilt, so the picture stays upright and the readouts stop.
+        if (DisableTilt)
+        {
+            // HasTilt false: PenTilt3D draws the pen upright and hides the direction pointer and tilt arc.
+            LiveHasTilt = false;
+            LiveAzimuth = 0;
+            LiveAltitude = 90;
+            LiveAzimuthText = "—";
+            LiveAltitudeText = "—";
+        }
         // Rotation (Twist): only pens that have it (Art Pen) report a non-zero value.
         if (s.Twist != 0) { LiveRotation = _tiltShape.ApplyRotationDegrees(((s.Twist % 360) + 360) % 360); LiveRotationText = $"{Math.Round(LiveRotation.Value):0}°"; }
         else { LiveRotation = null; LiveRotationText = "0°"; }
-        PenOrientationLog.Record(s.HasTilt, LiveAzimuth, LiveAltitude, LiveRotation);   // V36 item 24 step 3: for the diagnostic file
+        // V36 item 81: with Barrel rotation Off, apps get no barrel rotation, so the readout stays 0°.
+        if (DisableRotation) { LiveRotation = null; LiveRotationText = "0°"; }
+        PenOrientationLog.Record(s.HasTilt && !DisableTilt, LiveAzimuth, LiveAltitude, LiveRotation);   // V36 item 24 step 3: for the diagnostic file
         LiveRawPressureText = s.IsDown ? $"{Math.Round(s.RawPressure):0}" : "0";
         LiveRawPressureFraction = s.IsDown ? Clamp01(s.Pressure) : 0;
     }

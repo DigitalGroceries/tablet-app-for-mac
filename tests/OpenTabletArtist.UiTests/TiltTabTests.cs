@@ -119,11 +119,12 @@ public class TiltTabStep2Tests
             Assert.Equal("30°", view.FindControl<TextBox>("RotationOffsetBox")!.Text);
             Assert.NotEqual("0°", view.FindControl<TextBox>("TiltOffsetBox")!.Text);
 
-            // the same hold now reads as upright, and the barrel reads 302 + 30
+            // the same hold now reads as upright. Barrel rotation is still Off from the switch check above,
+            // so the rotation readout stays 0° (V36 item 81); turning it back On shows 302 + 30.
             TiltTabTests.Feed(vm, new PenSample(100, 100, 1000, 1000, 0.5, tx, ty, 302, true, RawPressure: 3020, HasTilt: true));
             Dispatcher.UIThread.RunJobs();
             Assert.InRange(int.Parse(vm.LiveAltitudeText.TrimEnd('°')), 88, 90);
-            Assert.Equal("332°", view.FindControl<TextBox>("TiltRotationBox")!.Text);
+            Assert.Equal("0°", view.FindControl<TextBox>("TiltRotationBox")!.Text);
 
             // saved after the short pause
             TiltShape saved = default;
@@ -137,6 +138,99 @@ public class TiltTabStep2Tests
             Assert.Equal(30, saved.RotationOffset);
             Assert.Equal(Math.Round(tx, 1), saved.OffsetX, 1);
             Assert.Equal(Math.Round(ty, 1), saved.OffsetY, 1);
+
+            barrel.IsChecked = true;
+            for (int i = 0; i < 20 && profile.BindingSettings.DisableRotation; i++) { await Task.Delay(20); Dispatcher.UIThread.RunJobs(); }
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal("332°", view.FindControl<TextBox>("TiltRotationBox")!.Text);
+        }
+        finally { w.Close(); vm.Dispose(); }
+    }
+
+    [AvaloniaFact]
+    public void Tilt_off_keeps_the_pen_upright_and_stops_the_tilt_readouts_until_it_is_on_again()
+    {
+        var profile = new Profile { Tablet = "Wacom PTK-440", OutputMode = new PluginSettingStore(typeof(OpenTabletDriver.Desktop.Output.AbsoluteMode)) };
+        var settings = new Settings { Profiles = new ProfileCollection { profile } };
+        var vm = new TabletDetailViewModel(profile, settings, applyAction: s => Task.FromResult(SettingsApplyOutcome.Live),
+            refreshAction: () => Task.FromResult<(Settings?, Profile?)>((settings, profile)));
+        var view = new TabletDetailView { DataContext = vm };
+        var w = new Window { Content = view, Width = 1100, Height = 1000 }; w.Show();
+        try
+        {
+            view.FindControl<RadioButton>("TiltTab")!.IsChecked = true;
+            for (int i = 0; i < 4; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+            var (tx, ty) = TiltTabTests.TiltFor(173, 53);
+            TiltTabTests.Feed(vm, new PenSample(100, 100, 1000, 1000, 0.5, tx, ty, 302, true, RawPressure: 3020, HasTilt: true));
+            Dispatcher.UIThread.RunJobs();
+            Assert.InRange(int.Parse(vm.LiveAltitudeText.TrimEnd('°')), 51, 55);
+            var pen = view.FindControl<OpenTabletArtist.Controls.PenTilt3D>("PenTilt3DControl")!;
+            Assert.True(pen.HasTilt);
+
+            vm.TiltOn = false;   // switch Off, pen not moving
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(vm.DisableTilt);
+            Assert.False(vm.LiveHasTilt);
+            Assert.False(pen.HasTilt);
+            Assert.Equal(0, vm.LiveAzimuth);
+            Assert.Equal(90, vm.LiveAltitude);
+            Assert.Equal("—", vm.LiveAzimuthText);
+            Assert.Equal("—", vm.LiveAltitudeText);
+            Assert.True(pen.ShowPen);
+
+            TiltTabTests.Feed(vm, new PenSample(120, 140, 1000, 1000, 0.5, tx, ty, 302, true, RawPressure: 3020, HasTilt: true));
+            Dispatcher.UIThread.RunJobs();
+            Assert.False(pen.HasTilt);
+            Assert.Equal(90, vm.LiveAltitude);
+            Assert.Equal("—", vm.LiveAzimuthText);
+            Assert.Equal("—", vm.LiveAltitudeText);
+            Assert.True(vm.CanUseMyHold);   // the raw hold is still remembered
+
+            vm.TiltOn = true;
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(vm.LiveHasTilt);
+            Assert.InRange(int.Parse(vm.LiveAltitudeText.TrimEnd('°')), 51, 55);
+            Assert.InRange(int.Parse(vm.LiveAzimuthText.TrimEnd('°')), 171, 175);
+        }
+        finally { w.Close(); vm.Dispose(); }
+    }
+
+    [AvaloniaFact]
+    public void Barrel_rotation_off_keeps_the_rotation_readout_at_zero_until_it_is_on_again()
+    {
+        var profile = new Profile { Tablet = "Wacom PTK-440", OutputMode = new PluginSettingStore(typeof(OpenTabletDriver.Desktop.Output.AbsoluteMode)) };
+        var settings = new Settings { Profiles = new ProfileCollection { profile } };
+        var vm = new TabletDetailViewModel(profile, settings, applyAction: s => Task.FromResult(SettingsApplyOutcome.Live),
+            refreshAction: () => Task.FromResult<(Settings?, Profile?)>((settings, profile)));
+        var view = new TabletDetailView { DataContext = vm };
+        var w = new Window { Content = view, Width = 1100, Height = 1000 }; w.Show();
+        try
+        {
+            view.FindControl<RadioButton>("TiltTab")!.IsChecked = true;
+            for (int i = 0; i < 4; i++) { Dispatcher.UIThread.RunJobs(); w.UpdateLayout(); }
+            var (tx, ty) = TiltTabTests.TiltFor(173, 53);
+            TiltTabTests.Feed(vm, new PenSample(100, 100, 1000, 1000, 0.5, tx, ty, 302, true, RawPressure: 3020, HasTilt: true));
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal("302°", vm.LiveRotationText);
+            Assert.Equal(302, vm.LiveRotation);
+
+            vm.BarrelRotationOn = false;
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(vm.DisableRotation);
+            Assert.Null(vm.LiveRotation);
+            Assert.Equal("0°", vm.LiveRotationText);
+            Assert.Null(view.FindControl<OpenTabletArtist.Controls.PenTilt3D>("PenTilt3DControl")!.Rotation);
+
+            TiltTabTests.Feed(vm, new PenSample(120, 140, 1000, 1000, 0.5, tx, ty, 210, true, RawPressure: 3020, HasTilt: true));
+            Dispatcher.UIThread.RunJobs();
+            Assert.Null(vm.LiveRotation);
+            Assert.Equal("0°", vm.LiveRotationText);
+            Assert.InRange(int.Parse(vm.LiveAltitudeText.TrimEnd('°')), 51, 55);   // tilt itself still follows the pen
+
+            vm.BarrelRotationOn = true;
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal("210°", vm.LiveRotationText);
+            Assert.Equal(210, vm.LiveRotation);
         }
         finally { w.Close(); vm.Dispose(); }
     }
