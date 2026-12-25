@@ -668,7 +668,7 @@
   "tablet.ring.one": "Touch Ring",
   "tablet.ring.n": "Touch Ring {number}",
   "radial.title": "Radialmeny",
-  "radial.intro": "Tryck på den här knappen för att visa en rund meny med 8 sektorer runt pennan. Tryck på en sektor med pennspetsen för att använda den. Menyn förblir öppen, så du kan använda flera sektorer efter varandra, och ett tryck utanför den hamnar i det du arbetar med. Stäng menyn genom att trycka på × i mitten, trycka på knappen igen eller trycka på Esc.",
+  "radial.intro": "Tryck på den här knappen för att visa en rund meny med 8 sektorer runt pennan. Tryck på en sektor med pennspetsen för att använda den. Menyn förblir öppen, så du kan använda flera sektorer efter varandra, och ett tryck utanför den hamnar i det du arbetar med. Stäng menyn genom att trycka på × i mitten eller trycka på knappen igen.",
   "radial.edit": "Redigera meny…",
   "radial.empty": "Inga sektorer inställda än.",
   "radial.editor_help": "Klicka på en sektor för att välja vad den gör. Sektorer som du lämnar tomma gör ingenting när du trycker på dem.",

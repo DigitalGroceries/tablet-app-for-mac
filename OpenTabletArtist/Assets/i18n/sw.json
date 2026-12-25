@@ -668,7 +668,7 @@
   "tablet.ring.one": "Touch Ring",
   "tablet.ring.n": "Touch Ring {number}",
   "radial.title": "Menyu ya duara",
-  "radial.intro": "Bonyeza kitufe hiki ili kuonyesha menyu ya duara yenye vipande 8 kuzunguka kalamu. Gusa kipande kwa ncha ya kalamu ili kukitumia. Menyu inabaki wazi, kwa hiyo unaweza kutumia vipande kadhaa kimoja baada ya kingine, na ukigusa nje yake, mguso huo unaenda kwenye kazi yako. Ili kuifunga, gusa × katikati, bonyeza kitufe tena au bonyeza Esc.",
+  "radial.intro": "Bonyeza kitufe hiki ili kuonyesha menyu ya duara yenye vipande 8 kuzunguka kalamu. Gusa kipande kwa ncha ya kalamu ili kukitumia. Menyu inabaki wazi, kwa hiyo unaweza kutumia vipande kadhaa kimoja baada ya kingine, na ukigusa nje yake, mguso huo unaenda kwenye kazi yako. Ili kuifunga, gusa × katikati au bonyeza kitufe tena.",
   "radial.edit": "Hariri menyu…",
   "radial.empty": "Bado hakuna vipande vilivyowekwa.",
   "radial.editor_help": "Bofya kipande ili kuchagua kinachofanya. Vipande unavyoacha wazi havifanyi chochote vikiguswa.",

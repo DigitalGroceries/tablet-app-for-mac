@@ -668,7 +668,7 @@
   "tablet.ring.one": "Touch Ring",
   "tablet.ring.n": "Touch Ring {number}",
   "radial.title": "Menu radiale",
-  "radial.intro": "Premi questo pulsante per mostrare intorno alla penna un menu rotondo con 8 spicchi. Tocca uno spicchio con la punta della penna per usarlo. Il menu resta aperto, così puoi usare più spicchi uno dopo l'altro, e un tocco fuori dal menu agisce sul tuo lavoro. Per chiuderlo, tocca la × al centro, premi di nuovo il pulsante o premi Esc.",
+  "radial.intro": "Premi questo pulsante per mostrare intorno alla penna un menu rotondo con 8 spicchi. Tocca uno spicchio con la punta della penna per usarlo. Il menu resta aperto, così puoi usare più spicchi uno dopo l'altro, e un tocco fuori dal menu agisce sul tuo lavoro. Per chiuderlo, tocca la × al centro o premi di nuovo il pulsante.",
   "radial.edit": "Modifica menu…",
   "radial.empty": "Nessuno spicchio ancora impostato.",
   "radial.editor_help": "Fai clic su uno spicchio per scegliere cosa fa. Gli spicchi lasciati vuoti non fanno nulla quando li tocchi.",

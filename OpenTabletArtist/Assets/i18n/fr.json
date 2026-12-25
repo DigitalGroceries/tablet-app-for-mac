@@ -668,7 +668,7 @@
   "tablet.about.touch_trackpad_switch": "Trackpad tactile (BETA)",
   "diag.report.added": "Captures d'écran ajoutées : {n}",
   "radial.title": "Menu radial",
-  "radial.intro": "Appuyez sur ce bouton pour afficher un menu rond de 8 parts autour du stylet. Touchez une part avec la pointe du stylet pour l'utiliser. Le menu reste ouvert : vous pouvez donc utiliser plusieurs parts l'une après l'autre, et toucher en dehors du menu agit sur votre travail. Pour le fermer, touchez le × au centre, appuyez de nouveau sur le bouton ou appuyez sur Esc.",
+  "radial.intro": "Appuyez sur ce bouton pour afficher un menu rond de 8 parts autour du stylet. Touchez une part avec la pointe du stylet pour l'utiliser. Le menu reste ouvert : vous pouvez donc utiliser plusieurs parts l'une après l'autre, et toucher en dehors du menu agit sur votre travail. Pour le fermer, touchez le × au centre ou appuyez de nouveau sur le bouton.",
   "radial.edit": "Modifier le menu…",
   "radial.empty": "Aucune part définie pour l'instant.",
   "radial.editor_help": "Cliquez sur une part pour choisir ce qu'elle fait. Les parts laissées vides ne font rien quand on les touche.",
