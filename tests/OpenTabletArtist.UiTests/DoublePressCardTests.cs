@@ -93,7 +93,9 @@ public class DoublePressCardTests
     }
 
     [AvaloniaFact]
-    public void The_double_press_editor_offers_no_Radial_menu_tab()
+    // V36 item 71: the pen's double press and long press windows no longer use this scope (they offer the Radial menu now);
+    // the scope itself stays for places that can only keep keys.
+    public void The_no_radial_scope_hides_the_Radial_menu_tab()
     {
         using (BindingEditorContext.NoRadialScope())
         {

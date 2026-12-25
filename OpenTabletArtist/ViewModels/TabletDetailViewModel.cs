@@ -2033,7 +2033,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     }
 
     /// <summary>V35 #342: choose (or clear) a pen button's second action on a double press. Choosing one turns the switch On;
-    /// Clear removes it (Off). The editor offers everything but the Radial menu tab.</summary>
+    /// Clear removes it (Off). Since V36 item 71 the editor offers the Radial menu and Colour palette too.</summary>
     private async Task ChooseDoublePressAsync(PenSwitchRowViewModel row)
     {
         if (_editBinding == null) return;
@@ -2042,12 +2042,13 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         var name = $"Pen button {row.PenButtonIndex} · " + Localizer.Te("tablet.pen.double_press_title", "double press");
         AppLog.Info($"Pen button {row.PenButtonIndex} on '{TabletName}': double press editor opened (now {AuxKeyBinding.Describe(initial)}).");
         AuxBinding? result;
-        using (BindingEditorContext.NoRadialScope())
+        // V36 item 71 (the owner 24 Dec 2026: "They should be assignable to any pen button just like the floating keyboard"): the Radial
+        // menu and Colour palette tabs are offered here too (they were left out since V35 #342).
         using (BindingEditorContext.KeyboardSettingsScope(OpenKeyboardSettingsRequested))
             result = await _editBinding(initial, name);
         if (result == null) { AppLog.Info($"Pen button {row.PenButtonIndex}: double press editor cancelled."); RefreshPenSwitchRows(); return; }
-        if (result.Kind == AuxKind.RadialMenu) result = AuxBinding.Unbound;   // never a radial menu here
         var applied = await ApplyBindingMutationAsync(b => PenDoublePress.Write(b, index, result, on: result.IsBound));
+        RadialMenuOverlay.ReplaceLive(initial, result);
         if (applied) SetPenPressName(row.PenButtonIndex, PenPress.Double, null);   // V35 #358: a chosen binding has no action name
         AppLog.Info($"Pen button {row.PenButtonIndex}: double press = {(result.IsBound ? AuxKeyBinding.Describe(result) : "Off")}"
             + (applied ? ", applied and saved." : " NOT applied (see the line before)."));
@@ -2055,7 +2056,7 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
     }
 
     /// <summary>V35 #342b: choose (or clear) a pen button's second action on a long press (Digital Groceries' mockup, 17 Dec 2026).
-    /// Choosing one turns the switch On; Clear removes it (Off). No Radial menu tab (the menu opens on a press).</summary>
+    /// Choosing one turns the switch On; Clear removes it (Off). Since V36 item 71 the Radial menu and Colour palette can be chosen.</summary>
     private async Task ChooseLongPressAsync(PenSwitchRowViewModel row)
     {
         if (_editBinding == null) return;
@@ -2064,12 +2065,11 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         var name = $"Pen button {row.PenButtonIndex} · " + Localizer.Te("tablet.pen.long_press_title", "long press");
         AppLog.Info($"Pen button {row.PenButtonIndex} on '{TabletName}': long press editor opened (now {AuxKeyBinding.Describe(initial)}).");
         AuxBinding? result;
-        using (BindingEditorContext.NoRadialScope())
-        using (BindingEditorContext.KeyboardSettingsScope(OpenKeyboardSettingsRequested))
+        using (BindingEditorContext.KeyboardSettingsScope(OpenKeyboardSettingsRequested))   // V36 item 71: Radial menu and Colour palette offered here too
             result = await _editBinding(initial, name);
         if (result == null) { AppLog.Info($"Pen button {row.PenButtonIndex}: long press editor cancelled."); RefreshPenSwitchRows(); return; }
-        if (result.Kind == AuxKind.RadialMenu) result = AuxBinding.Unbound;
         var applied = await ApplyBindingMutationAsync(b => PenLongPress.Write(b, index, result, on: result.IsBound));
+        RadialMenuOverlay.ReplaceLive(initial, result);
         if (applied) SetPenPressName(row.PenButtonIndex, PenPress.Long, null);   // V35 #358
         AppLog.Info($"Pen button {row.PenButtonIndex}: long press = {(result.IsBound ? AuxKeyBinding.Describe(result) : "Off")}"
             + (applied ? ", applied and saved." : " NOT applied (see the line before)."));

@@ -65,6 +65,8 @@ public static class PenScrollBinding
         foreach (var s in b.PenButtons ?? None) yield return s;
         // V36 item 45 (Grok Bot's review, 22 Dec 2026): a pen gesture saved only on a long press needs its movement filter too.
         foreach (var s in b.PenButtonLongPress ?? None) yield return s;
+        // V36 item 71: a radial menu (or a pen gesture) saved only on a double press needs its filter too, and shares the tablet's one menu.
+        foreach (var s in b.PenButtonDoublePress ?? None) yield return s;
         foreach (var s in b.AuxButtons ?? None) yield return s;
         foreach (var s in b.MouseButtons ?? None) yield return s;
         foreach (var w in b.WheelBindings ?? Enumerable.Empty<WheelBindingSettings>())

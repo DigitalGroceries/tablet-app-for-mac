@@ -635,7 +635,8 @@ public partial class BindingEditorViewModel : ObservableObject
         if (Shift) Add(ComboPart.Chip("Shift"));
         if (Alt) Add(ComboPart.Chip(AuxKeyBinding.AltLabel));
         if (SelectedKeyOption is { } k) Add(ComboPart.Chip(k.Display));
-        else if (parts.Count > 0) Add(ComboPart.Chip("?", placeholder: true)); // modifiers set, no key yet
+        // modifiers set, no key yet. V36 item 71: not after "Floating keyboard" alone, which needs no key (it showed "Floating keyboard + ?")
+        else if (parts.Count > 0 && !OnScreenKeyboardChosen) Add(ComboPart.Chip("?", placeholder: true));
 
         ComboParts = parts;
         ComboEmpty = parts.Count == 0;

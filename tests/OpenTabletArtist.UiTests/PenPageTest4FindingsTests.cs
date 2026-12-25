@@ -27,6 +27,8 @@ namespace OpenTabletArtist.UiTests;
 public class PenPageTest4FindingsTests
 {
     static int EditorOpened;   // how many times a menu's Edit… opened the action editor
+    static bool EditorOfferedRadial;   // did the editor opened last offer the Radial menu and Colour palette tabs
+    static AuxBinding? EditorAnswer;   // what the next editor "saves" (null = no change)
 
     static (TabletDetailViewModel Vm, TabletDetailView View, Window W) Open()
     {
@@ -39,7 +41,13 @@ public class PenPageTest4FindingsTests
             { PenSwitchBinding.MakeAdaptiveBinding(PenSwitchKind.PenButton, 1), PenSwitchBinding.MakeAdaptiveBinding(PenSwitchKind.PenButton, 2) };
         var settings = new OpenTabletDriver.Desktop.Settings { Profiles = new ProfileCollection { profile } };
         var vm = new TabletDetailViewModel(profile, settings, applyAction: _ => Task.FromResult(OtdInterop.SettingsApplyOutcome.Live),
-            editBinding: (b, _) => { EditorOpened++; return Task.FromResult<AuxBinding?>(b); });
+            editBinding: (b, name) =>
+            {
+                EditorOpened++;
+                EditorOfferedRadial = new BindingEditorViewModel(b, name).ShowRadialTab && new BindingEditorViewModel(b, name).ShowPaletteTab;
+                return Task.FromResult<AuxBinding?>(EditorAnswer ?? b);
+            });
+        EditorAnswer = null;
         var view = new TabletDetailView { DataContext = vm };
         var w = new Window { Content = view, Width = 1100, Height = 1150 }; w.Show();
         view.FindControl<RadioButton>("PenTab")?.SetCurrentValue(RadioButton.IsCheckedProperty, true);
@@ -375,5 +383,52 @@ public class PenPageTest4FindingsTests
         Press(eraser); Press(eraser);   // twice on the same circle, quickly: still the eraser, and nothing breaks
         Assert.True(vm.EraserSettingsShown);
         PenActionMenu.LastOpened?.Hide(); w.Close();
+    }
+
+    // V36 item 71, the owner 24 Dec 2026 (Pen button 1 · long press window): "Where are the Radial Menu and Color Palette options in that
+    // window for Pen buttons?" / "They should be assignable to any pen button just like the floating keyboard".
+    [AvaloniaTheory]
+    [InlineData(true, true)]     // long press, radial menu
+    [InlineData(true, false)]    // long press, colour palette
+    [InlineData(false, true)]    // double press, radial menu
+    [InlineData(false, false)]   // double press, colour palette
+    public async Task Long_press_and_double_press_can_be_the_radial_menu_or_the_colour_palette(bool longPress, bool radial)
+    {
+        var (vm, view, w) = Open();
+        vm.SelectPenButton(1); Settle(w);
+        var row = vm.SelectedPenRow!;
+        EditorAnswer = radial ? AuxBinding.RadialMenu(null) : AuxBinding.ColourPalette(null);
+        EditorOfferedRadial = false;
+        (longPress ? row.ChooseLongPressCommand : row.ChooseDoublePressCommand).Execute(null);
+        for (int i = 0; i < 25; i++) { await Task.Delay(20); Settle(w); }
+        Assert.True(EditorOfferedRadial, "the window did not offer the Radial menu and Colour palette tabs");
+
+        var profile = (Profile)typeof(TabletDetailViewModel).GetField("_profile", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(vm)!;
+        var saved = longPress ? PenLongPress.Read(profile.BindingSettings, 0).Action : PenDoublePress.Read(profile.BindingSettings, 0);
+        Assert.Equal(radial ? AuxKind.RadialMenu : AuxKind.ColourPalette, saved.Kind);
+        Assert.True(longPress ? PenLongPress.Read(profile.BindingSettings, 0).On : PenDoublePress.IsOn(profile.BindingSettings, 0));
+        // what every settings send does (OtaSettingsPolicy.Prepare): the menu's pen filter goes into the profile, or the pen would draw
+        // through the open menu. Before item 71 a menu saved only on a double press got no filter.
+        Assert.True(RadialMenuBinding.IsUsed(profile));
+        RadialMenuBinding.SyncFilter(profile);
+        Assert.Contains(profile.Filters.OfType<PluginSettingStore>(), f => f.Path == RadialMenuBinding.FilterTypeName && f.Enable);
+        // and the box under the Long / Double press switch names it
+        vm.SelectPenButton(1); Settle(w);
+        var words = longPress ? vm.SelectedPenRow!.LongPressScreen : vm.SelectedPenRow!.DoublePressScreen;
+        Assert.Contains(radial ? "Radial menu" : "Colour palette", words);
+        w.Close();
+    }
+
+    // The same window's bottom line read "Floating keyboard + ?": the "?" is for a missing key, and the floating keyboard needs none.
+    [AvaloniaFact]
+    public void The_floating_keyboard_choice_shows_no_question_mark()
+    {
+        var editor = new BindingEditorViewModel(AuxBinding.OnScreenKeyboard, "Pen button 1 · long press");
+        Assert.True(editor.OnScreenKeyboardChosen);
+        var chips = editor.ComboParts.Where(p => p.IsChip).Select(p => p.Text).ToList();
+        Assert.Single(chips);
+        Assert.DoesNotContain("?", chips);
+        editor.OnScreenKeyboardChosen = false; editor.Cmd = true;   // a modifier alone still asks for its key
+        Assert.Contains("?", editor.ComboParts.Where(p => p.IsChip).Select(p => p.Text));
     }
 }
