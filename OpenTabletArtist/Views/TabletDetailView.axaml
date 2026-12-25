@@ -2088,11 +2088,16 @@
                                 <!-- no Off/On switch beside the Eraser (the owner's 21:00 mockup): its menu turns it off/on -->
                                 <StackPanel x:Name="PenV2Presses" Spacing="10" VerticalAlignment="Top" Margin="33,222,0,0" DataContext="{Binding SelectedPenRow}">
                                     <TextBlock Text="Single press Pen button" FontWeight="SemiBold" FontSize="13" />
-                                    <Border x:Name="PenV2SingleBox" Classes="penEndValue" Width="200" MinHeight="46" HorizontalAlignment="Left" Cursor="Hand" PointerPressed="OnPenV2SinglePress">
-                                        <TextBlock Text="{Binding CardLabel}" TextWrapping="Wrap" />
-                                    </Border>
+                                    <!-- V36 item 72 (the owner 24 Dec 2026: "the off lcd screen is cut off"): the Single press box sits in a slot of a
+                                         fixed height (its usual 46 + the 62 gap), so a long name (a radial menu's slices) grows into the gap and never
+                                         pushes the switch and the box under it down, under the Advanced box. At most 4 lines here and 2 below, then "…". -->
+                                    <Panel Height="108">
+                                        <Border x:Name="PenV2SingleBox" Classes="penEndValue" Width="200" MinHeight="46" HorizontalAlignment="Left" VerticalAlignment="Top" Cursor="Hand" PointerPressed="OnPenV2SinglePress">
+                                            <TextBlock Text="{Binding CardLabel}" TextWrapping="Wrap" MaxLines="4" TextTrimming="CharacterEllipsis" />
+                                        </Border>
+                                    </Panel>
                                     <!-- vertical two-way switch: which press the box below shows (Long press up, Double press down) -->
-                                    <Grid ColumnDefinitions="Auto,10,Auto" Margin="0,62,0,0">
+                                    <Grid ColumnDefinitions="Auto,10,Auto">
                                         <LayoutTransformControl VerticalAlignment="Center">
                                             <LayoutTransformControl.LayoutTransform><RotateTransform Angle="90" /></LayoutTransformControl.LayoutTransform>
                                             <ToggleSwitch x:Name="PenV2PressSwitch" IsChecked="True" OnContent="" OffContent="" MinWidth="0" />
@@ -2105,11 +2110,11 @@
                                     <!-- one box per press, the same style as the Single press box (its words green and centred); the switch shows one of them -->
                                     <Border x:Name="PenV2OtherBox" Classes="penEndValue" Width="200" MinHeight="46" HorizontalAlignment="Left" Cursor="Hand" PointerPressed="OnPenV2OtherPress"
                                             IsVisible="{Binding #PenV2PressSwitch.IsChecked}">
-                                        <TextBlock Text="{Binding LongPressScreen}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding LongPressScreen}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
                                     </Border>
                                     <Border x:Name="PenV2OtherBoxDouble" Classes="penEndValue" Width="200" MinHeight="46" HorizontalAlignment="Left" Cursor="Hand" PointerPressed="OnPenV2OtherPress"
                                             IsVisible="{Binding !#PenV2PressSwitch.IsChecked}">
-                                        <TextBlock Text="{Binding DoublePressScreen}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding DoublePressScreen}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
                                     </Border>
                                 </StackPanel>
                             </Panel>

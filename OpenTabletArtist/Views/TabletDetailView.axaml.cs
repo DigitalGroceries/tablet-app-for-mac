@@ -117,13 +117,14 @@ public partial class TabletDetailView : UserControl, ITabbedContent
     private void OnTipCirclePressed(object? sender, PointerPressedEventArgs e) => SelectPenEndFromCircle(eraser: false, e);
 
     /// <summary>V36 item 18 (Digital Groceries 21 Dec 2026: "The keyboard should be clickable opening the floating keyboard when clicked."): a click on
-    /// the keyboard picture opens the real floating keyboard under the pointer, the same window pen button 1 and the radial menu open; a second
-    /// click closes it, like the radial menu's keyboard slice.</summary>
+    /// the keyboard picture opens the real floating keyboard under the pointer, the same window pen button 1 and the radial menu open.
+    /// V36 item 73 (Digital Groceries 25 Dec 2026: "The floating keyboard , colour palette and radial menu canbe closed only by their own X buttons or a
+    /// pen button or a tablet expresskey that is set to close them."): the picture only opens it; a click while it is open does nothing.</summary>
     private void OnKeyboardPicturePressed(object? sender, PointerPressedEventArgs e)
     {
         if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed || sender is not Visual v) return;
         var at = v.PointToScreen(e.GetPosition(v));
-        Services.FloatingKeyboard.Instance.Toggle(at.X, at.Y);
+        if (!Services.FloatingKeyboard.Instance.IsShown) Services.FloatingKeyboard.Instance.Show(at.X, at.Y);
         e.Handled = true;
     }
 

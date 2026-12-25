@@ -431,4 +431,41 @@ public class PenPageTest4FindingsTests
         editor.OnScreenKeyboardChosen = false; editor.Cmd = true;   // a modifier alone still asks for its key
         Assert.Contains("?", editor.ComboParts.Where(p => p.IsChip).Select(p => p.Text));
     }
+
+    // V36 item 72, the owner's screenshot 24 Dec 2026 23:57 (pen button 1 = Radial menu, a four-line Single press box): "bug. the off lcd
+    // screen is cut off". The tall box pushed the switch and the box under it down, under the Advanced box.
+    [AvaloniaTheory]
+    [InlineData(false)]   // the long Single press words
+    [InlineData(true)]    // and the Long press box holding a radial menu too
+    public async Task A_long_action_name_never_pushes_the_lower_press_box_out_of_sight(bool longPressToo)
+    {
+        var (vm, view, w) = Open();
+        vm.SelectPenButton(1); Settle(w);
+        double Top(Control c) => c.TranslatePoint(new Point(0, 0), view)!.Value.Y;
+        double Bottom(Control c) => Top(c) + c.Bounds.Height;
+        var sw = Named<ToggleSwitch>(view, "PenV2PressSwitch"); var lower = Named<Border>(view, "PenV2OtherBox");
+        var advanced = Named<Border>(view, "PenV2Advanced");
+        double switchAt = Top(sw);
+        Assert.True(Bottom(lower) <= Top(advanced), "the test's starting layout is already cut");
+
+        var row = vm.SelectedPenRow!;
+        EditorAnswer = AuxBinding.RadialMenu(null);   // "Radial menu:" and every slice's name
+        row.ChooseActionCommand.Execute(null);
+        for (int i = 0; i < 25; i++) { await Task.Delay(20); Settle(w); }
+        if (longPressToo)
+        {
+            EditorAnswer = AuxBinding.RadialMenu(null);
+            vm.SelectedPenRow!.ChooseLongPressCommand.Execute(null);
+            for (int i = 0; i < 25; i++) { await Task.Delay(20); Settle(w); }
+        }
+        vm.SelectPenButton(1); Settle(w);
+        sw = Named<ToggleSwitch>(view, "PenV2PressSwitch"); lower = Named<Border>(view, "PenV2OtherBox");
+        var single = Named<Border>(view, "PenV2SingleBox");
+        Assert.Contains("Radial menu", single.GetVisualDescendants().OfType<TextBlock>().Single().Text);
+        Assert.True(single.Bounds.Height > 60, "the Single press box should be tall here (several lines)");
+        Assert.Equal(switchAt, Top(sw), 0.6);   // the switch stays where it was
+        Assert.True(Bottom(single) <= Top(sw), "the Single press box reaches the switch");
+        Assert.True(Bottom(lower) <= Top(advanced), $"the lower box (bottom {Bottom(lower):0}) is under the Advanced box (top {Top(advanced):0})");
+        w.Close();
+    }
 }

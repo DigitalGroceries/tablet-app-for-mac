@@ -20,11 +20,13 @@ using Xunit;
 namespace OpenTabletArtist.UiTests;
 
 /// <summary>V36 item 18 (Digital Groceries 21 Dec 2026: "The keyboard should be clickable opening the floating keyboard when clicked."): a click on
-/// the keyboard picture of Tablet &gt; Keyboard opens the real floating keyboard; a second click closes it.</summary>
+/// the keyboard picture of Tablet &gt; Keyboard opens the real floating keyboard. V36 item 73 (Digital Groceries 25 Dec 2026: "The floating keyboard , colour palette
+/// and radial menu canbe closed only by their own X buttons or a pen button or a tablet expresskey that is set to close them."): a second click on
+/// the picture leaves it open; its own close (the X) still closes it.</summary>
 public class KeyboardPictureClickTests
 {
     [AvaloniaFact]
-    public void Clicking_the_keyboard_picture_opens_and_closes_the_floating_keyboard()
+    public void Clicking_the_keyboard_picture_opens_the_floating_keyboard_and_never_closes_it()
     {
         _ = new ThemeViewModel();
         var dir = Path.Combine(Path.GetTempPath(), "ota-kbpic-" + Guid.NewGuid().ToString("N"));
@@ -50,7 +52,13 @@ public class KeyboardPictureClickTests
             w.MouseDown(centre, MouseButton.Left); w.MouseUp(centre, MouseButton.Left); S();
             Assert.True(FloatingKeyboard.Current?.IsShown == true, "the first click did not open the floating keyboard");
             w.MouseDown(centre, MouseButton.Left); w.MouseUp(centre, MouseButton.Left); S();
-            Assert.False(FloatingKeyboard.Current!.IsShown, "the second click did not close it");
+            Assert.True(FloatingKeyboard.Current!.IsShown, "the second click on the picture closed the floating keyboard");
+            w.MouseDown(centre, MouseButton.Left); w.MouseUp(centre, MouseButton.Left); S();
+            Assert.True(FloatingKeyboard.Current!.IsShown, "the third click on the picture closed the floating keyboard");
+            FloatingKeyboard.Current!.Hide(); S();   // what its own X does
+            Assert.False(FloatingKeyboard.Current!.IsShown, "its own close did not close it");
+            w.MouseDown(centre, MouseButton.Left); w.MouseUp(centre, MouseButton.Left); S();
+            Assert.True(FloatingKeyboard.Current!.IsShown, "a click after closing did not open it again");
         }
         finally
         {
