@@ -132,7 +132,7 @@ Tablet App for Mac sets up a pen tablet on macOS: pen feel, buttons, mapping, Ex
 
 ## Tablet › Pen
 
-![Pen (Version 35): Tilt, Tip Feel and Eraser Feel, the pen drawing with the Eraser and Tip circles, the pen button card with Long press and Double press, the radial menu and the colour palette](img/05-pen-tool-row.png)
+![Pen (Version 36): Eraser Feel and Tip Feel, the pen drawing with the Eraser and Tip circles, four press boxes for each pen button (Single, Double, Triple and Long press), the Colour palette and Radial menu switch with Size and Transparency sliders, and Advanced Tip Feel with Raw and Processed Pressure](img/05-pen-tool-row.png)
 
 | Control | Default | Function |
 |---|---|---|
@@ -155,7 +155,7 @@ Tablet App for Mac sets up a pen tablet on macOS: pen feel, buttons, mapping, Ex
 | Disable pressure sensitivity | Off | Every stroke uses the Manual Pen Tip Pressure while pressed, in every app. |
 | Manual Pressure | 50% | Own frame under the Feel slider (the tip's or the eraser's, as chosen with Tip Feel / Eraser Feel). The pressure used while pressure sensitivity is off (0 to 100%). |
 
-![Change… on a pen button with Adobe Illustrator chosen in the Application row: Search tool or action, Illustrator actions › Edit › Undo (⌘Z) and the rest, Edit…, Clear and Turn off](img/91-pen-button-menu.png)
+![Clicking a pen button press box with Adobe Photoshop chosen in the Application row: Search tool or action, Photoshop actions › Select › Select All and the rest, Edit…, Clear and Turn off](img/91-pen-button-menu.png)
 
 **Extra pens:** each pen you use on the tablet gets its own tile in the Tool row, with its own tip, eraser and side-button settings (a copy of the main pen's to start with). Tip Feel, pressure, tilt and mapping are shared by all pens.
 
@@ -173,7 +173,7 @@ The **Keyboard** tab (Version 29, between Pen and Mapping) holds the **Floating 
 
 ## Tablet › Mapping
 
-![Mapping (Version 35): the screens box with three screens, the list of screens with their own names, the SCREEN AREA switch on All Displays and Force proportions; under it the tablet box with the patch help line, the active area, Size and Rotation](img/22-mapping-display.png)
+![Mapping (Version 36): three screens with lit green screen buttons, the SCREEN AREA switch on All Displays and Force proportions; under it the tablet box with patch boxes, Size, Rotation, and the Tablet area and Active area table](img/22-mapping-display.png)
 
 Version 35: the page has two boxes, one above the other: your screens on top, the tablet under them. **Display Settings**, the tall button beside the **Mapping** tab, opens macOS Displays settings.
 
@@ -190,6 +190,17 @@ Version 35: the page has two boxes, one above the other: your screens on top, th
 - **Active area**: the drawing of your tablet. Drag the area or its corners. **Size** (10 to 100 %, with a box you can type in) makes the area smaller or bigger about its centre; 100 % is the biggest area for the mapping (with All Displays and Force proportions off, the whole tablet). Under it, **Tablet** and **Active area** show the area, dimensions, diagonal and aspect ratio.
 - **Patches** (Version 35): a patch is a box on the screen that the pen can't enter, for example over a Hot Corner so the pen never triggers it. The help line above the drawing says how: **right-click the mapped screen** in the drawing to add a patch (a quarter of the screen's shorter side), drag a patch to move it, drag a corner to resize it, right-click a patch to remove it. Patches are green. The pointer stops at a patch's edge and can slide along it. A patch side that comes within 40 points of the screen's edge counts as reaching it, so a patch pushed into a corner closes that corner. Patches follow **Undo** and **Redo**; **Revert to default** and **Restore factory settings** remove them (Undo brings them back). **Typing a patch's size and position** (Version 36): click a patch to choose it (it fills more strongly). Under **Chosen patch (screen pixels)**, on the right below the drawing, type **X**, **Y**, **Width** and **Height** in screen pixels, counted from the top left of the mapped screen, and press Return or leave the box; each change is one Undo step. A patch is at least 8 pixels wide and high, and a thin strip stays visible in the drawing as a line. **Remove patch** removes the chosen patch, as a right-click does.
 - **Rotation** (default **None**, 0°): 180° puts the ExpressKeys on the other side; 90° and 270° are portrait. This rotation is also used in Relative (slow / no mouse-like speed-up) mode, by **Move pen to scroll** and pen zoom (Version 34: moving the pen up on a turned tablet scrolls up), and it is kept when the tablet is unplugged or the Mac sleeps (Version 34). After rotating, recalibrate (More › calibration) if the pointer no longer sits under the nib.
+
+## Tablet › Tilt & rotation
+
+![Tilt & rotation (Version 36): Tilt and Barrel rotation switches, Tilt sensitivity, Rotation offset, Tilt offset with Use how I hold the pen, the live 3D pen picture, and the Direction, Tilt and Rotation readouts](img/94-tilt-tab.png)
+
+- **Tilt** (Off / On): switches sending pen tilt to apps on or off. When Tilt is Off, the 3D pen picture stays upright and the Direction and Tilt readouts show `—`.
+- **Barrel rotation** (Off / On): switches sending Art Pen barrel rotation to Mac apps on or off. When Barrel rotation is Off, the Rotation readout stays `0°`.
+- **Tilt sensitivity** (50% to 200%): makes tilt respond more or less strongly as you lean the pen.
+- **Rotation offset** (−180° to 180°): turns the barrel rotation angle to match how you hold an Art Pen.
+- **Tilt offset** and **Use how I hold the pen**: hold the pen in your natural resting angle over the tablet and click **Use how I hold the pen** to set that hold as upright (0° offset), or adjust the slider directly.
+- **Live 3D pen and readouts**: shows Direction (azimuth), Tilt (altitude, where 90° is upright) and Rotation (Art Pen) as apps receive them.
 
 ## Tablet › Functions › ExpressKeys
 
@@ -257,7 +268,9 @@ A pen button or an ExpressKey can open a radial menu, like the one in Wacom's dr
 - **Colour palette** (Version 29): press the pen button that opens the radial menu **twice quickly** (or, from Version 32, once on a pen button that opens the palette alone, see **Colour palette picture**) and a colour wheel opens where the pen is: 12 colours round the wheel, each pure, light, muted and dark towards the centre, and a ring of greys from white to black round the outside. The radial menu and the palette can be open at the same time (new in Version 29): one press opens or closes the menu, two quick presses open or close the palette, and if one would cover the other it opens beside it. The **×** closes the one it is on. Tap a colour: in **Photoshop** it becomes the foreground (brush) colour at once (the first time, macOS asks to let Tablet App for Mac control Photoshop: click **Allow**, see **Photoshop permission** below); in every app the colour's code (for example #E32322) is copied, so you can paste it into a colour box, and a short text next to the palette says what happened. The palette is always solid, so you can also pick its colours with an app's own eyedropper (in Photoshop, start the drag in your picture and let go over the palette; Photoshop needs Screen Recording permission for that). The centre works as on the radial menu: **pencil**, then a colour, to change it to your own colour; **circular arrow** puts the palette's own colours back (after a Yes / No); **open hand** drags it. The **small circle in the middle** shows the last colour you picked from the palette, also the next time you open it (it can't know about a colour you change inside Photoshop another way); tapping it does nothing. On the Pen page, under the radial menu picture, the colour palette picture shows your colours, with **Colour Palette Size** under it; an open palette changes size as you move the slider. Version 30: you can also change the colours there: click the colour palette picture on the Pen page (see **Colour palette picture** above).
 ![The radial menu, the colour palette and the floating keyboard open at the same time](img/88-radial-palette-keyboard.png)
 
-![Colour Palette Settings: click a colour to replace it with one of your own; Default colours, Cancel and Save](img/89-palette-window.png)
+![Radial menu editor (Version 36): the Radial menu switch, 8 slices, app actions menu (Photoshop actions › Tools), Menu size, Menu transparency and Reset menu](img/95-radial-editor.png)
+
+![Change this colour (Version 36): click any colour on the palette to pick a new colour from the wheel or palette, with Cancel and Save](img/89-palette-window.png)
 
 - **Photoshop permission for the colour palette** (Version 29): the first time you tap a colour while Photoshop is in front, macOS shows "Tablet App for Mac.app wants access to control Adobe Photoshop", with the line "The colour palette sets the colour you tap as the foreground colour in Photoshop." Click **Allow**. The app only uses this to set the foreground colour; it doesn't open, read or change your documents. If you clicked **Don't Allow**, the colour's code is still copied, but Photoshop's colour doesn't change: turn it on in **System Settings › Privacy & Security › Automation**, under **Tablet App for Mac**, switch on **Adobe Photoshop**.
 - **Floating keyboard in one click**: on the **Keyboard** tab, choose an empty slice in **Radial menu slice**; the keyboard goes on that slice at once (and **Not on the radial menu** takes it off again).
