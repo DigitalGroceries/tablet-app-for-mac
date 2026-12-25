@@ -1993,7 +1993,9 @@
                 <!-- LEFT: Eraser Feel above Tip Feel (as on the pen), the feel box, Double Click Fix, Manual Pressure, Movement -->
                 <StackPanel x:Name="PenV2Left" Grid.Row="1">
                     <StackPanel Spacing="27">
-                    <StackPanel x:Name="PenV2FeelChips" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Left">
+                    <!-- V36 item 80 (owner 25 Dec 2026): lower ONLY Eraser Feel and Tip Feel so their text aligns with
+                         Single press Pen button and Colour palette / Radial menu; negative bottom margin keeps PenV2FeelBox fixed. -->
+                    <StackPanel x:Name="PenV2FeelChips" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Left" Margin="0,8,0,-8">
                         <RadioButton x:Name="PenV2EraserChip" GroupName="PenV2End" Classes="penEndChip" Content="{Binding EraserFeelSwitchLabel}"
                                      IsChecked="{Binding EraserSettingsShown, Mode=TwoWay}" HorizontalAlignment="Left" />
                         <RadioButton x:Name="PenV2TipChip" GroupName="PenV2End" Classes="penEndChip" Content="{Binding TipFeelSwitchLabel}"
@@ -2088,36 +2090,34 @@
                             <!-- one Off/On switch row, made once and copied for Eraser, Tilt, Pressure and Tip -->
                             <Panel Grid.Column="2" Width="236" Height="470" VerticalAlignment="Top">
                                 <!-- no Off/On switch beside the Eraser (the owner's 21:00 mockup): its menu turns it off/on -->
-                                <StackPanel x:Name="PenV2Presses" Spacing="10" VerticalAlignment="Top" Margin="33,222,0,0" DataContext="{Binding SelectedPenRow}">
-                                    <TextBlock Text="Single press Pen button" FontWeight="SemiBold" FontSize="13" />
-                                    <!-- V36 item 72 (the owner 24 Dec 2026: "the off lcd screen is cut off"): the Single press box sits in a slot of a
-                                         fixed height (its usual 46 + the 62 gap), so a long name (a radial menu's slices) grows into the gap and never
-                                         pushes the switch and the box under it down, under the Advanced box. At most 4 lines here and 2 below, then "…". -->
-                                    <Panel Height="108">
-                                        <Border x:Name="PenV2SingleBox" Classes="penEndValue" Width="200" MinHeight="46" HorizontalAlignment="Left" VerticalAlignment="Top" Cursor="Hand" PointerPressed="OnPenV2SinglePress">
+                                <!-- V36 item 79 (owner's final GUI, 25 Dec 2026): four identical press boxes, one under the other, each with its
+                                     heading centred above it: Single, Double, Triple, Long. No switch. Fixed 127 px pitch so long names never push
+                                     lower boxes down; Long press capped at 2 lines so it never collides with Advanced Tip Feel. -->
+                                <StackPanel x:Name="PenV2Presses" VerticalAlignment="Top" HorizontalAlignment="Left" Width="200" Margin="36,17,0,0" DataContext="{Binding SelectedPenRow}">
+                                    <StackPanel Height="127">
+                                        <TextBlock Text="Single press Pen button" FontWeight="SemiBold" FontSize="14" HorizontalAlignment="Center" Height="18" />
+                                        <Border x:Name="PenV2SingleBox" Classes="penEndValue" Width="200" MinHeight="46" Margin="0,8,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Cursor="Hand" PointerPressed="OnPenV2SinglePress">
                                             <TextBlock Text="{Binding CardLabel}" TextWrapping="Wrap" MaxLines="4" TextTrimming="CharacterEllipsis" />
                                         </Border>
-                                    </Panel>
-                                    <!-- vertical two-way switch: which press the box below shows (Long press up, Double press down) -->
-                                    <Grid ColumnDefinitions="Auto,10,Auto">
-                                        <LayoutTransformControl VerticalAlignment="Center">
-                                            <LayoutTransformControl.LayoutTransform><RotateTransform Angle="90" /></LayoutTransformControl.LayoutTransform>
-                                            <ToggleSwitch x:Name="PenV2PressSwitch" IsChecked="True" OnContent="" OffContent="" MinWidth="0" />
-                                        </LayoutTransformControl>
-                                        <StackPanel Grid.Column="2" Spacing="6" VerticalAlignment="Center">
-                                            <TextBlock Text="Long press Pen button" FontWeight="SemiBold" FontSize="13" />
-                                            <TextBlock Text="Double press Pen button" FontWeight="SemiBold" FontSize="13" />
-                                        </StackPanel>
-                                    </Grid>
-                                    <!-- one box per press, the same style as the Single press box (its words green and centred); the switch shows one of them -->
-                                    <Border x:Name="PenV2OtherBox" Classes="penEndValue" Width="200" MinHeight="46" HorizontalAlignment="Left" Cursor="Hand" PointerPressed="OnPenV2OtherPress"
-                                            IsVisible="{Binding #PenV2PressSwitch.IsChecked}">
-                                        <TextBlock Text="{Binding LongPressScreen}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
-                                    </Border>
-                                    <Border x:Name="PenV2OtherBoxDouble" Classes="penEndValue" Width="200" MinHeight="46" HorizontalAlignment="Left" Cursor="Hand" PointerPressed="OnPenV2OtherPress"
-                                            IsVisible="{Binding !#PenV2PressSwitch.IsChecked}">
-                                        <TextBlock Text="{Binding DoublePressScreen}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
-                                    </Border>
+                                    </StackPanel>
+                                    <StackPanel Height="127">
+                                        <TextBlock Text="Double press Pen button" FontWeight="SemiBold" FontSize="14" HorizontalAlignment="Center" Height="18" />
+                                        <Border x:Name="PenV2OtherBoxDouble" Classes="penEndValue" Width="200" MinHeight="46" Margin="0,8,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Cursor="Hand" PointerPressed="OnPenV2DoublePress">
+                                            <TextBlock Text="{Binding DoublePressScreen}" TextWrapping="Wrap" MaxLines="4" TextTrimming="CharacterEllipsis" />
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Height="127">
+                                        <TextBlock Text="Triple press Pen button" FontWeight="SemiBold" FontSize="14" HorizontalAlignment="Center" Height="18" />
+                                        <Border x:Name="PenV2TripleBox" Classes="penEndValue" Width="200" MinHeight="46" Margin="0,8,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Cursor="Hand" PointerPressed="OnPenV2TriplePress">
+                                            <TextBlock Text="{Binding TriplePressScreen}" TextWrapping="Wrap" MaxLines="4" TextTrimming="CharacterEllipsis" />
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="Long press Pen button" FontWeight="SemiBold" FontSize="14" HorizontalAlignment="Center" Height="18" />
+                                        <Border x:Name="PenV2OtherBox" Classes="penEndValue" Width="200" MinHeight="46" Margin="0,8,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Cursor="Hand" PointerPressed="OnPenV2LongPress">
+                                            <TextBlock Text="{Binding LongPressScreen}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                                        </Border>
+                                    </StackPanel>
                                 </StackPanel>
                             </Panel>
                         </Grid>
@@ -2144,7 +2144,8 @@
                                 </Panel>
                             </Panel>
                         </Button>
-                        <TextBlock Text="Size" FontSize="17" FontWeight="SemiBold" Margin="10,0,0,0" />
+                        <!-- V36 item 80b (owner 25 Dec 2026): lower Size and Transparency labels to match the tight heading-to-box spacing of the middle pen-button column; negative bottom margin keeps sliders fixed. -->
+                        <TextBlock x:Name="PenV2SizeLabel" Text="Size" FontSize="17" FontWeight="SemiBold" Margin="10,8,0,-8" />
                         <Grid ColumnDefinitions="*,8,62" Margin="10,0,0,0">
                             <Slider Classes="stops" Minimum="1" Maximum="10" TickFrequency="1" IsSnapToTickEnabled="True" TickPlacement="BottomRight"
                                     Value="{Binding RadialPreview.PaletteSizeStep, Mode=TwoWay}" VerticalAlignment="Center" IsVisible="{Binding !PenWheelShowsRadial}" />
@@ -2155,7 +2156,7 @@
                             <TextBox Classes="lcd" Grid.Column="2" Width="62" MinWidth="0" HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold"
                                      Text="{Binding RadialPreview.SizeInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" IsVisible="{Binding PenWheelShowsRadial}" />
                         </Grid>
-                        <TextBlock Text="Transparency" FontSize="17" FontWeight="SemiBold" Margin="10,8,0,0" />
+                        <TextBlock x:Name="PenV2TransparencyLabel" Text="Transparency" FontSize="17" FontWeight="SemiBold" Margin="10,16,0,-8" />
                         <Grid ColumnDefinitions="*,8,62" Margin="10,0,0,0">
                             <!-- V36 item 76 (Digital Groceries 24 Dec 2026: "Let them have the option to make it transparent too"): like Size above, the
                                  slider and its box edit the Colour palette's own transparency while the switch shows the palette, the Radial menu's otherwise. -->

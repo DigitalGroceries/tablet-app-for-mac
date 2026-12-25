@@ -604,8 +604,9 @@ namespace OpenTabletDriver.Daemon
             // Tablet App for Mac #342b: a pen button's second action on a long press (inside the double press).
             ApplyPenButtonLongPress(bindingServiceProvider, settings, bindingHandler.PenButtons, tabletReference, group,
                 pointer is ISynchronousPointer syncPointer ? syncPointer.Flush : null);
-            // Tablet App for Mac #342: a pen button's second action on a double press.
-            ApplyPenButtonDoublePress(bindingServiceProvider, settings, bindingHandler.PenButtons, tabletReference, group);
+            // Tablet App for Mac #342 / V36 item 79: double press and triple press on pen buttons.
+            ApplyPenButtonDoublePress(bindingServiceProvider, settings, bindingHandler.PenButtons, tabletReference, group,
+                pointer is ISynchronousPointer syncPointer2 ? syncPointer2.Flush : null);
 
             if (settings.AuxButtons.Any(b => b?.Path != null))
             {
@@ -676,29 +677,34 @@ namespace OpenTabletDriver.Daemon
             return bindingHandler;
         }
 
-        /// <summary>Tablet App for Mac (Version 35, #342): wrap each pen button that has a double-press store in a
-        /// <see cref="DoublePressBinding"/>. The radial menu button keeps its own double press, so it is never wrapped.</summary>
+        /// <summary>Tablet App for Mac (Version 35 #342, Version 36 item 79): wrap each pen button that has an enabled
+        /// double-press and/or triple-press store in <see cref="DoublePressBinding"/> or <see cref="TriplePressBinding"/>.</summary>
         private static void ApplyPenButtonDoublePress(IServiceManager serviceManager, BindingSettings settings,
-            Dictionary<int, BindingState?> penButtons, TabletReference tabletReference, string group)
+            Dictionary<int, BindingState?> penButtons, TabletReference tabletReference, string group, Action? flush = null)
         {
             var doubles = settings.PenButtonDoublePress;
-            if (doubles == null) return;
-            for (int index = 0; index < doubles.Count && index < settings.PenButtons.Count; index++)
+            var triples = settings.PenButtonTriplePress;
+            if (doubles == null && triples == null) return;
+            for (int index = 0; index < settings.PenButtons.Count; index++)
             {
-                var store = doubles[index];
-                if (store?.Path == null || !store.Enable) continue;
-                // #342b (17 Dec 2026, decided with Grok Bot): a radial-menu button may have a double press too; it then
-                // replaces the menu's own colour-palette double press for that button.
-                if (store.Construct<IBinding>(serviceManager, tabletReference) is not IStateBinding second)
-                    continue;
+                var dStore = doubles != null && index < doubles.Count ? doubles[index] : null;
+                var tStore = triples != null && index < triples.Count ? triples[index] : null;
+                IStateBinding? second = dStore?.Path != null && dStore.Enable
+                    ? dStore.Construct<IBinding>(serviceManager, tabletReference) as IStateBinding : null;
+                IStateBinding? third = tStore?.Path != null && tStore.Enable
+                    ? tStore.Construct<IBinding>(serviceManager, tabletReference) as IStateBinding : null;
+                if (second == null && third == null) continue;
                 penButtons.TryGetValue(index, out var state);
                 var first = state?.Binding as IStateBinding ?? NoAction.Instance;
-                var wrapped = new DoublePressBinding(first, second);
+                IStateBinding wrapped = third != null
+                    ? new TriplePressBinding(first, second, third, flush)
+                    : new DoublePressBinding(first, second!);
                 if (state == null)
                     penButtons[index] = new BindingState { Binding = wrapped, RequiresPenPressure = settings.EnableDragBindings };
                 else
                     state.Binding = wrapped;
-                Log.Write(group, $"Pen button {index + 1}: double press = [{second}]");
+                if (second != null) Log.Write(group, $"Pen button {index + 1}: double press = [{second}]");
+                if (third != null) Log.Write(group, $"Pen button {index + 1}: triple press = [{third}]");
             }
         }
 

@@ -574,12 +574,24 @@ public partial class TabletDetailView : UserControl, ITabbedContent
         e.Handled = true;
     }
 
-    /// <summary>The box under the Long press / Double press switch: the menu of the press the switch shows (up = Long press).</summary>
-    private void OnPenV2OtherPress(object? s, PointerPressedEventArgs e)
+    private void OnPenV2DoublePress(object? s, PointerPressedEventArgs e)
     {
         if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
-        var up = this.FindControl<ToggleSwitch>("PenV2PressSwitch")?.IsChecked == true;
-        if (Vm?.SelectedPenRow is { } row && s is Control c) PenActionMenu.OpenAt(c, row, up ? PenPress.Long : PenPress.Double);
+        if (Vm?.SelectedPenRow is { } row && s is Control c) PenActionMenu.OpenAt(c, row, PenPress.Double);
+        e.Handled = true;
+    }
+
+    private void OnPenV2TriplePress(object? s, PointerPressedEventArgs e)
+    {
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+        if (Vm?.SelectedPenRow is { } row && s is Control c) PenActionMenu.OpenAt(c, row, PenPress.Triple);
+        e.Handled = true;
+    }
+
+    private void OnPenV2LongPress(object? s, PointerPressedEventArgs e)
+    {
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+        if (Vm?.SelectedPenRow is { } row && s is Control c) PenActionMenu.OpenAt(c, row, PenPress.Long);
         e.Handled = true;
     }
 

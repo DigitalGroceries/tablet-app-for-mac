@@ -224,6 +224,8 @@ public static class OfflineTablet
             // V35 #342: the pen buttons' double press goes with them.
             tb.PenButtonDoublePress = fb.PenButtonDoublePress == null ? null
                 : new OpenTabletDriver.Desktop.Reflection.PluginSettingStoreCollection(fb.PenButtonDoublePress.Select(Clone));
+            tb.PenButtonTriplePress = fb.PenButtonTriplePress == null ? null   // V36 item 79
+                : new OpenTabletDriver.Desktop.Reflection.PluginSettingStoreCollection(fb.PenButtonTriplePress.Select(Clone));
             tb.PenButtonLongPress = fb.PenButtonLongPress == null ? null   // V35 #342b
                 : new OpenTabletDriver.Desktop.Reflection.PluginSettingStoreCollection(fb.PenButtonLongPress.Select(Clone));
             tb.DisablePressure = fb.DisablePressure;

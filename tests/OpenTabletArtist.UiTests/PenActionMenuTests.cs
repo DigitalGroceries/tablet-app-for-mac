@@ -56,7 +56,7 @@ public class PenActionMenuTests
     {
         using var mac = UiPlatform.PretendMac();
         var (vm, view, w) = Open("com.adobe.Photoshop");
-        foreach (var (box, press) in new[] { ("PenV2SingleBox", PenPress.Main), ("PenV2OtherBox", PenPress.Long), ("PenV2OtherBox", PenPress.Double) })
+        foreach (var (box, press) in new[] { ("PenV2SingleBox", PenPress.Main), ("PenV2OtherBoxDouble", PenPress.Double), ("PenV2TripleBox", PenPress.Triple), ("PenV2OtherBox", PenPress.Long) })
         {
             var menu = PenActionMenu.OpenAt(Box(view, box), vm.SelectedPenRow!, press);
             Settle(w);

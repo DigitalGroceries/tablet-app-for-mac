@@ -51,6 +51,7 @@ public static class PenActionMenu
             {
                 PenPress.Long => row.ChooseLongPressCommand,
                 PenPress.Double => row.ChooseDoublePressCommand,
+                PenPress.Triple => row.ChooseTriplePressCommand,
                 _ => row.ChooseActionCommand,
             },
         };

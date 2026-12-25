@@ -42,6 +42,7 @@ public static class PenBindings
         target.EraserActivationThreshold = pen.EraserActivationThreshold;
         target.PenButtons = pen.PenButtons;
         target.PenButtonDoublePress = pen.PenButtonDoublePress;   // V35 #342
+        target.PenButtonTriplePress = pen.PenButtonTriplePress;   // V36 item 79
         target.PenButtonLongPress = pen.PenButtonLongPress;       // V35 #342b
     }
 

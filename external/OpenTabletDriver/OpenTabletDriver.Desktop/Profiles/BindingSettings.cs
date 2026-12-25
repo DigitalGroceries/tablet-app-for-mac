@@ -29,6 +29,7 @@ namespace OpenTabletDriver.Desktop.Profiles
         private int tipDoubleClickDistance = OpenTabletDriver.Desktop.Interop.Input.DoubleClickState.DefaultMoveTolerance;
         private int? doubleClickFix;
         private PluginSettingStoreCollection? penButtonDoublePress;   // Tablet App for Mac #342
+        private PluginSettingStoreCollection? penButtonTriplePress;   // Tablet App for Mac V36 item 79
         private PluginSettingStoreCollection? penButtonLongPress;     // Tablet App for Mac #342b
 
         [JsonProperty(nameof(TipActivationThreshold))]
@@ -76,6 +77,18 @@ namespace OpenTabletDriver.Desktop.Profiles
         {
             set => this.RaiseAndSetIfChanged(ref this.penButtonDoublePress, value);
             get => this.penButtonDoublePress;
+        }
+
+        /// <summary>
+        /// Tablet App for Mac (Version 36, item 79): a third action for each pen button on a triple press, at the
+        /// same index as <see cref="PenButtons"/>. A store with Enable = false keeps the chosen action while Off.
+        /// Null (the default, and every older file) means no pen button has one, and the list is then not written.
+        /// </summary>
+        [JsonProperty(nameof(PenButtonTriplePress), NullValueHandling = NullValueHandling.Ignore)]
+        public PluginSettingStoreCollection? PenButtonTriplePress
+        {
+            set => this.RaiseAndSetIfChanged(ref this.penButtonTriplePress, value);
+            get => this.penButtonTriplePress;
         }
 
         /// <summary>

@@ -14,7 +14,7 @@ namespace OpenTabletArtist.ViewModels;
 // PenSwitchRowViewModel, one of the tablet editor's row/card types.
 
 /// <summary>V35 #358: which press of a pen button a menu is for.</summary>
-public enum PenPress { Main, Long, Double }
+public enum PenPress { Main, Long, Double, Triple }
 
 public partial class PenSwitchRowViewModel : ObservableObject
 {
@@ -49,9 +49,10 @@ public partial class PenSwitchRowViewModel : ObservableObject
             OnPropertyChanged(nameof(SectionLabel));
             RefreshFromStore(_store, CanEdit);
             OnPropertyChanged(nameof(ModifiedLabel));
-            foreach (var n in new[] { nameof(LongPressHeading), nameof(DoublePressHeading), nameof(LongPressButtonText), nameof(DoublePressButtonText),
-                         nameof(SwitchOffText), nameof(SwitchOnText), nameof(LongPressLabel), nameof(DoublePressLabel),
-                         nameof(LongPressScreen), nameof(DoublePressScreen) })
+            foreach (var n in new[] { nameof(LongPressHeading), nameof(DoublePressHeading), nameof(TriplePressHeading),
+                         nameof(LongPressButtonText), nameof(DoublePressButtonText), nameof(TriplePressButtonText),
+                         nameof(SwitchOffText), nameof(SwitchOnText), nameof(LongPressLabel), nameof(DoublePressLabel), nameof(TriplePressLabel),
+                         nameof(LongPressScreen), nameof(DoublePressScreen), nameof(TriplePressScreen) })
                 OnPropertyChanged(n);
         };
     }
@@ -179,22 +180,31 @@ public partial class PenSwitchRowViewModel : ObservableObject
     /// <summary>The button's second action on a double press (Unbound: none chosen yet).</summary>
     [ObservableProperty] private AuxBinding _doublePress = AuxBinding.Unbound;
     [ObservableProperty] private bool _doublePressOn;
+    /// <summary>V36 item 79: the button's third action on a triple press (Unbound: none chosen yet).</summary>
+    [ObservableProperty] private AuxBinding _triplePress = AuxBinding.Unbound;
+    [ObservableProperty] private bool _triplePressOn;
 
-    /// <summary>Opens the editor for the long-press / double-press action (set by the page); null hides the switches.</summary>
+    /// <summary>Opens the editor for the long-press / double-press / triple-press action (set by the page); null hides the switches.</summary>
     public Func<PenSwitchRowViewModel, Task>? ChooseLongPressAsync { get; set; }
     public Func<PenSwitchRowViewModel, Task>? ChooseDoublePressAsync { get; set; }
+    public Func<PenSwitchRowViewModel, Task>? ChooseTriplePressAsync { get; set; }
     /// <summary>Turns a switch On or Off (set by the page): (row, on).</summary>
     public Func<PenSwitchRowViewModel, bool, Task>? SetLongPressOnAsync { get; set; }
     public Func<PenSwitchRowViewModel, bool, Task>? SetDoublePressOnAsync { get; set; }
+    public Func<PenSwitchRowViewModel, bool, Task>? SetTriplePressOnAsync { get; set; }
 
     public bool ShowLongPress => _kind == PenSwitchKind.PenButton && ChooseLongPressAsync != null && ShowChooseAction;
     public bool ShowDoublePress => _kind == PenSwitchKind.PenButton && ChooseDoublePressAsync != null && ShowChooseAction
         && PenDoublePress.Offered(_store);
+    public bool ShowTriplePress => _kind == PenSwitchKind.PenButton && ChooseTriplePressAsync != null && ShowChooseAction
+        && PenTriplePress.Offered(_store);
 
     public string LongPressHeading => Localizer.Te("tablet.pen.long_press_heading", "Long press Pen button");
     public string LongPressButtonText => Localizer.Te("tablet.pen.long_press_button", "Long press…");
     public string DoublePressHeading => Localizer.Te("tablet.pen.double_press_heading", "Double press Pen button");
     public string DoublePressButtonText => Localizer.Te("tablet.pen.double_press_button", "Double press…");
+    public string TriplePressHeading => Localizer.Te("tablet.pen.triple_press_heading", "Triple press Pen button");
+    public string TriplePressButtonText => Localizer.Te("tablet.pen.triple_press_button", "Triple press…");
     public string SwitchOffText => Localizer.Te("tablet.switch.off", "Off");
     public string SwitchOnText => Localizer.Te("tablet.switch.on", "On");
     /// <summary>The chosen action, for the buttons' tooltips ("Long press: Floating keyboard").</summary>
@@ -202,19 +212,24 @@ public partial class PenSwitchRowViewModel : ObservableObject
         LongPress.IsBound ? AuxKeyBinding.Describe(LongPress) : Localizer.Te("tablet.pen.double_press_off", "Off"), StringComparison.Ordinal);
     public string DoublePressLabel => Localizer.Te("tablet.pen.double_press", "Double press: {0}").Replace("{0}",
         DoublePress.IsBound ? AuxKeyBinding.Describe(DoublePress) : Localizer.Te("tablet.pen.double_press_off", "Off"), StringComparison.Ordinal);
+    public string TriplePressLabel => Localizer.Te("tablet.pen.triple_press", "Triple press: {0}").Replace("{0}",
+        TriplePress.IsBound ? AuxKeyBinding.Describe(TriplePress) : Localizer.Te("tablet.pen.double_press_off", "Off"), StringComparison.Ordinal);
 
     /// <summary>V35 #342c (Digital Groceries' second mockup, 17 Dec 2026; "Yes the screens should show the current chosen action"; "When a
     /// switch is Off, the screen shows 'OFF'"): the small green screen beside each switch.</summary>
     public string LongPressScreen => LongPressOn && LongPress.IsBound ? LongName ?? AuxKeyBinding.Describe(LongPress) : ScreenOffText;
     public string DoublePressScreen => DoublePressOn && DoublePress.IsBound ? DoubleName ?? AuxKeyBinding.Describe(DoublePress) : ScreenOffText;
+    public string TriplePressScreen => TriplePressOn && TriplePress.IsBound ? TripleName ?? AuxKeyBinding.Describe(TriplePress) : ScreenOffText;
     /// <summary>V35 #358: the names of the application actions picked for each press (null: none, the keys are shown).</summary>
     public string? MainName { get; set; }
     public string? LongName { get; set; }
     public string? DoubleName { get; set; }
+    public string? TripleName { get; set; }
     public static string ScreenOffText => Localizer.Te("tablet.pen.screen_off", "OFF");
 
     partial void OnLongPressChanged(AuxBinding value) { OnPropertyChanged(nameof(LongPressLabel)); OnPropertyChanged(nameof(LongPressScreen)); }
     partial void OnDoublePressChanged(AuxBinding value) { OnPropertyChanged(nameof(DoublePressLabel)); OnPropertyChanged(nameof(DoublePressScreen)); }
+    partial void OnTriplePressChanged(AuxBinding value) { OnPropertyChanged(nameof(TriplePressLabel)); OnPropertyChanged(nameof(TriplePressScreen)); }
 
     partial void OnLongPressOnChanged(bool value)
     {
@@ -230,8 +245,16 @@ public partial class PenSwitchRowViewModel : ObservableObject
         _ = SetDoublePressOnAsync(this, value);
     }
 
+    partial void OnTriplePressOnChanged(bool value)
+    {
+        OnPropertyChanged(nameof(TriplePressScreen));
+        if (_switchQuiet || SetTriplePressOnAsync == null) return;
+        _ = SetTriplePressOnAsync(this, value);
+    }
+
     /// <summary>Shows what is stored, without applying anything.</summary>
-    public void ShowPresses(AuxBinding longPress, bool longOn, AuxBinding doublePress, bool doubleOn)
+    public void ShowPresses(AuxBinding longPress, bool longOn, AuxBinding doublePress, bool doubleOn,
+        AuxBinding? triplePress = null, bool tripleOn = false)
     {
         _switchQuiet = true;
         try
@@ -240,6 +263,9 @@ public partial class PenSwitchRowViewModel : ObservableObject
             LongPressOn = longOn && longPress.IsBound;
             DoublePress = doublePress;
             DoublePressOn = doubleOn && doublePress.IsBound;
+            var tp = triplePress ?? AuxBinding.Unbound;
+            TriplePress = tp;
+            TriplePressOn = tripleOn && tp.IsBound;
         }
         finally { _switchQuiet = false; }
     }
@@ -248,6 +274,7 @@ public partial class PenSwitchRowViewModel : ObservableObject
     public void RefreshDoublePress()
     {
         OnPropertyChanged(nameof(ShowDoublePress));
+        OnPropertyChanged(nameof(ShowTriplePress));
         OnPropertyChanged(nameof(ShowLongPress));
     }
 
@@ -270,13 +297,14 @@ public partial class PenSwitchRowViewModel : ObservableObject
     {
         PenPress.Long => LongPress.IsBound,
         PenPress.Double => DoublePress.IsBound,
+        PenPress.Triple => TriplePress.IsBound,
         _ => _store != null,
     };
 
     public Task ClearPress(PenPress press) => CanClearPress(press) ? ClearPressAsync!(this, press) : Task.CompletedTask;
 
     /// <summary>The press is On (the button's own press has no Off).</summary>
-    public bool IsPressOn(PenPress press) => press switch { PenPress.Long => LongPressOn, PenPress.Double => DoublePressOn, _ => MainIsOn?.Invoke() ?? true };
+    public bool IsPressOn(PenPress press) => press switch { PenPress.Long => LongPressOn, PenPress.Double => DoublePressOn, PenPress.Triple => TriplePressOn, _ => MainIsOn?.Invoke() ?? true };
 
     /// <summary>V36 item 57 (the owner's Pen page mockup, 24 Dec 2026): the Eraser has no Off/On switch on the page any more; its menu's
     /// Turn off / Turn on turns the whole eraser off and on (the owner: "the same preset options as the ExpressKeys including On or Of").
@@ -293,6 +321,7 @@ public partial class PenSwitchRowViewModel : ObservableObject
     {
         PenPress.Long => SetLongPressOnAsync != null,
         PenPress.Double => SetDoublePressOnAsync != null,
+        PenPress.Triple => SetTriplePressOnAsync != null,
         _ => SetMainOnAsync != null,
     };
 
@@ -300,6 +329,7 @@ public partial class PenSwitchRowViewModel : ObservableObject
     {
         PenPress.Long => SetLongPressOnAsync!(this, !LongPressOn),
         PenPress.Double => SetDoublePressOnAsync!(this, !DoublePressOn),
+        PenPress.Triple => SetTriplePressOnAsync!(this, !TriplePressOn),
         _ => SetMainOnAsync!(this, !IsPressOn(PenPress.Main)),
     };
 
@@ -308,6 +338,9 @@ public partial class PenSwitchRowViewModel : ObservableObject
 
     [RelayCommand]
     private Task ChooseDoublePress() => ChooseDoublePressAsync?.Invoke(this) ?? Task.CompletedTask;
+
+    [RelayCommand]
+    private Task ChooseTriplePress() => ChooseTriplePressAsync?.Invoke(this) ?? Task.CompletedTask;
 
     private static string? GetPluginFriendlyName(string? path) =>
         path == null ? null : AppInfo.PluginManager.GetFriendlyName(path);

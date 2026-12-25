@@ -1966,13 +1966,18 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
             r.MainName = pressNames.GetValueOrDefault(KeyNameStore.PenPressKey(r.PenButtonIndex, (int)PenPress.Main));
             r.LongName = pressNames.GetValueOrDefault(KeyNameStore.PenPressKey(r.PenButtonIndex, (int)PenPress.Long));
             r.DoubleName = pressNames.GetValueOrDefault(KeyNameStore.PenPressKey(r.PenButtonIndex, (int)PenPress.Double));
+            r.TripleName = pressNames.GetValueOrDefault(KeyNameStore.PenPressKey(r.PenButtonIndex, (int)PenPress.Triple));
             var (longAction, longOn) = PenLongPress.Read(bindings, r.PenButtonIndex - 1);
             r.ShowPresses(longAction, longOn, PenDoublePress.Read(bindings, r.PenButtonIndex - 1),
-                PenDoublePress.IsOn(bindings, r.PenButtonIndex - 1));
+                PenDoublePress.IsOn(bindings, r.PenButtonIndex - 1),
+                PenTriplePress.Read(bindings, r.PenButtonIndex - 1),
+                PenTriplePress.IsOn(bindings, r.PenButtonIndex - 1));
             r.ChooseDoublePressAsync = _editBinding != null ? ChooseDoublePressAsync : null;
+            r.ChooseTriplePressAsync = _editBinding != null ? ChooseTriplePressAsync : null;
             r.ChooseLongPressAsync = _editBinding != null ? ChooseLongPressAsync : null;
             r.SetLongPressOnAsync = SetLongPressOnAsync;
             r.SetDoublePressOnAsync = SetDoublePressOnAsync;
+            r.SetTriplePressOnAsync = SetTriplePressOnAsync;
             var mainOn = AuxKeyOffStore.IsOn(penOff, r.PenButtonIndex);   // V36 item 68
             r.MainIsOn = () => mainOn;
             r.SetMainOnAsync = SetPenMainOnAsync;
@@ -2055,6 +2060,27 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         RefreshPenSwitchRows();
     }
 
+    /// <summary>V36 item 79: choose (or clear) a pen button's third action on a triple press. Radial menu and Colour palette
+    /// tabs are offered here too, same as single / double / long press.</summary>
+    private async Task ChooseTriplePressAsync(PenSwitchRowViewModel row)
+    {
+        if (_editBinding == null) return;
+        var index = row.PenButtonIndex - 1;
+        var initial = PenTriplePress.Read(WorkingBindings(), index);
+        var name = $"Pen button {row.PenButtonIndex} · " + Localizer.Te("tablet.pen.triple_press_title", "triple press");
+        AppLog.Info($"Pen button {row.PenButtonIndex} on '{TabletName}': triple press editor opened (now {AuxKeyBinding.Describe(initial)}).");
+        AuxBinding? result;
+        using (BindingEditorContext.KeyboardSettingsScope(OpenKeyboardSettingsRequested))
+            result = await _editBinding(initial, name);
+        if (result == null) { AppLog.Info($"Pen button {row.PenButtonIndex}: triple press editor cancelled."); RefreshPenSwitchRows(); return; }
+        var applied = await ApplyBindingMutationAsync(b => PenTriplePress.Write(b, index, result, on: result.IsBound));
+        RadialMenuOverlay.ReplaceLive(initial, result);
+        if (applied) SetPenPressName(row.PenButtonIndex, PenPress.Triple, null);
+        AppLog.Info($"Pen button {row.PenButtonIndex}: triple press = {(result.IsBound ? AuxKeyBinding.Describe(result) : "Off")}"
+            + (applied ? ", applied and saved." : " NOT applied (see the line before)."));
+        RefreshPenSwitchRows();
+    }
+
     /// <summary>V35 #342b: choose (or clear) a pen button's second action on a long press (Digital Groceries' mockup, 17 Dec 2026).
     /// Choosing one turns the switch On; Clear removes it (Off). Since V36 item 71 the Radial menu and Colour palette can be chosen.</summary>
     private async Task ChooseLongPressAsync(PenSwitchRowViewModel row)
@@ -2096,6 +2122,9 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
                 break;
             case PenPress.Double:
                 await ApplyBindingMutationAsync(b => PenDoublePress.Write(b, index, binding, on: true));
+                break;
+            case PenPress.Triple:
+                await ApplyBindingMutationAsync(b => PenTriplePress.Write(b, index, binding, on: true));
                 break;
         }
         SetPenPressName(row.PenButtonIndex, press, own != null ? null : action.Name);   // as an ExpressKey keeps the action's name
@@ -2146,6 +2175,9 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
             case PenPress.Double:
                 await ApplyBindingMutationAsync(b => PenDoublePress.Write(b, index, AuxBinding.Unbound, on: false));
                 break;
+            case PenPress.Triple:
+                await ApplyBindingMutationAsync(b => PenTriplePress.Write(b, index, AuxBinding.Unbound, on: false));
+                break;
         }
         SetPenPressName(row.PenButtonIndex, press, null);
         RefreshPenSwitchRows();
@@ -2193,6 +2225,15 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
         if (on && !PenDoublePress.Read(WorkingBindings(), index).IsBound) { await ChooseDoublePressAsync(row); return; }
         var applied = await ApplyBindingMutationAsync(b => PenDoublePress.SetOn(b, index, on));
         AppLog.Info($"Pen button {row.PenButtonIndex}: double press switch {(on ? "On" : "Off")}{(applied ? ", applied and saved." : " NOT applied.")}");
+        RefreshPenSwitchRows();
+    }
+
+    private async Task SetTriplePressOnAsync(PenSwitchRowViewModel row, bool on)
+    {
+        var index = row.PenButtonIndex - 1;
+        if (on && !PenTriplePress.Read(WorkingBindings(), index).IsBound) { await ChooseTriplePressAsync(row); return; }
+        var applied = await ApplyBindingMutationAsync(b => PenTriplePress.SetOn(b, index, on));
+        AppLog.Info($"Pen button {row.PenButtonIndex}: triple press switch {(on ? "On" : "Off")}{(applied ? ", applied and saved." : " NOT applied.")}");
         RefreshPenSwitchRows();
     }
 

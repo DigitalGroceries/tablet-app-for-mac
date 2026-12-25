@@ -78,23 +78,39 @@ public class PenPageTest4FindingsTests
         w.Close();
     }
 
-    // Seen in the owner's test 4 screenshot: "Floating keyboard" was white and left-aligned, unlike the Single press box above it.
+    // V36 item 79: all four press boxes (Single, Double, Triple, Long) are visible at once with identical styling and no switch.
     [AvaloniaFact]
-    public void The_press_boxes_all_show_their_words_the_same_way_and_the_switch_swaps_long_and_double()
+    public void The_four_press_boxes_are_all_visible_and_show_their_words_the_same_way()
     {
         var (vm, view, w) = Open();
         vm.SelectPenButton(1); Settle(w);
         TextBlock Words(string box) => Named<Border>(view, box).GetVisualDescendants().OfType<TextBlock>().Single();
-        var single = Words("PenV2SingleBox"); var other = Words("PenV2OtherBox");
-        Assert.Equal(single.Foreground?.ToString(), other.Foreground?.ToString());
-        Assert.Equal(single.FontWeight, other.FontWeight);
-        Assert.Equal(single.HorizontalAlignment, other.HorizontalAlignment);
-        Assert.Equal(single.TextAlignment, other.TextAlignment);
-        Assert.True(Named<Border>(view, "PenV2OtherBox").IsVisible);
-        Assert.False(Named<Border>(view, "PenV2OtherBoxDouble").IsVisible);
-        Named<ToggleSwitch>(view, "PenV2PressSwitch").IsChecked = false; Settle(w);
-        Assert.False(Named<Border>(view, "PenV2OtherBox").IsVisible);
-        Assert.True(Named<Border>(view, "PenV2OtherBoxDouble").IsVisible);
+        var single = Words("PenV2SingleBox");
+        foreach (var name in new[] { "PenV2SingleBox", "PenV2OtherBoxDouble", "PenV2TripleBox", "PenV2OtherBox" })
+        {
+            var b = Named<Border>(view, name);
+            Assert.True(b.IsVisible, $"{name} must be visible");
+            var words = Words(name);
+            Assert.Equal(single.Foreground?.ToString(), words.Foreground?.ToString());
+            Assert.Equal(single.FontWeight, words.FontWeight);
+            Assert.Equal(single.HorizontalAlignment, words.HorizontalAlignment);
+            Assert.Equal(single.TextAlignment, words.TextAlignment);
+        }
+        Assert.Null(view.FindControl<ToggleSwitch>("PenV2PressSwitch"));
+        w.Close();
+    }
+
+    // V36 item 80 (owner 25 Dec 2026): Eraser Feel and Tip Feel buttons lowered to align their text with Single press and Colour palette.
+    [AvaloniaFact]
+    public void Eraser_Feel_and_Tip_Feel_buttons_align_with_Single_press_and_Colour_palette()
+    {
+        var (_, view, w) = Open();
+        double MidY(Control c) => c.TranslatePoint(new Point(0, 0), view)!.Value.Y + c.Bounds.Height / 2.0;
+        var chips = Named<StackPanel>(view, "PenV2FeelChips");
+        var wheelSwitch = Named<ToggleSwitch>(view, "PenV2WheelSwitch");
+        var singleHeading = Named<StackPanel>(view, "PenV2Presses").GetVisualDescendants().OfType<TextBlock>().First();
+        Assert.InRange(Math.Abs(MidY(chips) - MidY(wheelSwitch)), 0, 2.5);
+        Assert.InRange(Math.Abs(MidY(chips) - MidY(singleHeading)), 0, 2.5);
         w.Close();
     }
 
@@ -472,9 +488,11 @@ public class PenPageTest4FindingsTests
         vm.SelectPenButton(1); Settle(w);
         double Top(Control c) => c.TranslatePoint(new Point(0, 0), view)!.Value.Y;
         double Bottom(Control c) => Top(c) + c.Bounds.Height;
-        var sw = Named<ToggleSwitch>(view, "PenV2PressSwitch"); var lower = Named<Border>(view, "PenV2OtherBox");
+        var dbl = Named<Border>(view, "PenV2OtherBoxDouble");
+        var triple = Named<Border>(view, "PenV2TripleBox");
+        var lower = Named<Border>(view, "PenV2OtherBox");
         var advanced = Named<Border>(view, "PenV2Advanced");
-        double switchAt = Top(sw);
+        double dblAt = Top(dbl), tripleAt = Top(triple), lowerAt = Top(lower);
         Assert.True(Bottom(lower) <= Top(advanced), "the test's starting layout is already cut");
 
         var row = vm.SelectedPenRow!;
@@ -488,12 +506,16 @@ public class PenPageTest4FindingsTests
             for (int i = 0; i < 25; i++) { await Task.Delay(20); Settle(w); }
         }
         vm.SelectPenButton(1); Settle(w);
-        sw = Named<ToggleSwitch>(view, "PenV2PressSwitch"); lower = Named<Border>(view, "PenV2OtherBox");
+        dbl = Named<Border>(view, "PenV2OtherBoxDouble");
+        triple = Named<Border>(view, "PenV2TripleBox");
+        lower = Named<Border>(view, "PenV2OtherBox");
         var single = Named<Border>(view, "PenV2SingleBox");
         Assert.Contains("Radial menu", single.GetVisualDescendants().OfType<TextBlock>().Single().Text);
         Assert.True(single.Bounds.Height > 60, "the Single press box should be tall here (several lines)");
-        Assert.Equal(switchAt, Top(sw), 0.6);   // the switch stays where it was
-        Assert.True(Bottom(single) <= Top(sw), "the Single press box reaches the switch");
+        Assert.Equal(dblAt, Top(dbl), 0.6);       // fixed 127 px pitch keeps lower boxes stationary
+        Assert.Equal(tripleAt, Top(triple), 0.6);
+        Assert.Equal(lowerAt, Top(lower), 0.6);
+        Assert.True(Bottom(single) < Top(dbl), "the Single press box reaches the Double press box");
         Assert.True(Bottom(lower) <= Top(advanced), $"the lower box (bottom {Bottom(lower):0}) is under the Advanced box (top {Top(advanced):0})");
         w.Close();
     }

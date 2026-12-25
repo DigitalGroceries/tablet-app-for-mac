@@ -67,6 +67,8 @@ public static class PenScrollBinding
         foreach (var s in b.PenButtonLongPress ?? None) yield return s;
         // V36 item 71: a radial menu (or a pen gesture) saved only on a double press needs its filter too, and shares the tablet's one menu.
         foreach (var s in b.PenButtonDoublePress ?? None) yield return s;
+        // V36 item 79: same for a triple press.
+        foreach (var s in b.PenButtonTriplePress ?? None) yield return s;
         foreach (var s in b.AuxButtons ?? None) yield return s;
         foreach (var s in b.MouseButtons ?? None) yield return s;
         foreach (var w in b.WheelBindings ?? Enumerable.Empty<WheelBindingSettings>())
