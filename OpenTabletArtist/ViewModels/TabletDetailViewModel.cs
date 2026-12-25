@@ -2697,7 +2697,12 @@ public partial class TabletDetailViewModel : ObservableObject, IDisposable
 
     /// <summary>V33 #267 step 5: a wheel as the ring-mode code reads it - for a dial or strip, with its toggle key as its centre button.</summary>
     private WheelBindingSettings WheelForModes(BindingSettings b, List<WheelBindingSettings> wheels, int wheelIndex) =>
-        DialKey(b, wheelIndex) is int k && ReferenceEquals(wheels, b.WheelBindings) ? DialToggle.View(b, wheelIndex, k) : wheels[wheelIndex];
+        // An application's (or extra pen's) table is read back from its store on every call, so its wheel list is a new
+        // object each time and is never the same reference as the list RefreshWheels took a moment earlier. Comparing
+        // references therefore skipped the dial view for every per-app table, and the Dial tab showed the raw
+        // RingModeTurnBinding rows instead of the four modes. The reference check only has to keep the view off the
+        // stashed wheel list shown while the wheels are Off, and that stash is used only while WheelEnabled is false.
+        DialKey(b, wheelIndex) is int k && (WheelEnabled || ReferenceEquals(wheels, b.WheelBindings)) ? DialToggle.View(b, wheelIndex, k) : wheels[wheelIndex];
 
     /// <summary>V33 #273: the strip page's key menu: "No key", then "ExpressKey 1 - Ctrl + Z" ... with what each key does now, so nobody
     /// replaces a key's job without seeing it.</summary>

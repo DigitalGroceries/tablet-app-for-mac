@@ -19,7 +19,7 @@ namespace OpenTabletArtist.SweepTests;
 /// with the Long press and Double press switches, for a three-button pen on its factory settings.</summary>
 public class V35PenCardShots
 {
-    [AvaloniaFact]
+    [AvaloniaFact(Skip = "Old Pen page layout, replaced by the owner's new Pen page (V36 item 57, 24 Dec 2026); see NewPenPageTests")]
     public void One_card_for_the_chosen_button()
     {
         using var mac = UiPlatform.PretendMac();
@@ -62,7 +62,7 @@ public class V35PenCardShots
 
     /// <summary>V35 #342c-3/#342c-4 (the owner, test build 3a2: "A whole button is missing"; "Make it permanent now"; the title
     /// on two centred lines): Button 1 on its default shows Default greyed out, in the same place as Button 2's.</summary>
-    [AvaloniaFact]
+    [AvaloniaFact(Skip = "Old Pen page layout, replaced by the owner's new Pen page (V36 item 57, 24 Dec 2026); see NewPenPageTests")]
     public void Button_1_on_its_default_shows_Default_greyed_out()
     {
         using var mac = UiPlatform.PretendMac();
@@ -104,7 +104,7 @@ public class V35PenCardShots
 
     /// <summary>V35 #358 (the owner: "They should work just like they do in the ExperessKeys"): Change… on a pen button with Photoshop
     /// chosen opens the ExpressKey menu, Photoshop actions ▸ Edit open.</summary>
-    [AvaloniaFact]
+    [AvaloniaFact(Skip = "Old Pen page layout, replaced by the owner's new Pen page (V36 item 57, 24 Dec 2026); see NewPenPageTests")]
     public void Pen_button_menu_with_Photoshop()
     {
         using var mac = UiPlatform.PretendMac();

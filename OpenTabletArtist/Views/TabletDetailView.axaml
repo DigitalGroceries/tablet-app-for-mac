@@ -2182,8 +2182,8 @@
                                 <TextBlock Text="Pressure below that number is ignored" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" />
                             </StackPanel>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
-                                <Button Content="Clear" Padding="10,4" MinWidth="0" FontSize="12" Click="OnPenV2Clear" ToolTip.Tip="Clear both drawings" />
-                                <Button Content="Copy" Padding="10,4" MinWidth="0" FontSize="12" Click="OnPenV2Copy" ToolTip.Tip="Copy both drawings as one image" />
+                                <Button Content="Clear" Padding="10,5.7,10,2.3" MinWidth="0" FontSize="12" VerticalContentAlignment="Center" Click="OnPenV2Clear" ToolTip.Tip="Clear both drawings" />
+                                <Button Content="Copy" Padding="10,5.7,10,2.3" MinWidth="0" FontSize="12" VerticalContentAlignment="Center" Click="OnPenV2Copy" ToolTip.Tip="Copy both drawings as one image" />
                             </StackPanel>
                         </Grid>
                         <StackPanel Spacing="6">
