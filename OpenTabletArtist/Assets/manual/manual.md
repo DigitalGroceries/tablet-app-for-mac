@@ -280,7 +280,7 @@ A pen button or an ExpressKey can open a radial menu, like the one in Wacom's dr
 
 ## Tablet › Functions › Touch ring
 
-![Touch Ring with Adobe Illustrator chosen: the Touch Ring switch, the centre button, the four modes with their shortcuts and Speed, and About the Touch Ring](img/33-ring-page.png)
+![Touch Ring (Version 36) with Adobe Photoshop chosen: the Touch Ring switch, the centre button, Show Touch Ring setting with Size and Transparency controls, the live ring at 80 degrees, the four modes with their shortcuts and Speed, and About the Touch Ring](img/33-ring-page.png)
 
 - **The tab's name** (Version 33) is the part your tablet has: **Touch Ring** on a tablet with a ring, **Touch Strip** on a tablet with touch strips (Intuos3, Cintiq 21UX, 12WX, 22HD), and **Dial** on the 2025 Intuos Pro (PTK-670, PTK-870), whose two dials turn in clicks and can't be pressed.
 - **Two rings, dials or strips** (Version 33): a switch above the box has one button for each, for example **Dial 1** and **Dial 2**, **Touch Ring 1** and **Touch Ring 2**, or **Left Touch Strip** and **Right Touch Strip**. Click one to see and change its settings; each keeps its own.
