@@ -106,6 +106,40 @@ public class NewPenPageTests
         w.Close();
     }
 
+    // V36 item 76 (the owner, 24 Dec 2026: "Let them have the option to make it transparent too"): with the switch on Colour palette the
+    // Transparency slider and box edit the palette's own transparency; on Radial menu they edit the menu's. Neither touches the other.
+    [AvaloniaFact]
+    public void The_Transparency_slider_follows_the_palette_radial_switch()
+    {
+        var (vm, view, w) = Open();
+        var preview = vm.RadialPreview!;
+        Assert.False(vm.PenWheelShowsRadial);
+        Assert.Equal(0, preview.PaletteTransparency);                      // solid until the user chooses otherwise
+        int menus = preview.Transparency;
+        var pSlider = Named<Slider>(view, "PenV2PaletteTransparency"); var mSlider = Named<Slider>(view, "PenV2MenuTransparency");
+        var pBox = Named<TextBox>(view, "PenV2PaletteTransparencyBox"); var mBox = Named<TextBox>(view, "PenV2MenuTransparencyBox");
+        Assert.True(pSlider.IsEffectivelyVisible && pBox.IsEffectivelyVisible, "the palette's Transparency slider and box are not shown with the switch on Colour palette");
+        Assert.False(mSlider.IsEffectivelyVisible || mBox.IsEffectivelyVisible);
+        var paletteSliderAt = pSlider.Bounds; var paletteBoxAt = pBox.Bounds;
+        pSlider.Value = 30; Settle(w);
+        Assert.Equal(30, preview.PaletteTransparency);
+        Assert.Equal("30", pBox.Text);
+        Assert.Equal(menus, preview.Transparency);                           // the menu's is untouched
+        var wheel = view.GetVisualDescendants().OfType<ColourPaletteWheel>().First(c => c.FindAncestorOfType<Button>()?.Name == "PenV2WheelButton");
+        Assert.Equal(RadialMenuDef.OpacityFor(30), wheel.Opacity, 3);       // the picture shows what you will get
+        Assert.Contains("\"paletteTransparency\":30", preview.CurrentJson().Replace(" ", ""));
+
+        Named<ToggleSwitch>(view, "PenV2WheelSwitch").IsChecked = true; Settle(w);
+        Assert.True(mSlider.IsEffectivelyVisible && mBox.IsEffectivelyVisible);
+        Assert.False(pSlider.IsEffectivelyVisible || pBox.IsEffectivelyVisible);
+        Assert.Equal(paletteSliderAt, mSlider.Bounds);                       // the same place and size: one row, two settings
+        Assert.Equal(paletteBoxAt, mBox.Bounds);
+        mSlider.Value = 10; Settle(w);
+        Assert.Equal(10, preview.Transparency);
+        Assert.Equal(30, preview.PaletteTransparency);                       // the palette's is untouched
+        w.Close();
+    }
+
     [AvaloniaFact]
     public void The_four_slider_rows_are_one_control_with_the_same_edges()
     {

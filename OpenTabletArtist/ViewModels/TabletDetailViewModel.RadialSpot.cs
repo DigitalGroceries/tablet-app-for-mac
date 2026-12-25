@@ -235,7 +235,7 @@ public partial class TabletDetailViewModel
     {
         if (sender is not RadialMenuEditorViewModel vm || !ReferenceEquals(vm, RadialPreview)) return;
         if (e.PropertyName is not (nameof(RadialMenuEditorViewModel.Size) or nameof(RadialMenuEditorViewModel.Transparency)
-            or nameof(RadialMenuEditorViewModel.PaletteSize))) return;   // V29 #142: the palette's size is saved the same way
+            or nameof(RadialMenuEditorViewModel.PaletteSize) or nameof(RadialMenuEditorViewModel.PaletteTransparency))) return;   // V29 #142: the palette's size is saved the same way
         RadialPictureSize = PictureSizeFor(vm);
         _spotLastEdit = Environment.TickCount64;   // V29 #166
         if (_applyAction == null || _radialOpenerJson == null) return;   // nothing to write to (the page is read-only or no button opens the menu)

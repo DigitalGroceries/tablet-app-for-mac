@@ -341,6 +341,38 @@ public partial class RadialMenuEditorViewModel : ObservableObject
         }
     }
 
+    /// <summary>V36 item 76 (Digital Groceries 24 Dec 2026: "Let them have the option to make it transparent too"): the colour palette's own transparency, 0 (solid, the default)
+    /// to <see cref="RadialMenuDef.MaxTransparency"/>, on the same scale as the menu's. The Pen page's Transparency slider edits it while its
+    /// switch shows the Colour palette.</summary>
+    public int PaletteTransparency
+    {
+        get => _top.PaletteTransparency;
+        set
+        {
+            int v = Math.Clamp(value, RadialMenuDef.MinTransparency, RadialMenuDef.MaxTransparency);
+            if (v == _top.PaletteTransparency) return;
+            _top.PaletteTransparency = v;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(PaletteTransparencyInput));
+            OnPropertyChanged(nameof(PaletteOpacity));
+            OpenTabletArtist.Services.RadialMenuOverlay.ShowLookLive(CurrentJson());   // an open palette follows at once
+        }
+    }
+
+    /// <summary>The palette transparency as typed in its box ("40", "40%", "40,5"); the box always ends up showing the real value.</summary>
+    public string PaletteTransparencyInput
+    {
+        get => PaletteTransparency.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        set
+        {
+            if (TryParsePercent(value, out var v)) PaletteTransparency = v;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>How solid the palette picture on the Pen page is drawn, so it matches the palette you will get.</summary>
+    public double PaletteOpacity => RadialMenuDef.OpacityFor(PaletteTransparency);
+
     /// <summary>The menu the palette picture on the Eraser page draws its colours from (the user's own ones included).</summary>
     public RadialMenuDef PaletteMenu => _top;
 

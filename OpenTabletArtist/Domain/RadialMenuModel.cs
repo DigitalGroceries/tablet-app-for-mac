@@ -78,8 +78,14 @@ public sealed class RadialMenuDef
     [JsonPropertyName("transparency")] public int Transparency { get; set; } = DefaultTransparency;
 
     /// <summary>V29 #142: the colour palette's own size (same 1-50 scale and step slider as the menu); set on the Eraser page.
-    /// The palette is always solid, so an eyedropper reads its colours exactly. Only the top menu's value is used.</summary>
+    /// Only the top menu's value is used.</summary>
     [JsonPropertyName("paletteSize")] public int PaletteSize { get; set; } = DefaultSize;
+
+    /// <summary>V36 item 76 (Digital Groceries 24 Dec 2026, asked whether the palette may be see-through: "Let them have the option to make it transparent too"): the colour
+    /// palette's own transparency, on the menu's scale (<see cref="MinTransparency"/> to <see cref="MaxTransparency"/>). 0 by default and for every
+    /// menu saved before this existed: the palette stays solid, so an eyedropper reads its colours exactly, until the user chooses otherwise.
+    /// Only the top menu's value is used.</summary>
+    [JsonPropertyName("paletteTransparency")] public int PaletteTransparency { get; set; }
 
     /// <summary>V29 #142 (Digital Groceries ~20:05: the pencil changes a swatch to your own colour): swatch number to "#RRGGBB", only for the
     /// swatches the user changed; the circular arrow empties it. Only the top menu's value is used.</summary>
@@ -128,6 +134,7 @@ public static class RadialMenuDefExtensions
         Size = def.Size,
         Transparency = def.Transparency,
         PaletteSize = def.PaletteSize,
+        PaletteTransparency = def.PaletteTransparency,
         PaletteColours = def.PaletteColours == null ? null : new Dictionary<string, string>(def.PaletteColours),
         Slices = def.Slices.Select(s => s.Clone()).ToList(),
     };
@@ -189,6 +196,7 @@ public static class RadialMenuJson
             Size = ClampSize(def?.Size ?? RadialMenuDef.DefaultSize),
             Transparency = Math.Clamp(def?.Transparency ?? RadialMenuDef.DefaultTransparency, RadialMenuDef.MinTransparency, RadialMenuDef.MaxTransparency),
             PaletteSize = ClampSize(def?.PaletteSize ?? RadialMenuDef.DefaultSize),
+            PaletteTransparency = Math.Clamp(def?.PaletteTransparency ?? 0, RadialMenuDef.MinTransparency, RadialMenuDef.MaxTransparency),
             PaletteColours = ColourPalette.CleanColours(def?.PaletteColours),
         };
     }
@@ -235,6 +243,7 @@ public static class RadialMenuJson
         result.Size = mine.Size;
         result.Transparency = mine.Transparency;
         result.PaletteSize = mine.PaletteSize;
+        result.PaletteTransparency = mine.PaletteTransparency;
         result.PaletteColours = mine.PaletteColours == null ? null : new Dictionary<string, string>(mine.PaletteColours);
         for (int i = 0; i < result.Slices.Count; i++)
         {

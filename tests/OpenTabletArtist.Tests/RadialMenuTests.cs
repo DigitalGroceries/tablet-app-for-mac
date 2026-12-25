@@ -448,6 +448,33 @@ public class RadialMenuStateTests : IDisposable
         Assert.False(RadialMenuState.MenuOpen);
     }
 
+    // V36 item 76 (the owner, 24 Dec 2026, asked whether the palette may be see-through: "Let them have the option to make it transparent too").
+    // Until then the driver always sent 0 for the palette, whatever was saved.
+    [Theory]
+    [InlineData(0)]
+    [InlineData(35)]
+    [InlineData(60)]
+    public void TheOpenColourPalette_CarriesItsOwnTransparency_NotTheMenus(int paletteTransparency)
+    {
+        RadialMenuState.DoublePressMs = 400;
+        var menu = RadialMenuDefaults.Create(); menu.Transparency = 20; menu.PaletteTransparency = paletteTransparency;
+        var b = Binding(menu);
+        b.Press(null!, null!); b.Release(null!, null!);
+        b.Press(null!, null!); b.Release(null!, null!);          // double press: the palette
+        Assert.True(RadialMenuState.PaletteOpen);
+        Assert.Equal("palette", PState().GetProperty("kind").GetString());
+        Assert.Equal(paletteTransparency, PState().GetProperty("transparency").GetInt32());
+    }
+
+    [Fact]
+    public void TheOpenRadialMenu_KeepsItsOwnTransparency_WhateverThePalettes()
+    {
+        var menu = RadialMenuDefaults.Create(); menu.Transparency = 20; menu.PaletteTransparency = 55;
+        var b = Binding(menu);
+        b.Press(null!, null!); b.Release(null!, null!);
+        Assert.Equal(20, State().GetProperty("transparency").GetInt32());
+    }
+
     [Fact]
     public void DoublePress_OpensTheColourPalette_AndAnotherDoublePressClosesIt()
     {

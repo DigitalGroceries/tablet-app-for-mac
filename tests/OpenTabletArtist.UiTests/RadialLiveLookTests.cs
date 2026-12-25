@@ -107,7 +107,7 @@ public class RadialLiveLookTests
         var dir = AppContext.BaseDirectory;
         while (dir != null && !System.IO.File.Exists(System.IO.Path.Combine(dir, "OpenTabletArtist.slnx"))) dir = System.IO.Path.GetDirectoryName(dir);
         var vm = System.IO.File.ReadAllText(System.IO.Path.Combine(dir!, "OpenTabletArtist", "ViewModels", "RadialMenuEditorViewModel.cs"));
-        Assert.Equal(3, vm.Split("RadialMenuOverlay.ShowLookLive(CurrentJson())").Length - 1);   // size, transparency and (V29 #155) palette size
+        Assert.Equal(4, vm.Split("RadialMenuOverlay.ShowLookLive(CurrentJson())").Length - 1);   // size, transparency, (V29 #155) palette size and (V36 item 76) palette transparency
     }
 
     // ── V29 #161 (Digital Groceries 20 Nov ~09:10: "The update to keyboard did not update on the already opened radial menu") ──

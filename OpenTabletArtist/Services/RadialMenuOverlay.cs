@@ -168,14 +168,14 @@ public sealed class RadialMenuOverlay : IDisposable
             if (st.Editing || st.Confirm || st.Busy) return false;
             if (!SameSlices(st.Menu, previewMenuJson)) return false;
             var preview = RadialMenuJson.Parse(previewMenuJson);
-            // V29 #155 (Digital Groceries 20 Nov): an open colour palette follows its own size slider live too (its transparency is fixed).
-            if (st.IsPalette ? preview.PaletteSize == st.Size
+            // V29 #155 (Digital Groceries 20 Nov): an open colour palette follows its own size slider live too; V36 item 76: and its own transparency.
+            if (st.IsPalette ? preview.PaletteSize == st.Size && preview.PaletteTransparency == st.Transparency
                              : preview.Size == st.Size && preview.Transparency == st.Transparency) return true;
             Send(RadialMenuCommand.MenuChanged, menu: previewMenuJson);
             if (Environment.TickCount64 - _lastLiveLog > 2000)
             {
                 _lastLiveLog = Environment.TickCount64;
-                AppLog.Info(st.IsPalette ? $"Colour palette: the open palette now follows the settings (size {preview.PaletteSize})."
+                AppLog.Info(st.IsPalette ? $"Colour palette: the open palette now follows the settings (size {preview.PaletteSize}, transparency {preview.PaletteTransparency}%)."
                     : $"Radial menu: the open menu now follows the settings (size {preview.Size}, transparency {preview.Transparency}%).");
             }
             return true;
@@ -226,7 +226,7 @@ public sealed class RadialMenuOverlay : IDisposable
         if (string.IsNullOrWhiteSpace(openMenuJson)) return false;
         var a = RadialMenuJson.Parse(openMenuJson);
         var b = RadialMenuJson.Parse(previewMenuJson);
-        a.Size = b.Size; a.Transparency = b.Transparency; a.PaletteSize = b.PaletteSize;   // V29 #155
+        a.Size = b.Size; a.Transparency = b.Transparency; a.PaletteSize = b.PaletteSize; a.PaletteTransparency = b.PaletteTransparency;   // V29 #155
         return RadialMenuJson.Serialize(a) == RadialMenuJson.Serialize(b);
     }
 
@@ -468,6 +468,8 @@ public sealed class RadialMenuOverlay : IDisposable
             {
                 if (!ReferenceEquals(_window.Content, _paletteWheel)) _window.Content = _paletteWheel;
                 _paletteWheel!.MenuSize = st.Size;
+                // V36 item 76 (Digital Groceries 24 Dec 2026: "Let them have the option to make it transparent too"): the palette fades as one picture, like the menu.
+                _paletteWheel.Opacity = RadialMenuDef.OpacityFor(st.Transparency);
                 _paletteWheel.Editing = st.Editing;
                 _paletteWheel.Menu = string.IsNullOrEmpty(st.Menu) ? null : RadialMenuJson.Parse(st.Menu);
                 _paletteWheel.LastColour = AppSettings.Get(ColourPalette.LastColourKey);   // Digital Groceries 20:21: the middle dot
@@ -610,6 +612,7 @@ public sealed class RadialMenuOverlay : IDisposable
         _pie.PointerReleased += OnPieReleased;
         _pie.PointerCaptureLost += (_, _) => _press = null;
         _paletteWheel = new ColourPaletteWheel();
+        Avalonia.Media.RenderOptions.SetRequiresFullOpacityHandling(_paletteWheel, true);   // item 76: faded whole, not swatch by swatch
         _paletteWheel.PointerPressed += OnPalettePressed;
         _paletteWheel.PointerMoved += OnPieMoved;
         _paletteWheel.PointerReleased += OnPieReleased;

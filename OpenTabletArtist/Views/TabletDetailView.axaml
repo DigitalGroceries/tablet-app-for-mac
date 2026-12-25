@@ -2136,7 +2136,7 @@
                             <Panel x:Name="PenV2WheelArea" Width="296" Height="296">
                                 <ctrl:EmbossRing x:Name="PenV2WheelRing" Brush="{DynamicResource EmbossRingBrush}" EdgeBrush="{DynamicResource EmbossRingEdgeBrush}" />
                                 <ctrl:ColourPaletteWheel Width="276" Height="276" HorizontalAlignment="Center" VerticalAlignment="Center" MenuSize="{Binding RadialPreview.PaletteSize}" Menu="{Binding RadialPreview.PaletteMenu}"
-                                                         IsVisible="{Binding !PenWheelShowsRadial}" IsHitTestVisible="False" />
+                                                         Opacity="{Binding RadialPreview.PaletteOpacity}" IsVisible="{Binding !PenWheelShowsRadial}" IsHitTestVisible="False" />
                                 <Panel Width="276" Height="276" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding PenWheelShowsRadial}" IsHitTestVisible="False">
                                     <Ellipse Fill="{DynamicResource RadialPictureBackingBrush}" Margin="1" />
                                     <ctrl:RadialMenuPie Width="276" Height="276" Labels="{Binding RadialPreview.Labels}" SetFlags="{Binding RadialPreview.SetFlags}"
@@ -2157,10 +2157,16 @@
                         </Grid>
                         <TextBlock Text="Transparency" FontSize="17" FontWeight="SemiBold" Margin="10,8,0,0" />
                         <Grid ColumnDefinitions="*,8,62" Margin="10,0,0,0">
-                            <Slider Minimum="0" Maximum="60" TickFrequency="1" IsSnapToTickEnabled="True" TickPlacement="BottomRight" ctrl:SliderNotches.Every="10"
-                                    Value="{Binding RadialPreview.Transparency, Mode=TwoWay}" VerticalAlignment="Center" />
-                            <TextBox Classes="lcd" Grid.Column="2" Width="62" MinWidth="0" HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold"
-                                     Text="{Binding RadialPreview.TransparencyInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                            <!-- V36 item 76 (Digital Groceries 24 Dec 2026: "Let them have the option to make it transparent too"): like Size above, the
+                                 slider and its box edit the Colour palette's own transparency while the switch shows the palette, the Radial menu's otherwise. -->
+                            <Slider x:Name="PenV2PaletteTransparency" Minimum="0" Maximum="60" TickFrequency="1" IsSnapToTickEnabled="True" TickPlacement="BottomRight" ctrl:SliderNotches.Every="10"
+                                    Value="{Binding RadialPreview.PaletteTransparency, Mode=TwoWay}" VerticalAlignment="Center" IsVisible="{Binding !PenWheelShowsRadial}" />
+                            <TextBox x:Name="PenV2PaletteTransparencyBox" Classes="lcd" Grid.Column="2" Width="62" MinWidth="0" HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold"
+                                     Text="{Binding RadialPreview.PaletteTransparencyInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" IsVisible="{Binding !PenWheelShowsRadial}" />
+                            <Slider x:Name="PenV2MenuTransparency" Minimum="0" Maximum="60" TickFrequency="1" IsSnapToTickEnabled="True" TickPlacement="BottomRight" ctrl:SliderNotches.Every="10"
+                                    Value="{Binding RadialPreview.Transparency, Mode=TwoWay}" VerticalAlignment="Center" IsVisible="{Binding PenWheelShowsRadial}" />
+                            <TextBox x:Name="PenV2MenuTransparencyBox" Classes="lcd" Grid.Column="2" Width="62" MinWidth="0" HorizontalContentAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold"
+                                     Text="{Binding RadialPreview.TransparencyInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" IsVisible="{Binding PenWheelShowsRadial}" />
                         </Grid>
                     </StackPanel>
 
