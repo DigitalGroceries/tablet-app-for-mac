@@ -14,6 +14,20 @@ A free tablet app for Mac: settings for your Wacom drawing tablet (tested by use
 
 When the app asks, allow **Input Monitoring** and **Device Control and Data Access** (called **Accessibility** before macOS 27) so it can read your pen.
 
+**On macOS 27.3 and newer**, the permission that lets the pen move the pointer moved to **System Settings › Privacy & Security › System & App Protection Override**. When you add Tablet App for Mac there, macOS asks which apps it may control:
+
+1. Click **Override System Protections**, not the blue **Choose Apps**. With Choose Apps, the pen moves the pointer only in the apps you pick.
+
+   ![The "Choose Apps for Tablet App for Mac to Control" message, with the Override System Protections, Cancel and Choose Apps buttons](https://digitalgroceries.github.io/tablet-app-for-mac/assets/manual/setup-27-3-1-choose-apps.png)
+
+2. macOS then lists what an app with this permission could do. Click each of the five locks to unlock it, then click **Allow System & App Protection Override**. The app uses this only to move the pointer, click and press keys for your pen and buttons.
+
+   ![The warning "Your Mac will not be able to protect your data from Tablet App for Mac", with five unlocked items and the Allow System & App Protection Override button](https://digitalgroceries.github.io/tablet-app-for-mac/assets/manual/setup-27-3-3-allow.png)
+
+3. Tablet App for Mac is now in the list with **Control your entire Mac and all apps**. Click **Restart the app**.
+
+   ![System & App Protection Override, with Tablet App for Mac and the line Control your entire Mac and all apps](https://digitalgroceries.github.io/tablet-app-for-mac/assets/manual/setup-27-3-4-granted.png)
+
 Help and the user manual: https://digitalgroceries.github.io/tablet-app-for-mac/
 
 ### Donate
