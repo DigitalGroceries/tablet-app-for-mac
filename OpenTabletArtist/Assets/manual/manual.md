@@ -105,7 +105,7 @@ Tablet App for Mac sets up a pen tablet on macOS: pen feel, buttons, mapping, Ex
 
 ## Home
 
-![Home (Version 35): Setting search, the links on the right, Check for updates now and Earlier versions, and Your tablets: a connected PTK-440 and a remembered PTK-870](img/02-home-overview.png)
+![Home (Version 36): Setting search, the links on the right, Check for updates now and Earlier versions, and Your tablets: a connected PTK-440 and a remembered PTK-870](img/02-home-overview.png)
 
 - **Setting search** (the box under the tabs, with **Find any setting or function** under it): type what you are looking for, in the app's language. A list shows the matching settings and where they are, for example **Settings › System**. Click one, or press Enter for the first: its page opens and the setting is framed for a moment. Down and Up move through the list; Escape empties the box. Settings of the Tablet page open on the tablet shown there; with no tablet set up, the Tablet page opens without them.
 - **Your tablets**: one card per connected or remembered tablet. Click a card to choose that tablet: Home stays, and the chosen tablet's name is in yellow; **double-click** a card to open its settings. With two or more tablets, a line under the frame says so.
@@ -528,7 +528,7 @@ The Wacom driver and OpenTabletDriver cannot both use the tablet. Quit or uninst
 - **Update automatically** is an optional setting just below it, above the line that says whether you have the latest version. It is off unless you turn it on. When it is on, the app downloads a new stable version by itself, then asks for OK before installing. It never installs a BETA by itself.
 - To go back to an earlier version, click **Earlier versions…** on **Home** and choose one of the two most recent stable versions older than the one you have. This works from a stable version and from a BETA. Your settings stay.
 
-![Home on Version 32: You have the latest version. Donation, Check for updates now, Earlier versions… and Update automatically are on the right.](img/85-home-updates.png)
+![Home on Version 36: Donation, Earlier versions…, Check for updates now and Update automatically are on the right, then You have the latest version.](img/85-home-updates.png)
 
 - The two permissions are asked for only at the first installation. Updates from Version 18 on keep them.
 - **Coming from Version 6:** install Version 7 or later by hand once (see Install and first launch). Then do the one-time step for Version 17 or older above.
