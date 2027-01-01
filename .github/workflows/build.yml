@@ -34,7 +34,7 @@ jobs:
     runs-on: ${{ github.event_name == 'push' && github.repository == 'DigitalGroceries/tablet-app-for-mac' && fromJSON('["self-hosted","macOS","ARM64","tabletci"]') || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Self-hosted fence
         run: python3 .github/scripts/self-hosted-fence.py .github/workflows
 
